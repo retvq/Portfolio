@@ -10,6 +10,14 @@ Work in progress for the page below the illustrated header. Five different bodie
 - `http://localhost:8000/dev.html#b2` is the same without the header. It opens much faster, use it while working.
 - `http://localhost:8000/header-only.html` is the header page as approved, with the first sky and window display under it.
 
+## On a phone, without hosting anything
+
+Open this link. It is a free page that shows a file straight from the public branch, so nothing is deployed and the live site is not involved:
+
+https://htmlpreview.github.io/?https://github.com/retvq/Portfolio/blob/body-variants/portfolio-body/site/index.html
+
+Add `#a1` to `#e2` at the end to land on one pair, for example `...site/index.html#b2`. New pushes show up after about five minutes.
+
 ## Change it
 
 Edit files in `src/`, then run `python3 build.py` (plain Python, nothing to install). It joins `header/index.html` with `src/` into `site/index.html` and `site/dev.html`. Do not edit those two by hand.
@@ -17,26 +25,32 @@ Edit files in `src/`, then run `python3 build.py` (plain Python, nothing to inst
 | Path | What it is |
 | --- | --- |
 | `header/index.html` | The locked header page. Do not change. |
-| `src/data.js` | Every fact and every story text, in one place |
+| `src/data.js` | Every fact with its source, every story, and the words of each body (`COPY.a` to `COPY.e`) |
 | `src/base.css` | Colours, fonts, the painted sky, the window |
-| `src/covers.js`, `covers.css` | The seven moving project covers |
+| `src/covers.js`, `covers.css` | What makes the monitors play |
+| `src/covers-1.js`, `.css` | The scenes for UtilPulse, MeetingIQ, the CRM and UtilDraw |
+| `src/covers-2.js`, `.css` | The scenes for DevHack, Smart India Hackathon and Multi-modal RAG |
 | `src/main.js`, `main.css` | Sky helper, scroll loop, menu, preview switcher |
-| `src/story.js` | The story sheet that opens for each project |
+| `src/story.js`, `story.css` | The story sheet that opens for each project |
 | `src/a.js` to `e.js` with `.css` | One body each |
-| `src/foot.js`, `foot.css` | Both footers |
-| `site/sc/` | Skies, drifting clouds, flowers |
+| `src/foot-1.js`, `.css` | Petals into light. `WORD` near the top of the file is the name the petals settle into; an empty one ends without letters. `?word=off` in the address shows that ending. |
+| `src/foot-2.js`, `.css` | Slow vignette blur |
+| `site/sc/` | Skies and drifting clouds. `a-` and `b-` belong to those bodies. |
 | `art/` | Scripts that paint the skies (numpy, opencv, pillow) |
 | `tools/` | Screenshot and checking scripts (playwright, pillow) |
 | `stills/` | Pictures of every body and footer |
 
+To go live with one pair: keep its body, its footer and the shared files in `build.py`, and take out the preview switcher in `src/main.js`.
+
 ## Check it
 
-    cd tools
-    python3 shoot.py "dev.html#a1" 1440 900 1 out.jpg "#rest@0,#rest@0+1,.f1@0+0.7" 1500 8
-    python3 shoot.py "dev.html#a1" 360 682 2 out.jpg "#rest@0" 1500 8
-    python3 sizes.py 360,768,1366 abcde
-    python3 flow.py 1440 900 1 out.jpg abcde "-1.2,-0.5,0"
+    python3 tools/check.py a             everything that must be true before showing a body; fails loudly
+    python3 tools/ui.py a phone          uses the menu, the switcher and the story sheets like a visitor
+    python3 tools/sizes.py 360,768,1366 abcde
+    python3 tools/perf.py a 4            scrolling on a phone four times slower than this machine
+    python3 tools/tour.py "dev.html#a1" 360 682 2 /tmp/a      the whole body as pictures
+    python3 tools/shoot.py "dev.html#a1" 1440 900 1 /tmp/a.jpg "#work, #approach"
 
-`shoot.py` takes: page, width, height, pixel ratio, output, places (`selector@index+screens`), wait in ms, second at which to freeze the covers. Set `CHROME` if Chrome is somewhere unusual.
+Every script says in its first lines what it takes. They need `playwright` and `pillow`; set `CHROME` if Chrome is somewhere unusual.
 
 Fonts are Instrument Serif, Hurricane, Inter Tight and Newsreader, all under the SIL Open Font License.
