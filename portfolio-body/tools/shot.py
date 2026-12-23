@@ -81,3 +81,43 @@ def serve():
     srv = Server(('127.0.0.1', 0), Quiet)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, srv.server_address[1]
+
+
+def is_phone(w):
+    return w < 700
+
+
+def opened(b, w, h, dpr, log, **more):
+    """A new page of this size. Everything that goes wrong in it is added to the list `log`."""
+    c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=dpr, is_mobile=is_phone(w), has_touch=is_phone(w), **more)
+    pg = c.new_page()
+    here = lambda url: url.split('/', 3)[-1][:90]
+    pg.on('pageerror', lambda e: log.append('script error: ' + str(e)[:300]))
+    pg.on('console', lambda m: log.append('console: ' + m.text[:300]) if m.type == 'error' and 'Failed to load resource' not in m.text else None)
+    pg.on('response', lambda r: log.append('missing (%d): %s' % (r.status, here(r.url))) if r.status >= 400 and 'favicon' not in r.url else None)
+    pg.on('requestfailed', lambda r: log.append('failed: ' + here(r.url)) if 'ERR_ABORTED' not in (r.failure or '') else None)
+    return pg
+
+
+def wait_curtain(pg):
+    """The whole page opens behind a curtain; the page without the header has none."""
+    pg.wait_for_function('()=>!window.Curtain||Curtain.done', timeout=150000)
+
+
+def tile(images, cols, width, out, quality=90, gap=6):
+    """Pictures side by side on one sheet."""
+    from PIL import Image
+    if not images:
+        return
+    h = round(images[0].height * width / images[0].width)
+    sheet = Image.new('RGB', (cols * (width + gap), -(-len(images) // cols) * (h + gap)), (40, 40, 40))
+    for i, im in enumerate(images):
+        sheet.paste(im.resize((width, h), Image.LANCZOS), (i % cols * (width + gap), i // cols * (h + gap)))
+    sheet.save(out, quality=quality)
+    print(out, sheet.size)
+
+
+def picture(pg, quality=90):
+    import io
+    from PIL import Image
+    return Image.open(io.BytesIO(pg.screenshot(type='jpeg', quality=quality))).convert('RGB')

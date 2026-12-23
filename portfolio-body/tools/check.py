@@ -1,0 +1,255 @@
+# One command that says whether the page is fit to show.   python3 tools/check.py [bodies, abcde]
+#
+# FAILS (exit code 1) on
+#   script and console errors, files that are missing            sideways scrolling at 7 widths from 320 to 1920
+#   links and #anchors that lead nowhere, ids used twice         #work, #approach or #contact missing
+#   a project that is not in a body, or a monitor id that does not exist
+#   words that must not be on the page, em dashes, " - " as a dash, anything private
+#   letters under 12px outside the monitors
+# NOTES, which do not fail: small touch targets, long phone text under 16px, letters under 10.5px in a monitor, text beyond the edge
+import sys, os, re, time, collections
+from urllib.parse import urlparse, unquote
+from shot import *
+
+bodies = sys.argv[1] if len(sys.argv) > 1 else 'abcde'
+WIDTHS = [(320, 568), (360, 682), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 1000)]
+
+# whole words, in any case. "word*" also catches its endings.
+NEVER = ['kubernetes', 'electron', 'claude', 'anthropic', 'copilot', 'cursor ai', 'chatgpt', 'gemini', 'windsurf', '4x', '4×', 'cgpa', 'gpa']
+BUZZ = ['leverag*', 'seamless*', 'cutting-edge', 'cutting edge', 'robust*', 'empower*', 'unlock*', 'elevat*', 'game-chang*', 'state-of-the-art', 'synerg*',
+        'revolutioni*', 'supercharg*', 'streamlin*', 'delve*', 'holistic*', 'world-class', 'best-in-class', 'next-gen*', 'passionate', 'harness*', 'tapestry', 'innovative']
+PHONE = re.compile(r'(?<![\d.])(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)')
+LIVE = 'https://retvq.github.io/Portfolio/'            # files there are the ones in the folder above this one
+PROJECTS = ['utilpulse', 'meetingiq', 'crm', 'utildraw', 'devhack', 'sih', 'rag']
+
+
+def pattern(words):
+    return re.compile(r'(?<![\w-])(' + '|'.join(re.escape(w).replace(r'\*', r'[\w-]*') for w in words) + r')(?![\w])', re.I)
+
+
+NEVER, BUZZ = pattern(NEVER), pattern(BUZZ)
+found = collections.OrderedDict()                       # what -> where it was seen
+notes = collections.OrderedDict()
+
+
+def fail(what, where):
+    found.setdefault(what, [])
+    if where not in found[what]:
+        found[what].append(where)
+
+
+def note(what, where):
+    notes.setdefault(what, [])
+    if where not in notes[what]:
+        notes[what].append(where)
+
+
+# every piece of text with the size of its letters; the visible ones are marked
+TEXT = r"""(root)=>{
+  var out=[], w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), n, seen=new Map();
+  function look(e){ var k=seen.get(e); if(!k){ var s=getComputedStyle(e), r=e.getClientRects(); k={px:parseFloat(s.fontSize),on:s.visibility!=='hidden'&&r.length>0&&r[0].width>1}; seen.set(e,k); } return k; }
+  function name(e){ while(e&&!e.className&&e!==root) e=e.parentElement; return e&&typeof e.className==='string'?e.className.trim().split(/\s+/)[0]:(e?e.tagName:''); }
+  while(n=w.nextNode()){
+    var t=n.nodeValue.replace(/\s+/g,' ').trim(), e=n.parentElement; if(!t||!e||/^(SCRIPT|STYLE)$/.test(e.tagName)) continue;
+    var k=look(e); out.push([t,Math.round(k.px*10)/10,k.on,!!e.closest('.win'),name(e),!!e.closest('svg')]);
+  }
+  root.querySelectorAll('[aria-label],[title],[alt],[placeholder]').forEach(function(e){ ['aria-label','title','alt','placeholder'].forEach(function(a){ var v=e.getAttribute(a); if(v) out.push([v,99,false,false,'@'+a,false]); }); });
+  return out; }"""
+
+LINKS = """(root)=>[...root.querySelectorAll('a')].map(a=>[a.getAttribute('href')||'',a.textContent.trim().slice(0,40),a.target,a.rel])"""
+
+WIDE = """(W)=>{ var h=document.documentElement, over=Math.max(h.scrollWidth,innerWidth)-W, who=[];
+  document.querySelectorAll('#bd *,#ft *,#sw *').forEach(function(e){
+    var r=e.getBoundingClientRect(); if(r.width<2||r.right<=W+1.5&&r.left>=-1.5) return;
+    for(var p=e.parentElement;p&&p!==h;p=p.parentElement){ var s=getComputedStyle(p); if(s.overflowX!=='visible'&&(over<=0||p.getBoundingClientRect().right<=W+1.5)) return; }
+    if(getComputedStyle(e).position==='fixed') return;
+    var own=[...e.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());
+    if(over>0||own) who.push((typeof e.className==='string'&&e.className||e.tagName).split(' ')[0]+(own?' "'+e.textContent.trim().slice(0,24)+'"':'')+' '+Math.round(r.left)+'..'+Math.round(r.right)); });
+  return [over,who.slice(0,4)]; }"""
+
+SMALL = """()=>[...document.querySelectorAll('#bd a,#bd button,#ft a,#ft button,#sw button,.st-box a,.st-box button')].filter(function(e){ return !e.closest('.win')&&!e.closest('p')&&!e.disabled; }).map(function(e){
+    var r=e.getBoundingClientRect(), a=getComputedStyle(e,'::after'), b=getComputedStyle(e,'::before'), h=r.height, w=r.width;
+    [a,b].forEach(function(s){ if(s.content!=='none'&&s.position==='absolute'){ h=Math.max(h,parseFloat(s.height)||0); w=Math.max(w,parseFloat(s.width)||0); } });
+    return [((typeof e.className==='string'&&e.className)||e.tagName).split(' ')[0]+' "'+e.textContent.trim().slice(0,20)+'"',Math.round(w),Math.round(h),r.width>0&&getComputedStyle(e).visibility!=='hidden']; }).filter(x=>x[3]&&(x[2]<43.5||x[1]<43.5)).map(x=>x[0]+' '+x[1]+'x'+x[2])"""
+
+IDS = """()=>{ var c={}; document.querySelectorAll('[id]').forEach(e=>{c[e.id]=(c[e.id]||0)+1}); return Object.keys(c).filter(k=>c[k]>1); }"""
+
+# where is each project? Its own monitor, or a button that opens its story next to one
+WHERE = """(ids)=>{ var got={}; ids.forEach(function(id){
+    var w=document.querySelectorAll('#bd .c-'+id+',#bd [data-cover="'+id+'"],#bd [data-cover^="'+id+'-"]').length, s=document.querySelectorAll('#bd [data-story="'+id+'"]').length;
+    got[id]=[w,s]; }); return got; }"""
+
+
+def words(list_, where):
+    for t, px, on, win, name, svg in list_:
+        short = t if len(t) < 60 else t[:57] + '...'
+        for rx, what in ((NEVER, 'must never be written'), (BUZZ, 'buzzword'), (PHONE, 'looks like a phone number')):
+            m = rx.search(t)
+            if m:
+                fail('%s: "%s"' % (what, m.group(0)), '%s, in "%s"' % (where, short))
+        if '—' in t or '―' in t:
+            fail('em dash: "%s"' % short, where)
+        if re.search(r'\w\s+[-–]\s+\w', t) and not re.search(r'\d\s+[-–]\s+\d', t):
+            fail('a dash used as a pause: "%s"' % short, where)
+        if on and not svg and not name.startswith('@'):
+            if not win and px < 12:
+                fail('letters of %gpx outside a monitor: .%s "%s"' % (px, name, short[:30]), where)
+            if win and px < 10.45:
+                note('letters of %gpx in a monitor: .%s' % (px, name), where)
+            if where.endswith('phone') and not win and len(t) > 70 and px < 16:
+                note('long phone text of %gpx: .%s "%s"' % (px, name, short[:30]), where)
+
+
+def links(pg, sel, where):
+    root = pg.query_selector(sel)
+    for href, text, target, rel in root.evaluate(LINKS):
+        name = '"%s" to %s' % (text, href or '(nothing)')
+        if not href or href == '#' or href.startswith('javascript:'):
+            fail('link that leads nowhere: ' + name, where)
+        elif href.startswith('#'):
+            if not pg.evaluate('(i)=>!!document.getElementById(i)', href[1:]):
+                fail('anchor that does not exist: ' + name, where)
+        elif href.startswith('mailto:'):
+            if not re.match(r'mailto:[^@\s]+@[^@\s]+\.\w+(\?.*)?$', href):
+                fail('broken mail link: ' + name, where)
+        elif href.startswith('tel:'):
+            fail('a phone number: ' + name, where)
+        else:
+            path = None
+            if href.startswith(LIVE):
+                path = os.path.join(os.path.dirname(HERE), unquote(urlparse(href[len(LIVE):]).path))
+            elif not re.match(r'https?://', href):
+                path = os.path.join(SITE, unquote(urlparse(href).path))
+            if path is not None and not os.path.isfile(path) and not os.path.isfile(os.path.join(path, 'index.html')):
+                fail('link to a file that does not exist: ' + name, where)
+            if href.startswith('http:'):
+                fail('link without https: ' + name, where)
+            if target == '_blank' and 'noopener' not in rel:
+                note('new window without rel="noopener": ' + name, where)
+
+
+def ride(pg, H):
+    """Down the page in steps, so that everything that waits to be seen is loaded and shown."""
+    y, end = 0, 1
+    while y < end:
+        y += H * .9
+        end = pg.evaluate('(y)=>{scrollTo(0,y);return document.documentElement.scrollHeight-innerHeight}', y)
+        pg.wait_for_timeout(45)
+
+
+def check_body(b, port, x):
+    for W, H in ((360, 682), (1440, 900)):
+        size = 'phone' if is_phone(W) else 'laptop'
+        log = []
+        pg = opened(b, W, H, 1, log)
+        pg.goto('http://127.0.0.1:%d/site/dev.html#%s1' % (port, x))
+        pg.wait_for_timeout(500)
+        if pg.evaluate('()=>Site.state.b') != x:
+            fail('body %s does not open' % x, size)
+            return
+        for f in (1, 2):
+            where = 'body %s, footer %d, %s' % (x, f, size)
+            if f == 2:
+                pg.evaluate('()=>Site.foot(2)')
+            ride(pg, H) if f == 1 else pg.evaluate('()=>scrollTo(0,1e7)')
+            pg.wait_for_timeout(300)
+            words(pg.query_selector('#ft').evaluate(TEXT), 'footer %d, %s' % (f, size))
+            links(pg, '#ft', 'footer %d' % f)
+            for sel, n in (('#bd #work', 'work'), ('#bd #approach', 'approach'), ('#ft #contact', 'contact')):
+                if pg.evaluate('(s)=>document.querySelectorAll(s).length', sel) != 1:
+                    fail('#%s has to be there exactly once' % n, where)
+            for i in pg.evaluate(IDS):
+                fail('id used twice: ' + i, where)
+        where = 'body %s, %s' % (x, size)
+        words(pg.query_selector('#bd').evaluate(TEXT), where)
+        links(pg, '#bd', where)
+        if size == 'phone':
+            for t in pg.evaluate(SMALL):
+                note('touch target under 44px: ' + t, where)
+        for i in pg.evaluate("()=>[...document.querySelectorAll('[data-cover]')].map(e=>e.dataset.cover).filter(i=>!Covers.D[i])"):
+            fail('monitor that does not exist: ' + i, where)
+        for i in pg.evaluate("()=>[...document.querySelectorAll('[data-story]')].map(e=>e.dataset.story).filter(i=>!WORK.some(w=>w.id===i))"):
+            fail('story that does not exist: ' + i, where)
+        for i, (win, story) in pg.evaluate(WHERE, PROJECTS).items():
+            if not win and not story:
+                fail('project missing: ' + i, where)
+            elif not win:
+                note('project without a monitor of its own name: ' + i, where)
+        # the seven widths
+        for w, h in [z for z in WIDTHS if is_phone(z[0]) == is_phone(W)]:
+            pg.set_viewport_size({'width': w, 'height': h})
+            pg.wait_for_timeout(330)
+            over, who = pg.evaluate(WIDE, w)
+            if over > 0:
+                fail('scrolls sideways by %dpx' % over, 'body %s at %d: %s' % (x, w, '; '.join(who)))
+            elif who:
+                note('text beyond the edge: ' + who[0], 'body %s at %d' % (x, w))
+        for l in log:
+            fail(l, where)
+        pg.context.close()
+
+
+def check_stories(b, port):
+    """The seven stories and the switcher are the same in every body: once is enough."""
+    for W, H in ((360, 682), (1440, 900)):
+        size, log = 'phone' if is_phone(W) else 'laptop', []
+        pg = opened(b, W, H, 1, log)
+        pg.goto('http://127.0.0.1:%d/site/dev.html' % port)
+        pg.wait_for_timeout(400)
+        have = pg.evaluate('()=>WORK.map(w=>w.id)')
+        for i in PROJECTS:
+            if i not in have:
+                fail('project missing in data.js: ' + i, 'stories')
+        for i in have:
+            where = 'story of %s, %s' % (i, size)
+            pg.evaluate('(i)=>Story.open(i)', i)
+            pg.wait_for_timeout(160)
+            words(pg.query_selector('.st-box').evaluate(TEXT), where)
+            links(pg, '.st-box', where)
+            if pg.evaluate("()=>{var e=document.querySelector('.st-pg');return e.scrollWidth-e.clientWidth}") > 0:
+                fail('the story scrolls sideways', where)
+            if size == 'phone':
+                for t in pg.evaluate(SMALL.replace('#bd a,#bd button,#ft a,#ft button,#sw button,', '')):
+                    note('touch target under 44px: ' + t, where)
+        words(pg.query_selector('#sw').evaluate(TEXT), 'switcher, ' + size)
+        for l in log:
+            fail(l, 'stories, ' + size)
+        pg.context.close()
+
+
+def check_sources():
+    """Comments and hidden words count too: the source is public."""
+    for f in sorted(glob.glob(os.path.join(HERE, 'src', '*'))):
+        for n, line in enumerate(open(f, encoding='utf-8'), 1):
+            m = NEVER.search(line) or PHONE.search(line)
+            if m:
+                fail('must never be written: "%s"' % m.group(0), 'src/%s, line %d' % (os.path.basename(f), n))
+
+
+if __name__ == '__main__':
+    t0 = time.time()
+    srv, port = serve()
+    check_sources()
+    with sync_playwright() as p:
+        b = launch(p)
+        check_stories(b, port)
+        print('stories, %.0f s' % (time.time() - t0))
+        for x in bodies:
+            t = time.time()
+            check_body(b, port, x)
+            print('body %s, %.0f s' % (x, time.time() - t), flush=True)
+        b.close()
+    srv.shutdown()
+
+    def show(d):
+        for what, where in d.items():
+            print('  ' + what)
+            print('      ' + '\n      '.join(where[:3]) + ('\n      and %d more' % (len(where) - 3) if len(where) > 3 else ''))
+    if notes:
+        print('\nNOTES (%d), worth a look:' % len(notes))
+        show(notes)
+    if found:
+        print('\nFAILED (%d):' % len(found))
+        show(found)
+        sys.exit(1)
+    print('\nAll good.')

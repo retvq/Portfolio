@@ -23,6 +23,8 @@
   position:relative;color:var(--ink);background:var(--pale);font-family:var(--sa);font-size:16px;line-height:1.5;
   -webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rest *{box-sizing:border-box}
+/* whatever a body or footer lets hang over the side, the page never scrolls sideways (clip, unlike hidden, leaves sticky things alone) */
+#bd,#ft{overflow-x:clip}
 .rest h2,.rest h3,.rest h4,.rest p,.rest ul,.rest ol,.rest figure,.rest dl,.rest dd{margin:0;padding:0}
 .rest ul,.rest ol{list-style:none}
 .rest button,.rest a{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}

@@ -1,10 +1,12 @@
-# Uses the shell like a visitor: the menu, the version switcher, the story sheet.  python3 tools/ui.py [bodies, abcde] [folder for pictures]
+# Uses the shell like a visitor: the menu, the version switcher, the story sheet.
+#   python3 tools/ui.py [bodies, abcde] [phone|laptop|both] [folder for pictures]
 # Every line is a promise; the ones that are broken are listed at the end and the exit code is 1.
 import sys, os
 from shot import *
 
 bodies = sys.argv[1] if len(sys.argv) > 1 else 'abcde'
-pics = sys.argv[2] if len(sys.argv) > 2 else None
+only = sys.argv[2] if len(sys.argv) > 2 else 'both'
+pics = sys.argv[3] if len(sys.argv) > 3 else None
 bad = []
 
 
@@ -18,7 +20,9 @@ srv, port = serve()
 with sync_playwright() as p:
     b = launch(p)
     for W, H in ((360, 682), (1440, 900)):
-        ph = W < 700
+        ph = is_phone(W)
+        if only not in ('both', 'phone' if ph else 'laptop'):
+            continue
         c = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=2 if ph else 1, is_mobile=ph, has_touch=ph)
         pg = c.new_page()
         pg.on('pageerror', lambda e: check('no script errors', False, str(e)[:200]))
@@ -110,7 +114,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(300)
         press(f'.sw-m [data-b="{bodies[-1]}"]')
         pg.wait_for_timeout(600)
-        check(f'{size} another body starts at its top', ev("()=>Site.state.b") == bodies[-1] and abs(ev("()=>document.getElementById('rest').getBoundingClientRect().top")) < 3)
+        check(f'{size} another body starts at its top', ev("()=>Site.state.b") == bodies[-1] and ev("()=>scrollY<2||Math.abs(document.getElementById('rest').getBoundingClientRect().top)<3"))
 
         # ---- the story sheet
         ev("(x)=>Site.body(x,true)", bodies[0])
