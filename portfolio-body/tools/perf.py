@@ -65,7 +65,7 @@ with sync_playwright() as p:
         pg.wait_for_function("()=>!window.Curtain||Curtain.done", timeout=150000)
         pg.wait_for_timeout(800)
         s = c.new_cdp_session(pg)
-        s.send('Performance.enable')
+        s.send('Performance.enable', {'timeDomain': 'threadTicks'})        # processor time, so that other work on this machine does not count
         layers = []
         s.on('LayerTree.layerTreeDidChange', lambda e: layers.append(e.get('layers')) if e.get('layers') else None)
         s.send('LayerTree.enable')
