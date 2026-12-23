@@ -6,9 +6,10 @@ window.Story=(function(){
   var DARK={day:1,dusk:1,night:1};                                             // skies that need light letters
   // the turn in each story, told larger than the rest
   var TURN=/^(What broke|What worked|The moment|The result|When the model is gone)$/;
-  var html=document.documentElement, box=null, page=null, from=null, held=[], isOpen=false, wait=0;
+  var html=document.documentElement, box=null, page=null, from=null, held=[], isOpen=false, wait=0, eye=null;
 
   function find(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
+  function title(w){ return w.n.replace(/\S+-\S+/g,'<span class="st-w1">$&</span>'); }      // no line break after a hyphen
   function facts(w){ return '<ul class="st-f">'+w.f.map(function(f){ return '<li><b>'+f[0]+'</b><span>'+f[1]+'</span></li>'; }).join('')+'</ul>'; }
   function part(p){
     return TURN.test(p[0])?
@@ -18,22 +19,22 @@ window.Story=(function(){
   function sheet(w){
     var next=WORK[(WORK.indexOf(w)+1)%WORK.length];
     return '<div class="rest"><div class="st-w">'+
-      '<button class="st-x" aria-label="Close the story">'+Site.ico.x+'</button>'+
       '<header class="st-h '+(DARK[w.sky]?'dk':'lt')+' on-'+w.sky+'"><div class="st-s">'+Site.sky(w.sky,1)+'</div>'+
-        '<div class="st-n"><p class="st-k">'+w.k+'</p><h3 id="st-title">'+w.n+'</h3><p class="st-o">'+w.one+'</p></div>'+
+        '<div class="st-n"><p class="st-k">'+w.k+'</p><h3 id="st-title">'+title(w)+'</h3><p class="st-o">'+w.one+'</p></div>'+
         '<div class="st-m" data-cover="'+w.cover+'"></div></header>'+
       '<div class="st-b">'+facts(w)+w.p.map(part).join('')+
         (w.link?'<p class="st-l"><a href="'+w.link+'" target="_blank" rel="noopener">See it on GitHub'+Site.ico.up+'</a></p>':'')+'</div>'+
       '<button class="st-nx '+(DARK[next.sky]?'dk':'lt')+' on-'+next.sky+'" data-n="'+next.id+'">'+Site.sky(next.sky,1)+
-        '<span class="st-nt"><small>Next story</small><b>'+next.n+'</b><i>'+next.k+'</i></span>'+Site.ico.arr+'</button>'+
+        '<span class="st-nt"><small>Next story</small><b>'+title(next)+'</b><i>'+next.k+'</i></span>'+Site.ico.arr+'</button>'+
       '<p class="st-e"><button class="st-back">Back to the page</button></p>'+
     '</div></div>';
   }
 
   function build(){
     box=document.createElement('div'); box.className='s-box st-box'; box.hidden=true;
-    box.innerHTML='<div class="st-ov"></div><div class="st-pg" role="dialog" aria-modal="true" aria-labelledby="st-title" tabindex="-1"></div>';
-    document.body.appendChild(box); page=box.lastChild;
+    box.innerHTML='<div class="st-ov"></div><div class="st-sh" role="dialog" aria-modal="true" aria-labelledby="st-title">'+
+      '<div class="st-pg" tabindex="-1"></div><p class="st-top" aria-hidden="true"></p><button class="st-x" aria-label="Close the story">'+Site.ico.x+'</button></div>';
+    document.body.appendChild(box); page=box.querySelector('.st-pg');
     box.addEventListener('click',function(e){
       if(e.target.closest('.st-x,.st-back,.st-ov')) close();
       var n=e.target.closest('.st-nx'); if(n) turn(find(n.getAttribute('data-n')));
@@ -48,11 +49,17 @@ window.Story=(function(){
     if(!isOpen) return;
     if(e.key==='Escape'){ e.preventDefault(); close(); return; }
     if(e.key!=='Tab') return;
-    var l=[].slice.call(page.querySelectorAll('button,a[href]')), a=document.activeElement, i=l.indexOf(a);
+    var l=[].slice.call(box.querySelectorAll('button,a[href]')).filter(function(e){ return !e.closest('.win'); }), a=document.activeElement, i=l.indexOf(a);
     if(e.shiftKey?i<=0:i===l.length-1){ e.preventDefault(); l[e.shiftKey?l.length-1:0].focus(); }
   }
 
-  function fill(w){ Site.unwire(page); page.innerHTML=sheet(w); page.scrollTop=0; Site.wire(page); }
+  function fill(w){
+    Site.unwire(page); page.innerHTML=sheet(w); page.scrollTop=0; Site.wire(page);
+    // on a phone the lines run under the close button, so once the title is gone a strip of paper with the name comes in behind it
+    box.querySelector('.st-top').textContent=w.n; box.classList.remove('rd');
+    if(eye) eye.disconnect();
+    if(window.IntersectionObserver){ eye=new IntersectionObserver(function(l){ box.classList.toggle('rd',!l[l.length-1].isIntersecting); },{root:page,rootMargin:'-84px 0px 0px 0px'}); eye.observe(page.querySelector('.st-m')); }
+  }
   function turn(w){                                                            // to the next story
     var show=function(){ fill(w); page.focus({preventScroll:true}); if(!Covers.quiet&&page.animate) page.firstChild.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'}); };
     try{ history.replaceState({story:w.id},''); }catch(e){}
