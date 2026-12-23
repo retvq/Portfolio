@@ -425,7 +425,7 @@
   .pp-slip h4{font-size:clamp(25px,3.700vw,32px)}
   .pp-wg{display:grid;grid-template-columns:1fr 1fr;gap:12px calc(var(--gap)*2)}
   .pp-wg header{grid-column:1/-1}
-  .pp .pp-who h3,.pp .pp-op h3{font-size:8.350vw}
+  .pp .pp-who h3,.pp .pp-op h3{font-size:7.700vw}
   .pp-op h3 em.sc{display:inline}
   .pp-essay{columns:2}
   .pp .pp-essay p{font-size:18.500px}
