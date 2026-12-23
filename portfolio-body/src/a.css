@@ -176,14 +176,14 @@
 .a-hw h3{position:relative;font:400 min(8.4vw,136px)/.94 var(--se);letter-spacing:-.024em;text-wrap:balance}
 .a-num>span,.a-few li,.a-bye p,.a-hw li p{text-wrap:balance}.a-hh p,.a-open p,.a-o,.a-ez p{text-wrap:pretty}
 .rest .a-hw li p{margin-top:20px;font-size:clamp(17px,1.4vw,21px);line-height:1.5;max-width:25em}
-.a-hw li:nth-child(2) h3,.a-hw li:nth-child(4) h3{text-align:right}.rest .a-hw li:nth-child(even) p{margin-left:auto}
+.a-hw li:nth-child(2) h3,.a-hw li:nth-child(4) h3{text-align:right}.rest .a-hw li:nth-child(even) p{margin-left:auto;text-align:right}
 .a-hw li:nth-child(3){padding-left:9vw}
 .a-hush{font-size:.5em;opacity:.72;letter-spacing:-.01em}.a-tiny{font-size:.42em;letter-spacing:0}
 /* the third line falls off its nail, and the spare is hung in its place */
 .a-hung,.a-spare{display:block;transform-origin:0 0}.a-spare{position:absolute;left:0;top:0;opacity:0}
 .on .a-hung{animation:a-fall 2s 1s both}.on .a-spare{animation:a-hang .9s 2.7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes a-fall{0%{transform:none;animation-timing-function:ease-in}14%{transform:rotate(7deg);animation-timing-function:ease-in-out}26%{transform:rotate(3.4deg);animation-timing-function:ease-in-out}
-  38%{transform:rotate(5.6deg);opacity:1;animation-timing-function:ease-in-out}52%{transform:rotate(5deg);opacity:1;animation-timing-function:cubic-bezier(.5,0,1,.6)}100%{transform:translate3d(.2em,2.6em,0) rotate(13deg);opacity:0}}
+  38%{transform:rotate(5.6deg);opacity:1;animation-timing-function:ease-in-out}52%{transform:rotate(5deg);opacity:1;animation-timing-function:cubic-bezier(.5,0,1,.6)}100%{transform:translate3d(.1em,2em,0) rotate(12deg);opacity:0}}
 @keyframes a-hang{from{transform:translate3d(0,-.35em,0) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
 
 /* ---- the way out: write to me, or take a catalogue home ---- */
@@ -274,7 +274,7 @@
 .a-hh{display:block}.rest .a-hh p{margin-top:16px;padding:0}
 .rest .a-hw ol{margin-top:64px;gap:64px}
 .a-hw h3{font-size:min(16.5vw,120px)}.rest .a-hw li p{margin-top:14px}
-.a-hw li:nth-child(3){padding-left:0}.a-hw li:nth-child(even) p{text-align:right}
+.a-hw li:nth-child(3){padding-left:0}
 .a-end{display:block;padding:30px 20px 28svh}
 .rest .a-links .a-b{margin-top:0}
 .a-cats{margin-top:52px}.rest .a-cat{width:min(45vw,300px);padding:16px}.a-cat b{font-size:min(7.6vw,46px)}
