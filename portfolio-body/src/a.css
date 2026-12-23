@@ -183,7 +183,7 @@
 @keyframes a-hang{from{transform:translate3d(0,-.35em,0) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
 
 /* ---- the way out: write to me, or take a catalogue home ---- */
-.a-end{max-width:1520px;margin:0 auto;padding:clamp(40px,4vw,70px) clamp(22px,4vw,64px) clamp(210px,36svh,380px);display:grid;grid-template-columns:1.1fr .9fr;gap:40px 4vw;align-items:center}
+.a-end{max-width:1520px;margin:0 auto;padding:clamp(40px,4vw,70px) clamp(22px,4vw,64px) clamp(200px,31svh,340px);display:grid;grid-template-columns:1.1fr .9fr;gap:40px 4vw;align-items:center}
 .rest .a-bye p{margin-top:24px;font-size:clamp(18px,1.45vw,22px);line-height:1.5;max-width:23em}
 .a-links{display:flex;align-items:center;gap:8px 26px;margin-top:30px;flex-wrap:wrap}
 .rest .a-l{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
@@ -269,7 +269,8 @@
 .rest .a-hw ol{margin-top:64px;gap:64px}
 .a-hw h3{font-size:min(16.5vw,120px)}.rest .a-hw li p{margin-top:14px}
 .a-hw li:nth-child(3){padding-left:0}
-.a-end{display:block;padding:30px 20px 34svh}
+.a-end{display:block;padding:30px 20px 28svh}
+.rest .a-links .a-b{margin-top:0}
 .a-cats{margin-top:52px}.rest .a-cat{width:min(45vw,300px);padding:16px}.a-cat b{font-size:min(7.6vw,46px)}
 }
 @media (max-width:440px){.a-long{display:none}.a-short{display:inline}}

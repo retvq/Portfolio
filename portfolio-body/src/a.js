@@ -67,7 +67,7 @@ BODIES.a={
 
     return ''+
       // the first room: five things people use
-      '<section class="a-room" id="work" data-off="0">'+
+      '<section class="a-room" id="work" data-off="1">'+
         '<div class="a-open"><h2><span class="a-sky">'+T.open.h[0]+'</span> <em class="sc">'+T.open.h[1]+'</em></h2><p>'+T.open.p+'</p></div>'+
         ['utilpulse','meetingiq','crm','utildraw','rag'].map(painting).join('')+
       '</section>'+
@@ -87,7 +87,7 @@ BODIES.a={
       '<ul class="a-also">'+T.hacks.items.map(function(x){ return '<li class="rv"><b>'+x[0]+'</b> '+x[1]+'</li>'; }).join('')+'</ul>'+
 
       // how I work: the last sky has no frame
-      '<section class="a-how" id="approach" data-off="0">'+sky('open','white',['a-cloud-day','a-cloud-day'])+
+      '<section class="a-how" id="approach" data-off="1">'+sky('open','white',['a-cloud-day','a-cloud-day'])+
         '<div class="a-hw"><div class="a-hh"><h2 class="rv">'+head(T.how.h)+'</h2><p class="rv" style="--d:.08s">'+T.how.p+'</p></div>'+
         '<ol>'+T.how.items.map(function(l){ return '<li class="rvw"><h3>'+line(l[0])+'</h3><p>'+l[1]+'</p></li>'; }).join('')+'</ol></div>'+
       '</section>'+
@@ -150,6 +150,17 @@ BODIES.a={
       });
       return Math.abs(mx-cx)>.002||Math.abs(my-cy)>.002;
     }
-    return { frame:frame, size:size, kill:function(){ window.removeEventListener('pointermove',move); } };
+
+    // with the keyboard: a browser thinks a stuck painting is in view even when the next one lies on it.
+    // So the painting that gets the focus is brought to its resting place
+    function focus(e){
+      var el=e.target.closest&&e.target.closest('.a-p');
+      if(quiet||!el||!e.target.matches(':focus-visible')) return;
+      rooms.forEach(function(r){ r.list.forEach(function(p){
+        if(p.el===el) requestAnimationFrame(function(){ window.scrollTo(0,Math.round(r.el.getBoundingClientRect().top+scrollY+p.y-p.st)); });
+      }); });
+    }
+    R.addEventListener('focusin',focus);
+    return { frame:frame, size:size, kill:function(){ window.removeEventListener('pointermove',move); R.removeEventListener('focusin',focus); } };
   }
 };
