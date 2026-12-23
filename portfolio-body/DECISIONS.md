@@ -13,7 +13,7 @@ Choices made while finishing the bodies and footers, so that none of them is a s
 
 ## Facts
 
-- "Three international IEEE conferences, about 900 people" was in The Monday Paper. It is not in `src/data.js`, on the live site or in either resume, so it is out.
+- "Three international IEEE conferences, about 900 people" stays in The Monday Paper. It is not in `src/data.js`, on the live site or in the resumes, so it was going to be removed, but Ritvik confirmed it on 24 Dec. `src/data.js` gets it too, so that it has a source.
 - The second national win is named from the resumes: Smart Agro Hackathon 2023, next to Smart India Hackathon 2024.
 
 ## Left open for Ritvik
