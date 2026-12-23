@@ -1,7 +1,7 @@
 /* Footer 2, "Slow vignette blur". Everything is under .f2 or .f-fog, so it cannot reach footer 1. */
 
 /* It starts one screen before the body ends (see foot-2.js) and its words stand still from there. */
-.f2{position:relative;z-index:40;height:225vh;height:225svh;margin-top:-100vh;margin-top:-100svh;color:var(--ink);pointer-events:none}
+footer.f2{position:relative;z-index:40;height:225vh;height:225svh;margin-top:-100vh;margin-top:-100svh;color:var(--ink);pointer-events:none}
 .f2 .f2-v{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:78px 0 0}
 
 /* the words */
@@ -47,12 +47,12 @@
 .f-fog.nogl .f2-n{display:block}
 
 /* reduced motion: one still picture in the page, no blur, no overlap */
-.f2.still{height:auto;margin-top:0}
+footer.f2.still{height:auto;margin-top:0}
 .f2.still .f2-v{position:relative;z-index:1;height:auto;min-height:100vh;min-height:100svh}
 .f-fog.still{position:absolute;height:100%;visibility:visible;z-index:0;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.05) 7%,rgba(0,0,0,.2) 15%,rgba(0,0,0,.5) 25%,rgba(0,0,0,.8) 35%,rgba(0,0,0,.95) 43%,#000 50%);mask-image:linear-gradient(transparent,rgba(0,0,0,.05) 7%,rgba(0,0,0,.2) 15%,rgba(0,0,0,.5) 25%,rgba(0,0,0,.8) 35%,rgba(0,0,0,.95) 43%,#000 50%)}
 .f-fog.still .f2-n+.f2-n{opacity:1}
 
-/* the preview switcher sits in the bottom middle: keep clear of it where the row would run into it */
+/* below this width the preview switcher sits at the bottom: the row stays above it */
 @media (max-width:1180px){.f2 .f2-l{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
 
 @media (max-width:820px){.f2 .f2-l{gap:0 14px;padding-left:14px;padding-right:14px;font-size:13.5px}.f2 .f2-l nav{gap:0 14px}}
