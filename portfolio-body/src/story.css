@@ -33,6 +33,7 @@
 .st-h.dk .st-n{text-shadow:0 0 18px rgba(6,24,62,.55),0 1px 3px rgba(6,24,62,.3)}
 .st-m{position:relative;width:min(860px,100%);aspect-ratio:1.56;margin:36px auto 0}
 .st-m .win{position:absolute;inset:0}
+.st-m .win .scr{content-visibility:visible}
 /* a breath of the sky's own deep or pale colour behind the words */
 .st-s .sky::after{content:'';position:absolute;inset:0;background:linear-gradient(var(--veil),var(--veil) 24%,transparent 64%)}
 .on-day{--veil:rgba(4,52,108,.70)}.on-dusk{--veil:rgba(38,28,88,.68)}.on-night{--veil:rgba(6,14,46,.55)}
