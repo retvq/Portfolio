@@ -115,7 +115,8 @@ window.HACKS=[
  {id:'sih',n:'Smart India Hackathon',y:'2024',r:'Grand Finale winner',nat:1,f:[['500+','proposals nationwide'],['5','finalists for our problem'],['36','hours of finale'],['22','disease categories'],['10','new policies proposed']]},
  {id:'',n:'Smart Agro Hackathon',y:'2023',r:'Winner, national level',nat:1,f:[]},
  {id:'devhack',n:'DSU DevHack',y:'2024 and 2025',r:'Co-founder, lead host of 2.0',f:[['500+','companies asked'],['60+','sponsors and partners signed'],['2,000+','registrations in 2024'],['3,500+','registrations in 2025'],['200+','people on site, each edition'],['INR 50 lakh+','in prizes and credits']]},
- {id:'',n:'Microsoft Season of AI',y:'',r:'Speaker, twice',f:[]}
+ {id:'',n:'Microsoft Season of AI',y:'',r:'Speaker, twice',f:[]},
+ {id:'',n:'Three international IEEE conferences',y:'',r:'Organising host',f:[['about 900','people in all']]}
 ];
 
 // THE DECK: one set of words for each body, none of it shared.
@@ -154,7 +155,7 @@ COPY.a={
  who:{h:['The one','behind the windows'],p:'I’m Ritvik. I studied computer science here in Bengaluru, and my favourite part of a project is the untidy beginning, when everybody agrees that something is slow and nobody agrees on what.'},
  now:{h:['What’s on the','easel today'],p:'Loan papers. I work at Utilitarian Labs, who’ve placed me on-site at L&T Finance. Five of us are building a way to check loan documents against each other. I wrote the part that compares them one field at a time and says how far to trust each match. It’s still a sketch.'},
  hacks:{h:['Then it','got dark'],p:'Dusk is the hackathon we started. Night is the one we won.',
-  items:[['Also won','Smart Agro Hackathon 2023, my first national win.'],['Also spoke','At Microsoft Season of AI, two times.']]},
+  items:[['Also won','Smart Agro Hackathon 2023, my first national win.'],['Also spoke','At Microsoft Season of AI, two times.'],['Also hosted','Three international IEEE conferences, about 900 people in total.']]},
  how:{h:['Four lines on','a big wall'],p:'I learned each of them the slow way.',items:[
   ['Listen, then build.','Two sessions with a sales team gave that CRM its whole shape.'],
   ['Show it before you promise it.','That client never had to take Frappe on my word. They saw both screens first.'],
@@ -306,7 +307,7 @@ COPY.d={
   ['Hand it over early','It took you about a minute to find the weak spots. Real users are just as quick, so I’d rather they met a small version this week.','crm']]},
  who:{h:['And I’m the one','who fixes it'],p:'I’m Ritvik. Computer science, Dayananda Sagar University, class of 2026. Most of what I know about backups I learned from things falling over.'},
  now:{h:['Please don’t','break this one'],p:'It’s too young. I’m on-site at L&T Finance for Utilitarian Labs, one of five people working on loan documents. My bit lines up the same field from about five papers and gives the comparison a confidence score.'},
- hacks:{h:['Also','unbreakable'],items:[['Smart Agro Hackathon 2023','The other national win.'],['Microsoft Season of AI','I’ve been a speaker there twice.']]},
+ hacks:{h:['Also','unbreakable'],items:[['Smart Agro Hackathon 2023','The other national win.'],['Microsoft Season of AI','I’ve been a speaker there twice.'],['Three IEEE conferences','International ones. I was the organising host, for about 900 people in all.']]},
  end:{h:['What keeps breaking','at your place?'],p:'I’d like to see it. Bring the error message.',mail:'Email me about it',cv:['Resume, for client-facing work','Resume, for AI engineering']}
 };
 
