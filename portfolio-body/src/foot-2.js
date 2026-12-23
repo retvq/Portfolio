@@ -189,13 +189,13 @@ window.Foot2=(function(){
       '<div class="f2-b"><a class="f2-m" href="mailto:'+ME.mail+'">'+ME.mail+ARW+'</a></div></div>'+
       '<div class="f2-l"><p>Ritvik Vasundh, Bengaluru</p><nav aria-label="Profiles">'+link(ME.li,'LinkedIn')+link(ME.gh,'GitHub')+'</nav>'+
       '<nav aria-label="Resumes">'+ME.cv.slice().reverse().map(function(c){ return link(c[1],resume(c[0])); }).join('')+'</nav></div>'+
-      '</div></footer><div class="f-fog" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><canvas></canvas></div>';
+      '</div></footer><div class="f-fog" aria-hidden="true"><i></i><i></i><i></i><canvas class="f2-n"></canvas><canvas class="f2-n"></canvas><canvas class="f2-w"></canvas></div>';
   }
   var L={2:{n:'Slow vignette blur',html:html}};
 
   function mount(host){
     host.innerHTML=html(); host.style.pointerEvents='none';          // it lies over the last screen of the body
-    var el=host.querySelector('.f2'), v=el.querySelector('.f2-v'), fog=host.querySelector('.f-fog'), cv=fog.querySelector('canvas'), layers=[].slice.call(fog.querySelectorAll('i')), veil=fog.querySelectorAll('b');
+    var el=host.querySelector('.f2'), v=el.querySelector('.f2-v'), fog=host.querySelector('.f-fog'), cv=fog.querySelector('.f2-w'), layers=[].slice.call(fog.querySelectorAll('i')), veil=fog.querySelectorAll('.f2-n');
     var h2=v.querySelector('h2'), parts=[h2.children[0],h2.children[1],v.querySelector('.f2-p'),v.querySelector('.f2-b')], row=v.querySelector('.f2-l');
     var F={el:el}, gl=null, asked=false, dead=false, T0=performance.now(), cur=null, last=0, drawn=0, before='', vh=1, top=0, end=1, cx=0, cy=0, hx=1, hy=1, by=0, W=0, FH=1, inked=false, slow=0, seen=0;
     function phone(){ return innerWidth<700||matchMedia('(pointer:coarse)').matches; }
@@ -213,7 +213,7 @@ window.Foot2=(function(){
     function plain(){
       var w=W>FH?160:100, h=Math.round(w*FH/W), key=[W,FH,cx,cy,hx,hy,by].map(Math.round).join(); if(key===plain.key) return; plain.key=key;
       for(var k=0;k<2;k++){
-        var q=document.createElement('canvas'), x=q.getContext('2d'); if(!x) return; q.width=w; q.height=h;
+        var q=veil[k], x=q.getContext('2d'); if(!x) return; q.width=w; q.height=h;
         // k 0: in the middle of the screen, the same above and below. k 1: around the words, dark where the links are
         var o=x.createImageData(w,h), a=o.data, i=0, my=k?cy:FH*.47, up=k?hy:FH*.5, down=k?Math.max(60,(by-cy)/1.2):FH*.53;
         for(var Y=0;Y<h;Y++) for(var X=0;X<w;X++){
@@ -222,7 +222,7 @@ window.Foot2=(function(){
           for(var j=1;j<RAMP.length;j++){ var f=S(RAMP[j][3],RAMP[j][4],d); g=g.map(function(v,z){ return v+(RAMP[j][z]-v)*f; }); }
           a[i++]=g[0]*255+n; a[i++]=g[1]*255+n; a[i++]=g[2]*255+n; a[i++]=k?255:255*S(.30,1.20,d)+n;
         }
-        x.putImageData(o,0,0); veil[k].style.backgroundImage='url('+q.toDataURL()+')';
+        x.putImageData(o,0,0);
       }
     }
     function begin(){

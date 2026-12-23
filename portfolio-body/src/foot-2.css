@@ -1,7 +1,7 @@
 /* Footer 2, "Slow vignette blur". Everything is under .f2 or .f-fog, so it cannot reach footer 1. */
 
 /* It starts one screen before the body ends (see foot-2.js) and its words stand still from there. */
-.f2{position:relative;z-index:31;height:225vh;height:225svh;margin-top:-100vh;margin-top:-100svh;color:var(--ink);pointer-events:none}
+.f2{position:relative;z-index:40;height:225vh;height:225svh;margin-top:-100vh;margin-top:-100svh;color:var(--ink);pointer-events:none}
 .f2 .f2-v{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:78px 0 0}
 
 /* the words */
@@ -31,10 +31,10 @@
 .f2.on a{pointer-events:auto}
 
 /* the fixed layer between the body and the words. As high as the tallest state of the phone's screen,
-   so that nothing jumps when the address bar goes away. 30 and 31: over everything in a body (they go up
-   to 20), under the top bar */
-.f-fog{position:fixed;z-index:30;left:0;right:0;top:0;height:100vh;pointer-events:none;visibility:hidden}
-.f-fog canvas,.f-fog i,.f-fog b{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+   so that nothing jumps when the address bar goes away. 39 and 40: over everything in a body (they go
+   up to 35) */
+.f-fog{position:fixed;z-index:39;left:0;right:0;top:0;height:100vh;pointer-events:none;visibility:hidden}
+.f-fog canvas,.f-fog i{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .f-fog i{display:none;background:none}
 .f-fog i:nth-child(1){-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 48%,transparent 50%,#000 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 48%,transparent 50%,#000 100%)}
 .f-fog i:nth-child(2){-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 48%,transparent 14%,#000 82%);mask-image:radial-gradient(ellipse 72% 72% at 50% 48%,transparent 14%,#000 82%)}
@@ -42,15 +42,15 @@
 .f-fog[data-blur="1"] i:nth-child(1),.f-fog[data-blur="0"] i{display:none!important}
 
 /* the same light without WebGL: two small stretched pictures, see plain() in foot-2.js */
-.f-fog b{display:none;left:-3px;top:-3px;width:calc(100% + 6px);height:calc(100% + 6px);opacity:0;background:0 0/100% 100% no-repeat;will-change:opacity,transform}
-.f-fog.nogl canvas{display:none}
-.f-fog.nogl b{display:block}
+.f-fog .f2-n{display:none;left:-3px;top:-3px;width:calc(100% + 6px);height:calc(100% + 6px);opacity:0;will-change:opacity,transform}
+.f-fog.nogl .f2-w{display:none}
+.f-fog.nogl .f2-n{display:block}
 
 /* reduced motion: one still picture in the page, no blur, no overlap */
 .f2.still{height:auto;margin-top:0}
 .f2.still .f2-v{position:relative;z-index:1;height:auto;min-height:100vh;min-height:100svh}
-.f-fog.still{position:absolute;height:100%;visibility:visible;z-index:0;-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
-.f-fog.still b:nth-of-type(2){opacity:1}
+.f-fog.still{position:absolute;height:100%;visibility:visible;z-index:0;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.05) 7%,rgba(0,0,0,.2) 15%,rgba(0,0,0,.5) 25%,rgba(0,0,0,.8) 35%,rgba(0,0,0,.95) 43%,#000 50%);mask-image:linear-gradient(transparent,rgba(0,0,0,.05) 7%,rgba(0,0,0,.2) 15%,rgba(0,0,0,.5) 25%,rgba(0,0,0,.8) 35%,rgba(0,0,0,.95) 43%,#000 50%)}
+.f-fog.still .f2-n+.f2-n{opacity:1}
 
 /* the preview switcher sits in the bottom middle: keep clear of it where the row would run into it */
 @media (max-width:1180px){.f2 .f2-l{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
@@ -70,8 +70,8 @@
 }
 /* very low windows, a phone on its side */
 @media (max-height:480px) and (min-aspect-ratio:9/10){
-  .f2 .f2-v{padding-top:60px}
-  .f2 h2{font-size:clamp(34px,13vh,46px)}
-  .f2 .f2-p{margin-top:16px;font-size:16px}
+  .f2 .f2-v{padding-top:72px}
+  .f2 h2{font-size:clamp(32px,10.6vh,46px)}
+  .f2 .f2-p{margin-top:13px;font-size:16px}
   .f2 .f2-b{margin-top:8px}.f2 .f2-m{min-height:44px}
 }
