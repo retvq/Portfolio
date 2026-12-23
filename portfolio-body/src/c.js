@@ -42,7 +42,7 @@ BODIES.c=(function(){
     opinion:[
       '{I would sooner lose an hour to a phone call than a week to the wrong screen.}[ The property story in this edition began with two conversations and no code at all.]',
       '{Never say yes in the room.} A judge once recommended a model to us during a national final.[ I could have agreed, to look clever, or argued, to look cleverer.] I said we’d check. It had been trained for something else.',
-      'Show me a system with four ways to transcribe a meeting and I’ll show you {the mornings when the minutes didn’t come.}[ Every backup in this edition is there because something had already failed.]',
+      'Show me a system with four ways to transcribe a meeting and I’ll show you {the mornings when the minutes didn’t come.}[ Each of the backups went in after some had already gone missing.]',
       '{Give people something small that runs}[, within days], and they’ll tell you what’s wrong with it. Nobody has ever found a bug in a slide deck, which ought to worry us.'],
     // the monitor on the sports page already has the 500+ proposals and the five finalists, so the table has the rest
     match:[['Substitutions','1'],['Training','2 months'],['Full time','36 hours'],['Result','Won']],
