@@ -26,7 +26,7 @@ Choices made while finishing the bodies and footers, so that none of them is a s
 - DevHack's cover says DevHack in the middle. Major League Hacking is one of the names around it.
 - The header's flowers (11 pictures) are deleted, because nothing uses them any more.
 - The petals spell "Ritvik". `WORD` at the top of `src/foot-1.js` turns it off, and `?word=off` in the address shows the ending without letters.
-- Body c is a little longer on a small phone (about 8 screens before the footer) than the 5 it has on a laptop, because seven readable monitors take about three of them.
+- The Monday Paper is 9.9 screens on a 360x682 phone with its footer, down from 13 without one. Seven readable monitors take about three of them; shorter would mean dropping stories.
 
 ## Left open for Ritvik
 
