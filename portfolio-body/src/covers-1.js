@@ -72,8 +72,8 @@
           return '<div class="u-p"><div class="u-v">'+screen(['page','video','sheet','form'][i])+(i===1?'<div class="u-v2">'+screen('lesson')+'</div>':'')+(i===3?'<i class="u-c"></i>':'')+'</div><p><b>'+n+'</b><span>'+app+'</span></p></div>';
         })+'<i class="u-f"><i></i></i></div>'+
         '<div class="u-d"><div class="u-t"><span>9:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div><div class="u-b">'+
-          '<div class="u-rs">'+each(DAY,function(r,i){ return '<div class="u-r">'+av(TEAM[i])+'<p>'+X.seg(r)+'</p></div>'; })+'</div>'+
-          '<div class="u-w"><div class="u-w1">'+each(DAY,function(){ return '<div class="u-r"><p></p></div>'; })+'</div></div></div></div>'+
+          '<div class="u-rs">'+each(DAY,function(r,i){ return '<div class="u-r">'+av(TEAM[i])+'<p class="u-dy">'+X.seg(r)+'</p></div>'; })+'</div>'+
+          '<div class="u-w"><div class="u-w1">'+each(DAY,function(){ return '<div class="u-r"><div class="u-dy"></div></div>'; })+'</div></div></div></div>'+
         '<div class="u-e"><h6>Does it count as work?</h6><div class="u-ew"><i class="u-top"></i><ol>'+each(strip,function(k){
           var f=FEED[k];
           return '<li>'+av(TEAM[f[0]])+'<span><b>'+f[1]+'</b><i>'+f[2]+'</i></span>'+verdict(f)+'</li>';
@@ -145,7 +145,10 @@
       turns(C,'.r3 .stk',[[0,0]]);
       // three sheets land, for this meeting and then for the next
       // once a sheet lies still the one under it goes, so edges and shadows never add up
-      var away={opacity:0,transform:'translate(-26%,8%) rotate(-2.500deg)'}, lift={opacity:1,transform:'translate(-21%,6.500%) rotate(-2deg)'}, flat={transform:'translate(0%,0%) rotate(0deg)'};
+      // beside the list they slide over from it, under the list (narrow windows) they drop down from it
+      var side=C.scr.clientWidth>=520, flat={transform:'translate(0%,0%) rotate(0deg)'},
+          away={opacity:0,transform:side?'translate(-26%,8%) rotate(-2.500deg)':'translate(0%,-30%) rotate(-1.500deg)'},
+          lift={opacity:1,transform:side?'translate(-21%,6.500%) rotate(-2deg)':'translate(0%,-24%) rotate(-1.200deg)'};
       act(C,'.n0',{opacity:1,transform:flat.transform},[[5.3,.3,{opacity:0}]],.34);
       act(C,'.n1',away,[[4.5,.13,lift,'linear'],[4.63,.62,flat],[11.1,.3,{opacity:0}]],.34);
       act(C,'.n2',away,[[10.3,.13,lift,'linear'],[10.43,.62,flat]],.34);
