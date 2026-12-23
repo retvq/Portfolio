@@ -5,7 +5,7 @@
 .body-e h2 em.sc{color:var(--blue)}
 
 /* the opening */
-.ix-i{padding:clamp(40px,7vh,90px) calc(var(--gut) + var(--in)) clamp(56px,11vh,120px)}
+.ix-i{padding:clamp(40px,7vh,90px) calc(var(--gut) + var(--in)) clamp(36px,8vh,96px)}
 .rest:not(:first-child)>.body-e>.ix-i{margin-top:-15vh}           /* the header leaves half a screen of paper, this takes some back */
 .body-e .ix-i h2{max-width:11.6em;text-wrap:wrap}
 .ix-i h2>*{display:block}
@@ -15,10 +15,10 @@
 /* every sky is hung a little higher than usual, so that the clouds sit around the monitor and in the slit */
 .ix-e .sky>i{background-position:50% 24%}
 
-/* a line of the list */
+/* a line of the list. Far more room above the sentence than between it and its painting, so the two belong together */
 .ix-w,.ix-z{padding:0 var(--gut)}
 .ix-r{position:relative}
-.body-e .ix-h{position:relative;display:block;width:100%;padding:44px 120px 24px var(--in);text-align:left;transition:opacity .35s ease}
+.body-e .ix-h{position:relative;display:block;width:100%;padding:66px 120px 14px var(--in);text-align:left;transition:opacity .35s ease}
 .body-e .ix-h::after{content:'';position:absolute;left:0;right:0;top:0;bottom:calc(-1*var(--s))}
 .open>h3>.ix-h::after{bottom:0!important}
 .ix-say{display:block;max-width:16.7em;font:400 var(--say)/1.05 var(--se);letter-spacing:-.016em;text-wrap:pretty}
@@ -27,18 +27,20 @@
 .ix-n b+span{margin-left:.7em}
 
 /* plus and minus, or the arrow of a line that leads out */
-.ix-p,.ix-g{position:absolute;right:calc(var(--in) - 12px);bottom:18px;width:44px;height:44px}
+.ix-p,.ix-g{position:absolute;right:calc(var(--in) - 12px);bottom:8px;width:44px;height:44px}
 .ix-p::before,.ix-p::after{content:'';position:absolute;left:10px;right:10px;top:21px;height:2px;border-radius:2px;background:var(--ink);transition:transform .5s cubic-bezier(.32,.72,.06,1)}
 .ix-p::after{transform:rotate(90deg)}
 .open .ix-p::after{transform:none}
 .ix-g{display:grid;place-items:center;font-size:26px;font-style:normal;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 
-/* the painting. c is its place on the page, d its lower edge, e the picture itself:
-   closed, d hangs above and e is pushed back down by the same amount, so only a slit of it shows */
+/* the painting. c is its place on the page, f the frame it is drawn in, d its lower edge, e the picture itself:
+   closed, d hangs above and e is pushed back down by the same amount, so only a slit of it shows.
+   e.js lets one painting stand ajar by adding a translate to d, e and the monitor m */
 .ix-v{position:relative;height:var(--s)}
 .open>.ix-v{height:auto}
 .ix-c,.ix-d{overflow:hidden;border-radius:16px}
 .ix-c{position:relative;height:var(--H);pointer-events:none}
+.ix-f{height:100%}
 .ix-d{height:100%;transform:translate3d(0,calc(var(--s) - var(--H)),0)}
 .ix-e{position:relative;height:100%;transform:translate3d(0,calc(var(--H) - var(--s) - var(--b)),0)}
 .open .ix-c{pointer-events:auto}
@@ -53,14 +55,30 @@
 .ix-b span{padding-bottom:3px;box-shadow:0 2px 0 var(--sun)}
 .ix-b .ic{transition:transform .3s ease}
 
+/* phones: the list keeps the room for one painting that stands ajar, at its end. When a row is open, the lines above
+   and the lines below it keep one each */
+.body-e .ix-live{padding-bottom:var(--gain)}
+.body-e .ix-live.ix-last{padding-bottom:0}
+.ix-live>.ix-r{will-change:transform}
+.ix-live>.open:not(:first-child){margin-top:var(--gain)}
+.ix-live>.look .ix-h::after{bottom:calc(-1*var(--s) - var(--gain))}
+/* no motion: all of them stand ajar, on every screen */
+.ix-still .ix-w .ix-r:not(.open) .ix-v{height:calc(var(--s) + var(--gain))}
+.ix-still .ix-w .ix-h::after{bottom:calc(-1*var(--s) - var(--gain))}
+.ix-still .ix-m{visibility:visible;transform:translate3d(0,calc(var(--b) + var(--s) - 27px - var(--H)*.1),0)}
+.ix-still .ix-w .ix-pk{display:none}
+
 /* a closed monitor shows its title bar only, so the browser is not asked to draw the rest of it */
 .ix-m .scr,.ix-pk .scr{visibility:hidden;transition:visibility 0s .7s}
-.open .ix-m .scr,.peek .ix-pk .scr{visibility:visible;transition:none}
+.open .ix-m .scr,.look .ix-m .scr,.warm .ix-m .scr,.peek .ix-pk .scr{visibility:visible;transition:none}
+
+.ix-live .warm .ix-m .scr{content-visibility:visible}
 
 /* first seen, a slit is drawn from left to right: its frame comes in while the picture stands still */
 .ix-c,.ix-c>*{transition:translate .95s cubic-bezier(.4,.1,.1,1)}
 .new .ix-c{translate:-101% 0}
 .new .ix-c>*{translate:101% 0}
+.ix-live .ix-c,.ix-live .ix-c>*{translate:none;transition:none}
 
 /* the lines about me: their slits stay slits */
 .ix-z .ix-c{height:var(--s)}
@@ -126,7 +144,7 @@
 /* and me */
 .ix-z{padding-top:clamp(110px,18vh,190px);padding-bottom:clamp(44px,6vh,80px)}
 .body-e .ix-z h2{padding-left:var(--in)}
-.ix-z .ix-r+.ix-r .ix-h{padding-top:38px}
+.ix-z .ix-r+.ix-r .ix-h{padding-top:58px}
 
 @media (min-width:861px) and (max-width:1000px){
   .body-e{--say:34px}
@@ -135,14 +153,15 @@
 
 @media (max-width:860px){
   .body-e{--s:58px;--H:290px;--gut:10px;--in:12px;--say:clamp(28px,8.2vw,52px);--big:clamp(42px,13.4vw,92px)}
-  .ix-i{padding-top:34px;padding-bottom:26px}
+  .ix-i{padding-top:34px;padding-bottom:12px}
   .body-e .ix-i em.sc{font-size:1.15em}
   .ix-i p{font-size:18px}
-  .body-e .ix-h{padding:34px 12px 16px var(--in)}
+  .body-e .ix-h{padding:50px 12px 11px var(--in)}
+  .ix-z .ix-r+.ix-r .ix-h{padding-top:50px}
   .ix-say{line-height:1.08}
   .ix-n{margin-top:10px;padding-right:48px;font-size:16px}
   .ix-n b+span{display:block;margin:0}
-  .ix-p,.ix-g{right:0;bottom:16px}
+  .ix-p,.ix-g{right:0;bottom:9px}
   .ix-cap{flex-direction:column;align-items:flex-start;gap:4px;padding:14px var(--in) 0}
   .ix-cap p{font-size:20.5px}
   .ix-m{visibility:visible;transform:translate3d(0,calc(var(--b) + var(--s) - 27px - var(--H)*.1),0)}
@@ -151,7 +170,8 @@
   .ix-k1{font-size:14.4vw}
   .ix-k2{font-size:12vw}
   .ix-k3{font-size:9.8vw}
-  .ix-r:not(.open) .sky>i,.ix-r:not(.open) .sky>u{animation-play-state:paused;will-change:auto}
+  .ix-r:not(.open):not(.look) .sky>i,.ix-r:not(.open):not(.look) .sky>u{animation-play-state:paused;will-change:auto}
+  .ix-w .ix-pk{display:none}
   .ix-z .ix-pk{width:100%}
   .ix-z .ix-pm{left:5%;right:5%}
   .ix-l p{font-size:17px}
@@ -160,6 +180,11 @@
   .ix-a dl div{align-items:start;column-gap:16px;padding:8px 0}
   .ix-a dt{white-space:nowrap;padding-top:clamp(6px,1.85vw,14px);font-size:14.5px;line-height:1.25}
   .ix-a dd{font-size:clamp(22px,6.3vw,34px);text-wrap:balance}
+}
+
+/* a phone on its side: one screen is very low, so the voice drops */
+@media (max-width:860px) and (max-height:480px){
+  .body-e{--say:34px;--big:58px}
 }
 
 @media (prefers-reduced-motion:reduce){
