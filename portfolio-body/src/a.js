@@ -6,38 +6,61 @@ BODIES.a={
   d:'Every project is a full sky with a working window. The next slides over the last.',
 
   html:function(){
-    var T=COPY.a, arr=Site.ico.arr, up=Site.ico.up, count=0;
+    var T=COPY.a, arr=Site.ico.arr, up=Site.ico.up, DARK={utilpulse:1,devhack:1,sih:1}, CLOUD={gold:'a-cloud-gold',dawn:'a-cloud-gold',dusk:'a-cloud-dusk',night:'cl1-night'};
 
     // "Seven skies, *one window each*": the second half is always the script one
     function head(h){ return h[0]+' <em class="sc">'+h[1]+'</em>'; }
 
-    // the painted sky, in the version painted for this place (site/sc/a-<id>-w and -p)
+    // a painted sky, in the version made for this place (site/sc/a-<id>-w.webp and -p.webp).
+    // Its loose clouds stay on their own side of the picture, so none of them ever passes behind a word
     function sky(id,like,clouds,cls){
-      return Site.sky(like,clouds,cls).replace('data-sky="'+like+'"','data-sky="a-'+id+'" data-like="'+like+'"');
+      var u=(clouds||[]).map(function(c,i){ return '<u class="a-cl a-cl'+i+'" data-cl="'+c+'"></u>'; }).join('');
+      return Site.sky(like,0,cls).replace('data-sky="'+like+'"','data-sky="a-'+id+'"').replace(/<\/div>$/,u+'</div>');
     }
 
-    function fact(f){ return '<li><b>'+f[0]+'</b> '+f[1]+'</li>'; }
+    // on a small phone a few sentences are shorter: everything cut there is said again in the story sheet
+    var SHORT={
+      meetingiq:'MeetingIQ writes one summary per person, with that person’s tasks in it, and puts it in their inbox.',
+      crm:'A property company asked if Frappe could do Salesforce’s job. I rebuilt their sales screen in it, so they could compare.',
+      rag:'Most document chat walks past the tables and figures. Mine reads them too, and shows the passage behind every answer.',
+      devhack:'Our college had never held a 36-hour one. Three of us did something about that.',
+      sih:'I joined because a teammate fell ill. Two months later I’d led the AI work and our team had won the Grand Finale.'
+    };
+    function text(id,p){ return SHORT[id]?'<span class="a-long">'+p+'</span><span class="a-short">'+SHORT[id]+'</span>':p; }
 
-    // SIH counts down from 500+ to one. Everybody else has one large number and two small ones.
+    // one large number and two small ones. SIH counts down from 500+ to one instead
     function numbers(id,p){
-      if(id==='sih') return '<ol class="a-lad"><li><b>'+p.hero[0]+'</b><span>proposals nationwide</span></li><li><b>'+p.small[0][0]+'</b><span>'+p.small[0][1]+'</span></li><li><b>1</b><span>winner</span></li></ol>';
-      return '<p class="a-num"><b>'+p.hero[0]+'</b><span>'+p.hero[1]+'</span></p><ul class="a-few">'+p.small.map(fact).join('')+'</ul>';
+      function li(f){ return '<li><b>'+f[0]+'</b> <span>'+f[1]+'</span></li>'; }
+      if(id==='sih') return '<ol class="a-lad">'+li([p.hero[0],'proposals nationwide'])+li(p.small[0])+li(['1','winner'])+'</ol><ul class="a-few">'+li(p.small[1])+'</ul>';
+      if(id==='utildraw') p.small[0][1]=p.small[0][1].replace(/^(of our own old charts) (.*)$/,'<span class="a-long">$1 $2</span><span class="a-short">of our old charts</span>');
+      return '<p class="a-num"><b>'+p.hero[0]+'</b><span>'+p.hero[1]+'</span></p><ul class="a-few">'+p.small.map(li).join('')+'</ul>';
     }
 
     function painting(id){
-      var w=WORK.filter(function(x){ return x.id===id; })[0], p=T.projects[id]; count++;
-      return '<article class="a-p a-p-'+id+' '+({day:1,dusk:1,night:1}[w.sky]?'a-dk':'a-lt')+'" aria-label="'+w.n+'">'+
-        '<div class="a-s"><i class="a-rim"></i><div class="a-in">'+sky(id,w.sky,id==='utildraw'?1:2)+
+      var w=WORK.filter(function(x){ return x.id===id; })[0], p=T.projects[id];
+      return '<article class="a-p a-'+id+' '+(DARK[id]?'a-dk':'a-lt')+'" aria-label="'+w.n+'">'+
+        '<div class="a-s"><i class="a-rim"></i><div class="a-in">'+sky(id,w.sky,[CLOUD[w.sky]||'a-cloud-day'])+
           '<div class="a-g">'+
-            '<p class="a-k"><b>'+w.n+'</b><span>'+w.k+'</span></p>'+
-            '<h3 class="a-t">'+head(p.h)+'</h3>'+
-            '<p class="a-o">'+p.p+'</p>'+
-            numbers(id,p)+
-            '<button class="a-b" data-story="'+id+'" aria-label="'+T.more+', '+w.n+'">'+T.more+arr+'</button>'+
+            '<div class="a-txt">'+
+              '<p class="a-k"><b>'+w.n+'</b> <span>'+(id==='sih'?'Winner, 2024':w.k)+'</span></p>'+
+              '<h3 class="a-t">'+head(p.h)+'</h3>'+
+              '<p class="a-o">'+text(id,p.p)+'</p>'+
+              '<button class="a-b" data-story="'+id+'" aria-label="'+T.more+', '+w.n+'">'+T.more+arr+'</button>'+
+            '</div>'+
+            '<div class="a-nums">'+numbers(id,p)+'</div>'+
+            (id==='devhack'?'<img class="a-bank" src="sc/a-cloud-bank.webp" alt="" loading="lazy">':'')+
             '<div class="a-m" data-cover="'+w.cover+'"></div>'+
           '</div>'+
           '<i class="a-mist"></i>'+
         '</div></div></article>';
+    }
+
+    // the wall: every line does what it says
+    function line(t){
+      if(t==='Listen, then build.') return '<span class="a-hush">Listen,</span> then build.';
+      if(t==='Keep a spare.') return '<span class="a-hung">'+t+'</span><span class="a-spare" aria-hidden="true">'+t+'</span>';
+      if(t==='Hang the small one first.') return 'Hang the <span class="a-tiny">small one</span> first.';
+      return t;
     }
 
     return ''+
@@ -50,7 +73,7 @@ BODIES.a={
       // a breath between the rooms: who painted this, and the one that is still wet
       '<section class="a-who">'+
         '<div class="a-me"><h2 class="rv">'+head(T.who.h)+'</h2><p class="a-big rv" style="--d:.08s">'+T.who.p+'</p></div>'+
-        '<div class="a-easel rv">'+sky('easel','day',0)+
+        '<div class="a-easel rv">'+sky('easel','day')+
           '<div class="a-ez"><h2>'+head(T.now.h)+'</h2><p>'+T.now.p+'</p><ul>'+ME.can.map(function(c){ return '<li>'+c+'</li>'; }).join('')+'</ul></div></div>'+
       '</section>'+
 
@@ -62,9 +85,9 @@ BODIES.a={
       '<ul class="a-also">'+T.hacks.items.map(function(x){ return '<li class="rv"><b>'+x[0]+'</b> '+x[1]+'</li>'; }).join('')+'</ul>'+
 
       // how I work: the last sky has no frame
-      '<section class="a-how" id="approach" data-off="0">'+sky('open','white',3,'a-wide')+
+      '<section class="a-how" id="approach" data-off="0">'+sky('open','white',['a-cloud-day','a-cloud-day'])+
         '<div class="a-hw"><div class="a-hh"><h2 class="rv">'+head(T.how.h)+'</h2><p class="rv" style="--d:.08s">'+T.how.p+'</p></div>'+
-        '<ol>'+T.how.items.map(function(l){ return '<li class="rv"><h3>'+l[0]+'</h3><p>'+l[1]+'</p></li>'; }).join('')+'</ol></div>'+
+        '<ol>'+T.how.items.map(function(l){ return '<li class="rvw"><h3>'+line(l[0])+'</h3><p>'+l[1]+'</p></li>'; }).join('')+'</ol></div>'+
       '</section>'+
 
       // the way out: write to me, or take a catalogue home
@@ -89,7 +112,7 @@ BODIES.a={
       vh=innerHeight;
       rooms.forEach(function(r){
         var cs=getComputedStyle(r.el), gap=parseFloat(cs.rowGap)||0, y=parseFloat(cs.paddingTop)+r.open.offsetHeight+parseFloat(getComputedStyle(r.open).marginBottom);
-        r.list.forEach(function(p){ p.h=p.el.offsetHeight; p.st=parseFloat(getComputedStyle(p.el).top)||0; y+=0; p.y=y+gap; y=p.y+p.h; });
+        r.list.forEach(function(p){ p.h=p.el.offsetHeight; p.st=parseFloat(getComputedStyle(p.el).top)||0; p.y=y+gap; y=p.y+p.h; });
       });
     }
     size();
@@ -121,7 +144,7 @@ BODIES.a={
           }
         }
         // the title of the room lies under the first painting. It is gone before it is covered
-        var c=clamp(1-(top+L[0].y-L[0].st)/(vh*.42)); if(r.c!==c){ r.c=c; r.open.style.opacity=(1-c).toFixed(3); r.open.style.visibility=c>=1?'hidden':''; }
+        var c=clamp(1-(top+L[0].y-L[0].st)/(r.open.offsetHeight*.7)); if(r.c!==c){ r.c=c; r.open.style.opacity=(1-c).toFixed(3); r.open.style.visibility=c>=1?'hidden':''; }
       });
       return Math.abs(mx-cx)>.002||Math.abs(my-cy)>.002;
     }
