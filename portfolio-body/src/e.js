@@ -174,10 +174,12 @@
         if(q(r,'.ix-pk')) return;
         var w=project(r.dataset.id), m=MINE[r.dataset.mine], k=document.createElement('div');
         k.className='ix-pk'; k.setAttribute('aria-hidden','true');
-        k.innerHTML='<div class="ix-pw"><div class="ix-pc"><div class="ix-pi">'+Site.sky((w||m).sky,1)+(w?'<div class="ix-pm" data-cover="'+w.cover+'"></div>':
-          '<div class="ix-pm"><div class="win"><div class="bar"><s></s><s></s><s></s><b>'+m.bar+'</b></div>'+m.in()+'</div></div>')+'</div></div></div>';
-        r.appendChild(k); Site.wire(k);
+        k.innerHTML='<div class="ix-pw"><div class="ix-pc"><div class="ix-pi">'+Site.sky((w||m).sky,1)+'<div class="ix-pm">'+(w?'<div class="ix-ps" data-cover="'+w.cover+'"></div>':
+          '<div class="ix-ps"><div class="win"><div class="bar"><s></s><s></s><s></s><b>'+m.bar+'</b></div>'+m.in()+'</div></div>')+'</div></div></div></div>';
+        q(r,'.ix-v').appendChild(k); shrink(r); Site.wire(k);
       }
+      // a monitor needs about 350 pixels to be drawn well; on a smaller laptop the whole of it is drawn smaller
+      function shrink(r){ var m=q(r,'.ix-pm'); if(m) m.style.setProperty('--z',Math.min(1,m.offsetWidth/350).toFixed(3)); }
       function peek(r){
         clearTimeout(wait);
         if(on&&on!==r){ on.classList.remove('peek'); on=null; }
@@ -201,7 +203,7 @@
       var io=window.IntersectionObserver&&!quiet?new IntersectionObserver(function(l){ l.forEach(function(e){ if(e.isIntersecting){ first(e.target); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -7% 0px',threshold:.3}):null;
       // from then on the top of its monitor looks out of it: the real one on a phone, the small one on a laptop
       function first(r){
-        r.classList.remove('new');
+        r.classList.remove('new'); if(r.dataset.id) fit(r);
         if(r.dataset.id&&innerWidth<861) fill(r); else small(r);
       }
       all.forEach(function(r){ if(io) io.observe(r); else first(r); });
@@ -252,7 +254,7 @@
           var t=lean(); cx+=(t-cx)*.12; q(on,'.ix-pk').style.setProperty('--x',cx.toFixed(1)+'px');
           return Math.abs(t-cx)>.3;
         },
-        size:function(){ if(innerWidth===width) return; width=innerWidth; measure(); anchors(); var r=q(R,'.ix-r.open'); if(r) fit(r); },
+        size:function(){ if(innerWidth===width) return; width=innerWidth; measure(); anchors(); all.forEach(shrink); rows.forEach(fit); },
         kill:function(){ stop(); clearTimeout(wait); clearTimeout(later); if(io) io.disconnect(); if(hint) hint.disconnect(); window.removeEventListener('pointermove',move); window.removeEventListener('wheel',stop); window.removeEventListener('touchstart',stop); document.removeEventListener('keydown',esc); }
       };
     }
