@@ -183,14 +183,14 @@
           if(wide) q[0]=Math.max(q[0],$('.br-h em',sec).getBoundingClientRect().right-B.left+66);   // past the end of the heading
           S.push(hop(p,q,wide?[q[0],sec.getBoundingClientRect().top-B.top]:null)); }
         // 6: out of the last model and left hanging: nothing after it needs power
-        var h=at('.br-n',slim?(w-34)/w:.7,'t'), l=at(M[4],OUT[4],'b'); h[1]+=slim?74:96;
+        var h=at('.br-n',slim?(w-34)/w:0,'t'), l=at(M[4],OUT[4],'b'); h[1]+=slim?74:96; if(!slim) h[0]=at('.br-ha-h .br-p',0,'t')[0]-40;   // just left of the words, never through them
         var out=[lane,l[1]+92]; S.push(['M'+l[0]+' '+l[1]+(slim?drop(l,out)+drop(out,h):drop(l,h))]); $('.br-hp').style.transform='translate('+h[0]+'px,'+h[1]+'px)';
         // 7: out of the damage report, round the words, and into the side of the button that writes to me
-        var r=at('.br-d .br-win',slim?.84:.72,'b'), e=at('.br-en-p',1,'m'), he=$('.br-e h2 em').getBoundingClientRect().right-B.left, ex=slim?lane:Math.min(w-40,Math.max(e[0]+190,he+60));
+        var r=at('.br-d .br-win',slim?.84:.72,'b'), e=at('.br-en-p',1,'m'), hr=document.createRange(); hr.selectNodeContents($('.br-e h2')); var he=hr.getBoundingClientRect().right-B.left, ex=slim?lane:Math.min(w-40,Math.max(e[0]+190,he+60));
         S.push(['M'+r[0]+' '+r[1]+drop(r,[ex,e[1]-230])+' C'+ex+' '+(e[1]-80)+' '+(ex-(ex-e[0])*.1)+' '+e[1]+' '+e[0]+' '+e[1]]);
         // 8: from the switch on the wall to the monitor it feeds
-        var x=at('.br-do-w',slim?.5:0,slim?'b':'m'), y=slim?[x[0],at('.q-rag .br-win',.5,'t')[1]]:at('.q-rag .br-win',1,'m');
-        S.push(slim?['M'+x[0]+' '+x[1]+' L'+y[0]+' '+y[1]]:['M'+x[0]+' '+x[1]+' C'+(x[0]-40)+' '+(x[1]+50)+' '+(y[0]+44)+' '+(y[1]+54)+' '+y[0]+' '+y[1]]);
+        var x=at('.br-do-w',slim?.5:0,slim?'b':'m'), y=slim?[x[0],at('.q-rag .br-win',.5,'t')[1]]:at('.q-rag .br-win',1,'m'), sag=Math.min(42,(x[0]-y[0])*.3);
+        S.push(slim?['M'+x[0]+' '+x[1]+' L'+y[0]+' '+y[1]]:['M'+x[0]+' '+x[1]+' C'+(x[0]-sag)+' '+(x[1]+50)+' '+(y[0]+sag)+' '+(y[1]+54)+' '+y[0]+' '+y[1]]);
         while(segs.length<S.length) mk();
         S.forEach(function(d,i){ var s=segs[i]; s.svg.setAttribute('viewBox','0 0 10 10'); s.svg.removeAttribute('viewBox'); s.p[1].setAttribute('d',d[0]); var bb=s.p[1].getBBox(), y0=bb.y-20, y1=bb.y+bb.height+20; set(s,shift(d[0],y0),y0,y1); });
         power();

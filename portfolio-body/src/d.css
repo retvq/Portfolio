@@ -1,5 +1,5 @@
 /* Body d, "Go on, break it". Every rule sits under .br */
-.br{--g:clamp(28px,5vw,88px);--cab:#1F7FC0;--cab2:#0F5C97;--cab3:#7DB9E4;--gold:#E9CE4C;--sayh:66px;--ph:clamp(520px,calc(100vh - 150px),820px);--slim:0;position:relative;overflow:hidden}
+.br{--g:clamp(28px,5vw,88px);--cab:#1F7FC0;--cab2:#0F5C97;--cab3:#7DB9E4;--gold:#E9CE4C;--sayh:66px;--ph:clamp(520px,calc(100vh - 150px),820px);--slim:0;position:relative;overflow:hidden;isolation:isolate}
 .br section{position:relative}
 .br button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .br [hidden]{display:none!important}
@@ -215,14 +215,14 @@
 .br .br-ha-w h3{font:400 clamp(42px,4.200vw,74px)/.92 var(--se);letter-spacing:-.018em}.br .br-ha-w h3 em.sc{font-size:1.2em;line-height:.7}
 .br .br-ha-t{margin-top:16px;font-size:clamp(16.5px,1.200vw,19px);line-height:1.5;max-width:29em;min-height:6em}.br .br-ha-t b{font-weight:600}
 .br .br-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.br .br-ha-b{display:flex;gap:6px 26px;align-items:center;margin-top:6px}
+.br .br-ha-b{display:flex;gap:6px 26px;align-items:center;margin-top:12px}
 .br .br-ha-devhack{color:#2B1D4E}.br .br-ha-devhack .br-ha-b button{color:#2B1D4E;text-decoration-color:#2B1D4E}
 .br .br-ha-sih{color:#fff}.br .br-ha-sih .br-ha-b button{color:#fff}
 .br .br-ha-a .br-ha-b .br-ha-x{min-height:46px;padding:0 20px;border-radius:99px;text-decoration:none;background:var(--ink);color:#fff}.br .br-ha-sih.br-ha-a .br-ha-b .br-ha-x{background:var(--cream);color:var(--ink)}.br .br-ha-b .br-ha-x:disabled{opacity:.72;cursor:default}
 .br .br-ha-o{display:flex;flex-wrap:wrap;gap:4px 34px;justify-content:center;margin-top:26px;font-size:17px;color:#17406F}.br .br-ha-o dt{font:400 25px/1.1 var(--sc);font-size:32px;line-height:.8;color:var(--blue)}.br .br-ha-o b{font-weight:600;color:var(--ink)}
 
 /* ---- what the breakages taught me ---- */
-.br section.br-l{max-width:1560px;margin:0 auto;padding:clamp(130px,20vh,210px) var(--g) 0}
+.br section.br-l{max-width:1760px;margin:0 auto;padding:clamp(130px,20vh,210px) var(--g) 0}
 .br .br-l ol{margin-top:clamp(50px,9vh,96px);display:grid;gap:clamp(44px,7.500vh,84px)}
 .br .br-l li{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr);gap:20px 5vw;align-items:center}
 .br .br-l li:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.500fr)}.br .br-l li:nth-child(even) h3{order:2}
@@ -240,7 +240,7 @@
 .br .br-ho-g{width:1.250em;height:.86em}.br .br-ho-g svg{width:100%;height:100%;overflow:visible}.br .br-ho-g rect{fill:var(--gold)}.br .br-ho-g path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---- who fixes it, and what is not ready to be broken ---- */
-.br .br-o{display:grid;grid-template-columns:minmax(0,1.350fr) minmax(0,1fr);gap:6vw;align-items:end;max-width:1560px;margin:0 auto;padding:clamp(130px,20vh,210px) var(--g) 0}
+.br .br-o{display:grid;grid-template-columns:minmax(0,1.350fr) minmax(0,1fr);gap:6vw;align-items:end;max-width:1760px;margin:0 auto;padding:clamp(130px,20vh,210px) var(--g) 0}
 .br .br-wh-w p{margin-top:32px;font-size:clamp(18px,1.450vw,22px);line-height:1.5;max-width:28em;color:#17406F}
 .br .br-wh-n{position:relative;background:var(--cream);border-radius:28px;padding:36px 36px 30px;box-shadow:0 26px 60px -24px rgba(11,46,99,.3)}
 .br .br-wh-n h3{font:400 clamp(32px,2.700vw,44px)/1 var(--se);margin-top:22px}.br .br-wh-n p{margin-top:12px;font-size:17px;line-height:1.5;color:#26456F}
@@ -324,6 +324,7 @@
 /* one evening, top to bottom */
 .br .br-n{margin-top:124px;padding:0 8px}.br .br-ha-h{display:block;padding:0 40px 0 10px}.br .br-ha-h .br-p{margin-top:16px}
 .br .br-ha-p{grid-template-columns:minmax(0,1fr);border-radius:26px;margin-top:26px}.br .br-ha-n{-webkit-mask-image:linear-gradient(180deg,transparent 8%,#000 34%);mask-image:linear-gradient(180deg,transparent 8%,#000 34%)}
+.br .br-ha-n::after{content:'';position:absolute;inset:0;background:rgba(9,24,62,.34)}
 .br .br-ha-devhack,.br .br-ha-devhack .br-ha-b button{color:#fff;text-decoration-color:var(--gold)}.br .br-ha-devhack.br-ha-a .br-ha-b .br-ha-x{background:var(--cream);color:var(--ink)}
 .br .br-ha-a,.br .br-ha-a+.br-ha-a{padding:34px 10px 24px}.br .br-ha-t{min-height:0}.br .br-ha-c{height:clamp(320px,62vw,560px)}.br .br-ha-w{padding:0 8px;margin-top:22px}.br .br-ha-w h3{font-size:clamp(42px,12.500vw,84px)}.br .br-ha-b{gap:6px 18px;white-space:nowrap}.br .br-ha-b button{gap:6px}.br .br-ha-t{font-size:16.5px;margin-top:12px}
 .br .br-ha-o{display:block;padding:0 10px;font-size:16.5px}.br .br-ha-o dd{margin-top:8px}
@@ -333,6 +334,12 @@
 .br .br-o{display:block;padding:92px var(--g) 0}.br .br-wh-w p{margin-top:22px;font-size:18px}.br .br-wh-n{margin-top:40px;padding:26px 22px 24px;border-radius:24px}
 .br .br-d{display:flex;flex-direction:column;align-items:stretch;padding:0;margin-top:92px;gap:0}.br .br-re-v{padding:0 42px 0 var(--g)}.br .br-re-s{font-size:24px;margin-top:28px}
 .br .br-e{align-items:flex-start;text-align:left;padding:92px 40px 96px var(--g)}.br .br-e .br-h{font-size:clamp(38px,12vw,104px)}.br .br-e .br-ip{margin-top:24px}.br .br-en-c{align-items:flex-start;margin-top:30px}.br .br-en-m{min-height:62px;padding:0 26px;font-size:18px}.br .br-en-r{justify-content:flex-start;flex-direction:column}.br .br-en-n{max-width:15em}
+}
+/* upright tablets: the wide versions of the models need more height, the scripts more air */
+@media (max-aspect-ratio:9/10) and (min-width:600px){
+.br .q-wires{--wh:560px}.br .q-busy{--wh:520px}.br .q-flat{--wh:590px}.br .q-rag{--wh:560px}.br .q-draw{--wh:520px}.br .br-d{--wh:540px}
+.br .br-s .br-p{margin-top:46px;font-size:19px}.br .br-ha-t{margin-top:34px;font-size:18px}.br .br-re-s{margin-top:52px;font-size:28px}.br .br-e .br-ip{margin-top:44px;font-size:21px}.br .br-l ol{margin-top:64px;gap:48px}
+.br .br-m .br-win,.br .br-s .br-m .br-win{margin:0 24px}.br .br-l li p{font-size:19px}
 }
 /* very small phones: let the two halves of a line sit under each other */
 @media (max-width:349px){.br .br-s .br-f,.br .br-ha-b{flex-wrap:wrap}.br .br-s .br-p,.br .br-re-v{margin-right:30px}}
