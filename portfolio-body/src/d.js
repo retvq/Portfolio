@@ -158,8 +158,8 @@
       var host=$('.br-ws'), segs=[];
       function mk(){ var e=document.createElement('div'); e.className='br-w'; e.innerHTML='<svg><path class="c1"/><path class="c2"/><path class="c3"/></svg><i></i>'; host.appendChild(e); var s={e:e,svg:$('svg',e),p:A('path',e),dot:$('i',e),an:null,on:false}; watch(e,'',function(v){ s.on=v; play(s); }); segs.push(s); return s; }
       function play(s){ if(!s.an) return; if(s.on&&s.live&&!quiet) s.an.play(); else s.an.pause(); s.dot.style.visibility=s.live&&!quiet?'':'hidden'; }
-      function set(s,d,y0,y1){
-        s.e.style.top=y0+'px'; s.e.style.height=(y1-y0)+'px'; s.p.forEach(function(p){ p.setAttribute('d',d); });
+      function set(s,d,x0,y0,x1,y1){
+        s.e.style.left=x0+'px'; s.e.style.width=(x1-x0)+'px'; s.e.style.top=y0+'px'; s.e.style.height=(y1-y0)+'px'; s.p.forEach(function(p){ p.setAttribute('d',d); });
         if(s.an) s.an.cancel(); s.an=null; if(quiet||!s.dot.animate) return;
         var L=s.p[1].getTotalLength(), n=Math.max(10,Math.min(60,Math.round(L/26))), k=[], T=L/430, rest=1.6, i, q;
         for(i=0;i<=n;i++){ q=s.p[1].getPointAtLength(L*i/n); k.push({transform:'translate('+q.x.toFixed(1)+'px,'+q.y.toFixed(1)+'px)',opacity:i===0||i===n?0:1,offset:(i/n)*T/(T+rest)}); }
@@ -193,11 +193,11 @@
         var x=at('.br-do-w',slim?.5:0,slim?'b':'m'), y=slim?[x[0],at('.q-rag .br-win',.5,'t')[1]]:at('.q-rag .br-win',1,'m'), sag=Math.min(42,(x[0]-y[0])*.3);
         S.push(slim?['M'+x[0]+' '+x[1]+' L'+y[0]+' '+y[1]]:['M'+x[0]+' '+x[1]+' C'+(x[0]-sag)+' '+(x[1]+50)+' '+(y[0]+sag)+' '+(y[1]+54)+' '+y[0]+' '+y[1]]);
         while(segs.length<S.length) mk();
-        S.forEach(function(d,i){ var s=segs[i]; s.svg.setAttribute('viewBox','0 0 10 10'); s.svg.removeAttribute('viewBox'); s.p[1].setAttribute('d',d[0]); var bb=s.p[1].getBBox(), y0=bb.y-20, y1=bb.y+bb.height+20; set(s,shift(d[0],y0),y0,y1); });
+        S.forEach(function(d,i){ var s=segs[i]; s.svg.setAttribute('viewBox','0 0 10 10'); s.svg.removeAttribute('viewBox'); s.p[1].setAttribute('d',d[0]); var bb=s.p[1].getBBox(), x0=Math.floor(bb.x-20), y0=Math.floor(bb.y-20); set(s,shift(d[0],x0,y0),x0,y0,bb.x+bb.width+20,bb.y+bb.height+20); });
         power();
       }
-      // paths are worked out in page positions; every piece is drawn from its own top
-      function shift(d,y0){ var n=0; return d.replace(/-?\d+(\.\d+)?/g,function(v){ n++; return n%2?v:(+v-y0).toFixed(1); }); }
+      // paths are worked out in page positions; every piece is drawn in a box just big enough for it
+      function shift(d,x0,y0){ var n=0; return d.replace(/-?\d+(\.\d+)?/g,function(v){ n++; return (+v-(n%2?x0:y0)).toFixed(1); }); }
       function power(){ segs.forEach(function(s,i){ s.live=i===8?brain:i===0||(!main&&(i===1||!down)); s.e.classList.toggle('dark',!s.live); play(s); }); box.classList.toggle('nopower',main||down); }
       var hp=document.createElement('div'); hp.className='br-hp'; hp.innerHTML=plug(); host.appendChild(hp);
       return {size:size,power:power};
@@ -392,7 +392,7 @@
     $('.br-re-g').onclick=function(){ Site.glide($('.q-wires').getBoundingClientRect().top+scrollY-70,900); };
     $('.br-re-z').onclick=function(){ Object.keys(T).forEach(function(k){ T[k]=0; }); reset.forEach(function(f){ f(); }); pulled=false; Object.keys(T).forEach(function(k){ T[k]=0; }); A('.used').forEach(function(e){ e.classList.remove('used'); }); report(); };
 
-    A('.br-s').forEach(function(s){ watch(s,s.dataset.toy); }); var pg=$('.br-en-p'); watch(pg,'end',function(v){ if(v) pg.classList.add('in'); });
+    A('.br-s').forEach(function(s){ watch(s,s.dataset.toy,function(v){ s.classList.toggle('here',v); }); });   // the small nudges only run on screen var pg=$('.br-en-p'); watch(pg,'end',function(v){ if(v) pg.classList.add('in'); });
     report(); cab.size(); later(cab.size,900); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!dead) cab.size(); });
     var tall=0, wait=0; if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ var h=box.offsetHeight; if(Math.abs(h-tall)<2) return; tall=h; clearTimeout(wait); wait=later(cab.size,60); }); ro.observe(box); kills.push(function(){ ro.disconnect(); }); }
     return {size:cab.size,frame:function(){ return false; },kill:function(){ dead=true; timers.forEach(clearTimeout); kills.forEach(function(f){ f(); }); if(io) io.disconnect(); }};

@@ -1,6 +1,8 @@
 /* Body d, "Go on, break it". Every rule sits under .br */
 .br{--g:clamp(28px,5vw,88px);--cab:#1F7FC0;--cab2:#0F5C97;--cab3:#7DB9E4;--gold:#E9CE4C;--sayh:66px;--ph:clamp(520px,calc(100vh - 150px),820px);--slim:0;position:relative;overflow:hidden;isolation:isolate}
 .br section{position:relative}
+/* keeps each screen's moving parts in their own layers, which saves a phone about a fifth of the memory */
+.br section:not(.br-e){isolation:isolate}.br .br-m,.br .br-ha-p{contain:paint}
 .br button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .br [hidden]{display:none!important}
 .br .br-h{font:400 clamp(56px,6.900vw,128px)/.9 var(--se);letter-spacing:-.022em}
@@ -13,7 +15,7 @@
 
 /* ---- the cable that runs down the page ---- */
 .br-ws{position:absolute;inset:0;z-index:4;pointer-events:none}
-.br-w{position:absolute;left:0;width:100%}
+.br-w{position:absolute}
 .br-w svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .br-w path{fill:none;stroke-linecap:round;transition:stroke .5s}
 .br-w .c1{stroke:rgba(11,46,99,.13);stroke-width:8;transform:translate(3px,7px)}
@@ -54,8 +56,8 @@
 /* a slow nudge on the first thing to touch, until it has been touched */
 @keyframes nudgea{0%,72%,100%{transform:none}80%,90%{transform:translateX(-5px)}}
 @keyframes nudgeb{0%,72%,100%{transform:none}80%,90%{transform:translateX(5px)}}
-.br-i:not(.used) .br-gp .pa,.q-wires:not(.used) .br-wi-l:first-child .pa{animation:nudgea 3.4s ease-in-out infinite}
-.br-i:not(.used) .br-gp .pb,.q-wires:not(.used) .br-wi-l:first-child .pb{animation:nudgeb 3.4s ease-in-out infinite}
+.br-i:not(.used) .br-gp .pa,.q-wires.here:not(.used) .br-wi-l:first-child .pa{animation:nudgea 3.4s ease-in-out infinite}
+.br-i:not(.used) .br-gp .pb,.q-wires.here:not(.used) .br-wi-l:first-child .pb{animation:nudgeb 3.4s ease-in-out infinite}
 
 /* ---- one model, one screen ---- */
 .br .br-s{display:grid;margin-top:clamp(110px,17vh,170px);align-items:center}
@@ -139,8 +141,8 @@
 .br .br-bu-g i{position:absolute;left:-15px;top:-16px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;opacity:0}.br .br-bu-g.go i{animation:brring .24s ease-out}
 @keyframes brring{from{transform:scale(.3);opacity:1}to{transform:scale(1.200);opacity:0}}
 
-.q-busy:not(.used) [data-k=W]{animation:brtap 2.8s ease-in-out infinite}
-@keyframes brtap{0%,66%,84%,100%{transform:none;box-shadow:0 0 0 1px rgba(11,46,99,.14),0 5px 0 #C6D7E8}72%,78%{transform:translateY(4px);box-shadow:0 0 0 1px rgba(11,46,99,.2),0 1px 0 #C6D7E8}}
+.q-busy.here:not(.used) [data-k=W]{animation:brtap 2.8s ease-in-out infinite}
+@keyframes brtap{0%,66%,84%,100%{transform:none}72%,78%{transform:translateY(4px)}}
 
 /* ---- 3. the tower ---- */
 .br .br-fl-o{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.050fr) minmax(0,1fr);font:500 clamp(13.5px,1.750cqw,16px)/1.3 var(--sa)}
@@ -160,8 +162,8 @@
 .br .br-fl-p em{font-style:normal;font-variant-numeric:tabular-nums}.br .br-fl-p .tt{font-weight:600;border-top:1px solid rgba(11,46,99,.18);padding-top:10px;margin-top:4px}.br .br-fl-p .tt i{display:none}
 .br .br-fl-x{margin:auto 0;font:400 clamp(90px,19cqw,170px)/.8 var(--sc);color:#B9617A;transform:rotate(-7deg);transform-origin:20% 50%;animation:brstamp .32s cubic-bezier(.2,1.2,.4,1)}
 @keyframes brstamp{from{opacity:0;transform:rotate(-7deg) scale(1.500)}}
-.q-flat:not(.used) .br-fl-r:nth-child(3) button:nth-of-type(1){animation:brblink 2.6s ease-in-out infinite}
-@keyframes brblink{0%,60%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}75%,88%{box-shadow:0 0 0 3px rgba(255,255,255,.75)}}
+.br .br-fl-r button{position:relative}.q-flat.here:not(.used) .br-fl-r:nth-child(3) button:nth-of-type(1)::after{content:'';position:absolute;inset:0;border-radius:5px;border:3px solid #fff;animation:brblink 2.6s ease-in-out infinite}
+@keyframes brblink{0%,60%,100%{opacity:0}75%,88%{opacity:.8}}
 
 /* ---- 4. the document and its model ---- */
 .br .q-rag .br-do-n{opacity:0;transition:opacity .55s}.br .q-rag.lights .br-do-n{opacity:1}
@@ -181,11 +183,11 @@
 .br .br-do-s i{width:100%;height:100%;border-radius:14px;background:linear-gradient(#FFFFFF 0 50%,#EAF1F8 50%);box-shadow:0 7px 0 #B9CADC,0 9px 14px rgba(11,46,99,.25);transform:translateY(-5px);transition:transform .16s,box-shadow .16s,background .2s}
 .br .br-do-s i::before,.br .br-do-s i::after{content:'';position:absolute;left:50%;width:26px;height:7px;margin-left:-13px;border-radius:5px;background:#C3D2E2;transition:background .25s,box-shadow .25s}.br .br-do-s i::before{top:22px;background:var(--gold);box-shadow:0 0 0 5px rgba(233,206,76,.3)}.br .br-do-s i::after{bottom:24px}
 .br .br-do-s[aria-checked=false] i{transform:translateY(5px);box-shadow:0 -7px 0 #C9D7E5,0 1px 2px rgba(11,46,99,.2);background:linear-gradient(#EAF1F8 0 50%,#FFFFFF 50%)}.br .br-do-s[aria-checked=false] i::before{background:#C3D2E2;box-shadow:none}
-.q-rag:not(.used) .br-do-w{animation:brtilt 4s ease-in-out infinite}
+.q-rag.here:not(.used) .br-do-w{animation:brtilt 4s ease-in-out infinite}
 @keyframes brtilt{0%,70%,100%{transform:none}76%,88%{transform:rotate(-2deg)}82%,94%{transform:rotate(2deg)}}
 
 /* ---- 5. the flowchart ---- */
-.q-draw:not(.used) .br-ch-v button:first-child::after{content:'';position:absolute;inset:-5px;border-radius:22px;border:3px solid var(--cab);animation:brring2 2.8s ease-out infinite}
+.q-draw.here:not(.used) .br-ch-v button:first-child::after{content:'';position:absolute;inset:-5px;border-radius:22px;border:3px solid var(--cab);animation:brring2 2.8s ease-out infinite}
 @keyframes brring2{0%,45%{opacity:0;transform:scale(.97)}60%{opacity:.7}100%{opacity:0;transform:scale(1.035)}}
 .br .br-ch-o{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(14px,2.600cqw,26px) clamp(16px,3cqw,32px) clamp(10px,2cqw,20px);font:500 clamp(14px,1.750cqw,16px)/1.3 var(--sa)}
 .br .br-ch-q{display:flex;gap:8px;align-items:center;font-size:1.05em}.br .br-ch-q span{margin-right:4px;color:#3A5379}.br .br-ch-q button{white-space:nowrap;min-height:44px;padding:0 17px;border-radius:99px;box-shadow:inset 0 0 0 1.5px rgba(11,46,99,.2)}.br .br-ch-q .on{background:var(--ink);color:#fff}
