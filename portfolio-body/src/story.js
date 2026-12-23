@@ -39,8 +39,8 @@ window.Story=(function(){
       if(e.target.closest('.st-x,.st-back,.st-ov')) close();
       var n=e.target.closest('.st-nx'); if(n) turn(find(n.getAttribute('data-n')));
     });
-    // the page underneath must not move: nothing scrolls through the dark part around the sheet
-    ['touchmove','wheel'].forEach(function(t){ box.firstChild.addEventListener(t,function(e){ e.preventDefault(); },{passive:false}); });
+    // the page underneath must not move: nothing scrolls through the dark part around the sheet or through the button
+    ['touchmove','wheel'].forEach(function(t){ box.addEventListener(t,function(e){ if(!page.contains(e.target)&&e.cancelable) e.preventDefault(); },{passive:false}); });
     document.addEventListener('keydown',keys);
     document.addEventListener('focusin',function(e){ if(isOpen&&!box.contains(e.target)) page.focus({preventScroll:true}); });
   }
