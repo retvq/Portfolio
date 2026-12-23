@@ -15,7 +15,8 @@
 
 /* the question on the left, the answer to it on the right */
 .f1 .fa-t{grid-area:t;position:relative;padding-top:clamp(100px,14.5vh,160px);font:400 clamp(44px,min(6.1vw,11.6vh),112px)/.98 var(--se);letter-spacing:-.016em;text-wrap:balance}
-.f1 .fa-t em.sc{color:var(--blue)}
+/* the page's blue, one step deeper, so that it still reads when a petal passes behind it */
+.f1 .fa-t em.sc{color:#176CA8}
 .f1 .fa-s{grid-area:s;position:relative;align-self:end;max-width:15.6em;padding-top:clamp(100px,14.5vh,160px);font:400 clamp(17px,1.32vw,20px)/1.42 var(--sa);text-wrap:balance}
 .f1 .fa-m{grid-area:m;position:relative;align-self:end;justify-self:start;margin-top:18px;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:#fff;font:600 17px/1 var(--sa)}
 .f1 .fa-m .ic{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
