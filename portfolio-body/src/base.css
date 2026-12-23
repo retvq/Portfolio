@@ -1,27 +1,85 @@
+/* Shared by all bodies and both footers: fonts, colours, the painted sky, the frame of the monitor. */
+
+/* ---------- fonts ---------- */
 @font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
-.rest{--ink:#0B2E63;--soft:#3A5379;--mute:#587294;--blue:#1F7FC0;--pale:#EAF1F8;--cream:#FFF8E6;--sun:#F2E77E;--rose:#B9617A;--line:rgba(11,46,99,.17);--se:'Instrument Serif',Georgia,serif;--sc:'Hurricane',cursive;--sa:'Inter Tight',system-ui,sans-serif;--tx:'Newsreader',Georgia,serif;position:relative;color:var(--ink);background:var(--pale);font-family:var(--sa);font-size:16px;line-height:1.5}
-.rest *{box-sizing:border-box}.rest h2,.rest h3,.rest h4,.rest p,.rest ul,.rest ol,.rest figure,.rest dl,.rest dd{margin:0;padding:0}.rest ul,.rest ol{list-style:none}
-.rest button,.rest a{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* Stand-ins, used until the real letters arrive. They are the phone's own fonts, resized to take the same room, so nothing jumps. */
+@font-face{font-family:'Serif Fit';src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif'),local('Tinos');size-adjust:84.7%;ascent-override:116.9%;descent-override:36.6%;line-gap-override:0%}
+@font-face{font-family:'Script Fit';src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT'),local('Liberation Serif Italic');size-adjust:67.2%;ascent-override:141.4%;descent-override:64%;line-gap-override:0%}
+@font-face{font-family:'Sans Fit';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Roboto');size-adjust:97%;ascent-override:99.9%;descent-override:24.9%;line-gap-override:0%}
+@font-face{font-family:'Sans Fit';font-weight:600;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('Roboto Medium');size-adjust:93.7%;ascent-override:103.3%;descent-override:25.7%;line-gap-override:0%}
+@font-face{font-family:'News Fit';src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif'),local('Tinos');size-adjust:105.7%;ascent-override:69.5%;descent-override:25.1%;line-gap-override:0%}
+
+/* ---------- the page below the header ---------- */
+.rest{
+  --ink:#0B2E63;--soft:#3A5379;--mute:#587294;--blue:#1F7FC0;--pale:#EAF1F8;--cream:#FFF8E6;--sun:#F2E77E;--rose:#B9617A;--line:rgba(11,46,99,.17);
+  --se:'Instrument Serif','Serif Fit',Georgia,serif;
+  --sc:'Hurricane','Script Fit',cursive;
+  --sa:'Inter Tight','Sans Fit',system-ui,sans-serif;
+  --tx:'Newsreader','News Fit',Georgia,serif;
+  position:relative;color:var(--ink);background:var(--pale);font-family:var(--sa);font-size:16px;line-height:1.5;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%}
+.rest *{box-sizing:border-box}
+.rest h2,.rest h3,.rest h4,.rest p,.rest ul,.rest ol,.rest figure,.rest dl,.rest dd{margin:0;padding:0}
+.rest ul,.rest ol{list-style:none}
+.rest button,.rest a{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .rest :focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:6px}
+.rest [tabindex="-1"]:focus{outline:none}
 .rest em.sc{font:400 1.24em/.8 var(--sc);font-style:normal;letter-spacing:0;white-space:nowrap}
 .rest .eb{font:600 12px/1.2 var(--sa);letter-spacing:.02em;color:var(--blue)}
 .rest svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* a painted sky: the picture drifts a little, two clouds cross in front of it */
+
+/* ---------- a painted sky ----------
+   <div class="sky" data-sky="day"><i>the painting</i><u>a cloud</u>...</div>   built by Site.sky, filled in by Site.wire
+   i  drifts a little, and thins now and then so that the lighter colour behind it comes through: the light changes
+   u  the clouds. A near one, larger and quicker, and a far one, small, high and slow                                     */
 .sky{position:absolute;inset:0;overflow:hidden;background:#9CC6E8;isolation:isolate}
-.sky>i{position:absolute;inset:-3% -4%;background:center/cover no-repeat;animation:skd 46s ease-in-out infinite alternate;will-change:transform}
-.sky>u{position:absolute;left:0;top:0;width:var(--w,34%);aspect-ratio:1.9;background:center/contain no-repeat;opacity:.9;animation:cld var(--t,90s) linear infinite;animation-delay:var(--dl,0s);will-change:transform;pointer-events:none}
-@keyframes skd{from{transform:scale(1.03) translate3d(-1.4%,.6%,0)}to{transform:scale(1.03) translate3d(1.4%,-.8%,0)}}
+.sky>i{position:absolute;inset:-3% -4%;background:center/cover no-repeat;will-change:transform,opacity;
+  animation:skd 58s ease-in-out infinite alternate,skl 37s ease-in-out infinite alternate}
+.sky>u{position:absolute;left:0;top:var(--y,16%);width:var(--w,34%);aspect-ratio:1.9;background:center/contain no-repeat;opacity:var(--o,.9);pointer-events:none;will-change:transform;
+  animation:cld var(--t,90s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes skd{from{transform:scale(1.03) translate3d(-1.6%,.7%,0)}to{transform:scale(1.03) translate3d(1.6%,-.9%,0)}}
+@keyframes skl{0%,18%{opacity:1}100%{opacity:.84}}
 @keyframes cld{from{transform:translate3d(-110%,0,0)}to{transform:translate3d(var(--x,420%),0,0)}}
-.off .sky>i,.off .sky>u,.off.sky>i,.off.sky>u{animation-play-state:paused}
-.sky[data-sky=day]{background:#6BAEDC}.sky[data-sky=white]{background:#A9D0EC}.sky[data-sky=dawn]{background:#DCDDEE}.sky[data-sky=gold]{background:#D9CDB0}.sky[data-sky=dusk]{background:#A483B9}.sky[data-sky=night]{background:#1B2F6B}
-/* the monitor */
-.win{position:relative;border-radius:15px;background:#FBFDFF;color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 34px 80px -12px rgba(8,26,58,.46),0 8px 22px rgba(8,26,58,.18);overflow:hidden;font-family:var(--sa);text-align:left}
+
+/* the colour behind each painting: what shows while it loads, and the light that comes through it */
+.sky[data-sky=day]{background:linear-gradient(#4FA0DA,#BFE0F5 52%,#E6F3FC)}
+.sky[data-sky=white]{background:linear-gradient(#9CCDF0,#E9F4FC 55%,#FFFFFF)}
+.sky[data-sky=dawn]{background:linear-gradient(#C9D8F2,#F6E6EA 52%,#FFF6EC)}
+.sky[data-sky=gold]{background:linear-gradient(#B9CAD8,#FBEBC8 52%,#FFF0C4)}
+.sky[data-sky=dusk]{background:linear-gradient(#7C74BE,#E7B4C4 52%,#FFDCC0)}
+.sky[data-sky=night]{background:linear-gradient(#152862,#34509A 55%,#4A69B4)}
+
+/* Off screen a sky keeps its picture and nothing else: no movement and no layer of its own on the graphics chip. */
+.sky.off>i,.sky.off>u{visibility:hidden;animation:none;will-change:auto}
+.off .sky>i,.off .sky>u{animation-play-state:paused}
+/* under an open story the page stands still */
+.s-open #rest .sky>i,.s-open #rest .sky>u{animation-play-state:paused}
+/* a phone that can't keep up gets the painting without its weather (main.js decides) */
+.lite .sky>u{display:none}
+.lite .sky>i{animation:none;will-change:auto;transform:scale(1.03)}
+
+/* ---------- the monitor (its picture and finer looks: covers.css) ---------- */
+.win{position:relative;border-radius:15px;background:#FBFDFF;color:var(--ink);overflow:hidden;font-family:var(--sa);text-align:left;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 34px 80px -12px rgba(8,26,58,.46),0 8px 22px rgba(8,26,58,.18)}
 .win .bar{position:absolute;left:0;right:0;top:0;height:34px;display:flex;align-items:center;gap:6px;padding:0 13px;font:500 11.5px/1 var(--sa);color:#56708F;border-bottom:1px solid rgba(11,46,99,.08);background:#F6FAFD}
-.win .bar s{width:9px;height:9px;border-radius:50%;background:#CFE0F1;flex:none}.win .bar b{font-weight:500;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.win .bar small{margin-left:auto;font-size:11px;color:#7E95AF;white-space:nowrap}
-.win .scr{position:absolute;inset:34px 0 0 0;overflow:hidden;container-type:size;container-name:scr}
-/* appear once, when first seen */
-.rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rv.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+.win .bar s{width:9px;height:9px;border-radius:50%;background:#CFE0F1;flex:none}
+.win .bar b{font-weight:500;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .bar small{margin-left:auto;font-size:11px;color:#5F7896;white-space:nowrap}
+/* content-visibility: a monitor far from the screen costs nothing until it comes near */
+.win .scr{position:absolute;inset:34px 0 0 0;overflow:hidden;container-type:size;container-name:scr;content-visibility:auto}
+
+/* ---------- appear once, when first seen ---------- */
+.rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none}
+
+/* ---------- no motion, for people who asked for none ---------- */
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .sky>i,.sky>u{animation:none;will-change:auto}
+  .sky>i{transform:scale(1.03)}
+  .sky>u{transform:translate3d(var(--at,40%),0,0)}
+}
