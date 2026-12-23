@@ -104,7 +104,7 @@ BODIES.a={
     var quiet=Covers.quiet, fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!quiet;
     var rooms=[].map.call(R.querySelectorAll('.a-room'),function(el){
       return { el:el, open:el.querySelector('.a-open'), list:[].map.call(el.querySelectorAll('.a-p'),function(p){
-        return { el:p, s:p.querySelector('.a-s'), inn:p.querySelector('.a-in'), mist:p.querySelector('.a-mist'), m:p.querySelector('.a-m'), y:0, h:0, st:0, t:'', o:'', mt:'', deep:-1 };
+        return { el:p, s:p.querySelector('.a-s'), mist:p.querySelector('.a-mist'), m:p.querySelector('.a-m'), y:0, h:0, st:0, t:'', o:'', mt:'', deep:-1, far:0 };
       }) };
     });
     var vh=0, mx=0, my=0, cx=0, cy=0;
@@ -138,7 +138,9 @@ BODIES.a={
           var o=cover?(cover*.8).toFixed(3):'0';
           if(o!==p.o){ p.o=o; p.mist.style.opacity=o; }
           var deep=depth>=.995?1:0;
-          if(deep!==p.deep){ p.deep=deep; p.inn.style.visibility=deep?'hidden':''; p.el.classList.toggle('a-rest',!!deep); if(p.m.firstChild) Covers.hold(p.m.firstChild,!!deep); }
+          if(deep!==p.deep){ p.deep=deep; p.el.classList.toggle('a-rest',!!deep); if(p.m.firstChild) Covers.hold(p.m.firstChild,!!deep); }
+          // more than a screen away: nothing of it has to be kept ready
+          var far=y>vh*2||y+p.h<-vh*.6; if(far!==p.far){ p.far=far; p.el.classList.toggle('a-far',far); }
           // the monitor arrives a little later than its painting, and settles
           if(y<vh&&!deep){
             var a=clamp((y-p.st)/(vh-p.st)), mt='translate3d('+(fine?-cx*14:0).toFixed(1)+'px,'+(a*vh*.09+(fine?-cy*8:0)).toFixed(1)+'px,0)';

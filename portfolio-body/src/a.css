@@ -25,6 +25,9 @@
 
 .a-p{position:sticky;top:min(var(--st),calc(100svh - var(--ph) - 14px));height:var(--ph)}
 .a-s{position:absolute;inset:0;transform-origin:50% 0;will-change:transform}
+/* covered, or more than a screen away: only the button stays, so that the keyboard still finds it */
+.a-rest .a-in,.a-far .a-in{visibility:hidden}.a-rest .a-b,.a-far .a-b{visibility:visible}
+.a-far .a-s,.a-far .a-m,.a-rest .a-s,.a-rest .a-m{will-change:auto}
 .a-in{position:absolute;inset:0;border-radius:30px;overflow:hidden;container-type:size;box-shadow:0 -10px 44px rgba(8,26,58,.12)}
 .a-in::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);pointer-events:none}
 /* what is left to see of a covered painting: its upper edge. Far things fade into the page's own mist, nothing goes grey */
@@ -113,6 +116,7 @@
 .a-rag .a-nums{left:var(--pad);top:52cqh;flex-direction:row;align-items:flex-end;gap:2cqw}
 .a-rag .a-num{display:flex;align-items:flex-end;gap:1cqw}.a-rag .a-num>span{width:10cqw;margin:0}
 .a-rag .a-few{width:14cqw}
+.a-rag .a-t{z-index:1}
 .a-rag{--l:26%;--tp:44%}
 
 /* 6. DevHack: the number is the picture, it stands in the clouds */
@@ -153,18 +157,18 @@
 .a-me h2 em.sc,.a-ez h2 em.sc,.a-bye h2 em.sc{display:block}
 .a-big{font:400 clamp(23px,2.35vw,38px)/1.28 var(--se)}
 .a-easel{position:relative;margin-top:clamp(56px,6vw,96px);border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(8,26,58,.34),0 2px 6px rgba(8,26,58,.10)}
-.a-easel .sky>i{inset:0;animation:none;background-position:0 50%}
+.a-easel .sky>i{inset:0;animation:none;will-change:auto;background-position:0 50%}
 .a-ez{position:relative;margin-left:55%;padding:clamp(40px,5.4vw,96px) clamp(28px,4vw,72px) clamp(40px,5vw,84px) 0}
 .rest .a-ez p{margin-top:26px;font-size:clamp(17px,1.32vw,20px);line-height:1.55}
-.rest .a-ez ul{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:28px;font:400 clamp(20px,1.6vw,25px)/1.35 var(--se);color:var(--blue)}
+.rest .a-ez ul{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:28px;font:400 clamp(20px,1.6vw,25px)/1.35 var(--se);color:#135A92}
 .a-ez li:not(:last-child)::after{content:',\00a0'}
 
-.rest .a-also{max-width:1520px;margin:0 auto;padding:clamp(44px,5vw,80px) clamp(22px,4vw,64px) 0;display:flex;justify-content:space-between;gap:20px 60px;font:400 clamp(22px,2.1vw,34px)/1.25 var(--se)}
+.rest .a-also{position:relative;z-index:1;max-width:1520px;margin:0 auto;padding:clamp(44px,5vw,80px) clamp(22px,4vw,64px) 0;display:flex;justify-content:space-between;gap:20px 60px;font:400 clamp(22px,2.1vw,34px)/1.25 var(--se)}
 .a-also b{display:block;font:400 1.5em/1 var(--sc);color:var(--blue)}
 
 /* ---- how I work: a sky with no frame, and four lines the size of a wall ---- */
 .a-how{position:relative}
-.a-how .sky{inset:0}.a-how .sky>i{inset:0;background-size:100% 100%;animation:none}
+.a-how .sky{inset:0}.a-how .sky>i{inset:0;background-size:100% 100%;animation:none;will-change:auto}
 .a-hw{position:relative;max-width:1520px;margin:0 auto;padding:clamp(130px,12vw,200px) clamp(22px,4vw,64px) clamp(110px,11vw,190px)}
 .a-hh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 6vw}
 .rest .a-hh p{font-size:clamp(17px,1.32vw,20px);padding-bottom:.5em}
@@ -251,6 +255,8 @@
 .a-sih .a-g{grid-template:"k k" "t n" "o o" "b b" "m m" minmax(0,1fr)/minmax(0,1fr) auto}
 .a-sih .a-few{display:none}.rest .a-sih .a-b{justify-self:start}
 .a-sih .a-num{display:block;text-align:center;align-self:end;color:var(--sun);margin-top:0!important}.a-sih .a-num b{font-size:min(31cqw,250px);line-height:.7}
+/* a phone keeps the paintings themselves still: one layer less for each */
+.a-in .sky>i{inset:0;animation:none;will-change:auto}
 /* loose clouds only where no word stands */
 .a-cl{display:none}.a-utildraw .a-cl,.a-crm .a-cl,.a-meetingiq .a-cl{display:block;--w:44%}
 .a-utildraw{--l:52%;--tp:4%}.a-crm{--l:-8%;--tp:10%}.a-meetingiq{--l:52%;--tp:88%}
