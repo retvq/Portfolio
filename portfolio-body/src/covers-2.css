@@ -28,7 +28,7 @@
 .h-xp.st3{left:85%;top:47%}
 .h-xp.st4{left:16%;top:62%}
 /* the four numbers */
-.h-xn{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.15fr .9fr 1.25fr 1fr;gap:2.5cqw;padding:clamp(8px,2.6cqh,18px) 4.5cqw clamp(10px,3.4cqh,26px);background:#FBFDFF;border-top:1px solid rgba(11,46,99,.10)}
+.h-xn{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.15fr .9fr 1.25fr 1fr;gap:2.5cqw;padding:clamp(8px,2.6cqh,18px) 4.5cqw clamp(12px,4.6cqh,34px);background:#FBFDFF;border-top:1px solid rgba(11,46,99,.10)}
 .h-xn b,.s-xn b{position:relative;display:inline-block;font:400 clamp(24px,min(6cqw,10.5cqh),68px)/1 'Instrument Serif',serif;z-index:0}
 .h-xn span{display:block;color:#3A5379;margin-top:.2em}
 .h-xn s{text-decoration:none}
@@ -169,7 +169,7 @@
   .h-xp.st2{left:70%;top:9.5%}
   .h-xp.st3{left:82%;top:59%}
   .h-xp.st4{left:15%;top:59%}
-  .h-xn{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;padding:clamp(6px,2.6cqh,12px) 13px clamp(8px,3.8cqh,16px)}
+  .h-xn{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;padding:clamp(6px,2.6cqh,12px) 13px clamp(8px,6cqh,20px)}
   .h-xn b{font-size:clamp(22px,min(8cqw,11cqh),38px)}
   .h-xn .brief{display:block;margin-top:.1em;max-width:5.6em;line-height:1.15}
 
