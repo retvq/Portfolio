@@ -9,6 +9,8 @@ Choices made while finishing the bodies and footers, so that none of them is a s
 - Commits are not signed: the only signing key on the machine used for this work is not Ritvik's, and commits carry his name only.
 - Each review round is done by one fresh reviewer who built nothing and looks at design and quality together. Ritvik asked for one reviewer instead of two. A piece still needs three clean rounds in a row.
 
+- Preview: htmlpreview.github.io, because it needs no account, no deployment and no change to the repository settings. raw.githack.com also works but shows a notice with adverts first. No Vercel project was created.
+
 ## Facts
 
 - "Three international IEEE conferences, about 900 people" was in The Monday Paper. It is not in `src/data.js`, on the live site or in either resume, so it is out.
