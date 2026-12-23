@@ -1,7 +1,12 @@
 // Footer 2, "Slow vignette blur".
 //
 // As the body ends, blur and blue close in from the edges. The last lines stay softly visible in the
-// middle, a light opens behind them, and the closing words come into focus there, letter by letter.
+// middle until the light has covered them. Only then do the closing words appear in it, out of focus, and
+// sharpen all together, the way a lens does: at any moment every letter is equally soft, so there is
+// never an edge between sharp and blurred that would read as a wipe.
+//
+// Up to the moment the body is covered everything follows the finger. From there on, if the page stands
+// still, the rest happens by itself, so nobody is left in front of an empty light or half sharp words.
 //
 // How it is built
 //   .f2        the footer. It starts one screen before the body ends, so its words stand still in the
@@ -14,6 +19,10 @@
 // still, finished picture.
 window.Foot2=(function(){
   var quiet=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // Two places on the way through the footer (0 its beginning, 1 the end of the page)
+  var ALONE=.34;         // the body's last lines can no longer be read: from here the rest may happen by itself
+  var GONE=.47;          // the light has covered them: the words begin
 
   function clamp(x,a,b){ return x<a?a:x>b?b:x; }
   // 0 before a, 1 after b, soft at both ends
@@ -59,7 +68,7 @@ window.Foot2=(function(){
     ' o=vec4(clamp(x,0.,1.),1.);}';
 
   // Second pass, full size: the light spread smoothly, how much of it there is yet, and the soft words.
-  var FINAL=HEAD+'uniform sampler2D LT,IK;uniform vec2 Z,K;uniform vec4 I,T;uniform float X,A;out vec4 o;\n'+
+  var FINAL=HEAD+'uniform sampler2D LT,IK;uniform vec2 Z,K;uniform vec4 I;uniform float X,A;out vec4 o;\n'+
     // smooth enlarging (cubic), from any blur level
     'vec4 cub(sampler2D s,vec2 uv,vec2 z,float l){vec2 q=uv*z-.5,f=fract(q);q-=f;vec2 f2=f*f,f3=f2*f,a=(1.-f)*(1.-f)*(1.-f)/6.,d=f3/6.,b=(4.-6.*f2+3.*f3)/6.,e=1.-a-b-d;vec2 g0=a+b,g1=e+d,h0=(q-.5+b/g0)/z,h1=(q+1.5+d/g1)/z;\n'+
     ' return g0.y*(g0.x*textureLod(s,vec2(h0.x,h0.y),l)+g1.x*textureLod(s,vec2(h1.x,h0.y),l))+g1.y*(g0.x*textureLod(s,vec2(h0.x,h1.y),l)+g1.x*textureLod(s,vec2(h1.x,h1.y),l));}\n'+
@@ -74,11 +83,9 @@ window.Foot2=(function(){
     // while it is thin it is a pale mist, not a dark ring
     ' x=mix(mix(x,vec3(.74,.86,.965),.40),x,ss(.10,.90,c));\n'+
     ' o=vec4(x*al,al);\n'+
-    // the words. T: box of the text, w: how far the eye has adjusted
+    // the words. w: how far the eye has adjusted, the same for all of them
     ' vec2 v=(q-I.xy)/I.zw;if(w>0.&&A>0.&&v.x>0.&&v.y>0.&&v.x<1.&&v.y<1.){\n'+
-    '  vec2 g=(q-T.xy)/T.zw;float od=clamp(.60*g.y+.40*g.x+(vn(q/u*5.)-.5)*.22,0.,1.);\n'+
-    '  float s=od*.60,f=clamp((w-s)/.40,0.,1.),z=1.-f*f*(3.-2.*f);z*=1.+.10*sin(t*.9+g.x*2.)*z;\n'+
-    '  vec4 y=ink(v,clamp(z,0.,1.)*X)*ss(0.,.22,w)*A;o=o*(1.-y.a)+y;}\n'+
+    '  float z=1.-ss(0.,.92,w);vec4 y=ink(v,z*X)*ss(0.,.30,w)*A;o=o*(1.-y.a)+y;}\n'+
     ' vec2 g=gl_FragCoord.xy;o+=vec4(vec3(ig(g)+ig(g.yx+17.)),ig(g+41.)+ig(g.yx+73.))/255.*step(.002,al)-step(.002,al)/255.;}';
 
   // ---------------------------------------------------------------- the canvas
@@ -131,7 +138,7 @@ window.Foot2=(function(){
         gl.bindFramebuffer(gl.FRAMEBUFFER,null); s.lit=true;
       }
     };
-    // c: canvas with the words drawn on it, b: where it belongs {x,y,w,h, tx,ty,tw,th, soft}
+    // c: canvas with the words drawn on it, b: where it belongs {x,y,w,h, soft: how many blur levels}
     s.ink=function(c,b){
       if(!ik){ ik=tex(2,true); edge(); } gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D,ik);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,c); gl.generateMipmap(gl.TEXTURE_2D); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
@@ -146,7 +153,7 @@ window.Foot2=(function(){
       gl.disable(gl.BLEND); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,null);
       gl.bindFramebuffer(gl.FRAMEBUFFER,fbo); gl.viewport(0,0,zw,zh); set(A,v); gl.drawArrays(gl.TRIANGLES,0,3);
       gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,cv.width,cv.height); gl.bindTexture(gl.TEXTURE_2D,lt); set(B,v);
-      if(box&&ik&&v.a>0){ gl.uniform2f(B.u.K,box.kw,box.kh); gl.uniform4f(B.u.I,box.x,box.y,box.w,box.h); gl.uniform4f(B.u.T,box.tx,box.ty,box.tw,box.th); gl.uniform1f(B.u.X,box.soft); gl.uniform1f(B.u.A,v.a); } else gl.uniform1f(B.u.A,0);
+      if(box&&ik&&v.a>0){ gl.uniform2f(B.u.K,box.kw,box.kh); gl.uniform4f(B.u.I,box.x,box.y,box.w,box.h); gl.uniform1f(B.u.X,box.soft); gl.uniform1f(B.u.A,v.a); } else gl.uniform1f(B.u.A,0);
       gl.drawArrays(gl.TRIANGLES,0,3); return true;
     };
     s.has=function(){ return !!(ik&&box); };
@@ -174,7 +181,7 @@ window.Foot2=(function(){
     var c=document.createElement('canvas'), x=c.getContext('2d'); if(!x) return null; c.width=w; c.height=h; x.textBaseline='alphabetic';
     L.forEach(function(q){ var f=q[3]; if(x._f!==f){ x.font=f; x._f=f; var k=x.measureText('x'); x._a=k.fontBoundingBoxAscent; } if(!x._a) return; x.fillStyle=q[4]; x.setTransform(d,0,0,d,-ox,-oy); x.fillText(q[0],q[1],q[2]+Math.round(x._a)); });
     if(!x._a) return null;
-    return {c:c,b:{x:ox/d,y:oy/d,w:w/d,h:h/d,tx:x0,ty:y0,tw:x1-x0,th:y1-y0,soft:Math.max(1,Math.log2(soft*d/.62))}};
+    return {c:c,b:{x:ox/d,y:oy/d,w:w/d,h:h/d,soft:Math.max(1,Math.log2(soft*d/.62))}};
   }
 
   // ---------------------------------------------------------------- the words
@@ -198,6 +205,7 @@ window.Foot2=(function(){
     var el=host.querySelector('.f2'), v=el.querySelector('.f2-v'), fog=host.querySelector('.f-fog'), cv=fog.querySelector('.f2-w'), layers=[].slice.call(fog.querySelectorAll('i')), veil=fog.querySelectorAll('.f2-n');
     var h2=v.querySelector('h2'), parts=[h2.children[0],h2.children[1],v.querySelector('.f2-p'),v.querySelector('.f2-b')], row=v.querySelector('.f2-l');
     var F={el:el}, gl=null, asked=false, dead=false, T0=performance.now(), cur=null, last=0, drawn=0, before='', vh=1, top=0, end=1, cx=0, cy=0, hx=1, hy=1, by=0, W=0, FH=1, inked=false, slow=0, seen=0;
+    var was=null, stood=0, own=0, soft=8;          // see F.frame; soft: how far out of focus the words start, in css pixels
     function phone(){ return innerWidth<700||matchMedia('(pointer:coarse)').matches; }
     if(quiet){ el.classList.add('still','on'); el.insertBefore(fog,el.firstChild); fog.classList.add('still'); }
 
@@ -244,6 +252,7 @@ window.Foot2=(function(){
       var a=h2.getBoundingClientRect(), z=parts[3].getBoundingClientRect(), b=v.getBoundingClientRect(); FH=fog.offsetHeight||vh;
       cx=W/2; cy=(a.top+z.bottom)/2-b.top-vh*.045; v._at=quiet?0:Math.min(0,vh-v.offsetHeight); cy+=v._at; by=row.getBoundingClientRect().top-b.top+v._at;
       hx=Math.max(W*.5,a.width*.98); hy=Math.max(Math.min(vh*.46,cy*.96),(z.bottom-a.top)*.7);
+      soft=parseFloat(getComputedStyle(h2).fontSize)*.17;
       if(gl) gl.size(W,FH,res); else if(asked) plain();
       inked=false;
     }
@@ -252,52 +261,102 @@ window.Foot2=(function(){
 
     function ink(){
       if(inked||!gl||quiet||dead) return;
-      var f=parseFloat(getComputedStyle(h2).fontSize), q=inkOf([h2,parts[2]],v,gl.dpr(),f*.17); inked=true; el.classList.toggle('gl',!!q); if(q) gl.ink(q.c,q.b);
+      var q=inkOf([h2,parts[2]],v,gl.dpr(),soft); inked=true; el.classList.toggle('gl',!!q); if(q) gl.ink(q.c,q.b);
+    }
+
+    // how much of the body the light hides in the middle of the screen. Without blur it has to be quicker
+    function cover(x){ return level?S(.27,.53,x):S(.17,.44,x); }
+
+    // the blur layers over the body. Their strength moves in quarters of a pixel; behind the finished light they rest
+    function blurs(hide){
+      var px=[S(.06,.36,cur)*5,S(.10,.42,cur)*(level>1?10:7),S(.15,.43,cur)*(level>1?13:9)];
+      layers.forEach(function(e,i){
+        var r=hide?0:Math.round(px[i]*4)/4; if(e._r===r) return; e._r=r;
+        e.style.display=r?'block':'none'; e.style.webkitBackdropFilter=e.style.backdropFilter=r?'blur('+r+'px)':'none';
+      });
+    }
+    // The real text. The canvas shows the soft words and the real ones take over at the very end. What the
+    // canvas does not have (the button, and without WebGL everything) gets the same softness from CSS.
+    function words(w){
+      var z=1-S(0,.92,w), lens=soft*Math.pow(.31/soft,1-z), blur=z>.004&&w>0?'blur('+lens.toFixed(2)+'px)':'', sharp=S(.93,.99,w);
+      parts.forEach(function(e,i){
+        var drawn=gl&&gl.has()&&i<3;
+        e.style.opacity=(drawn?sharp:i<3?S(0,.30,w):S(.34,.80,w)).toFixed(3); e.style.filter=drawn?'':blur;
+      });
+      var g=S(.70,.98,w); row.style.opacity=g.toFixed(3); row.style.transform=g<1?'translate3d(0,'+((1-g)*10).toFixed(1)+'px,0)':'';
     }
 
     // called on every frame while the page scrolls or the footer is near
     F.frame=function(now,still){
       if(quiet){ if(el.getBoundingClientRect().top<innerHeight*2.6) begin(); if(gl&&!gl.bad){ gl.draw({t:12,p:1,c:1,m:1,w:0,a:0,cx:cx,cy:cy,hx:hx,hy:hy,b:by}); if(!gl.ready()) setTimeout(function(){ if(!dead) F.frame(0); },60); else if(gl.bad) noGL(); } return false; }
       var r=el.getBoundingClientRect(), y=-r.top/vh, t=still==null?(now-T0)/1000:still;
-      if(y<-1.6){ if(before!=='far'){ before='far'; fog.style.visibility='hidden'; el.classList.remove('on'); cur=null; } return false; }
+      if(y<-1.6){
+        // far away. A quick jump up can end here with the words still sharp: put them away too
+        if(before!=='far'){ before='far'; fog.style.visibility='hidden'; el.classList.remove('on'); words(0); cur=was=null; own=0; }
+        return false;
+      }
       begin(); if(gl&&gl.bad) noGL();
 
-      // u: 0 when the body's end reaches the bottom of the screen, 1 when the page is over. It follows the
-      // finger softly and never runs, so that even the End key lets the eye adjust.
+      // u: 0 when the body's end reaches the bottom of the screen, 1 when the page is over. cur follows it
+      // softly and never runs, so that even the End key lets the eye adjust.
       var fin=Math.min(1.12,(r.height-innerHeight)/vh-.03), u=y/fin, dt=clamp(now-last,0,100); last=now;
-      if(still!=null) cur=u; else if(cur==null) cur=Math.min(u,-.25); else cur+=clamp((u-cur)*(1-Math.exp(-dt/130)),-dt*.0022,dt*.0016);
-      if(Math.abs(u-cur)<.0004) cur=u;
-      var c=S(-.20,.51,cur), h=S(.40,.86,cur), m=level?S(.27,.53,cur):S(.17,.44,cur), w=clamp((cur-.31)/.66,0,1), p=S(.34,1,cur), on=cur>.80;
+
+      // Once the body's last lines can no longer be read, nothing half finished may stay on the screen: if
+      // the page stands still there, the rest of the way goes by itself (own: 0 to 1). Going back up takes
+      // that away again, step by step.
+      var step=u-(was==null?u:was); was=u; stood=Math.abs(step)<.0004?stood+dt:0;
+      if(step<-.0004) own=Math.max(0,own+step*4);
+      else if(u<ALONE) own=Math.max(0,own-dt/700);
+      else if(stood>120) own=Math.min(1,own+dt/1500);
+      var goal=still==null&&u<1?u+(1-u)*S(0,1,own):u;
+
+      if(still!=null) cur=u; else if(cur==null) cur=Math.min(goal,-.25);
+      else cur+=clamp((goal-cur)*(1-Math.exp(-dt/130)),-dt*.0022,dt*.0016);
+      if(Math.abs(goal-cur)<.0004) cur=goal;
+      // c closes in, m covers the middle, h moves the light, p opens it, w: how far the eye has adjusted to the words
+      var c=S(-.20,.51,cur), h=S(.40,.86,cur), m=cover(cur), p=S(.34,1,cur);
+      var w=clamp((cur-GONE)/(.97-GONE),0,1), on=w>.72;
 
       // h: at first the light stands in the middle of the screen, then it moves up to the words and leaves room for the links
-      var show=cur>-.20, key=show?cur.toFixed(4):'off'; if(key!==before||inked===false){
+      var show=cur>-.20, key=show?cur.toFixed(4):'off';
+      if(key!==before||inked===false){
         before=key; fog.style.visibility=show?'visible':'hidden'; el.classList.toggle('on',on);
-        if(show){
-          var hide=m>.995; layers.forEach(function(e,i){ var r=hide?0:Math.round([S(.06,.36,cur)*5,S(.10,.42,cur)*(level>1?10:7),S(.15,.43,cur)*(level>1?13:9)][i]*4)/4; if(e._r!==r){ e._r=r; e.style.display=r?'block':'none'; e.style.webkitBackdropFilter=e.style.backdropFilter=r?'blur('+r+'px)':'none'; } });
-          // the real text: under the canvas version it only shows at the very end; without a canvas it is blurred by CSS
-          var sharp=S(.93,.99,w); parts.forEach(function(e,i){ var canvas=gl&&gl.has()&&i<3, k=S(i*.20,.46+i*.18,w); if(canvas){ e.style.opacity=sharp.toFixed(3); e.style.filter=''; } else { e.style.opacity=(i<3?S(0,.24,w)*(.55+.45*k):S(0,.5,k)).toFixed(3); e.style.filter=k<.995&&w>0?'blur('+((1-k)*(i<2?18:10)).toFixed(1)+'px)':''; } });
-          var g=S(.70,.98,w); row.style.opacity=g.toFixed(3); row.style.transform=g<1?'translate3d(0,'+((1-g)*10).toFixed(1)+'px,0)':'';
-          if(!gl){ veil[0].style.opacity=c.toFixed(3); veil[0].style.transform='scale('+(1.6-.6*c).toFixed(4)+')'; veil[1].style.opacity=m.toFixed(3); }
-        }
+        words(w); if(show) blurs(m>.995);
+        if(show&&!gl){ veil[0].style.opacity=c.toFixed(3); veil[0].style.transform='scale('+(1.6-.6*c).toFixed(4)+')'; veil[1].style.opacity=m.toFixed(3); }
       }
       // one hidden drawing beforehand, so that nothing has to be prepared when the light first shows
       if(!show&&gl&&!warm&&gl.has()) warm=gl.draw({t:t,p:0,c:0,m:0,w:.5,a:1,cx:cx,cy:cy,hx:hx,hy:hy,b:by});
-      if(show&&gl){ if(!inked) ink();
+      if(show&&gl){
+        if(!inked) ink();
         // once everything stands still the light only breathes: half the frames are enough
-        var rest=cur===u&&w>=1; if(still!=null||!rest||now-drawn>30){ drawn=now; gl.draw({t:t,p:p,c:c,m:m,w:w,a:w>=1?0:1,cx:cx,cy:vh*.47+(cy-vh*.47)*h,hx:hx,hy:hy,b:vh*1.02+(by-vh*1.02)*h}); } }
+        var rest=cur===goal&&w>=1;
+        if(still!=null||!rest||now-drawn>30){
+          drawn=now;
+          gl.draw({t:t,p:p,c:c,m:m,w:w,a:w>=1?0:1,cx:cx,cy:vh*.47+(cy-vh*.47)*h,hx:hx,hy:hy,b:vh*1.02+(by-vh*1.02)*h});
+        }
+      }
       // frames that come late: take a blur layer away, and at last draw the light at half the size
-      if(show&&!fixed&&still==null&&cur!==u&&(level?m<.99:res>1)){
+      if(show&&!fixed&&still==null&&cur!==goal&&(level?m<.99:res>1)){
         if(dt>24&&dt<100) slow++; if(++seen>=24){ if(slow>9){ if(level) setLevel(best=level-1); else { res=1; F.size(); } } seen=slow=0; } }
-      return show&&(!!gl||cur!==u)||cur!==u;
+      return show&&(!!gl||cur!==goal||u>ALONE&&own<1)||cur!==goal;
     };
 
     // keyboard: a link that gets the focus must be visible
     function focus(e){ if(!quiet&&!el.classList.contains('on')){ var q=F.glide(); if(window.Site) Site.glide(q,900); else window.scrollTo(0,q); } }
     el.addEventListener('focusin',focus);
+    // and a link in the body's last lines, reached with the keyboard, must not lie under the light: step back to them
+    function behind(e){
+      if(quiet||host.contains(e.target)||!e.target.closest('.bd')||!e.target.matches(':focus-visible')) return;
+      requestAnimationFrame(function(){          // after the browser's own scrolling
+        if(dead||!window.Site) return; var y=-el.getBoundingClientRect().top/vh;
+        if(y>.06&&y<1.6) Site.glide(function(){ return scrollY+el.getBoundingClientRect().top; },500);
+      });
+    }
+    document.addEventListener('focusin',behind);
     F.glide=function(){ var r=el.getBoundingClientRect(); return scrollY+r.top+r.height-innerHeight; };
     F.st=function(){ return gl; };
     F.blur=function(n){ if(n!=null){ setLevel(n); fixed=true; } return level; };   // for tests: hold one level
-    F.kill=function(){ dead=true; cv.removeEventListener('webglcontextlost',lost); cv.removeEventListener('webglcontextrestored',back); if(gl) gl.drop(); gl=null; host.innerHTML=''; host.style.pointerEvents=''; };
+    F.kill=function(){ dead=true; document.removeEventListener('focusin',behind); cv.removeEventListener('webglcontextlost',lost); cv.removeEventListener('webglcontextrestored',back); if(gl) gl.drop(); gl=null; host.innerHTML=''; host.style.pointerEvents=''; };
     measure(); return F;
   }
   return {mount:mount,list:L};
