@@ -27,10 +27,10 @@ BODIES.c=(function(){
     utildraw:[
       'UtilDraw accepts speech, typing or a picture. It works from {1,500+ of the team’s old charts,} which somebody had to clean up first.[ That somebody was also the entire development team.]'],
     sih:[
-      'He was called up when a teammate was taken ill, and {ended up in charge of the AI.} [After two months of late nights in the college labs, the]|The| side was one of five picked for its problem.',
+      'He was called up when a teammate was taken ill, and {ended up in charge of the AI.}[ After two months of late nights in the college labs, the side was one of five picked for its problem.]',
       '[Their entry read paper hospital registers in one scan and proposed 10 new health policies. With judging still under way, one judge joked that they could relax.]'],
     devhackL:[
-      'Three students set up DevHack, their college’s first 36-hour hackathon.[ Every email was written for the one company it went to.] 60+ companies said yes, and {this paper’s author signed most of them.}'],
+      'Three students set up DevHack[, their college’s first 36-hour hackathon. Every email was written for the one company it went to]. 60+ companies said yes, and {this paper’s author signed most of them.}'],
     devhackR:[
       '[Registrations went from 2,000+ in 2024 to 3,500+ a year later, when it became an official Major League Hacking partner.]',
       '[Two of its three winners came from other colleges, and so did nearly everybody they beat.]'],

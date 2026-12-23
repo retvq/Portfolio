@@ -8,7 +8,7 @@
   --gap:clamp(22px,2.4vw,38px);
   --page:clamp(56px,6vw,96px);      /* between two pages */
   position:relative;isolation:isolate;
-  padding:clamp(8px,1vw,16px) 0 clamp(56px,8vw,120px);
+  padding:clamp(8px,1vw,16px) 0 clamp(48px,8vw,120px);
   font-family:var(--tx);color:var(--txt);
 }
 .pp-in{max-width:1500px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
@@ -95,7 +95,7 @@
 .pp-date span:nth-child(3){justify-self:end}
 
 .pp-lead{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(0,1fr);gap:0 calc(var(--gap)*2)}
-.pp-lead>h3{grid-column:1/-1;font-size:min(8.350vw,130px);line-height:.96;letter-spacing:-.026em;padding:clamp(8px,.8vw,12px) 0 clamp(14px,1.500vw,24px);margin-left:-.03em!important;white-space:nowrap}
+.pp-lead>h3{grid-column:1/-1;font-size:min(8.350vw,124px);line-height:.96;letter-spacing:-.026em;padding:clamp(8px,.8vw,12px) 0 clamp(14px,1.500vw,24px);margin-left:-.03em!important;white-space:nowrap}
 .pp-lead .pp-ph{--h:clamp(360px,36vw,600px)}
 .pp-lt{position:relative;display:flex;flex-direction:column;align-items:flex-start}
 .pp-lt::before{content:'';position:absolute;left:calc(var(--gap)*-1);top:0;bottom:0;border-left:1px solid var(--hair)}
@@ -171,7 +171,7 @@
 .pp-sport::after{top:calc(100% - .5px)}
 .pp-pitch>h3,.pp-st h4,.pp-st b,.pp-sport .pp-folio,.pp-sport .pp-deck,.pp-sport .pp-more{color:var(--cream)!important}
 .pp-pitch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.800fr);grid-template-rows:auto 1fr;gap:0 calc(var(--gap)*2)}
-.pp-sport h3{grid-area:1/2;font-size:clamp(50px,8.300vw,136px);line-height:.92;letter-spacing:-.028em;padding:.14em 0 .26em;margin-left:-.03em!important}
+.pp-sport h3{grid-area:1/2;font-size:clamp(50px,8.300vw,127px);line-height:.92;letter-spacing:-.028em;padding:.14em 0 .26em;margin-left:-.03em!important}
 .pp-sport .pp-ph{grid-area:2/2;--h:clamp(380px,34vw,560px)}
 .pp-sport figcaption{color:#A9C0DE}
 .pp-st{grid-area:1/1/3/2;position:relative;display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(16px,1.900vw,30px)}
@@ -208,7 +208,7 @@
 
 .pp-who{margin-top:var(--page)}
 .pp-wg{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr) minmax(0,1fr);gap:0 calc(var(--gap)*2);padding-top:clamp(18px,2.200vw,34px)}
-.pp-who h3{font-size:clamp(46px,6vw,98px);line-height:1.02;letter-spacing:-.024em}
+.pp-who h3{font-size:clamp(46px,6vw,91px);line-height:1.02;letter-spacing:-.024em}
 .pp-who h3 em.sc{margin-right:.1em}
 .pp-who header p{font-style:italic;margin-top:18px}
 .pp-who h4{font-size:clamp(28px,2.200vw,34px);line-height:1.04;margin-bottom:.35em!important}
@@ -230,7 +230,7 @@
 .pp-ag{display:grid;grid-template-columns:minmax(0,1.620fr) minmax(0,1fr);gap:0 calc(var(--gap)*2);padding-top:clamp(18px,2vw,30px)}
 .pp-rag{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;margin:4px;padding:clamp(18px,2vw,32px)}
 .pp-rag h3{font-size:clamp(42px,5vw,80px);line-height:.95;letter-spacing:-.022em;text-align:center;padding-bottom:.32em}
-.pp-rag .pp-ph{--h:clamp(350px,28vw,450px)}
+.pp-rag .pp-ph{--h:clamp(350px,30.500vw,480px)}
 .pp-rag .pp-tx{margin-top:14px}
 .pp-two{display:flex;flex-wrap:wrap;gap:0 30px}
 .pp-small{display:flex;flex-direction:column;justify-content:space-between;padding:4px 0}
@@ -251,6 +251,35 @@
 .pp-cv{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:18px}
 .pp .pp-cv a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:600 15.5px/1.2 var(--sa);color:var(--ink)}
 .pp .pp-imp{margin-top:clamp(30px,3.400vw,54px);text-align:center;font-style:italic}
+
+/* ---- the tablet edition: pictures the full width of the page, their stories in two columns below --------------------- */
+
+@media (min-width:760px) and (max-width:1099px){
+  .pp-lead,.pp-second,.pp-pitch{display:block}
+  .pp-lt::before,.pp-brief::after{display:none}
+  .pp-lead .pp-ph,.pp-sport .pp-ph{--h:56vw}
+  .pp-lt,.pp-st{display:block;columns:2;column-gap:calc(var(--gap)*2);column-rule:1px solid var(--hair);padding-top:16px}
+  .pp-inside,.pp-st h4{break-before:column;break-inside:avoid;padding-top:0!important;margin-top:0!important}
+  .pp-inside h4{border:0;padding-top:0}
+  .pp-inside ul{columns:1}
+  .pp-table li{break-inside:avoid}
+
+  .pp-miq{grid-template-columns:minmax(0,1.700fr) minmax(0,1fr)}
+  .pp-miq .pp-ph{--h:44vw}
+  .pp-miq .pp-mon,.pp-spread .pp-mon{left:5%;right:5%}
+  .pp-brief{display:grid;grid-template-columns:1fr 1fr;gap:20px calc(var(--gap)*2);margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+  .pp-brief h4{grid-column:1/-1}
+
+  .pp-wrap{grid-template-columns:1fr 1fr;gap:20px calc(var(--gap)*2)}
+  .pp-wrap .pp-ph{grid-area:1/1/2/3;--h:56vw}
+  .pp-wrap .l{grid-area:2/1}
+  .pp-wrap .r{grid-area:2/2}
+
+  .pp-wg{grid-template-columns:1fr 1fr;gap:24px calc(var(--gap)*2)}
+  .pp-wg header{grid-column:1/-1}
+  .pp-who h3{font-size:9vw}
+  .pp-op header p{margin-top:8px}
+}
 
 /* ---- the phone edition: shorter, not smaller ------------------------------------------------------------------------ */
 
