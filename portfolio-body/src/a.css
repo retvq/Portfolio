@@ -29,9 +29,10 @@
 .a-in::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);pointer-events:none}
 /* what is left to see of a covered painting: its upper edge. Far things fade into the page's own mist, nothing goes grey */
 .a-mist{position:absolute;inset:0;background:var(--pale);opacity:0;pointer-events:none}
+.a-utilpulse .a-mist{background:#B9DCF5}.a-devhack .a-mist{background:#D9CDF0}
 .a-rim{position:absolute;left:0;right:0;top:0;height:60px;border-radius:30px 30px 0 0;opacity:0}
 .a-rest .a-rim{opacity:1}
-.a-utilpulse .a-rim{background:#a9c6de}.a-meetingiq .a-rim{background:#cfe5f5}.a-crm .a-rim{background:#e6e6da}.a-utildraw .a-rim{background:#dbe1f4}.a-devhack .a-rim{background:#c0bfdc}
+.a-utilpulse .a-rim{background:#97C1E2}.a-meetingiq .a-rim{background:#cfe5f5}.a-crm .a-rim{background:#e6e6da}.a-utildraw .a-rim{background:#dbe1f4}.a-devhack .a-rim{background:#B9AEDA}
 
 /* ---- what every painting carries ---- */
 .a-dk{color:var(--cream)}
@@ -52,9 +53,7 @@
 .a-b:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(8,26,58,.26)}.a-b:hover svg{transform:translateX(4px)}
 .a-dk :focus-visible{outline-color:var(--cream)}
 .a-m{will-change:transform}.a-m .win{position:absolute;inset:0;border-radius:16px}
-.a-short{display:none}
-.a-lad li{display:flex;align-items:baseline;gap:.9em}.a-lad b{font-weight:400;font-family:var(--se);line-height:.82;letter-spacing:-.03em}
-.a-lad li:nth-child(3){color:var(--sun)}
+.a-short{display:none}.a-nb{white-space:nowrap}
 .a-bank{pointer-events:none}
 
 /* ================= laptops: seven compositions ================= */
@@ -72,7 +71,7 @@
 .a-utilpulse .a-nums{left:var(--pad);bottom:7cqh;flex-direction:row;align-items:flex-end;gap:2.6cqw}
 .a-utilpulse .a-few{width:12.5cqw;padding-bottom:.1em}
 .a-utilpulse .a-m{right:3.4cqw;bottom:0;height:79cqh;width:min(55cqw,112cqh)}
-.a-utilpulse .a-m .win,.a-crm .a-m .win,.a-sih .a-m .win{border-radius:16px 16px 0 0}
+.a-utilpulse .a-m .win,.a-sih .a-m .win{border-radius:16px 16px 0 0}
 .a-utilpulse{--l:52%;--tp:12%}
 
 /* 2. MeetingIQ: the monitor floats whole at the left, the words come after it */
@@ -88,22 +87,21 @@
 .a-crm .a-k{left:0;right:0;top:6.4cqh;justify-content:center}
 .a-crm .a-t{left:0;right:0;top:12.4cqh;text-align:center;font-size:min(6.4cqw,11.6cqh)}
 .rest .a-crm .a-t em.sc{display:inline-block;margin:0 0 0 .06em}
-.a-crm .a-m{left:calc(50% - min(27.5cqw,53cqh));width:min(55cqw,106cqh);bottom:0;height:70cqh}
+.a-crm .a-m{left:calc(50% - min(27.5cqw,53cqh));width:min(55cqw,106cqh);bottom:3.6cqh;height:69cqh}
 .a-crm .a-o{left:var(--pad);bottom:20cqh;width:16.2cqw}
 .a-crm .a-b{left:var(--pad);bottom:8cqh}
 .a-crm .a-num{left:calc(100cqw - var(--pad) - 14.6cqw);bottom:31cqh;width:14.6cqw}
 .a-crm .a-few{left:calc(100cqw - var(--pad) - 14.6cqw);bottom:8cqh;width:14.6cqw}
 .a-crm{--l:6%;--tp:20%}
 
-/* 4. UtilDraw: almost all monitor, and one very large three */
+/* 4. UtilDraw: almost all monitor, with the words in a narrow margin */
 .a-utildraw .a-m{right:1.9cqw;top:3.4cqh;bottom:3.4cqh;width:min(66cqw,132cqh)}
 .a-utildraw .a-txt{left:var(--pad);top:7cqh;width:25cqw}
 .a-utildraw .a-t{font-size:min(4.3cqw,8.8cqh);white-space:nowrap}
 .a-utildraw .a-nums{left:var(--pad);bottom:7cqh;width:25cqw}
-.a-utildraw .a-num b{font-size:min(20cqw,34cqh);margin-left:-.02em}
-.a-utildraw .a-num span{position:absolute;left:min(10.4cqw,17.6cqh);bottom:7.6em;font-weight:600;margin:0!important}
-.a-utildraw .a-few{position:absolute;left:min(10.4cqw,17.6cqh);bottom:0;width:13.6cqw}
-.a-utildraw{--l:0%;--tp:52%}
+.a-utildraw .a-num b{font-size:min(10.6cqw,19cqh)}
+.rest .a-utildraw .a-few{margin-top:1.6cqh}
+.a-utildraw{--l:2%;--tp:49%}
 
 /* 5. Multi-modal RAG: the monitor hangs high, one very long line runs along the bottom */
 .a-rag .a-t{left:var(--pad);bottom:4.6cqh;font-size:min(11.6cqw,20cqh);white-space:nowrap;line-height:.86;letter-spacing:-.025em;color:var(--cream)}
@@ -117,31 +115,30 @@
 .a-rag .a-few{width:14cqw}
 .a-rag{--l:26%;--tp:44%}
 
-/* 6. DevHack: the number is the picture, it stands in the clouds. The monitor is bigger than the frame */
-.a-devhack .a-nums{left:var(--pad);top:6.4cqh;width:44cqw}
-.a-devhack .a-few{display:contents}
-.a-devhack .a-few li:first-child{order:-1;font:400 clamp(20px,2cqw,32px)/1.2 var(--se)}.a-devhack .a-few li:first-child b{font-weight:400}
-.a-devhack .a-num b{font-size:min(21cqw,38cqh);margin:.06em 0 0 -.03em}
-.a-devhack .a-num span{position:absolute;left:min(28.4cqw,51.4cqh);top:calc(5cqh + 1.5em);width:6em;margin:0!important;font:400 clamp(20px,2cqw,32px)/1.1 var(--se)}
-.a-devhack .a-few li:last-child{position:absolute;left:min(28.4cqw,51.4cqh);top:calc(5cqh + 7.4em);width:10em;margin:0!important}
-.a-devhack .a-bank{left:-2cqw;top:32cqh;width:48cqw;height:24cqh}
-.a-devhack .a-m{left:49cqw;top:20cqh;width:55cqw;height:80cqh}
-.a-devhack .a-m .win{border-radius:16px 0 0 0}
-.a-devhack .a-txt{left:var(--pad);bottom:6cqh;width:41cqw;color:var(--ink);text-shadow:none}
-.a-devhack .a-t{font-size:min(4.4cqw,8.4cqh)}
-.a-devhack .a-o{width:32cqw}
+/* 6. DevHack: the number is the picture, it stands in the clouds */
+.a-devhack .a-nums{left:var(--pad);top:7cqh;width:41.5cqw;display:grid;grid-template:"k k" auto "n l" 1fr "n f" 1fr/auto 1fr;gap:0 1.5cqw}
+.a-devhack .a-k{grid-area:k}.a-devhack .a-num{display:contents}
+.a-devhack .a-num b{grid-area:n;font-size:min(19cqw,36cqh);margin:2.6cqh 0 0 -.03em}
+.rest .a-devhack .a-num span{grid-area:l;align-self:end;margin:0;font:400 clamp(19px,1.85cqw,30px)/1.12 var(--se)}
+.a-devhack .a-few{grid-area:f;margin-top:1.8cqh}
+.a-devhack .a-bank{left:-2cqw;top:32.5cqh;width:46cqw;height:23cqh}
+.a-devhack .a-m{right:2.6cqw;bottom:8cqh;width:min(50.6cqw,100cqh);height:71cqh}
+.a-devhack .a-txt{left:var(--pad);bottom:7cqh;width:39cqw;color:var(--ink);text-shadow:none}
+.a-devhack .a-t{font-size:min(4.5cqw,8.8cqh)}
+.a-devhack .a-o{width:31cqw}
 .rest .a-devhack .a-b{background:var(--ink);color:#fff}
-.a-devhack{--l:56%;--tp:0%}
+.a-devhack{--l:62%;--tp:0%}
 
-/* 7. Smart India Hackathon: a line in the stars, and a countdown that gets bigger as it gets smaller */
+/* 7. Smart India Hackathon: a line in the stars, and one winner as tall as the monitor */
 .a-sih .a-k{left:var(--pad);top:7cqh}
 .a-sih .a-t{left:var(--pad);top:12.4cqh;font-size:min(7cqw,13cqh);white-space:nowrap}
 .rest .a-sih .a-t em.sc{display:inline-block;margin:0}
-.a-sih .a-m{left:3cqw;bottom:0;height:67cqh;width:min(56cqw,102cqh)}
-.a-sih .a-nums{left:64cqw;top:8cqh}
-.a-lad b{font-size:min(5.4cqw,10cqh);order:0}.a-lad li:nth-child(2) b{font-size:min(8.6cqw,15.4cqh)}.a-lad li:nth-child(3) b{font-size:min(15cqw,27cqh)}
-.a-lad li+li{margin-top:1.8cqh}.a-lad span{font:500 clamp(15px,1.25cqw,19px)/1.3 var(--sa)}
-.a-sih .a-few{padding-left:.2em;margin-top:1cqh}
+.a-sih .a-m{left:3cqw;bottom:0;height:67cqh;width:min(56cqw,104cqh)}
+.a-sih .a-nums{left:64cqw;right:3.4cqw;top:33cqh;display:grid;grid-template:"n l" 1fr "n f" auto/auto 1fr;gap:0 2cqw}
+.a-sih .a-num{display:contents}
+.a-sih .a-num b{grid-area:n;font-size:min(23cqw,43cqh);line-height:.7;padding-top:.02em;margin-left:-.04em;color:var(--sun)}
+.rest .a-sih .a-num span{grid-area:l;align-self:end;margin:0;font:400 clamp(24px,2.6cqw,42px)/1 var(--se);color:var(--sun)}
+.a-sih .a-few{grid-area:f;margin-top:1.8cqh}
 .a-sih .a-o{left:64cqw;right:3.4cqw;bottom:18cqh}
 .a-sih .a-b{left:64cqw;bottom:7cqh}
 .a-sih{--l:40%;--tp:40%}
@@ -161,7 +158,7 @@
 .rest .a-ez ul{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:28px;font:400 clamp(20px,1.6vw,25px)/1.35 var(--se);color:var(--blue)}
 .a-ez li:not(:last-child)::after{content:',\00a0'}
 
-.a-also{max-width:1440px;margin:0 auto;padding:clamp(44px,5vw,80px) clamp(22px,4vw,64px) 0;display:flex;justify-content:space-between;gap:20px 60px;font:400 clamp(22px,2.1vw,34px)/1.25 var(--se)}
+.rest .a-also{max-width:1440px;margin:0 auto;padding:clamp(44px,5vw,80px) clamp(22px,4vw,64px) 0;display:flex;justify-content:space-between;gap:20px 60px;font:400 clamp(22px,2.1vw,34px)/1.25 var(--se)}
 .a-also b{display:block;font:400 1.5em/1 var(--sc);color:var(--blue)}
 
 /* ---- how I work: a sky with no frame, and four lines the size of a wall ---- */
@@ -172,11 +169,17 @@
 .rest .a-hh p{font-size:clamp(17px,1.32vw,20px);padding-bottom:.5em}
 .rest .a-hw ol{display:grid;gap:clamp(64px,8vw,136px);margin-top:clamp(70px,8vw,140px)}
 .a-hw h3{position:relative;font:400 min(8.4vw,136px)/.94 var(--se);letter-spacing:-.024em;text-wrap:balance}
+.a-num span,.a-few li,.a-bye p,.a-hw li p{text-wrap:balance}.a-hh p,.a-open p,.a-o,.a-ez p{text-wrap:pretty}
 .rest .a-hw li p{margin-top:20px;font-size:clamp(17px,1.4vw,21px);line-height:1.5;max-width:25em}
 .a-hw li:nth-child(2) h3,.a-hw li:nth-child(4) h3{text-align:right}.rest .a-hw li:nth-child(even) p{margin-left:auto}
 .a-hw li:nth-child(3){padding-left:9vw}
 .a-hush{font-size:.5em;opacity:.72;letter-spacing:-.01em}.a-tiny{font-size:.42em;letter-spacing:0}
-.a-hung,.a-spare{display:block}.a-spare{position:absolute;left:0;top:0}
+/* the third line falls off its nail, and the spare is hung in its place */
+.a-hung,.a-spare{display:block;transform-origin:0 0}.a-spare{position:absolute;left:0;top:0;opacity:0}
+.on .a-hung{animation:a-fall 2s 1s both}.on .a-spare{animation:a-hang .9s 2.7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes a-fall{0%{transform:none;animation-timing-function:ease-in}14%{transform:rotate(7deg);animation-timing-function:ease-in-out}26%{transform:rotate(3.4deg);animation-timing-function:ease-in-out}
+  38%{transform:rotate(5.6deg);opacity:1;animation-timing-function:ease-in-out}52%{transform:rotate(5deg);opacity:1;animation-timing-function:cubic-bezier(.5,0,1,.6)}100%{transform:translate3d(.2em,2.6em,0) rotate(13deg);opacity:0}}
+@keyframes a-hang{from{transform:translate3d(0,-.35em,0) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
 
 /* ---- the way out: write to me, or take a catalogue home ---- */
 .a-end{max-width:1440px;margin:0 auto;padding:clamp(40px,4vw,70px) clamp(22px,4vw,64px) clamp(210px,36svh,380px);display:grid;grid-template-columns:1.1fr .9fr;gap:40px 4vw;align-items:center}
@@ -184,7 +187,7 @@
 .a-links{display:flex;align-items:center;gap:8px 26px;margin-top:30px;flex-wrap:wrap}
 .rest .a-l{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .a-cats{display:flex;justify-content:center;perspective:1200px}
-.rest .a-cat{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:min(19vw,290px);aspect-ratio:.72;padding:clamp(16px,1.6vw,26px);border-radius:4px 7px 7px 4px;overflow:hidden;color:var(--cream);
+.rest .a-cat{position:relative;display:flex;flex-direction:column;gap:12px;width:min(19vw,290px);aspect-ratio:.72;padding:clamp(16px,1.6vw,26px);border-radius:4px 7px 7px 4px;overflow:hidden;color:var(--cream);
   box-shadow:0 30px 54px -16px rgba(8,26,58,.42),0 2px 5px rgba(8,26,58,.18);rotate:-4deg;transition:opacity .9s ease,transform .8s cubic-bezier(.2,.7,.2,1),rotate .5s cubic-bezier(.2,.8,.2,1)}
 .rest .a-cat1{rotate:3deg;margin:34px 0 0 -14px}
 .a-cat:hover{rotate:0deg;z-index:2}
@@ -213,8 +216,7 @@
 .a-num{grid-area:n;display:flex;align-items:center;gap:10px;align-self:center}
 .a-num b{font-size:clamp(46px,14cqw,110px);white-space:nowrap}.a-num span{font-size:clamp(13px,1.9cqw,16px);line-height:1.22}
 .a-few{grid-area:f;display:flex;justify-content:space-between;gap:14px;font-size:clamp(13px,1.9cqw,16px);line-height:1.3}
-.a-lad{grid-area:n}
-.a-m{grid-area:m;position:relative;min-height:0;height:100%;max-height:104cqw;align-self:end}
+.a-m{grid-area:m;position:relative;min-height:0;height:calc(100% - 14px);max-height:104cqw;align-self:end}
 .rest .a-b{grid-area:b;align-self:center;justify-self:end;min-height:44px;padding:0 17px;font-size:15px;gap:9px}
 .rest .a-t{margin-top:4px}.rest .a-o{margin-top:9px}.rest .a-num,.rest .a-b{margin-top:11px}.rest .a-few{margin-top:9px}.rest .a-few li+li{margin-top:0}
 .rest .a-m{margin:14px -8px 0}
@@ -224,37 +226,30 @@
 .a-utilpulse .a-m .win,.a-utildraw .a-m .win,.a-sih .a-m .win,.a-rag .a-m .win{border-radius:16px 16px 0 0}
 .a-utilpulse{--l:50%;--tp:44%}
 /* 2. MeetingIQ: the monitor first, then the words */
-.a-meetingiq .a-g{grid-template:"m m" minmax(0,1fr) "k k" "t t" "o o" "n b" "f f"/minmax(0,1fr) auto;padding:10px 18px 52px}
-.rest .a-meetingiq .a-m{margin-top:0;align-self:start}.rest .a-meetingiq .a-k{margin-top:15px}
-.a-meetingiq{--l:60%;--tp:52%}
+.a-meetingiq .a-g{grid-template:"m m" minmax(0,1fr) "k k" "t t" "o o" "n n" "f b"/minmax(0,1fr) auto;padding:10px 18px 52px}
+.rest .a-meetingiq .a-m{margin-top:0;height:100%;align-self:start}.rest .a-meetingiq .a-k{margin-top:15px}
+.a-meetingiq .a-few,.a-utildraw .a-few{display:block;align-self:center}
 /* 3. CRM: the monitor in the middle, its name above and the reason below */
 .a-crm .a-g{grid-template:"k k" "t t" "m m" minmax(0,1fr) "o o" "n b" "f f"/minmax(0,1fr) auto;padding-bottom:52px}
 .a-crm .a-k{justify-content:center}.a-crm .a-t{text-align:center}
-.rest .a-crm .a-m{align-self:center;margin-top:18px}.rest .a-crm .a-o{margin-top:14px}
+.rest .a-crm .a-m{align-self:center;margin-top:14px}.rest .a-crm .a-o{margin-top:14px}
 .a-crm{--l:4%;--tp:12%}
-/* 4. UtilDraw: a very large three, with the words beside it */
-.a-utildraw .a-g{grid-template:"k k k" "t t t" "n o o" "f f b" "m m m" minmax(0,1fr)/auto minmax(0,1fr) auto}
-.a-utildraw .a-num{display:block;align-self:start}.a-utildraw .a-num b{font-size:min(31cqw,240px);margin-left:-.03em}.rest .a-utildraw .a-num span{display:block;width:6.4em;margin-top:10px}
-.a-utildraw .a-few{display:block;align-self:center}
+/* 4. UtilDraw: the number across the whole width */
+.a-utildraw .a-g{grid-template:"k k" "t t" "o o" "n n" "f b" "m m" minmax(0,1fr)/minmax(0,1fr) auto}
+.a-utildraw .a-num b{font-size:min(23cqw,200px)}
 /* 5. RAG: the line as large as the painting is wide */
 .a-rag .a-t{font-size:18.4cqw;line-height:.86;letter-spacing:-.025em}.rest .a-rag .a-t em.sc{line-height:.72}
 .a-rag{--l:56%;--tp:34%;color:var(--cream)}.rest .a-rag .a-t em.sc{color:var(--cream)}.rest .a-rag .a-b{background:var(--cream);color:var(--ink)}
 /* 6. DevHack: the number first */
-.a-devhack .a-g{grid-template:"f f" "n s" "n b" "k k" "t t" "o o" "m m" minmax(0,1fr)/auto minmax(0,1fr);column-gap:12px}
-.a-devhack .a-few{display:contents}.a-devhack .a-few li:first-child{grid-area:f;font:400 21px/1.2 var(--se)}.a-devhack .a-few li:first-child b{font-weight:400}
-.a-devhack .a-num{display:contents}.a-devhack .a-num b{grid-area:n;font-size:min(38cqw,300px);margin:6px 0 0 -.03em}
-.a-devhack .a-num span{grid-area:s;font:400 21px/1.2 var(--se);align-self:end}
-.a-devhack .a-few li:last-child{display:none}
-.rest .a-devhack .a-b{justify-self:start}.rest .a-devhack .a-k{margin-top:18px}
-.rest .a-devhack .a-m{margin-right:-44px}.a-devhack .a-m .win{border-radius:16px 0 0 0}
-/* 7. Smart India Hackathon: the countdown in one row, growing */
-.a-sih .a-g{grid-template:"k k" "t t" "o o" "n n" "f b" "m m" minmax(0,1fr)/minmax(0,1fr) auto}
-.a-sih .a-t{white-space:nowrap}.rest .a-sih .a-t em.sc{display:inline-block;margin:0}
-.a-sih .a-few{align-self:center}
-.a-lad{display:grid;grid-template-columns:auto auto 1fr;align-items:end;gap:0 24px}
-.a-lad li{display:block}.a-lad b{display:block;font-size:min(13cqw,96px)}.a-lad li:nth-child(2) b{font-size:min(20cqw,150px)}.a-lad li:nth-child(3) b{font-size:min(29cqw,220px)}
-.a-lad span{display:block;font-size:13px;line-height:1.22;margin-top:8px;max-width:8.6em;min-height:2.44em}
-.rest .a-lad{margin-top:8px}
+.a-devhack .a-g{grid-template:"k k" "n s" "n b" "t t" "o o" "m m" minmax(0,1fr)/auto minmax(0,1fr);column-gap:12px}
+.a-devhack .a-few{display:none}   /* both stand on the monitor itself */
+.a-devhack .a-num{display:contents}.a-devhack .a-num b{grid-area:n;font-size:min(39cqw,300px);margin:10px 0 0 -.03em}
+.a-devhack .a-num span{grid-area:s;font:400 clamp(18px,5.4cqw,34px)/1.14 var(--se);align-self:end;margin-top:10px}
+.rest .a-devhack .a-b{justify-self:start}.rest .a-devhack .a-t{margin-top:16px}
+/* 7. Smart India Hackathon: one winner, as tall as the title */
+.a-sih .a-g{grid-template:"k k" "t n" "o o" "b b" "m m" minmax(0,1fr)/minmax(0,1fr) auto}
+.a-sih .a-few{display:none}.rest .a-sih .a-b{justify-self:start}
+.a-sih .a-num{display:block;text-align:center;align-self:end;color:var(--sun);margin-top:0!important}.a-sih .a-num b{font-size:min(31cqw,250px);line-height:.7}
 /* loose clouds only where no word stands */
 .a-cl{display:none}.a-utildraw .a-cl,.a-crm .a-cl,.a-meetingiq .a-cl{display:block;--w:44%}
 .a-utildraw{--l:52%;--tp:4%}.a-crm{--l:-8%;--tp:10%}.a-meetingiq{--l:52%;--tp:88%}
@@ -266,7 +261,7 @@
 .a-easel .sky>i{background-position:0 0;background-size:100% auto;background-repeat:no-repeat}
 .a-ez{margin:0;padding:54vw 22px 34px}
 .rest .a-ez p{margin-top:18px}.rest .a-ez ul{margin-top:20px}
-.a-also{display:grid;gap:26px;padding:44px 20px 0}
+.rest .a-also{display:grid;gap:26px;padding:44px 20px 0}
 .a-hw{padding:100px 20px 90px}
 .a-hh{display:block}.rest .a-hh p{margin-top:16px;padding:0}
 .rest .a-hw ol{margin-top:64px;gap:64px}
@@ -279,4 +274,4 @@
 @media (max-width:379px){.rest .a-b svg{display:none}}
 
 /* ================= no motion: a plain wall, one painting under the other ================= */
-@media (prefers-reduced-motion:reduce){.a-p,.a-open{position:relative;top:0}.a-room{--gap:40px}}
+@media (prefers-reduced-motion:reduce){.a-hung{animation:none!important}.a-spare{display:none}.a-cl{animation:none!important}.a-p,.a-open{position:relative;top:0}.a-room{--gap:40px}}

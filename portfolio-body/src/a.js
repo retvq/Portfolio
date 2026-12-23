@@ -20,35 +20,37 @@ BODIES.a={
 
     // on a small phone a few sentences are shorter: everything cut there is said again in the story sheet
     var SHORT={
-      meetingiq:'MeetingIQ writes one summary per person, with that person’s tasks in it, and puts it in their inbox.',
-      crm:'A property company asked if Frappe could do Salesforce’s job. I rebuilt their sales screen in it, so they could compare.',
-      rag:'Most document chat walks past the tables and figures. Mine reads them too, and shows the passage behind every answer.',
-      devhack:'Our college had never held a 36-hour one. Three of us did something about that.',
-      sih:'I joined because a teammate fell ill. Two months later I’d led the AI work and our team had won the Grand Finale.'
+      meetingiq:'MeetingIQ emails each person their own summary, with their own tasks in it.',
+      crm:'A property company wanted to know if they really needed Salesforce. I rebuilt their sales screen in Frappe to compare.',
+      utildraw:'Give it a sentence, a picture or a voice note. UtilDraw hands back three flowcharts and says how much it trusts each one.',
+      rag:'Most document chat walks straight past tables and figures. This one reads them, and shows the passage behind every answer.',
+      devhack:'Our college had never held one that ran for 36 hours. Three of us changed that.',
+      sih:'I only joined because a teammate fell ill. Two months later I’d led the AI side and we’d won the Grand Finale.'
     };
     function text(id,p){ return SHORT[id]?'<span class="a-long">'+p+'</span><span class="a-short">'+SHORT[id]+'</span>':p; }
 
-    // one large number and two small ones. SIH counts down from 500+ to one instead
+    // one large number and two small ones. The hackathon night leads with the one winner, not with the 500+
     function numbers(id,p){
-      function li(f){ return '<li><b>'+f[0]+'</b> <span>'+f[1]+'</span></li>'; }
-      if(id==='sih') return '<ol class="a-lad">'+li([p.hero[0],'proposals nationwide'])+li(p.small[0])+li(['1','winner'])+'</ol><ul class="a-few">'+li(p.small[1])+'</ul>';
-      if(id==='utildraw') p.small[0][1]=p.small[0][1].replace(/^(of our own old charts) (.*)$/,'<span class="a-long">$1 $2</span><span class="a-short">of our old charts</span>');
-      return '<p class="a-num"><b>'+p.hero[0]+'</b><span>'+p.hero[1]+'</span></p><ul class="a-few">'+p.small.map(li).join('')+'</ul>';
+      var big=p.hero, few=p.small;
+      if(id==='sih'){ big=p.small[1]; few=[p.hero,p.small[0]]; }
+      return '<p class="a-num"><b>'+big[0]+'</b><span>'+big[1].replace('by me','<span class="a-nb">by me</span>')+'</span></p>'+
+        '<ul class="a-few">'+few.map(function(f){ return '<li><b>'+f[0]+'</b> <span>'+f[1].replace('pre-production','<span class="a-nb">pre-production</span>')+'</span></li>'; }).join('')+'</ul>';
     }
 
     function painting(id){
-      var w=WORK.filter(function(x){ return x.id===id; })[0], p=T.projects[id];
+      var w=WORK.filter(function(x){ return x.id===id; })[0], p=T.projects[id], dusk=id==='devhack';
+      var name='<p class="a-k"><b>'+w.n+'</b> <span>'+(id==='sih'?'Winner, 2024':w.k)+'</span></p>';
+      var txt='<div class="a-txt">'+(dusk?'':name)+
+          '<h3 class="a-t">'+head(p.h)+'</h3>'+
+          '<p class="a-o">'+text(id,p.p)+'</p>'+
+          '<button class="a-b" data-story="'+id+'" aria-label="'+T.more+', '+w.n+'">'+T.more+arr+'</button>'+
+        '</div>';
+      // DevHack starts with its number, and a bank of cloud drifts in front of the number's feet
+      var nums='<div class="a-nums">'+(dusk?name:'')+numbers(id,p)+'</div>'+
+        (dusk?'<img class="a-bank" src="sc/a-cloud-bank.webp" alt="" loading="lazy">':'');
       return '<article class="a-p a-'+id+' '+(DARK[id]?'a-dk':'a-lt')+'" aria-label="'+w.n+'">'+
         '<div class="a-s"><i class="a-rim"></i><div class="a-in">'+sky(id,w.sky,[CLOUD[w.sky]||'a-cloud-day'])+
-          '<div class="a-g">'+
-            '<div class="a-txt">'+
-              '<p class="a-k"><b>'+w.n+'</b> <span>'+(id==='sih'?'Winner, 2024':w.k)+'</span></p>'+
-              '<h3 class="a-t">'+head(p.h)+'</h3>'+
-              '<p class="a-o">'+text(id,p.p)+'</p>'+
-              '<button class="a-b" data-story="'+id+'" aria-label="'+T.more+', '+w.n+'">'+T.more+arr+'</button>'+
-            '</div>'+
-            '<div class="a-nums">'+numbers(id,p)+'</div>'+
-            (id==='devhack'?'<img class="a-bank" src="sc/a-cloud-bank.webp" alt="" loading="lazy">':'')+
+          '<div class="a-g">'+(dusk?nums+txt:txt+nums)+
             '<div class="a-m" data-cover="'+w.cover+'"></div>'+
           '</div>'+
           '<i class="a-mist"></i>'+
