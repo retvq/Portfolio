@@ -1,10 +1,97 @@
-// The whole story of one project, on a sheet of paper that comes up from below.
+// The whole story of one project: a sheet of paper that comes up over the page.
+// At the top the project's own sky with its monitor playing, then three facts, the story, and the way into the next one.
+//   Story.open(id, the button it came from)     Story.close()
+// The phone's back button closes it too: opening it adds one step to the browser's history.
 window.Story=(function(){
-  var box=null, back=null;
+  var DARK={day:1,dusk:1,night:1};                                             // skies that need light letters
+  // the turn in each story, told larger than the rest
+  var TURN=/^(What broke|What worked|The moment|The result|When the model is gone)$/;
+  var html=document.documentElement, box=null, page=null, from=null, held=[], isOpen=false, wait=0;
+
   function find(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
-  function html(w){ var i=WORK.indexOf(w), n=WORK[(i+1)%WORK.length]; return '<div class="s-ov"></div><div class="s-pg" role="dialog" aria-modal="true" aria-label="'+w.n+', the story"><button class="s-x" aria-label="Close">'+Site.ico.x+'</button><div class="s-hd">'+Site.sky(w.sky,1)+'<div class="s-ht"><p>'+w.k+'</p><h3>'+w.n+'</h3></div></div><div class="s-bd"><ul class="s-f">'+w.f.map(function(f){ return '<li><b>'+f[0]+'</b><span>'+f[1]+'</span></li>'; }).join('')+'</ul>'+w.p.map(function(p){ return '<section'+(p[0]==='What broke'?' class="bk"':'')+'><h4>'+p[0]+'</h4><p>'+p[1]+'</p></section>'; }).join('')+(w.link?'<a class="s-l" href="'+w.link+'" target="_blank" rel="noopener">See it on GitHub '+Site.ico.up+'</a>':'')+'<button class="s-nx" data-n="'+n.id+'"><span>Next story</span><b>'+n.n+'</b>'+Site.ico.arr+'</button></div></div>'; }
-  function open(id,from){ var w=find(id); if(!w) return; if(!box){ box=document.createElement('div'); box.className='rest s-box'; document.body.appendChild(box); box.addEventListener('click',function(e){ if(e.target.closest('.s-x')||e.target.classList.contains('s-ov')) close(); var n=e.target.closest('.s-nx'); if(n){ fill(find(n.getAttribute('data-n'))); box.querySelector('.s-pg').scrollTop=0; } }); document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); }); } back=from||null; fill(w); box.classList.add('up'); void box.offsetWidth; box.classList.add('in'); document.documentElement.style.overflow='hidden'; box.querySelector('.s-x').focus({preventScroll:true}); }
-  function fill(w){ box.innerHTML=html(w); Site.wire(box); }
-  function close(){ if(!box||!box.classList.contains('in')) return; box.classList.remove('in'); document.documentElement.style.overflow=''; setTimeout(function(){ if(!box.classList.contains('in')){ box.classList.remove('up'); box.innerHTML=''; } },560); if(back) back.focus({preventScroll:true}); }
-  return {open:open,close:close};
+  function facts(w){ return '<ul class="st-f">'+w.f.map(function(f){ return '<li><b>'+f[0]+'</b><span>'+f[1]+'</span></li>'; }).join('')+'</ul>'; }
+  function part(p){
+    return TURN.test(p[0])?
+      '<section class="st-t'+(p[1].length>210?' long':'')+'"><h4><em class="sc">'+p[0]+'</em></h4><p>'+p[1]+'</p></section>':
+      '<section><h4>'+p[0]+'</h4><p>'+p[1]+'</p></section>';
+  }
+  function sheet(w){
+    var next=WORK[(WORK.indexOf(w)+1)%WORK.length];
+    return '<div class="rest"><div class="st-w">'+
+      '<button class="st-x" aria-label="Close the story">'+Site.ico.x+'</button>'+
+      '<header class="st-h '+(DARK[w.sky]?'dk':'lt')+' on-'+w.sky+'"><div class="st-s">'+Site.sky(w.sky,1)+'</div>'+
+        '<div class="st-n"><p class="st-k">'+w.k+'</p><h3 id="st-title">'+w.n+'</h3><p class="st-o">'+w.one+'</p></div>'+
+        '<div class="st-m" data-cover="'+w.cover+'"></div></header>'+
+      '<div class="st-b">'+facts(w)+w.p.map(part).join('')+
+        (w.link?'<p class="st-l"><a href="'+w.link+'" target="_blank" rel="noopener">See it on GitHub'+Site.ico.up+'</a></p>':'')+'</div>'+
+      '<button class="st-nx '+(DARK[next.sky]?'dk':'lt')+' on-'+next.sky+'" data-n="'+next.id+'">'+Site.sky(next.sky,1)+
+        '<span class="st-nt"><small>Next story</small><b>'+next.n+'</b><i>'+next.k+'</i></span>'+Site.ico.arr+'</button>'+
+      '<p class="st-e"><button class="st-back">Back to the page</button></p>'+
+    '</div></div>';
+  }
+
+  function build(){
+    box=document.createElement('div'); box.className='s-box st-box'; box.hidden=true;
+    box.innerHTML='<div class="st-ov"></div><div class="st-pg" role="dialog" aria-modal="true" aria-labelledby="st-title" tabindex="-1"></div>';
+    document.body.appendChild(box); page=box.lastChild;
+    box.addEventListener('click',function(e){
+      if(e.target.closest('.st-x,.st-back,.st-ov')) close();
+      var n=e.target.closest('.st-nx'); if(n) turn(find(n.getAttribute('data-n')));
+    });
+    // the page underneath must not move: nothing scrolls through the dark part around the sheet
+    ['touchmove','wheel'].forEach(function(t){ box.firstChild.addEventListener(t,function(e){ e.preventDefault(); },{passive:false}); });
+    document.addEventListener('keydown',keys);
+    document.addEventListener('focusin',function(e){ if(isOpen&&!box.contains(e.target)) page.focus({preventScroll:true}); });
+  }
+  // Escape closes, Tab goes round inside the sheet
+  function keys(e){
+    if(!isOpen) return;
+    if(e.key==='Escape'){ e.preventDefault(); close(); return; }
+    if(e.key!=='Tab') return;
+    var l=[].slice.call(page.querySelectorAll('button,a[href]')), a=document.activeElement, i=l.indexOf(a);
+    if(e.shiftKey?i<=0:i===l.length-1){ e.preventDefault(); l[e.shiftKey?l.length-1:0].focus(); }
+  }
+
+  function fill(w){ Site.unwire(page); page.innerHTML=sheet(w); page.scrollTop=0; Site.wire(page); }
+  function turn(w){                                                            // to the next story
+    var show=function(){ fill(w); page.focus({preventScroll:true}); if(!Covers.quiet&&page.animate) page.firstChild.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'}); };
+    try{ history.replaceState({story:w.id},''); }catch(e){}
+    if(Covers.quiet||!page.animate){ show(); return; }
+    page.firstChild.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}).onfinish=show;
+  }
+
+  // what plays on the page rests while the sheet covers it
+  function still(on){
+    if(on) held=Covers.live().filter(function(C){ return !C.held&&!box.contains(C.win); }).map(function(C){ Covers.hold(C.win,true); return C.win; });
+    else { held.forEach(function(w){ Covers.hold(w,false); }); held=[]; }
+    html.classList.toggle('s-open',on); html.style.overflow=on?'hidden':'';
+  }
+  function open(id,button,back){
+    var w=find(id); if(!w) return;
+    if(!box) build();
+    clearTimeout(wait);
+    if(!isOpen) from=button||document.activeElement;
+    fill(w); box.hidden=false; void box.offsetWidth;
+    if(!isOpen){ isOpen=true; still(true); if(!back) try{ history.pushState({story:id},''); }catch(e){} }
+    requestAnimationFrame(function(){ if(isOpen) box.classList.add('in'); });
+    page.focus({preventScroll:true});
+  }
+  function shut(){
+    if(!isOpen) return;
+    isOpen=false; box.classList.remove('in'); still(false);
+    wait=setTimeout(function(){ Site.unwire(page); page.innerHTML=''; box.hidden=true; },Covers.quiet?0:560);
+    if(from&&from.isConnected&&from.focus) from.focus({preventScroll:true});
+    from=null;
+  }
+  function close(){
+    if(!isOpen) return;
+    var step=history.state&&history.state.story, was=history.scrollRestoration;
+    shut();
+    if(step){ try{ history.scrollRestoration='manual'; history.back(); setTimeout(function(){ history.scrollRestoration=was; },400); }catch(e){} }
+  }
+  window.addEventListener('popstate',function(e){
+    var id=e.state&&e.state.story;
+    if(id) open(id,null,true); else shut();
+  });
+  return {open:open,close:close,isOpen:function(){ return isOpen; }};
 })();
