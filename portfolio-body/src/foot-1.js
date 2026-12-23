@@ -21,9 +21,9 @@ window.Foot1=(function(){
   function random(seed){ return function(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }; }
 
   // ================================================================ shaders
-  // p: how far the story is, 0 to 1.  T: the breeze's own clock, in seconds.  R: size in css pixels.  D: pixel ratio.  U: a length that suits the screen.
+  // p: how far the story is, 0 to 1.  T: the breeze's own clock, in seconds.  R: size in css pixels.  D: pixel ratio.  U: a length that suits the screen.  C: how far down the light sits (it is always behind the word).
   var HEAD='#version 300 es\nprecision highp float;precision highp int;\n'+
-    'uniform vec2 R,M;uniform float D,U,p,T;uniform vec4 X;uniform sampler2D NZ,SM,MK;\n';
+    'uniform vec2 R,M;uniform float D,U,p,T,C;uniform vec4 X;uniform sampler2D NZ,SM,MK;\n';
 
   var LIB=[
     'const vec3 PG=vec3(.918,.945,.973);',
@@ -48,7 +48,7 @@ window.Foot1=(function(){
       'float big=fb(vec2(n.x*1.25-w,y*2.3+w*.3)),str=fb(vec2(n.x*1.5-w*1.7+big*1.4,y*13.)),fine=vn(vec2(n.x*5.-w*3.,y*46.+big*9.));',
       'float s=y+(big-.5)*.40+(str-.5)*.085;vec2 q=vec2(n.x+(str-.5)*.10,s);',
       // each colour opens where, and when, the petals of that colour melt
-      'float g=ss(.16,.62,p-.16*n.x+(big-.5)*.25),late=ss(.40,.86,p-.10*n.x);',
+      'float s0=C-.52;q.y-=s0;float g=max(ss(.12,.60,p-.16*n.x+(big-.5)*.25),.34*X.x*ss(C-.10,1.,n.y)),late=max(ss(.36,.84,p-.10*n.x),.30*X.x);',
       'vec3 c=mix(PG,vec3(.955,.972,.990),g*.8);',
       'c=mix(c,vec3(.700,.840,.960),g*.62*pool(q,vec2(1.02,.44),vec2(.36,.20)));',
       'c=mix(c,vec3(.962,.735,.810),g*.88*pool(q,vec2(.02,.70),vec2(.46,.17)));',
@@ -58,8 +58,8 @@ window.Foot1=(function(){
       'c=mix(c,vec3(.560,.760,.940),late*.55*pool(q,vec2(.16,.98),vec2(.30,.10)));',
       'c+=(str-.5)*.050*g+(fine-.5)*.020*g;',
       // the light itself: it swells while the petals melt into it, then calms down behind the word
-      'float L=ss(.20,.60,p)*(1.-.30*ss(.64,.95,p));vec2 m=(M/R-vec2(.5,.52))*.10*step(0.,M.x);',
-      'float l=pool(q,vec2(.50,.52)+m,vec2(.30+.26*L,.085+.125*L))+.45*pool(n,vec2(.46,.50)+m,vec2(.55,.34));',
+      'float L=ss(.20,.60,p)*(1.-.30*ss(.64,.95,p));vec2 m=(M/R-vec2(.5,C))*.10*step(0.,M.x);',
+      'float l=pool(q,vec2(.50,.52)+m,vec2(.30+.26*L,.085+.125*L))+.45*pool(n,vec2(.46,C-.02)+m,vec2(.55,.34));',
       'c=mix(c,vec3(1.,.998,.992),clamp(L*l*1.05,0.,1.));',
       'o=vec4(c,1.);}'
   ].join('\n');
@@ -85,12 +85,17 @@ window.Foot1=(function(){
   var WASH_V=HEAD+'out vec2 v,q;void main(){v=vec2(gl_VertexID&1,gl_VertexID>>1);q=X.xy+v*X.zw;gl_Position=vec4(q.x/R.x*2.-1.,1.-q.y/R.y*2.,0.,1.);}';
   var WASH_F=HEAD+LIB+[
     'in vec2 v,q;out vec4 o;void main(){vec2 z=(q-X.xy)/X.w;',
-      'float n=fb(z*5.),f=fb(z*17.+3.);vec2 w=vec2(n-.5,f-.5)*.016;vec3 m=texture(MK,v+w).rgb;',
+      'float n=fb(z*4.+7.),f=fb(z*17.+3.);vec2 w=vec2(n-.5,f-.5)*.018;vec3 m=texture(MK,v+w).rgb;',
       // it comes in from the left, as a blur first and as letters after that
-      'float r=ss(0.,1.,(p-.50-.24*v.x-(n-.5)*.10)/.22),e=mix(m.g,m.r,r);',
-      'float body=ss(.30,.62,e+(f-.5)*.22*(1.-e)),rim=body*(1.-ss(.62,1.,m.g));',
-      'float dens=r*body*(.30+.34*n+.30*rim);',
-      'float sweep=v.x*.80+(n-.5)*.55+.06;vec3 c=pal(sweep,.22+.30*(1.-v.y)*(1.-rim)-.10*rim);',
+      'float r=ss(0.,1.,(p-.55-.20*v.x-(n-.5)*.10)/.22),e=mix(m.b*1.15,mix(m.g,m.r,.55),r*r);',
+      // brush strokes that lie the way the wind went; here an edge is crisp, there it is still light
+      'float st=fb(vec2(z.x*2.6+z.y*1.1,z.y*9.-z.x*3.2)+n*1.5),k=mix(.10,.46,ss(.42,.72,n));',
+      'float body=ss(.50-k,.50+k*.8,e+(f-.5)*.16*(1.-e)),rim=body*(1.-ss(.50,1.,m.g));',
+      'float dens=r*body*clamp(.50+.62*(st-.42)+.16*rim-.20*ss(.42,.72,n),.16,.88);',
+      'float sweep=v.x*1.04+(n-.5)*1.15-.04+(st-.5)*.30;vec3 c=pal(sweep,clamp(.08+.50*ss(.46,.72,st)+.16*(1.-v.y)-.10*rim,0.,.7));',
+      // the wind draws a little of the colour out to the right
+      'float tr=0.;for(int i=1;i<6;i++)tr+=texture(MK,v+w*2.-vec2(1.,-.10+.22*v.x)*vec2(X.w/X.z,1.)*float(i)*.026).g*(1.-float(i)*.13);',
+      'float hair=fb(vec2(z.x*1.6,(z.y+z.x*.12-.2*v.x*z.x)*13.));tr=clamp(tr*.36,0.,1.)*(1.-body)*ss(.36,.78,hair)*ss(.3,1.,r);dens=max(dens,tr*.34);c=mix(c,pal(sweep+.06,.35),tr*(1.-body));',
       // light that leaks out from behind the letters
       'float halo=m.b*ss(.46,.78,p)*.62;',
       'float a=dens+halo*(1.-dens);o=vec4(c*dens+vec3(1.)*halo*(1.-dens),a);}'
@@ -100,12 +105,12 @@ window.Foot1=(function(){
   var PATH=[
     'void path(out vec2 q,out float u,out float m,out float s){s=mix(.46,.27,a.z);u=(p-a.y)/s;float c=clamp(u,0.,1.);',
       'float x=a.w>1.?mix(-.34,1.34,u):mix(-.16,.16+.76*a.w,1.-pow(1.-c,1.7));m=a.w>1.?0.:ss(.40,1.,c);',
-      'float y=.50+a.x*mix(1.,.62,c)+bend(x)+.030*sin(c*7.+h.x*6.28)*(1.-.5*c)+.007*sin(T*(.5+h.y*.5)+h.z*6.28);x+=.006*sin(T*(.4+h.z*.5)+h.y*6.28);',
+      'float y=C+(R.y>R.x?.10:.03)+a.x*mix(1.,.62,c)+bend(x)+.030*sin(c*7.+h.x*6.28)*(1.-.5*c)+.007*sin(T*(.5+h.y*.5)+h.z*6.28);x+=.006*sin(T*(.4+h.z*.5)+h.y*6.28);',
       'q=vec2(x,y)*R;}'
   ].join('\n');
 
   // 5. petals. Each is a small sheet that turns in the wind; one shape, softened as much as its distance and its melting ask
-  var OUT='out vec2 v;out vec3 cd,ct;out float sf,al,sd,lt;\n';
+  var OUT='out vec2 v;out vec3 cd,ct;out float sf,al,sd,lt;out vec2 fm;\n';
   var TURN='vec2 turn(vec2 l,float th,float ph,float ch,float sz){l*=vec2(mix(.30,1.,abs(cos(ph))),mix(.62,1.,abs(cos(ch))))*sz;float c=cos(th),s=sin(th);return vec2(c*l.x-s*l.y,s*l.x+c*l.y);}\n';
   var PASS_V=HEAD+LIB+OUT+TURN+[
     'layout(location=0) in vec4 a;layout(location=1) in vec4 h;layout(location=2) in vec2 k;layout(location=3) in vec2 e;',
@@ -114,11 +119,11 @@ window.Foot1=(function(){
       'float sz=U*(.012+.024*z*z+.085*near)*(1.+1.5*m);',
       'sf=clamp(mix(.20,.05,ss(0.,.45,z))+.62*near+m*1.05,.04,1.);float E=1.+sf;v=e*E;',
       'float spin=u*(h.w-.5)*9.+sin(T*(.5+h.x*.5)+h.y*6.28)*.22;',
-      'vec2 l=turn(vec2(e.x,-e.y)*E,h.x*6.28+spin,mix(h.y*6.28+u*8.+T*.25,0.,m),mix(h.z*3.+u*4.,0.,m),sz);',
+      'vec2 l=turn(vec2(e.x,-e.y)*E,h.x*6.28+spin,mix(h.y*6.28+u*8.+T*.25,.5*sin(u*5.+h.y*6.),max(m,near)),mix(h.z*3.+u*4.,0.,max(m,near)),sz);',
       // while it melts, the breeze pulls it out into a stroke
       'vec2 d=along(q.x/R.x);l+=d*dot(l,d)*1.3*m;q+=l;',
-      'al=ss(-.02,.10,u)*(a.w>1.?1.:1.-ss(.52,1.,m))*mix(.66,.92,ss(0.,.4,z))*(1.-.42*near);if(a.w<=1.&&u>=1.)al=0.;if(u<=-.02||u>1.02)al=0.;',
-      'cd=pal(k.x,k.y+.30*m+.20*(1.-z));ct=pal(k.x,min(1.,k.y+.52+.3*m));sd=h.w*31.;lt=.94+.12*cos(h.y*6.28+u*8.);',
+      'al=ss(-.02,.10,u)*(a.w>1.?1.:1.-ss(.52,1.,m))*mix(.66,.92,ss(0.,.4,z))*(1.-.42*near);if(a.w<=1.&&u>=1.)al=0.;if(u<=-.02||u>1.02)al=0.;al*=mix(.30,1.,ss(X.x-U*.02,X.x+U*.09,q.y));',
+      'cd=pal(k.x,k.y+.30*m+.20*(1.-z));ct=pal(k.x,min(1.,k.y+.52+.3*m));sd=h.w*31.;fm=vec2(.70+.24*h.z,(h.x-.5)*.42);lt=.90+.12*cos(h.y*6.28+u*8.);',
       'gl_Position=al<=0.?vec4(3.,3.,0.,1.):vec4(q.x/R.x*2.-1.,1.-q.y/R.y*2.,0.,1.);}'
   ].join('\n');
   // the ones that stay. a: place in the word, when it comes, size.   X.xy: where the word is now
@@ -130,21 +135,23 @@ window.Foot1=(function(){
       // settled: it stirs when a breath of wind passes, and makes way for the pointer
       'float gust=vn(vec2(a.x/U*2.4-T*.42,a.y/U*2.1+T*.07))-.5;q+=vec2(gust,-.6*gust)*a.w*.55*u+vec2(sin(T*(.5+h.x)+h.y*20.),cos(T*(.45+h.z)+h.w*20.))*a.w*.05;',
       'vec2 f=q-M;float dm=length(f),t=u*ss(U*.15,0.,dm);q+=f/max(dm,1.)*t*U*.055;',
-      'sf=clamp(X.z*h.w*h.w*.55+.07+b*1.1+t*.35,.05,1.);float E=1.+sf;v=e*E;',
+      'sf=clamp(h.w*.75+.06+b*1.1+t*.35,.05,1.);float E=1.+sf;v=e*E;',
       'float th=-1.10+(h.x-.5)*1.9+(h.y-.5)*.8+w*(h.z-.5)*7.+gust*1.3*u+t*.9;',
       'q+=turn(vec2(e.x,-e.y)*E,th,(h.y-.5)*2.2+w*4.,(h.z-.5)*1.6,a.w*(1.+1.3*b));',
-      'al=ss(0.,.55,u)*(.62+.34*h.z);cd=pal(k.x,k.y);ct=pal(k.x,min(1.,k.y+.46));sd=h.w*31.;lt=.95+.10*h.x+gust*.10*u+t*.06;',
+      'al=ss(0.,.55,u)*(.70+.28*h.z)*(1.-.45*h.w);cd=pal(k.x,k.y);ct=pal(k.x,min(1.,k.y+.46));sd=h.x*31.;fm=vec2(.70+.24*h.z,(h.x-.5)*.42);lt=.88+.13*h.x+gust*.12*u+t*.06;',
       'gl_Position=al<=0.?vec4(3.,3.,0.,1.):vec4(q.x/R.x*2.-1.,1.-q.y/R.y*2.,0.,1.);}'
   ].join('\n');
   var PETAL_F=HEAD+[
-    'in vec2 v;in vec3 cd,ct;in float sf,al,sd,lt;out vec4 o;void main(){',
+    'in vec2 v,fm;in vec3 cd,ct;in float sf,al,sd,lt;out vec4 o;void main(){',
       // a blossom petal: narrow at the foot, broad and slightly notched at the tip. Melting rounds it off
-      'float r=smoothstep(.45,1.,sf),k=clamp((v.y+1.)/1.5,0.,1.);float wd=mix(mix(.26,.80,k*k*(3.-2.*k)),.84,r);',
-      'vec2 q=vec2(v.x/wd,v.y+(1.-r)*.20*exp(-v.x*v.x*26.)*step(0.,v.y));vec4 n=texture(NZ,(v*2.6+sd*7.)/256.);',
+      'float r=smoothstep(.45,1.,sf),k=clamp((v.y+1.)/1.6,0.,1.);float wd=mix(mix(.34,fm.x,k*(2.-k)),.84,r),x=v.x-(1.-r)*fm.y*(v.y*v.y-.35);',
+      'vec2 q=vec2(x/wd,v.y+(1.-r)*(.06+.16*fract(sd))*exp(-x*x*22.)*step(0.,v.y));vec4 n=texture(NZ,(v*2.6+sd*7.)/256.);',
       'float d=length(q)+(n.r-.5)*.09*(1.-r),fw=fwidth(d);float s=max(sf,fw);float a=1.-smoothstep(1.-s,1.+s*.92,d);if(a<.004)discard;',
       // colour runs from the foot to the light tip; faint veins; a wet rim; one side in the shade
       'float g=smoothstep(-.95,.75,v.y+(n.g-.5)*.22);vec3 c=mix(cd,ct,g);float an=atan(v.x,v.y+1.5),ve=.5+.5*cos(an*44.+n.b*1.5);',
-      'float keep=1.-r;c=mix(c,cd,keep*(.16*ve*(1.-g*.6)+.34*smoothstep(.70,1.,d)));c*=lt-keep*.085*v.x/wd;',
+      'float keep=1.-r;c=mix(c,cd,keep*(.15*ve*(1.-g*.6)+.30*smoothstep(.72,1.,d)));',
+      // light is white, shade is blue
+      'float sh=clamp((1.-lt)*3.+keep*(.20*q.x+.12*(n.a-.5)),0.,1.);c=mix(c,c*vec3(.74,.84,.97),sh);',
       'a*=al*(1.-.16*keep*(1.-smoothstep(.15,.95,d)));o=vec4(min(c,1.)*a,a);}'
   ].join('\n');
 
@@ -159,33 +166,48 @@ window.Foot1=(function(){
     }
     return A;
   }
+  // takes the dots of the i out of the letters and says where they were: two whole petals land there at the very end
+  function lift(S,w,h,f){
+    var seen=new Uint8Array(w*h), dots=[], i, q, n, x, y, a, b, c, d, st;
+    for(i=0;i<S.length;i++) if(S[i]>40&&!seen[i]){
+      st=[i]; seen[i]=1; a=w; b=0; c=h; d=0;
+      for(n=0;n<st.length;n++){ q=st[n]; x=q%w; y=(q-x)/w; if(x<a) a=x; if(x>b) b=x; if(y<c) c=y; if(y>d) d=y;
+        if(x>0&&!seen[q-1]&&S[q-1]>40){ seen[q-1]=1; st.push(q-1); } if(x<w-1&&!seen[q+1]&&S[q+1]>40){ seen[q+1]=1; st.push(q+1); }
+        if(y>0&&!seen[q-w]&&S[q-w]>40){ seen[q-w]=1; st.push(q-w); } if(y<h-1&&!seen[q+w]&&S[q+w]>40){ seen[q+w]=1; st.push(q+w); } }
+      if(d-c<f*.24&&b-a<f*.24&&d-c>f*.05&&d<h*.55){ for(n=0;n<st.length;n++) S[st[n]]=0; for(n=0;n<S.length;n++) if(S[n]<=40&&n%w>=a-2&&n%w<=b+2&&(n/w|0)>=c-2&&(n/w|0)<=d+2) S[n]=0; dots.push({x:(a+b)/2,y:(c+d)/2,r:Math.max(b-a,d-c)/2}); }
+    }
+    return dots;
+  }
   function lettering(box){
     if(!WORD||!box) return null;
     var f=box.f, pad=f*.30, c=document.createElement('canvas'), x=c.getContext('2d',{willReadFrequently:true}), i;
     x.font='400 '+f+'px '+FACE; var tw=x.measureText(WORD).width, cw=tw+pad*2, ch=f*.80+pad*2, k=Math.min(1.5,900/cw), w=Math.round(cw*k), h=Math.round(ch*k);
     c.width=w; c.height=h; x.scale(k,k); x.font='400 '+f+'px '+FACE; x.textBaseline='alphabetic'; x.lineJoin='round'; x.fillStyle=x.strokeStyle='#fff';
-    x.lineWidth=f*.020; x.fillText(WORD,pad,pad+f*.755); x.strokeText(WORD,pad,pad+f*.755);                          // a little heavier than the font, so that the thin strokes hold a petal
+    x.lineWidth=f*(box.w<700?.020:.012);
+    x.fillText(WORD,pad,pad+f*.755); x.strokeText(WORD,pad,pad+f*.755);
     var I=x.getImageData(0,0,w,h).data, S=new Float32Array(w*h), N, F; for(i=0;i<S.length;i++) S[i]=I[i*4+3];
+    var dots=lift(S,w,h,f*k).map(function(o){ return {x:o.x/k,y:o.y/k,r:o.r/k}; });
     N=blur(S.slice(),w,h,f*k*.018); F=blur(S.slice(),w,h,f*k*.085);
-    return {l:box.x-tw/2-pad,t:box.y-ch/2,w:cw,h:ch,k:k,iw:w,ih:h,S:S,N:N,F:F,f:f};
+    return {l:box.x-tw/2-pad,t:box.y-ch/2,w:cw,h:ch,k:k,iw:w,ih:h,S:S,N:N,F:F,f:f,dots:dots};
   }
-  // petals [x, y, when, size, r, r, r, r, colour, light]: dark ones first, so that the light ones lie on top
+  // petals [x, y, when, size, r, r, r, how far melted, colour, light]: dark ones first, so that the light ones lie on top
   function places(W,box){
-    var r=random(4711), P=[], g, x, y, k, i, a, th, u, v, q;
+    var r=random(4711), P=[], g, x, y, k, i, a, b, th, u, v, q;
     if(W){
-      g=W.f*.0365;
-      for(y=0;y<W.h;y+=g) for(x=0;x<W.w;x+=g) for(k=0;k<3;k++){
-        u=x+r()*g; v=y+r()*g; i=(clamp(v*W.k|0,0,W.ih-1))*W.iw+clamp(u*W.k|0,0,W.iw-1);
-        if(W.S[i]<128&&!(W.N[i]>70&&r()<.05)) continue;
-        th=W.N[i]/255; q=u/W.w;
-        P.push([u,v,.52+.24*q+.05*r(),W.f*(.0150+.0185*th*th)*(.70+.62*r()),r(),r(),r(),r(),clamp(q*.92+(r()-.5)*.42,0,1),clamp(.02+.34*(1-v/W.h)+(r()<.30?.42*r()+.2:.16*r()),0,.82)]); break;
+      // whole petals here and there on the strokes, smaller where a stroke is thin; between them some that are half light already
+      g=W.f*.050;
+      for(y=0;y<W.h;y+=g) for(x=0;x<W.w;x+=g) for(k=0;k<4;k++){
+        u=x+r()*g; v=y+r()*g; i=(clamp(v*W.k|0,0,W.ih-1))*W.iw+clamp(u*W.k|0,0,W.iw-1); if(W.S[i]<128&&!(W.N[i]>60&&r()<.10)) continue;
+        th=W.N[i]/255; q=u/W.w; a=r(); b=.5+.5*Math.sin(u/W.f*7.3+v/W.f*4.1+.6)*Math.sin(v/W.f*8.9-u/W.f*3.7+2.); if(r()>.22+1.05*b) break;      // they gather in some places and leave others to the light
+        P.push([u+(r()<.12?W.f*.09*r():0),v,.52+.22*q+.05*r(),W.f*(.016+.018*th*th)*(.72+.95*b*Math.pow(r(),.8)),r(),r(),r(),a<.50?.10*r():.65+.35*r(),clamp(q*1.06-.03+(r()-.5)*.26,0,1),a<.50?(r()<.55?.55+.30*r():.06+.24*r()):.30+.40*r()]); break;
       }
+      W.dots.forEach(function(o,n){ P.push([o.x,o.y,.74+.06*n,o.r*1.42,.62,.5,.5,0,n?.97:.03,.99,1]); });
     } else {
       // no letters: a loose trail of petals, thin at both ends, resting on the curve of the breeze
       for(i=0;i<74;i++){ u=r(); a=(r()+r()+r())/1.5-1; q=Math.pow(r(),2.2);
         P.push([box.w*(-.04+1.08*u),box.h*(.60+.135*Math.sin(6.2832*(.8*u-.30))+a*.17*(1.1-.7*Math.abs(u-.5))),.50+.30*u+.08*r(),box.u*(.010+.030*q),r(),r(),r(),r(),clamp(u*.9+(r()-.5)*.5,0,1),.12+.5*r()]); }
     }
-    return P.sort(function(a,b){ return a[9]-b[9]; });
+    return P.sort(function(a,b){ return a[9]-b[9]; }).map(function(q){ if(q[10]) q[9]=.16; return q; });
   }
   // petals that pass: [lane, start, depth, kind, r, r, r, r, colour, light], far ones first
   function passing(share){
@@ -193,16 +215,16 @@ window.Foot1=(function(){
     for(i=0;i<n*share;i++){
       near=i%17===5; z=near?.86+.14*r():Math.pow(r(),1.15)*.78;
       s=i<13?-.10+.022*i+.02*r():.12+.40*(r()+r())/2;                                                             // first a breath of wind, then the rest
-      P.push([(r()+r()-1)*(near?.42:.30),s,z,near?2:r(),r(),r(),r(),r(),r()<.48?r()*.32:.62+.38*r(),r()<.42?.56+.3*r():.10+.26*r()]);
+      P.push([(r()+r()-1)*(near?.34:.25),s,z,near?2:r(),r(),r(),r(),r(),r(),r()<.40?.62+.3*r():.12+.26*r()]);
     }
     return P.sort(function(a,b){ return a[2]-b[2]; });
   }
   // where the light takes a petal decides its colour: rose on the left, blue on the right, white in between
-  function colour(P){ P.forEach(function(q){ if(q[3]<=1){ var w=q[3]+(q[4]-.5)*.5; q[8]=clamp(w<.42?.95-q[8]*.25:.05+q[8]*.45,0,1); if(Math.abs(q[3]-.5)<.16) q[9]=Math.max(q[9],.55); } }); return P; }
+  function colour(P){ P.forEach(function(q){ if(q[3]<=1){ var w=q[3]+(q[4]-.5)*.5; q[8]=w<.46?1-q[8]*.16:q[8]*.22; if(Math.abs(q[3]-.5)<.16) q[9]=Math.max(q[9],.62); } else q[8]=q[8]<.55?.98:.08; }); return P; }
 
   // ================================================================ the stage: one WebGL2 context
   function Stage(cv){
-    var gl=null, s=this, W=0, H=0, d=1, U=1, PR={}, jobs=[], ready=false, small=null, sw=0, sh=0, word=null, box=null, nStay=0, nPass=0, had=-1, tex={}, buf={};
+    var gl=null, s=this, W=0, H=0, d=1, U=1, C=.52, PR={}, jobs=[], ready=false, small=null, sw=0, sh=0, word=null, box=null, nStay=0, nPass=0, had=-1, tex={}, buf={};
     try{ gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'}); }catch(e){}
     if(!gl){ s.no=true; return; }
     var par=gl.getExtension('KHR_parallel_shader_compile');
@@ -216,7 +238,7 @@ window.Foot1=(function(){
       if(par) for(var i=0;i<jobs.length;i++) if(!gl.getProgramParameter(jobs[i][1],par.COMPLETION_STATUS_KHR)) return false;
       jobs.forEach(function(j){
         var o=j[1], u={}; if(!gl.getProgramParameter(o,gl.LINK_STATUS)){ s.no=true; if(!gl.isContextLost()) (window.__glerr=window.__glerr||[]).push(j[0]+': '+gl.getProgramInfoLog(o)+gl.getShaderInfoLog(j[2])+gl.getShaderInfoLog(j[3])); }
-        ['R','M','D','U','p','T','X','NZ','SM','MK'].forEach(function(k){ u[k]=gl.getUniformLocation(o,k); }); PR[j[0]]={o:o,u:u};
+        ['R','M','D','U','C','p','T','X','NZ','SM','MK'].forEach(function(k){ u[k]=gl.getUniformLocation(o,k); }); PR[j[0]]={o:o,u:u};
       });
       return ready=!s.no;
     }
@@ -250,23 +272,23 @@ window.Foot1=(function(){
       gl.bindFramebuffer(gl.FRAMEBUFFER,small); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex.sm,0); gl.bindFramebuffer(gl.FRAMEBUFFER,null);
     };
     s.word=function(b){
-      box=b; word=lettering(b); nStay=fill(buf.stay,places(word,b)); if(!word) return;
+      box=b; C=clamp(b.y/H,.42,.66); word=lettering(b); nStay=fill(buf.stay,places(word,b)); if(!word) return;
       var A=new Uint8Array(word.iw*word.ih*4), i; for(i=0;i<word.S.length;i++){ A[i*4]=word.S[i]; A[i*4+1]=word.N[i]; A[i*4+2]=word.F[i]; }
       gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D,tex.mk); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,word.iw,word.ih,0,gl.RGBA,gl.UNSIGNED_BYTE,A);
     };
-    function use(n,p,t,x){ var q=PR[n], u=q.u; gl.useProgram(q.o); gl.uniform2f(u.R,W,H); gl.uniform2f(u.M,s.M[0],s.M[1]); gl.uniform1f(u.D,d); gl.uniform1f(u.U,U); gl.uniform1f(u.p,p); gl.uniform1f(u.T,t); gl.uniform4f(u.X,x[0]||0,x[1]||0,x[2]||0,x[3]||0); gl.uniform1i(u.NZ,0); gl.uniform1i(u.SM,1); gl.uniform1i(u.MK,2); }
+    function use(n,p,t,x){ var q=PR[n], u=q.u; gl.useProgram(q.o); gl.uniform2f(u.R,W,H); gl.uniform2f(u.M,s.M[0],s.M[1]); gl.uniform1f(u.D,d); gl.uniform1f(u.U,U); gl.uniform1f(u.C,C); gl.uniform1f(u.p,p); gl.uniform1f(u.T,t); gl.uniform4f(u.X,x[0]||0,x[1]||0,x[2]||0,x[3]||0); gl.uniform1i(u.NZ,0); gl.uniform1i(u.SM,1); gl.uniform1i(u.MK,2); }
 
     // p: the story, t: the breeze's clock, edge: where the footer begins on the screen, top: where its (sticky) screen is
-    s.draw=function(p,t,edge,top,glow){
+    s.draw=function(p,t,edge,top,glow,first){
       if(!W||gl.isContextLost()||!collect()) return false;
-      gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER,small); gl.viewport(0,0,sw,sh); use('glow',p,t,[]); gl.drawArrays(gl.TRIANGLES,0,3);
+      gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER,small); gl.viewport(0,0,sw,sh); use('glow',p,t,[first]); gl.drawArrays(gl.TRIANGLES,0,3);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
       if(p>.05&&p<1){ use('melt',p,t,[]); gl.bindVertexArray(buf.pass.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nPass); }
       gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,cv.width,cv.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.bindVertexArray(null);
       if(glow>0){ use('show',p,t,[edge,glow]); gl.drawArrays(gl.TRIANGLES,0,3); }
       if(word&&p>.44){ use('wash',p,t,[word.l,word.t+top,word.w,word.h]); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
       if(nStay&&p>.48){ use('stay',p,t,word?[word.l,word.t+top,1]:[0,top,1]); gl.bindVertexArray(buf.stay.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nStay); }
-      if(p>-.10&&p<1.02){ use('pass',p,t,[]); gl.bindVertexArray(buf.pass.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nPass); }
+      if(p>-.10&&p<1.02){ use('pass',p,t,[box?box.words+top:0]); gl.bindVertexArray(buf.pass.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nPass); }
       gl.bindVertexArray(null); return true;
     };
     s.count=function(){ return [nPass,nStay,W,H,d]; };
@@ -303,13 +325,13 @@ window.Foot1=(function(){
   function role(n){ return /fde/i.test(n)?'Forward deployed':/ai/i.test(n)?'AI engineer':n.replace(/\s*version$/i,''); }
   function html(){
     return '<footer class="foot f1'+(WORD?'':' fa-plain')+'" id="contact"><div class="fa-v"><canvas class="fa-c" aria-hidden="true"></canvas>'+
-      '<div class="fa-t"><h2>Got something that has to <em class="sc">work on Monday?</em></h2>'+
-        '<div class="fa-s"><p>Full-time or freelance, one honest paragraph about the problem is enough to start.</p></div></div>'+
+      '<h2 class="fa-t">Got something that has to <em class="sc">work on Monday?</em></h2>'+
+      '<p class="fa-s">Full-time or freelance, one honest paragraph about the problem is enough to start.</p>'+
+      '<a class="fa-m" href="mailto:'+ME.mail+'" aria-label="Email '+ME.mail+'"><span>'+ME.mail+'</span>'+ARROW+'</a>'+
       '<div class="fa-w" aria-hidden="true"></div>'+
-      '<div class="fa-b"><a class="fa-m" href="mailto:'+ME.mail+'" aria-label="Email '+ME.mail+'"><span>'+ME.mail+'</span>'+ARROW+'</a>'+
-        '<nav aria-label="Profiles and resumes">'+out(ME.li,'fa-a','','LinkedIn')+out(ME.gh,'fa-a','','GitHub')+
-          ME.cv.map(function(c){ return out(c[1],'fa-a fa-r','Resume, '+role(c[0])+' (PDF)','<b>Resume</b> <i>'+role(c[0])+'</i>'); }).join('')+'</nav>'+
-        '<p class="fa-n">Ritvik Vasundh, Bengaluru</p></div>'+
+      '<nav class="fa-b" aria-label="Profiles and resumes">'+out(ME.li,'fa-a','','LinkedIn')+out(ME.gh,'fa-a','','GitHub')+
+        ME.cv.map(function(c){ return out(c[1],'fa-a fa-r','Resume, '+role(c[0])+' (PDF)','<b>Resume</b> <i>'+role(c[0])+'</i>'); }).join('')+'</nav>'+
+      '<p class="fa-n">Ritvik Vasundh, Bengaluru</p>'+
       '</div></footer>';
   }
 
@@ -323,7 +345,7 @@ window.Foot1=(function(){
     function layout(){
       el.style.setProperty('--h',v.offsetHeight+'px');
       var a=wd.getBoundingClientRect(), b=v.getBoundingClientRect(), f=parseFloat(getComputedStyle(wd).fontSize), W=v.clientWidth;
-      return {w:W,h:Math.max(cv.clientHeight,b.height),u:Math.min(W,b.height)*.8+Math.max(W,b.height)*.2,f:f,x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2};
+      return {words:v.querySelector(innerWidth>innerHeight*.9?'.fa-t':'.fa-s').getBoundingClientRect().bottom-b.top,w:W,h:Math.max(cv.clientHeight,b.height),u:Math.min(W,b.height)*.8+Math.max(W,b.height)*.2,f:f,x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2};
     }
     // --- the finished picture, for when there is nothing to move it
     function flatten(){
@@ -360,7 +382,7 @@ window.Foot1=(function(){
       if(dead) return false;
       var r=el.getBoundingClientRect(), vh=innerHeight, hand=man!=null; if(r.top<vh*2.8&&r.bottom>-vh) begin();
       var e=(vh-r.top)/vh;                                                              // screens of footer that have come in; 1: the body has just left
-      el.classList.toggle('fa-on',e>.30); if(!st||el.classList.contains('fa-still')){ el.classList.toggle('fa-lit',e>.30); return false; }
+      el.classList.toggle('fa-on',e>.14); if(!st||el.classList.contains('fa-still')){ el.classList.toggle('fa-go',e>.30); el.classList.toggle('fa-lit',e>.30); return false; }
       if(e<=0||r.bottom<0){ if(cv.style.visibility!=='hidden') cv.style.visibility='hidden'; cur=null; seen=''; last=0; return e>-1.5&&!st.draw; }
       cv.style.visibility='visible';
 
@@ -369,12 +391,12 @@ window.Foot1=(function(){
       if(cur==null||hand) cur=q; else cur+=(q-cur)*(1-Math.exp(-dt/.26));
       if(Math.abs(q-cur)<.0004) cur=q; moved=cur!==q||seen==='';
       var calm=clamp(1-((now-awake)/1000-7)/5,0,1); speed+=((e>.2?calm:0)-speed)*(1-Math.exp(-dt/.8)); if(speed<.004) speed=0; if(hand) wind=man; else wind+=dt*speed;
-      el.classList.toggle('fa-lit',cur>.52);
+      el.classList.toggle('fa-go',cur>.10); el.classList.toggle('fa-lit',cur>.46);
 
       var top=v.getBoundingClientRect().top, key=[cur.toFixed(4),wind.toFixed(3),r.top>0?r.top|0:0,top|0].join();
       if(key!==seen){
         // when only the breeze moves, every second frame is enough
-        odd^=1; if(hand||moved||odd||Math.abs(q-cur)>.0004){ if(st.draw(cur,wind,Math.max(0,r.top),top,smooth(.12,.62,e))) seen=key; else if(st.no){ st=null; flatten(); return false; } }
+        odd^=1; if(hand||moved||odd||Math.abs(q-cur)>.0004){ if(st.draw(cur,wind,Math.max(0,r.top),top,smooth(.05,.45,e),smooth(.10,.80,e))) seen=key; else if(st.no){ st=null; flatten(); return false; } }
         measure(dt);
       }
       return cur!==q||speed>0||seen==='';
