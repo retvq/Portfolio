@@ -118,6 +118,9 @@ BODIES.a={
       });
     }
     size();
+    // the letters of a title may arrive late and change its height: measure again
+    var ro=window.ResizeObserver&&new ResizeObserver(function(){ size(); Site.kick(); });
+    if(ro) rooms.forEach(function(r){ ro.observe(r.open); });
 
     function clamp(x){ return x<0?0:x>1?1:x; }
     function move(e){ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; Site.kick(); }
@@ -163,6 +166,6 @@ BODIES.a={
       }); });
     }
     R.addEventListener('focusin',focus);
-    return { frame:frame, size:size, kill:function(){ window.removeEventListener('pointermove',move); R.removeEventListener('focusin',focus); } };
+    return { frame:frame, size:size, kill:function(){ window.removeEventListener('pointermove',move); R.removeEventListener('focusin',focus); if(ro) ro.disconnect(); } };
   }
 };

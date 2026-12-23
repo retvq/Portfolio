@@ -73,7 +73,7 @@
 .a-utilpulse .a-o{width:32cqw}
 .a-utilpulse .a-nums{left:var(--pad);bottom:7cqh;flex-direction:row;align-items:flex-end;gap:2.6cqw}
 .a-utilpulse .a-few{width:12.5cqw;padding-bottom:.1em}
-.a-utilpulse .a-m{right:3.4cqw;bottom:0;height:79cqh;width:min(55cqw,112cqh)}
+.a-utilpulse .a-m{right:3.4cqw;bottom:-6px;height:79cqh;width:min(55cqw,112cqh)}
 .a-utilpulse .a-m .win,.a-sih .a-m .win{border-radius:16px 16px 0 0}
 .a-utilpulse{--l:52%;--tp:12%}
 
@@ -103,7 +103,7 @@
 .a-utildraw .a-t{font-size:min(4.3cqw,8.8cqh);white-space:nowrap}
 .a-utildraw .a-nums{left:var(--pad);bottom:7cqh;width:25cqw}
 .a-utildraw .a-num b{font-size:min(10.6cqw,19cqh)}
-.rest .a-utildraw .a-few{margin-top:1.6cqh}
+.rest .a-utildraw .a-num>span{margin-top:1.15em}.rest .a-utildraw .a-few{margin-top:1.4cqh}
 .a-utildraw{--l:2%;--tp:49%}
 
 /* 5. Multi-modal RAG: the monitor hangs high, one very long line runs along the bottom */
@@ -137,7 +137,7 @@
 .a-sih .a-k{left:var(--pad);top:7cqh}
 .a-sih .a-t{left:var(--pad);top:12.4cqh;font-size:min(7cqw,13cqh);white-space:nowrap}
 .rest .a-sih .a-t em.sc{display:inline-block;margin:0}
-.a-sih .a-m{left:3cqw;bottom:0;height:67cqh;width:min(56cqw,104cqh)}
+.a-sih .a-m{left:3cqw;bottom:-6px;height:67cqh;width:min(56cqw,104cqh)}
 .a-sih .a-nums{left:64cqw;right:3.4cqw;top:33cqh;display:grid;grid-template:"n l" 1fr "n f" auto/auto 1fr;gap:0 2cqw}
 .a-sih .a-num{display:contents}
 .a-sih .a-num b{grid-area:n;font-size:min(23cqw,43cqh);line-height:.7;padding-top:.02em;margin-left:-.04em;color:var(--sun)}
@@ -249,7 +249,7 @@
 .a-devhack .a-g{grid-template:"k k" "n s" "n b" "t t" "o o" "m m" minmax(0,1fr)/auto minmax(0,1fr);column-gap:12px}
 .a-devhack .a-few{display:none}   /* both stand on the monitor itself */
 .a-devhack .a-num{display:contents}.a-devhack .a-num b{grid-area:n;font-size:min(39cqw,300px);margin:10px 0 0 -.03em}
-.a-devhack .a-num>span{grid-area:s;font:400 clamp(18px,5.4cqw,34px)/1.14 var(--se);align-self:end;margin-top:10px}
+.a-devhack .a-num>span{grid-area:s;font:400 clamp(18px,5.4cqw,34px)/1.14 var(--se);align-self:end;margin-top:10px;text-wrap:wrap}
 .rest .a-devhack .a-b{justify-self:start}.rest .a-devhack .a-b svg{display:none}.rest .a-devhack .a-t{margin-top:16px}
 /* 7. Smart India Hackathon: one winner, as tall as the title */
 .a-sih .a-g{grid-template:"k k" "t n" "o o" "b b" "m m" minmax(0,1fr)/minmax(0,1fr) auto}
@@ -274,7 +274,7 @@
 .a-hh{display:block}.rest .a-hh p{margin-top:16px;padding:0}
 .rest .a-hw ol{margin-top:64px;gap:64px}
 .a-hw h3{font-size:min(16.5vw,120px)}.rest .a-hw li p{margin-top:14px}
-.a-hw li:nth-child(3){padding-left:0}
+.a-hw li:nth-child(3){padding-left:0}.a-hw li:nth-child(even) p{text-align:right}
 .a-end{display:block;padding:30px 20px 28svh}
 .rest .a-links .a-b{margin-top:0}
 .a-cats{margin-top:52px}.rest .a-cat{width:min(45vw,300px);padding:16px}.a-cat b{font-size:min(7.6vw,46px)}
