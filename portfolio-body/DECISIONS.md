@@ -33,3 +33,6 @@ Choices made while finishing the bodies and footers, so that none of them is a s
 - Which body, or whether to join them.
 - Whether the petals in footer 1 should spell his name.
 - When any of it goes live.
+- Two small changes to the locked header, both left alone because it is locked:
+  - The header picture stays in memory while the visitor reads far below it. Hiding it once it is more than half a screen away cut the work on a slowed-down phone from 724 to 286 ms per second in a throwaway copy, and it came back normally when scrolling up. This is the biggest speed gain still open.
+  - The pale strip behind the top bar can show as a light band over the dark blue corners of footer 2. It could fade out there.
