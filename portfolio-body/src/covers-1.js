@@ -194,7 +194,8 @@
       // the lit floor
       act(C,'.b-on',{transform:'translateY(0)'},[[1.65,.6,{transform:'translateY('+(y14-y11)+'px)'},IO],[9.05,.6,{transform:'translateY(0)'},IO]]);
       turns(C,'.k1',[[1.9,1],[9.3,0]]);
-      turns(C,'.k2',[[2,1],[9.4,0]]);
+      // the other floor's flats fade in over these, so the four cards never leave the window
+      act(C,'.k2>span:nth-child(2)',{opacity:0},[[1.95,.35,{opacity:1}],[9.35,.35,{opacity:0}]]);
       act(C,'.b-ring',ring(h11,1),[[1.7,.25,{opacity:0}],[4,0,ring(h14,0)],[4.15,.25,{opacity:1}],[9.1,.25,{opacity:0}],[11.4,0,ring(h11,0)],[11.55,.25,{opacity:1}]]);
       // the cost sheet follows line by line, the total last
       turns(C,'.k3',[[4.3,1],[11.7,0]]);
