@@ -392,7 +392,8 @@
     $('.br-re-g').onclick=function(){ Site.glide($('.q-wires').getBoundingClientRect().top+scrollY-70,900); };
     $('.br-re-z').onclick=function(){ Object.keys(T).forEach(function(k){ T[k]=0; }); reset.forEach(function(f){ f(); }); pulled=false; Object.keys(T).forEach(function(k){ T[k]=0; }); A('.used').forEach(function(e){ e.classList.remove('used'); }); report(); };
 
-    A('.br-s').forEach(function(s){ watch(s,s.dataset.toy,function(v){ s.classList.toggle('here',v); }); });   // the small nudges only run on screen var pg=$('.br-en-p'); watch(pg,'end',function(v){ if(v) pg.classList.add('in'); });
+    // "here" lets the small nudges run only while their model is on screen
+    A('.br-s').forEach(function(s){ watch(s,s.dataset.toy,function(v){ s.classList.toggle('here',v); }); }); var pg=$('.br-en-p'); watch(pg,'end',function(v){ if(v) pg.classList.add('in'); });
     report(); cab.size(); later(cab.size,900); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!dead) cab.size(); });
     var tall=0, wait=0; if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ var h=box.offsetHeight; if(Math.abs(h-tall)<2) return; tall=h; clearTimeout(wait); wait=later(cab.size,60); }); ro.observe(box); kills.push(function(){ ro.disconnect(); }); }
     return {size:cab.size,frame:function(){ return false; },kill:function(){ dead=true; timers.forEach(clearTimeout); kills.forEach(function(f){ f(); }); if(io) io.disconnect(); }};
