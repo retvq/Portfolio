@@ -81,7 +81,7 @@
 
     html:function(){
       var C=COPY.e;
-      return '<section class="ix-i"><h2 class="rv">'+title(C.open.h)+'</h2><p class="rv" style="--d:.12s">'+C.open.p+'</p></section>'+
+      return '<section class="ix-i"><h2 class="rv"><span>'+C.open.h[0].replace(' in it',' in&nbsp;it')+'</span> <em class="sc">'+C.open.h[1]+'</em></h2><p class="rv" style="--d:.12s">'+C.open.p+'</p></section>'+
         '<section class="ix-w" id="work" data-off="70"><ul>'+ORDER.map(row).join('')+'</ul></section>'+
         '<section class="ix-l" id="approach" data-off="96"><h2 class="rv">'+title(C.how.h)+'</h2><ol>'+C.how.items.map(lesson).join('')+'</ol></section>'+
         '<section class="ix-a"><h2 class="rv">'+title(C.who.h)+'</h2><dl>'+facts().map(function(f){ return '<div class="rv"><dt>'+f[0]+'</dt><dd>'+link(f[1])+'</dd></div>'; }).join('')+'</dl></section>'+
@@ -163,7 +163,9 @@
 
       function esc(e){
         var r=q(R,'.ix-r.open'); if(e.key!=='Escape'||!r||document.querySelector('.s-box.in')) return;
-        toggle(r); q(r,'.ix-h').focus({preventScroll:true});
+        var b=r.getBoundingClientRect(), inside=r.contains(document.activeElement);
+        if(b.bottom<0||b.top>innerHeight) return;           // out of sight, leave it alone
+        toggle(r); if(inside) q(r,'.ix-h').focus({preventScroll:true});
       }
 
       // ---- the preview on a laptop ----------------------------------------------------------
@@ -214,8 +216,9 @@
       function measure(){
         lines.forEach(function(h){
           h.style.fontSize=''; if(innerWidth<861) return;
-          var t=h.firstChild; h.style.fontSize='100px'; t.style.cssText='white-space:nowrap;display:inline-block';
-          var w=t.offsetWidth; t.style.cssText=''; h.style.fontSize=(h.offsetWidth/w*99.4).toFixed(2)+'px';
+          var t=h.firstChild, f=100; t.style.display='inline-block';
+          for(var i=0;i<2;i++){ h.style.fontSize=f+'px'; f=+(h.offsetWidth/t.offsetWidth*f*.996).toFixed(2); }   // twice, letters are not exactly to scale
+          h.style.fontSize=f+'px'; t.style.display='';
         });
       }
       measure(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);

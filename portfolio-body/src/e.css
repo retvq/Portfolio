@@ -1,5 +1,5 @@
 /* Body e, "The quiet list": sentences, and under each one a slit of painted sky that opens. */
-.body-e{--s:48px;--H:480px;--gut:clamp(14px,1.8vw,28px);--in:clamp(8px,2.9vw,44px);--say:clamp(38px,3.9vw,66px);--big:clamp(56px,7.4vw,124px);overflow-anchor:none}
+.body-e{--s:48px;--H:480px;--gut:clamp(14px,1.8vw,28px);--in:clamp(8px,2.9vw,44px);--say:clamp(38px,3.8vw,65px);--big:clamp(56px,7.4vw,124px);overflow-anchor:none}
 .body-e section{max-width:1800px;margin:0 auto}
 .body-e h2{font:400 var(--big)/1 var(--se);letter-spacing:-.02em;text-wrap:balance}
 .body-e h2 em.sc{color:var(--blue)}
@@ -7,7 +7,9 @@
 /* the opening */
 .ix-i{padding:clamp(40px,7vh,90px) calc(var(--gut) + var(--in)) clamp(56px,11vh,120px)}
 .rest:not(:first-child)>.body-e>.ix-i{margin-top:-15vh}           /* the header leaves half a screen of paper, this takes some back */
-.body-e .ix-i h2{max-width:11.6em;text-wrap:pretty}
+.body-e .ix-i h2{max-width:11.6em;text-wrap:wrap}
+.ix-i h2>*{display:block}
+.ix-i h2>span{text-wrap:pretty}
 .ix-i p{margin-top:clamp(26px,4vh,44px)!important;font-size:20px;line-height:1.5;color:var(--soft)}
 
 /* every sky is hung a little higher than usual, so that the clouds sit around the monitor and in the slit */
@@ -19,7 +21,7 @@
 .body-e .ix-h{position:relative;display:block;width:100%;padding:44px 120px 24px var(--in);text-align:left;transition:opacity .35s ease}
 .body-e .ix-h::after{content:'';position:absolute;left:0;right:0;top:0;bottom:calc(-1*var(--s))}
 .open>h3>.ix-h::after{bottom:0!important}
-.ix-say{display:block;max-width:16.3em;font:400 var(--say)/1.05 var(--se);letter-spacing:-.016em;text-wrap:pretty}
+.ix-say{display:block;max-width:16.7em;font:400 var(--say)/1.05 var(--se);letter-spacing:-.016em;text-wrap:pretty}
 .ix-n{display:block;margin-top:12px;font-size:17px;line-height:1.4;color:var(--soft)}
 .ix-n b{font-weight:600;color:var(--ink)}
 .ix-n b+span{margin-left:.7em}
@@ -101,10 +103,10 @@
 .body-e .ix-l h2{font-size:clamp(34px,3.3vw,56px)}
 .ix-l ol{margin-top:clamp(18px,3vh,34px)!important}
 .ix-l li+li{margin-top:clamp(30px,4.6vh,48px)}
-.ix-ink{font:400 clamp(44px,5.3vw,88px)/1 var(--se);letter-spacing:-.02em}
+.ix-ink{font:400 clamp(44px,5.3vw,88px)/1 var(--se);letter-spacing:-.02em;white-space:nowrap}
 .ix-ink span span{opacity:.14}
 .ix-l p{margin-top:12px!important;font-size:18px;line-height:1.5;color:var(--soft)}
-.body-e .ix-to{position:relative;font-weight:600;text-align:left;color:var(--ink);text-decoration:underline 2px var(--sun);text-underline-offset:.24em}
+.body-e .ix-to{position:relative;font-weight:600;text-align:left;color:var(--ink);text-decoration-line:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:.24em}
 .ix-a .ix-to{text-underline-offset:.16em}
 .ix-to::after{content:'';position:absolute;inset:-12px -8px}
 
@@ -140,7 +142,7 @@
   .ix-cap{flex-direction:column;align-items:flex-start;gap:4px;padding:14px var(--in) 0}
   .ix-cap p{font-size:20.5px}
   .ix-m{visibility:visible;transform:translate3d(0,calc(var(--b) + var(--s) - 27px - var(--H)*.1),0)}
-  .ix-ink{line-height:1.02;text-wrap:balance}
+  .ix-ink{line-height:1.02;white-space:normal;text-wrap:balance}
   .ix-k0{font-size:17.6vw}
   .ix-k1{font-size:14.4vw}
   .ix-k2{font-size:12vw}
@@ -148,10 +150,10 @@
   .ix-z .ix-pk{width:100%}
   .ix-z .ix-pm{left:5%;right:5%}
   .ix-l p{font-size:17px}
-  .ix-a{--ax:92px}
+  .ix-a{--ax:94px}
   .body-e .ix-a h2{margin-left:0}
   .ix-a dl div{align-items:start;column-gap:16px;padding:8px 0}
-  .ix-a dt{padding-top:clamp(6px,1.85vw,14px);font-size:14.5px;line-height:1.25}
+  .ix-a dt{white-space:nowrap;padding-top:clamp(6px,1.85vw,14px);font-size:14.5px;line-height:1.25}
   .ix-a dd{font-size:clamp(22px,6.3vw,34px);text-wrap:balance}
 }
 
