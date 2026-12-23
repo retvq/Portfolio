@@ -125,7 +125,7 @@ window.Foot1=(function(){
       'vec2 l=turn(vec2(e.x,-e.y)*E,h.x*6.28+spin,mix(h.y*6.28+u*8.+T*.25,.5*sin(u*5.+h.y*6.),max(m,near)),mix(h.z*3.+u*4.,0.,max(m,near)),sz);',
       // while it melts, the breeze pulls it out into a stroke
       'vec2 d=along(q.x/R.x);l+=d*dot(l,d)*1.3*m;q+=l;',
-      'al=ss(-.02,.10,u)*(a.w>1.?1.:1.-ss(.52,1.,m))*mix(.66,.92,ss(0.,.4,z))*(1.-.42*near);if(a.w<=1.&&u>=1.)al=0.;if(u<=-.02||u>1.02)al=0.;al*=mix(.30,1.,ss(X.x-U*.02,X.x+U*.09,q.y));',
+      'al=ss(-.02,.10,u)*(a.w>1.?1.:1.-ss(.52,1.,m))*mix(.66,.92,ss(0.,.4,z))*(1.-.42*near);if(a.w<=1.&&u>=1.)al=0.;if(u<=-.02||u>1.02)al=0.;al*=mix(.18,1.,ss(X.x-U*.02,X.x+U*.09,q.y));',
       'cd=pal(k.x,k.y+.30*m+.20*(1.-z));ct=pal(k.x,min(1.,k.y+.52+.3*m));sd=h.w*31.;fm=vec2(.70+.24*h.z,(h.x-.5)*.42);lt=.90+.12*cos(h.y*6.28+u*8.);',
       'gl_Position=al<=0.?vec4(3.,3.,0.,1.):vec4(q.x/R.x*2.-1.,1.-q.y/R.y*2.,0.,1.);}'
   ].join('\n');
