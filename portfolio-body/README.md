@@ -10,6 +10,14 @@ Work in progress for the page below the illustrated header. Five different bodie
 - `http://localhost:8000/dev.html#b2` is the same without the header. It opens much faster, use it while working.
 - `http://localhost:8000/header-only.html` is the header page as approved, with the first sky and window display under it.
 
+## On a phone, without hosting anything
+
+Open this link. It is a free page that shows a file straight from the public branch, so nothing is deployed and the live site is not involved:
+
+https://htmlpreview.github.io/?https://github.com/retvq/Portfolio/blob/body-variants/portfolio-body/site/index.html
+
+Add `#a1` to `#e2` at the end to land on one pair, for example `...site/index.html#b2`. New pushes show up after about five minutes.
+
 ## Change it
 
 Edit files in `src/`, then run `python3 build.py` (plain Python, nothing to install). It joins `header/index.html` with `src/` into `site/index.html` and `site/dev.html`. Do not edit those two by hand.

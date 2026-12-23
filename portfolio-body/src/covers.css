@@ -46,6 +46,7 @@
 /* texts that take turns in one place */
 .cv .stk{display:inline-grid}
 .cv .stk>*{grid-area:1/1}
+.cv .stk>*+*{opacity:0}
 
 /* a colour key, a tick, a cross, the cursor and its click */
 .cv q{display:inline-block;width:.62em;height:.62em;border-radius:2px;margin-right:.45em;quotes:none}
