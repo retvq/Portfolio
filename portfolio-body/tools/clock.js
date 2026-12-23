@@ -1,0 +1,6 @@
+(function(){var now=1000,q=[],raf=[],id=0,st=window.setTimeout.bind(window);performance.now=function(){return now};Date.now=function(){return 1.7e12+now};window.__real=st;
+window.setTimeout=function(f,ms){var a=[].slice.call(arguments,2),i=++id;q.push([now+(+ms||0),i,typeof f==='function'?function(){f.apply(null,a)}:new Function(f)]);return i};window.clearTimeout=function(i){q=q.filter(function(x){return x[1]!==i})};
+window.requestAnimationFrame=function(f){var i=++id;raf.push([i,f]);return i};window.cancelAnimationFrame=function(i){raf=raf.filter(function(x){return x[0]!==i})};
+window.__tick=function(dt){now+=dt;for(var n=0;n<200;n++){q.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});if(!q.length||q[0][0]>now)break;var x=q.shift();try{x[2]()}catch(e){console.error('timer',e.message)}}
+ var r=raf;raf=[];r.forEach(function(x){try{x[1](now)}catch(e){console.error('raf',e.message)}});
+ document.getAnimations().forEach(function(a){if(a.__s===undefined){a.__s=now;a.pause();a.currentTime=0;return}var e=a.effect&&a.effect.getComputedTiming().endTime,c=now-a.__s;if(c>=e&&isFinite(e)){a.currentTime=e;a.finish()}else a.currentTime=c});return now}})()

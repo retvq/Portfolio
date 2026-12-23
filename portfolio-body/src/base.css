@@ -1,0 +1,27 @@
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+.rest{--ink:#0B2E63;--soft:#3A5379;--mute:#587294;--blue:#1F7FC0;--pale:#EAF1F8;--cream:#FFF8E6;--sun:#F2E77E;--rose:#B9617A;--line:rgba(11,46,99,.17);--se:'Instrument Serif',Georgia,serif;--sc:'Hurricane',cursive;--sa:'Inter Tight',system-ui,sans-serif;--tx:'Newsreader',Georgia,serif;position:relative;color:var(--ink);background:var(--pale);font-family:var(--sa);font-size:16px;line-height:1.5}
+.rest *{box-sizing:border-box}.rest h2,.rest h3,.rest h4,.rest p,.rest ul,.rest ol,.rest figure,.rest dl,.rest dd{margin:0;padding:0}.rest ul,.rest ol{list-style:none}
+.rest button,.rest a{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rest :focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:6px}
+.rest em.sc{font:400 1.24em/.8 var(--sc);font-style:normal;letter-spacing:0;white-space:nowrap}
+.rest .eb{font:600 12px/1.2 var(--sa);letter-spacing:.02em;color:var(--blue)}
+.rest svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* a painted sky: the picture drifts a little, two clouds cross in front of it */
+.sky{position:absolute;inset:0;overflow:hidden;background:#9CC6E8;isolation:isolate}
+.sky>i{position:absolute;inset:-3% -4%;background:center/cover no-repeat;animation:skd 46s ease-in-out infinite alternate;will-change:transform}
+.sky>u{position:absolute;left:0;top:0;width:var(--w,34%);aspect-ratio:1.9;background:center/contain no-repeat;opacity:.9;animation:cld var(--t,90s) linear infinite;animation-delay:var(--dl,0s);will-change:transform;pointer-events:none}
+@keyframes skd{from{transform:scale(1.03) translate3d(-1.4%,.6%,0)}to{transform:scale(1.03) translate3d(1.4%,-.8%,0)}}
+@keyframes cld{from{transform:translate3d(-110%,0,0)}to{transform:translate3d(var(--x,420%),0,0)}}
+.off .sky>i,.off .sky>u,.off.sky>i,.off.sky>u{animation-play-state:paused}
+.sky[data-sky=day]{background:#6BAEDC}.sky[data-sky=white]{background:#A9D0EC}.sky[data-sky=dawn]{background:#DCDDEE}.sky[data-sky=gold]{background:#D9CDB0}.sky[data-sky=dusk]{background:#A483B9}.sky[data-sky=night]{background:#1B2F6B}
+/* the monitor */
+.win{position:relative;border-radius:15px;background:#FBFDFF;color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 34px 80px -12px rgba(8,26,58,.46),0 8px 22px rgba(8,26,58,.18);overflow:hidden;font-family:var(--sa);text-align:left}
+.win .bar{position:absolute;left:0;right:0;top:0;height:34px;display:flex;align-items:center;gap:6px;padding:0 13px;font:500 11.5px/1 var(--sa);color:#56708F;border-bottom:1px solid rgba(11,46,99,.08);background:#F6FAFD}
+.win .bar s{width:9px;height:9px;border-radius:50%;background:#CFE0F1;flex:none}.win .bar b{font-weight:500;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.win .bar small{margin-left:auto;font-size:11px;color:#7E95AF;white-space:nowrap}
+.win .scr{position:absolute;inset:34px 0 0 0;overflow:hidden;container-type:size;container-name:scr}
+/* appear once, when first seen */
+.rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}

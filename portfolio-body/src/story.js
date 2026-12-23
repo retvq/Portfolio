@@ -1,0 +1,10 @@
+// The whole story of one project, on a sheet of paper that comes up from below.
+window.Story=(function(){
+  var box=null, back=null;
+  function find(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
+  function html(w){ var i=WORK.indexOf(w), n=WORK[(i+1)%WORK.length]; return '<div class="s-ov"></div><div class="s-pg" role="dialog" aria-modal="true" aria-label="'+w.n+', the story"><button class="s-x" aria-label="Close">'+Site.ico.x+'</button><div class="s-hd">'+Site.sky(w.sky,1)+'<div class="s-ht"><p>'+w.k+'</p><h3>'+w.n+'</h3></div></div><div class="s-bd"><ul class="s-f">'+w.f.map(function(f){ return '<li><b>'+f[0]+'</b><span>'+f[1]+'</span></li>'; }).join('')+'</ul>'+w.p.map(function(p){ return '<section'+(p[0]==='What broke'?' class="bk"':'')+'><h4>'+p[0]+'</h4><p>'+p[1]+'</p></section>'; }).join('')+(w.link?'<a class="s-l" href="'+w.link+'" target="_blank" rel="noopener">See it on GitHub '+Site.ico.up+'</a>':'')+'<button class="s-nx" data-n="'+n.id+'"><span>Next story</span><b>'+n.n+'</b>'+Site.ico.arr+'</button></div></div>'; }
+  function open(id,from){ var w=find(id); if(!w) return; if(!box){ box=document.createElement('div'); box.className='rest s-box'; document.body.appendChild(box); box.addEventListener('click',function(e){ if(e.target.closest('.s-x')||e.target.classList.contains('s-ov')) close(); var n=e.target.closest('.s-nx'); if(n){ fill(find(n.getAttribute('data-n'))); box.querySelector('.s-pg').scrollTop=0; } }); document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); }); } back=from||null; fill(w); box.classList.add('up'); void box.offsetWidth; box.classList.add('in'); document.documentElement.style.overflow='hidden'; box.querySelector('.s-x').focus({preventScroll:true}); }
+  function fill(w){ box.innerHTML=html(w); Site.wire(box); }
+  function close(){ if(!box||!box.classList.contains('in')) return; box.classList.remove('in'); document.documentElement.style.overflow=''; setTimeout(function(){ if(!box.classList.contains('in')){ box.classList.remove('up'); box.innerHTML=''; } },560); if(back) back.focus({preventScroll:true}); }
+  return {open:open,close:close};
+})();
