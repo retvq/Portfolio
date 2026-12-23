@@ -22,7 +22,7 @@
 
 /* where the petals write; the letters themselves are drawn on the canvas */
 .f1 .fa-w{grid-area:w;position:relative;min-height:.80em;font-size:min(39vw,56vh)}
-.f1.fa-plain .fa-w{min-height:24vh;font-size:24vh}
+
 
 /* the rest: name, profiles, and the two resumes on the other side */
 .f1 .fa-b{grid-area:b;position:relative;display:flex;gap:8px;align-items:center;padding:10px 0 max(26px,env(safe-area-inset-bottom)) 15.5em}
@@ -41,42 +41,45 @@
 .f1.fa-on .fa-s{transition-delay:.15s,.15s,0s}
 .f1:not(.fa-go) .fa-m:not(:focus-visible),.f1:not(.fa-lit) .fa-b:not(:focus-within){pointer-events:none}
 
-/* narrower laptops and tablets on their side: the last row needs two lines while the switcher sits in its middle */
-@media (max-width:1240px) and (min-aspect-ratio:9/10){.f1.fa-sw .fa-b,.f1.fa-sw .fa-n{padding-bottom:84px}}
+/* narrower laptops and tablets on their side: the name gets a line of its own, and the row stays above the switcher */
+@media (max-width:1240px) and (min-aspect-ratio:9/10){
+  .f1 .fa-v{grid-template:"t s" auto "t m" auto "w w" 1fr "b b" auto "n n" auto / minmax(0,1fr) minmax(0,auto)}
+  .f1 .fa-b{padding:10px 0 0;flex-wrap:wrap}.f1 .fa-n{grid-area:n;width:auto;font-size:15px;padding-top:12px}
+  .f1.fa-sw .fa-n{padding-bottom:78px}
+}
 
 /* upright screens: one column, the buttons where the thumb is */
 @media (max-aspect-ratio:9/10){
   .f1 .fa-v{grid-template:"t" auto "s" auto "w" 1fr "m" auto "b" auto "n" auto / minmax(0,1fr)}
-  .f1 .fa-t{padding-top:clamp(78px,11.8vh,180px);font-size:clamp(39px,min(12.6vw,8.6vh),104px);max-width:9.4em}
-  .f1 .fa-s{padding-top:12px;font-size:clamp(16.5px,2.3vw,22px);max-width:21em}
-  .f1 .fa-w{font-size:min(41.5vw,40vh);min-height:.92em}
-  .f1 .fa-m{justify-self:stretch;margin:0;min-height:54px;font-size:16.5px;max-width:620px}
+  .f1 .fa-t{padding-top:clamp(74px,11.7vh,180px);font-size:clamp(38px,min(12.6vw,7vh),104px);max-width:9.4em}
+  .f1 .fa-s{padding-top:9px;font-size:clamp(16.5px,2.3vw,22px);max-width:21em}
+  .f1 .fa-w{font-size:min(41.5vw,22vh);min-height:.80em}
+  .f1 .fa-m{justify-self:stretch;margin:0;min-height:52px;font-size:16.5px;max-width:620px}
   .f1.fa-go:not(.fa-lit) .fa-m:not(:focus-visible){opacity:0;transform:translate3d(0,18px,0);pointer-events:none}   /* the petals need the lower half first */
   .f1 .fa-b{display:grid;grid-template-columns:1fr 1fr;padding:8px 0 0;max-width:620px}
-  .f1 .fa-a,.f1 .fa-a:nth-child(3){margin:0;padding:0 10px}
-  .f1 .fa-r{flex-direction:column;gap:2px;min-height:54px;font-size:15px}.f1 .fa-r i{font-size:13px;color:#24466F}
-  .f1 .fa-n{grid-area:n;width:auto;padding:14px 0 max(20px,env(safe-area-inset-bottom));font-size:14.5px}
+  .f1 .fa-a,.f1 .fa-a:nth-child(3){margin:0;padding:0 10px;min-height:44px}
+  .f1 .fa-a.fa-r.fa-r{flex-direction:column;gap:2px;min-height:50px;font-size:15px}.f1 .fa-r i{font-size:13px;color:#24466F}
+  .f1 .fa-n{grid-area:n;width:auto;padding:10px 0 max(20px,env(safe-area-inset-bottom));font-size:14.5px}
   /* room for the preview switcher while there is one */
-  .f1.fa-sw .fa-n{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .f1.fa-sw .fa-n{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
+@media (max-aspect-ratio:9/10) and (min-width:600px){.f1 .fa-w{font-size:min(41.5vw,34vh)}}
 /* low and wide: a phone on its side */
 @media (max-height:560px) and (min-aspect-ratio:9/10){
-  .f1 .fa-t,.f1 .fa-s{padding-top:78px}.f1 .fa-t{font-size:clamp(34px,5.4vw,46px)}.f1 .fa-s{font-size:16px}
-  .f1 .fa-m{min-height:48px;font-size:16px;padding:0 22px;margin-top:12px}
-  .f1 .fa-w{font-size:min(34vw,62vh)}
+  .f1 .fa-t,.f1 .fa-s{padding-top:66px}.f1 .fa-t{font-size:clamp(32px,5.2vw,46px)}.f1 .fa-s{font-size:16px;line-height:1.36}
+  .f1 .fa-m{min-height:46px;font-size:16px;padding:0 22px;margin-top:10px}
+  .f1 .fa-w{font-size:min(34vw,40vh)}
+  .f1 .fa-a{min-height:44px;padding:0 14px;font-size:15px}
+  .f1.fa-sw .fa-n{padding-bottom:38px}
 }
+@media (max-width:640px) and (min-aspect-ratio:9/10){.f1 .fa-a:nth-child(3){margin-left:0}.f1.fa-sw .fa-n{padding-bottom:78px}}
 
 /* the finished picture, when nothing moves: no WebGL, or reduced motion */
 .foot.f1.fa-still{height:auto}
-.f1.fa-still .fa-v{position:relative;top:0;overflow:hidden;background:
-  radial-gradient(ellipse 52% 21% at 50% 56%,#FFFFFF 0,rgba(255,255,255,.86) 42%,rgba(255,255,255,0) 100%),
-  radial-gradient(ellipse 62% 30% at 0 74%,rgba(246,190,208,.95) 0,rgba(246,190,208,.5) 48%,rgba(246,190,208,0) 100%),
-  radial-gradient(ellipse 66% 34% at 104% 84%,rgba(108,172,231,.95) 0,rgba(108,172,231,.5) 50%,rgba(108,172,231,0) 100%),
-  radial-gradient(ellipse 46% 26% at 106% 44%,rgba(178,214,245,.9) 0,rgba(178,214,245,0) 100%),
-  radial-gradient(ellipse 60% 24% at 42% 102%,rgba(190,188,236,.9) 0,rgba(190,188,236,0) 100%),
-  linear-gradient(#EAF1F8 0,#F3F8FC 34%,#EAF3FB 100%)}
+.f1.fa-still .fa-v{position:relative;top:0;overflow:hidden;background:linear-gradient(#EAF1F8 0,#F5F9FD 45%,#CFE3F6 100%)}
 .f1.fa-still .fa-c{display:none}
-.f1 .fa-p{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.f1.fa-held .fa-p{position:fixed;height:100vh}@supports (height:100lvh){.f1.fa-held .fa-p{height:100lvh}}
+.f1 .fa-p{position:absolute;left:0;top:0;width:100%;height:100%;display:block;visibility:visible;pointer-events:none}
 @media (prefers-reduced-motion:reduce){
   .foot.f1{height:auto}
   .f1 .fa-t,.f1 .fa-s,.f1 .fa-m,.f1 .fa-b,.f1 .fa-n{opacity:1;transform:none;transition:none;pointer-events:auto!important}

@@ -20,6 +20,9 @@ window.Foot1=(function(){
   function mix(a,b,k){ return a+(b-a)*k; }
   function random(seed){ return function(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }; }
 
+  // the same random numbers for the shaders and for the still picture
+  var NOISE=null; function noise(){ if(!NOISE){ var r=1234567, i; NOISE=new Uint8Array(256*256*4); for(i=0;i<NOISE.length;i++){ r=(r*16807)%2147483647; NOISE[i]=(r>>8)&255; } } return NOISE; }
+
   // ================================================================ shaders
   // p: how far the story is, 0 to 1.  T: the breeze's own clock, in seconds.  R: size in css pixels.  D: pixel ratio.  U: a length that suits the screen.  C: how far down the light sits (it is always behind the word).
   var HEAD='#version 300 es\nprecision highp float;precision highp int;\n'+
@@ -84,7 +87,7 @@ window.Foot1=(function(){
   // 4. the word as wet colour: a wash that gathers out of the light, darker where it pools at the edges.  X: left, top, width, height
   var WASH_V=HEAD+'out vec2 v,q;void main(){v=vec2(gl_VertexID&1,gl_VertexID>>1);q=X.xy+v*X.zw;gl_Position=vec4(q.x/R.x*2.-1.,1.-q.y/R.y*2.,0.,1.);}';
   var WASH_F=HEAD+LIB+[
-    'in vec2 v,q;out vec4 o;void main(){vec2 z=(q-X.xy)/X.w;',
+    'in vec2 v,q;out vec4 o;void main(){vec2 z=(q-X.xy)/X.w;o=vec4(0.);if(texture(MK,v).b<.006)return;',
       'float n=fb(z*4.+7.),f=fb(z*17.+3.);vec2 w=vec2(n-.5,f-.5)*.018;vec3 m=texture(MK,v+w).rgb;',
       // it comes in from the left, as a blur first and as letters after that
       'float r=ss(0.,1.,(p-.55-.20*v.x-(n-.5)*.10)/.22),e=mix(m.b*1.15,mix(m.g,m.r,.55),r*r);',
@@ -144,7 +147,7 @@ window.Foot1=(function(){
   var PETAL_F=HEAD+[
     'in vec2 v,fm;in vec3 cd,ct;in float sf,al,sd,lt;out vec4 o;void main(){',
       // a blossom petal: narrow at the foot, broad and slightly notched at the tip. Melting rounds it off
-      'float r=smoothstep(.45,1.,sf),k=clamp((v.y+1.)/1.6,0.,1.);float wd=mix(mix(.34,fm.x,k*(2.-k)),.84,r),x=v.x-(1.-r)*fm.y*(v.y*v.y-.35);',
+      'float r=smoothstep(.28,.92,sf),k=clamp((v.y+1.)/1.6,0.,1.);float wd=mix(mix(.34,fm.x,k*(2.-k)),.84,r),x=v.x-(1.-r)*fm.y*(v.y*v.y-.35);',
       'vec2 q=vec2(x/wd,v.y+(1.-r)*(.06+.16*fract(sd))*exp(-x*x*22.)*step(0.,v.y));vec4 n=texture(NZ,(v*2.6+sd*7.)/256.);',
       'float d=length(q)+(n.r-.5)*.09*(1.-r),fw=fwidth(d);float s=max(sf,fw);float a=1.-smoothstep(1.-s,1.+s*.92,d);if(a<.004)discard;',
       // colour runs from the foot to the light tip; faint veins; a wet rim; one side in the shade
@@ -204,8 +207,8 @@ window.Foot1=(function(){
       W.dots.forEach(function(o,n){ P.push([o.x,o.y,.74+.06*n,o.r*1.42,.62,.5,.5,0,n?.97:.03,.99,1]); });
     } else {
       // no letters: a loose trail of petals, thin at both ends, resting on the curve of the breeze
-      for(i=0;i<74;i++){ u=r(); a=(r()+r()+r())/1.5-1; q=Math.pow(r(),2.2);
-        P.push([box.w*(-.04+1.08*u),box.h*(.60+.135*Math.sin(6.2832*(.8*u-.30))+a*.17*(1.1-.7*Math.abs(u-.5))),.50+.30*u+.08*r(),box.u*(.010+.030*q),r(),r(),r(),r(),clamp(u*.9+(r()-.5)*.5,0,1),.12+.5*r()]); }
+      for(i=0;i<74;i++){ u=r(); a=(r()+r()+r())/1.5-1; q=Math.pow(r(),2.2); k=r();
+        P.push([box.w*(-.04+1.08*u),box.y+box.h*(.135*Math.sin(6.2832*(.8*u-.30))+a*.17*(1.1-.7*Math.abs(u-.5))),.50+.30*u+.08*r(),box.u*(.010+.030*q),r(),r(),r(),r(),k<.62?clamp(u*.95+(r()-.5)*.3,0,1):k<.81?.96:.04,k>.5&&k<.75?.62+.25*r():.10+.40*r()]); }
     }
     return P.sort(function(a,b){ return a[9]-b[9]; }).map(function(q){ if(q[10]) q[9]=.16; return q; });
   }
@@ -248,8 +251,7 @@ window.Foot1=(function(){
     s.build=function(){
       PR={}; jobs=[]; ready=false; s.no=false; W=H=0;
       program('glow',FULL,GLOW); program('melt',MELT_V.replace('//PATH',PATH),MELT_F); program('show',FULL,SHOW); program('wash',WASH_V,WASH_F); program('pass',PASS_V,PETAL_F); program('stay',STAY_V,PETAL_F);
-      var r=1234567, a=new Uint8Array(256*256*4), i; for(i=0;i<a.length;i++){ r=(r*16807)%2147483647; a[i]=(r>>8)&255; }
-      tex.nz=texture(0,gl.LINEAR,gl.REPEAT); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,a);
+      tex.nz=texture(0,gl.LINEAR,gl.REPEAT); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,noise());
       tex.sm=texture(1,gl.LINEAR,gl.CLAMP_TO_EDGE); small=gl.createFramebuffer();
       tex.mk=texture(2,gl.LINEAR,gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
       buf.quad=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf.quad); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
@@ -264,7 +266,7 @@ window.Foot1=(function(){
     function fill(o,P){ var A=new Float32Array(P.length*10); P.forEach(function(q,i){ for(var j=0;j<10;j++) A[i*10+j]=q[j]; }); gl.bindBuffer(gl.ARRAY_BUFFER,o.b); gl.bufferData(gl.ARRAY_BUFFER,A,gl.STATIC_DRAW); return P.length; }
 
     s.size=function(){
-      var w=cv.clientWidth, h=cv.clientHeight, e=Math.min(window.devicePixelRatio||1,(w<700?[1,1.5,2]:[1,1.25,1.5])[tier]);
+      var w=cv.clientWidth, h=cv.clientHeight, e=Math.min(window.devicePixelRatio||1,(w<700?[1,1.5,2]:[.8,1.1,1.5])[tier]);
       if(had!==tier){ had=tier; nPass=fill(buf.pass,colour(passing([.45,.75,1][tier]))); }
       if(!w||(w===W&&h===H&&e===d)) return;
       W=w; H=h; d=e; U=Math.min(W,H)*.8+Math.max(W,H)*.2; cv.width=Math.round(W*d); cv.height=Math.round(H*d);
@@ -297,24 +299,44 @@ window.Foot1=(function(){
     s.build();
   }
 
-  // ================================================================ the finished picture without WebGL: same places, same colours, painted once
-  function still(cv,box,k){
+  // ================================================================ the finished picture without WebGL: same light, same places, same colours, painted once
+  // the light: GLOW above, at its end, worked out on a small grid (keep the two in step)
+  function light(w,h,C){
+    var N=noise(), c=document.createElement('canvas'), x=c.getContext('2d'), I, X, Y, i;
+    function vn(a,b){ var i=Math.floor(a), j=Math.floor(b), f=a-i, g=b-j; f=f*f*f*(f*(f*6-15)+10); g=g*g*g*(g*(g*6-15)+10); function n(p,q){ return N[((q&255)*256+(p&255))*4]/255; } return mix(mix(n(i,j),n(i+1,j),f),mix(n(i,j+1),n(i+1,j+1),f),g); }
+    function fb(a,b){ var s=0, k=.5, n, t; for(n=0;n<3;n++){ s+=k*vn(a,b); t=1.6*a-1.2*b+17.3; b=1.2*a+1.6*b+17.3; a=t; k*=.5; } return s/.875; }
+    function pool(a,b,ca,cb,ra,rb){ a=(a-ca)/ra; b=(b-cb)/rb; return Math.exp(-a*a-b*b); }
+    c.width=w; c.height=h; I=x.createImageData(w,h);
+    for(Y=0;Y<h;Y++) for(X=0;X<w;X++){
+      var u=(X+.5)/w, v=(Y+.5)/h, y=v-.135*Math.sin(6.2832*(.8*u-.3)), big=fb(u*1.25,y*2.3), str=fb(u*1.5+big*1.4,y*13), a=u+(str-.5)*.10, b=y+(big-.5)*.40+(str-.5)*.085-(C-.52), o=[.947,.966,.987];
+      [[.700,.840,.960,.62,1.02,.44,.36,.20],[.962,.735,.810,.88,.02,.70,.46,.17],[.735,.735,.925,.70,.40,.94,.46,.15],[.410,.665,.905,.90,1.02,.84,.48,.22],[.965,.800,.850,.55,.80,.63,.26,.055],[.560,.760,.940,.55,.16,.98,.30,.10]].forEach(function(q){ var k=q[3]*pool(a,b,q[4],q[5],q[6],q[7]); for(i=0;i<3;i++) o[i]=mix(o[i],q[i],k); });
+      var l=Math.min(1,.735*(pool(a,b,.5,.52,.482,.1725)+.45*pool(u,v,.46,C-.02,.55,.34)));
+      for(i=0;i<3;i++) I.data[(Y*w+X)*4+i]=255*mix(o[i]+(str-.5)*.05,[1,.998,.992][i],l); I.data[(Y*w+X)*4+3]=255;
+    }
+    x.putImageData(I,0,0); return c;
+  }
+  function still(cv,box){
     var x=cv.getContext('2d'), d=Math.min(window.devicePixelRatio||1,2), W=lettering(box), P=places(W,box), i;
-    if(!x) return; cv.width=Math.round(box.w*d); cv.height=Math.round(box.h*d); x.setTransform(d,0,0,d,0,0);
-    function pal(k,l){ var b=[60,133,201],v=[143,150,219],r=[221,133,163],c=[0,1,2].map(function(i){ var a=k<.5?mix(b[i],v[i],smooth(.05,.5,k)):mix(v[i],r[i],smooth(.5,.95,k)); return Math.round(mix(a,i?251:255,l)); }); return c.join(','); }
+    if(!x) return; cv.width=Math.round(box.w*d); cv.height=Math.round(box.h*d); x.setTransform(d,0,0,d,0,0); x.imageSmoothingQuality='high';
+    x.drawImage(light(box.w<700?90:176,Math.round((box.w<700?90:176)*Math.min(2.4,box.h/box.w)),clamp(box.y/box.h,.42,.66)),0,0,box.w,box.h);
+    var top=x.createLinearGradient(0,0,0,box.h*.34); top.addColorStop(0,'#EAF1F8'); top.addColorStop(.35,'rgba(234,241,248,.72)'); top.addColorStop(1,'rgba(234,241,248,0)'); x.fillStyle=top; x.fillRect(0,0,box.w,box.h*.34);   // no edge where the page above ends
+    function pal(k,l){ var b=[60,133,201],v=[143,150,219],r=[221,133,163]; return [0,1,2].map(function(i){ var a=k<.5?mix(b[i],v[i],smooth(.05,.5,k)):mix(v[i],r[i],smooth(.5,.95,k)); return Math.round(mix(a,i?251:255,clamp(l,0,1))); }).join(','); }
     if(W){
-      // the wash: the letters filled with one long run of colour, first wide and faint, then in place
-      var m=document.createElement('canvas'), y=m.getContext('2d'), I, g; m.width=W.iw; m.height=W.ih; I=y.createImageData(W.iw,W.ih);
-      for(i=0;i<W.S.length;i++){ I.data[i*4]=I.data[i*4+1]=I.data[i*4+2]=255; I.data[i*4+3]=W.F[i]*.8; } y.putImageData(I,0,0); x.drawImage(m,W.l,W.t,W.w,W.h);
-      for(i=0;i<W.S.length;i++) I.data[i*4+3]=mix(W.N[i],W.S[i],.4)*.52; y.putImageData(I,0,0);
-      g=y.createLinearGradient(0,0,W.iw,0); for(i=0;i<=6;i++) g.addColorStop(i/6,'rgb('+pal(.04+i/6*.86,.24)+')'); y.globalCompositeOperation='source-in'; y.fillStyle=g; y.fillRect(0,0,W.iw,W.ih); x.drawImage(m,W.l,W.t,W.w,W.h);
+      // the letters: first the light behind them, then one long run of colour with paler strokes across it
+      var m=document.createElement('canvas'), y=m.getContext('2d'), I, g, n=random(31); m.width=W.iw; m.height=W.ih; I=y.createImageData(W.iw,W.ih);
+      for(i=0;i<W.S.length;i++){ I.data[i*4]=I.data[i*4+1]=I.data[i*4+2]=255; I.data[i*4+3]=W.F[i]*.62; } y.putImageData(I,0,0); x.drawImage(m,W.l,W.t,W.w,W.h);
+      for(i=0;i<W.S.length;i++) I.data[i*4+3]=mix(W.N[i],W.S[i],.45)*.74; y.putImageData(I,0,0); y.globalCompositeOperation='source-atop';
+      g=y.createLinearGradient(0,0,W.iw,W.ih*.2); for(i=0;i<=8;i++) g.addColorStop(i/8,'rgb('+pal(i/8*1.02,.12+.12*(i%2))+')'); y.fillStyle=g; y.fillRect(0,0,W.iw,W.ih);
+      for(i=0;i<46;i++){ var a=n()*W.iw, b=n()*W.ih, s=W.f*W.k*(.10+.16*n()); y.save(); y.translate(a,b); y.rotate(.30); y.scale(1,.34); g=y.createRadialGradient(0,0,0,0,0,s); g.addColorStop(0,'rgba(255,253,253,'+(.22+.34*n())+')'); g.addColorStop(1,'rgba(255,253,253,0)'); y.fillStyle=g; y.fillRect(-s,-s,2*s,2*s); y.restore(); }
+      x.drawImage(m,W.l,W.t,W.w,W.h);
     }
     P.forEach(function(q){
-      var z=q[3], g=x.createLinearGradient(0,z,0,-z), w=.80*mix(.42,1,Math.abs(Math.cos((q[5]-.5)*2.2))), h=mix(.7,1,Math.abs(Math.cos((q[6]-.5)*1.6)));
-      g.addColorStop(0,'rgb('+pal(q[8],q[9])+')'); g.addColorStop(.85,'rgb('+pal(q[8],Math.min(1,q[9]+.46))+')');
-      x.save(); x.translate((W?W.l:0)+q[0],(W?W.t:0)+q[1]); x.rotate(-1.10+(q[4]-.5)*1.9+(q[5]-.5)*.8); x.scale(w*z,h*z); x.globalAlpha=.55+.34*q[6]; x.fillStyle=g;
-      x.beginPath(); x.moveTo(0,1); x.bezierCurveTo(.55,.62,1.12,-.10,.86,-.62); x.bezierCurveTo(.70,-.98,.26,-1.04,0,-.80); x.bezierCurveTo(-.26,-1.04,-.70,-.98,-.86,-.62); x.bezierCurveTo(-1.12,-.10,-.55,.62,0,1);
-      x.fill(); x.restore();
+      var z=q[3], w=(.70+.24*q[6])*mix(.42,1,Math.abs(Math.cos((q[5]-.5)*2.2))), h=mix(.70,1,Math.abs(Math.cos((q[6]-.5)*1.6))), g; if(q[7]>.5) return;      // the half melted ones are left out: they need a blur
+      x.save(); x.translate((W?W.l:0)+q[0],(W?W.t:0)+q[1]); x.rotate(-1.10+(q[4]-.5)*1.9+(q[5]-.5)*.8); x.scale(w*z,h*z); x.globalAlpha=.70+.28*q[6];
+      g=x.createLinearGradient(-.3,1,.2,-.9); g.addColorStop(0,'rgb('+pal(q[8],q[9])+')'); g.addColorStop(1,'rgb('+pal(q[8],Math.min(1,q[9]+.46))+')'); x.fillStyle=g;
+      x.beginPath(); x.moveTo(0,1); x.bezierCurveTo(.48,.94,.98,.30,.98,-.20); x.bezierCurveTo(.98,-.70,.60,-1,.20,-.985); x.bezierCurveTo(.09,-.98,.05,-.93,0,-.92);
+      x.bezierCurveTo(-.05,-.93,-.09,-.98,-.20,-.985); x.bezierCurveTo(-.60,-1,-.98,-.70,-.98,-.20); x.bezierCurveTo(-.98,.30,-.48,.94,0,1); x.fill();
+      g=x.createLinearGradient(-.2,0,1,.1); g.addColorStop(0,'rgba(96,136,196,0)'); g.addColorStop(1,'rgba(96,136,196,.20)'); x.fillStyle=g; x.fill(); x.restore();
     });
   }
 
@@ -337,7 +359,7 @@ window.Foot1=(function(){
 
   function mount(host){
     host.innerHTML=html();
-    var el=host.querySelector('.f1'), v=el.querySelector('.fa-v'), cv=v.querySelector('.fa-c'), wd=v.querySelector('.fa-w'), F={}, st=null, asked=false, flat=null, dead=false;
+    var el=host.querySelector('.f1'), v=el.querySelector('.fa-v'), cv=v.querySelector('.fa-c'), wd=v.querySelector('.fa-w'), F={}, st=null, asked=false, flat=null, held=false, dead=false;
     var cur=null, wind=0, speed=1, last=0, awake=0, moved=true, seen='', slow=[], odd=0;
     el.classList.toggle('fa-sw',!!document.getElementById('sw'));                       // room for the preview switcher, only while there is one
 
@@ -347,12 +369,12 @@ window.Foot1=(function(){
       var a=wd.getBoundingClientRect(), b=v.getBoundingClientRect(), f=parseFloat(getComputedStyle(wd).fontSize), W=v.clientWidth;
       return {words:v.querySelector(innerWidth>innerHeight*.9?'.fa-t':'.fa-s').getBoundingClientRect().bottom-b.top,w:W,h:Math.max(cv.clientHeight,b.height),u:Math.min(W,b.height)*.8+Math.max(W,b.height)*.2,f:f,x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2};
     }
-    // --- the finished picture, for when there is nothing to move it
-    function flatten(){
+    // --- the finished picture, for when there is nothing to move it. held: only for now, so the page keeps its length
+    function flatten(hold){
       if(!flat){ flat=document.createElement('canvas'); flat.className='fa-p'; flat.setAttribute('aria-hidden','true'); v.insertBefore(flat,cv.nextSibling); }
-      el.classList.add('fa-still'); paint();
+      held=!!hold; el.classList.add(held?'fa-held':'fa-still'); paint();
     }
-    function paint(){ if(!flat||dead) return; var b=layout(); b.h=v.offsetHeight; still(flat,b); }
+    function paint(){ if(!flat||dead) return; var b=layout(); if(!held) b.h=v.offsetHeight; still(flat,b); }
     function begin(){
       if(asked) return; asked=true;
       if(quiet){ flatten(); fonts(paint); return; }
@@ -360,8 +382,8 @@ window.Foot1=(function(){
       cv.addEventListener('webglcontextlost',lost); cv.addEventListener('webglcontextrestored',back);
       F.size(); fonts(function(){ if(st){ st.word(layout()); wake(); } });
     }
-    function lost(e){ e.preventDefault(); if(!dead) flatten(); }                       // the phone took the graphics away: show the finished picture
-    function back(){ if(dead||!st) return; st.build(); el.classList.remove('fa-still'); if(flat){ flat.remove(); flat=null; } F.size(true); wake(); }
+    function lost(e){ e.preventDefault(); if(!dead){ flatten(true); wake(); } }                       // the phone took the graphics away: show the finished picture
+    function back(){ if(dead||!st) return; st.build(); held=false; el.classList.remove('fa-held'); if(flat){ flat.remove(); flat=null; } F.size(true); wake(); }
     function fonts(f){ if(document.fonts&&document.fonts.load) document.fonts.load('400 100px '+FACE).then(function(){ if(!dead) f(); }); }
 
     var had='';
@@ -382,9 +404,9 @@ window.Foot1=(function(){
       if(dead) return false;
       var r=el.getBoundingClientRect(), vh=innerHeight, hand=man!=null; if(r.top<vh*2.8&&r.bottom>-vh) begin();
       var e=(vh-r.top)/vh;                                                              // screens of footer that have come in; 1: the body has just left
-      el.classList.toggle('fa-on',e>.14); if(!st||el.classList.contains('fa-still')){ el.classList.toggle('fa-go',e>.30); el.classList.toggle('fa-lit',e>.30); return false; }
-      if(e<=0||r.bottom<0){ if(cv.style.visibility!=='hidden') cv.style.visibility='hidden'; cur=null; seen=''; last=0; return e>-1.5&&!st.draw; }
-      cv.style.visibility='visible';
+      el.classList.toggle('fa-on',e>.14); if(!st){ el.classList.toggle('fa-go',e>.30); el.classList.toggle('fa-lit',e>.30); return false; }
+      if(e<=0||r.bottom<0){ if(cv.style.visibility!=='hidden') cv.style.visibility='hidden'; if(held) flat.style.opacity=0; cur=null; seen=''; last=0; return false; }
+      cv.style.visibility=held?'hidden':'visible';
 
       var pin=Math.max(.2,(r.height-v.offsetHeight)/vh), q=clamp((e-.84)/(.16+pin*.90),0,1), dt=last?Math.min(.1,(now-last)/1000):.016; last=now;
       if(e<.84) q=(e-.84)*.6;                                                           // below zero: only the first light, no petal yet
@@ -392,6 +414,8 @@ window.Foot1=(function(){
       if(Math.abs(q-cur)<.0004) cur=q; moved=cur!==q||seen==='';
       var calm=clamp(1-((now-awake)/1000-7)/5,0,1); speed+=((e>.2?calm:0)-speed)*(1-Math.exp(-dt/.8)); if(speed<.004) speed=0; if(hand) wind=man; else wind+=dt*speed;
       el.classList.toggle('fa-go',cur>.10); el.classList.toggle('fa-lit',cur>.46);
+
+      if(held){ flat.style.opacity=smooth(.05,.60,cur).toFixed(3); return cur!==q; }
 
       var top=v.getBoundingClientRect().top, key=[cur.toFixed(4),wind.toFixed(3),r.top>0?r.top|0:0,top|0].join();
       if(key!==seen){
