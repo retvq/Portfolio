@@ -7,6 +7,7 @@
   --pad:clamp(18px,3.4vw,56px);
   --gap:clamp(22px,2.4vw,38px);
   --page:clamp(56px,6vw,96px);      /* between two pages */
+  --col:clamp(17px,1.24vw,18.500px);  /* type in the columns. It grows with the pictures, or the columns come out short */
   position:relative;isolation:isolate;
   padding:clamp(8px,1vw,16px) 0 clamp(48px,8vw,120px);
   font-family:var(--tx);color:var(--txt);
@@ -16,7 +17,7 @@
 .pp h3{letter-spacing:-.014em;text-wrap:balance}
 .pp em.sc{color:var(--blue)}
 /* :where keeps the paper's type out of the monitors */
-.pp p:where(:not(.win *)){font-size:17px;line-height:1.5;text-wrap:pretty;isolation:isolate}
+.pp p:where(:not(.win *)){font-size:var(--col);line-height:1.5;text-wrap:pretty;isolation:isolate}
 .pp p+p:where(:not(.win *)){margin-top:.7em}
 .pp b:where(:not(.win *)){font-weight:600;color:var(--ink)}
 .pp .pp-s{display:none}               /* .pp-s: only in the phone edition, .pp-w: only outside it */
@@ -166,7 +167,7 @@
 /* ---- sport: dark stock, with the edge the cutter leaves ------------------------------------------------ */
 
 .pp-sport{
-  --hair:rgba(214,230,248,.28);--rule:rgba(214,230,248,.6);
+  --hair:rgba(214,230,248,.28);--rule:rgba(214,230,248,.6);--col:clamp(17px,1.32vw,20px);
   position:relative;margin-top:var(--page);padding:clamp(24px,2.600vw,42px) 0 clamp(44px,4.600vw,74px);
   background:var(--ink);color:#C9DAF0;
 }
@@ -180,9 +181,11 @@
 .pp-sport figcaption{color:#A9C0DE}
 .pp-st{grid-area:1/1/3/2;position:relative;z-index:0;display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(16px,1.900vw,30px)}
 .pp-st .pp-deck{margin-bottom:.5em}
-.pp-st h4{font-size:30px;line-height:1;margin-top:auto!important;padding-top:26px!important}
-.pp-table{width:100%;margin:10px 0 18px!important}
-.pp-table li{position:relative;z-index:0;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0 8px;border-top:1px solid var(--hair);font-size:18px;line-height:1.25}
+/* the table ends where the picture ends. What is left of the column goes between its rows, never above it as a hole */
+.pp-facts{flex:1;display:flex;flex-direction:column;width:100%;padding:22px 0 27px}
+.pp-st h4{font-size:30px;line-height:1}
+.pp-table{flex:1;display:flex;flex-direction:column;margin-top:10px!important}
+.pp-table li{flex:1;position:relative;z-index:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0 6px;border-top:1px solid var(--hair);font-size:18px;line-height:1.25}
 .pp .pp-table b{font:400 clamp(34px,3.300vw,52px)/1 var(--se)}
 .pp-table .w{border-color:transparent;transition:color .2s linear .25s}
 .pp-table .w b{transition:color .2s linear .5s}
@@ -196,11 +199,11 @@
 
 /* ---- home news: the story runs down both sides of the picture -------------------------------------------- */
 
-.pp-home{margin-top:var(--page)}
+.pp-home{margin-top:var(--page);--col:clamp(17px,1.32vw,20px)}
 .pp-home>h3{font-size:clamp(44px,6.300vw,102px);line-height:.95;letter-spacing:-.024em;text-align:center;padding:.36em 0 .22em}
 .pp-home>.pp-deck{text-align:center;padding-bottom:1.3em}
 .pp-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.450fr) minmax(0,1fr);gap:0 var(--gap)}
-.pp-wrap .pp-ph{--h:clamp(360px,33vw,530px);grid-area:1/2}
+.pp-wrap .pp-ph{--h:clamp(360px,30.500vw,470px);grid-area:1/2}
 .pp-wrap .l{grid-area:1/1}
 .pp-wrap .r{grid-area:1/3}
 .pp .pp-fig{margin-top:auto!important;padding-top:20px;font-size:16px;line-height:1.3}
@@ -237,7 +240,7 @@
 .pp-rag .pp-ph{--h:clamp(350px,30.500vw,480px)}
 .pp-rag .pp-tx{margin-top:14px}
 .pp-two{display:flex;flex-wrap:wrap;gap:0 30px}
-.pp-small{display:flex;flex-direction:column;justify-content:space-between;padding:4px 0}
+.pp-small{--col:clamp(17px,1.32vw,20px);display:flex;flex-direction:column;justify-content:space-between;padding:4px 0}
 .pp-small h3{font-size:clamp(34px,3.100vw,50px);line-height:1}
 .pp-small p,.pp-small p+p{margin:0;padding-top:14px;border-top:1px solid var(--hair)}
 
@@ -264,17 +267,21 @@
 
 /* ---- the tablet edition: pictures the full width of the page, their stories in two columns below --------------------- */
 
-@media (min-width:760px) and (max-width:1099px){
+@media (min-width:760px) and (max-width:1179px) and (min-height:501px),(min-width:1000px) and (max-width:1179px){
   .pp-lead,.pp-second,.pp-pitch{display:block}
-  .pp-lt::before,.pp-brief::after{display:none}
+  .pp-brief::after{display:none}
   .pp-lead .pp-ph,.pp-sport .pp-ph{--h:56vw}
-  .pp-lt,.pp-st{display:block;columns:2;column-gap:calc(var(--gap)*2);column-rule:1px solid var(--hair);padding-top:16px}
-  .pp-inside,.pp-st h4{break-before:column;break-inside:avoid;padding-top:0!important;margin-top:0!important}
+  /* the story on the left, the index or the table on the right, spread over the same height */
+  .pp-lt,.pp-st{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:auto;align-content:start;gap:0 calc(var(--gap)*2);padding-top:16px}
+  .pp-lt>*,.pp-st>*{grid-column:1;justify-self:start}
+  .pp-lt::before,.pp-st::before{content:'';display:block;grid-area:1/2/7/3;position:static;place-self:stretch start;margin-left:calc(var(--gap)*-1);border-left:1px solid var(--hair)}
+  .pp-inside,.pp-facts{grid-area:1/2/7/3;display:flex;flex-direction:column;align-self:stretch;justify-self:stretch;padding:0 0 12px;margin:0}
   .pp-inside h4{border:0;padding-top:0}
-  .pp-table li{break-inside:avoid}
+  .pp-inside ul{columns:auto;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 
   .pp-miq{grid-template-columns:minmax(0,1.700fr) minmax(0,1fr)}
-  .pp-miq .pp-ph{--h:44vw}
+  .pp-miq{--col:clamp(17px,1.750vw,19px)}
+  .pp-miq .pp-ph{--h:clamp(330px,36vw,400px)}
   .pp-miq .pp-mon,.pp-spread .pp-mon{left:5%;right:5%}
   .pp-brief{display:grid;grid-template-columns:1fr 1fr;gap:20px calc(var(--gap)*2);margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
   .pp-brief h4{grid-column:1/-1}
@@ -292,7 +299,7 @@
 
 /* ---- the phone edition: shorter, not smaller ------------------------------------------------------------------------ */
 
-@media (max-width:759px){
+@media (max-width:759px),(max-width:999px) and (max-height:500px){
   .pp{--page:24px;padding-top:0}
   .pp .pp-w,.pp figcaption,.pp .pp-fig{display:none!important}
   .pp span.pp-s{display:inline}
@@ -374,6 +381,61 @@
   .pp .pp-want h3{font-size:16.500vw}
   .pp .pp-want>p{margin-top:12px!important}
   .pp-ring path{stroke-width:2.6}
+}
+
+/* ---- a phone on its side: the phone edition with every picture next to its story, both on one screen --------------------- */
+
+@media (min-width:560px) and (max-width:999px) and (max-height:500px){
+  .pp{--gap:22px;--side:minmax(0,1.180fr) minmax(0,1fr)}
+  .pp .pp-ph{--h:clamp(272px,100vh - 62px,370px);--h:clamp(272px,100svh - 62px,370px)}
+  .pp .pp-mon{left:max(12px,50% - var(--h)*.64);right:max(12px,50% - var(--h)*.64)}
+  .pp .pp-tx,.pp-lt,.pp-st{padding-top:0}
+  .pp .pp-deck{font-size:18.500px}
+
+  .pp-mast h2{font-size:10vw}
+  .pp .pp-lead>h3{grid-column:1/-1;white-space:nowrap;font-size:8.350vw;line-height:.96;padding:10px 0 14px}
+  .pp-lead,.pp-miq,.pp-spread>article,.pp-pitch,.pp-home,.pp-rag{display:grid;grid-template-columns:var(--side);grid-template-rows:none;gap:0 var(--gap)}
+  .pp-spread{display:block}
+  .pp-folio{grid-column:1/-1;margin-bottom:8px}
+
+  /* the picture takes the whole height on one side, headline and story share the other */
+  .pp-miq .pp-ph,.pp-spread .pp-ph,.pp-pitch .pp-ph,.pp-home .pp-ph,.pp-rag .pp-ph{grid-area:var(--from,1)/1/span 5/2;margin:0}
+  .pp-spread .pp-ph,.pp-home .pp-ph{--from:2}
+  .pp .pp-miq h3,.pp .pp-spread h3,.pp .pp-pitch>h3,.pp .pp-home>h3,.pp .pp-rag h3{grid-area:auto/2;font-size:clamp(33px,5.300vw,47px);line-height:.95;padding:0 0 .34em;text-align:left}
+  .pp-miq .pp-tx,.pp-spread .pp-tx,.pp-st,.pp-home>.pp-deck,.pp-wrap .pp-tx,.pp-rag .pp-tx{grid-area:auto/2}
+  .pp-sky{margin:0 0 0 calc(var(--pad)*-1)}
+  .pp-wrap{display:contents}
+  .pp-home>.pp-deck{text-align:left;padding:0}
+  .pp-rag{padding:14px}
+  .pp-rag .pp-sky{margin:0}
+
+  /* facing pages, and the sports page, have the picture on the outer edge */
+  .pp-spread .pp-tech,.pp-pitch{grid-template-columns:minmax(0,1fr) minmax(0,1.180fr)}
+  .pp-tech .pp-ph,.pp-pitch .pp-ph{grid-column:2/3}
+  .pp .pp-tech h3,.pp .pp-pitch>h3,.pp-tech .pp-tx,.pp-pitch .pp-st{grid-column:1}
+  .pp-tech .pp-sky,.pp-pitch .pp-sky{margin:0 calc(var(--pad)*-1) 0 0}
+
+  /* the slip, the profile and the opinion go back to two columns */
+  .pp-slip{padding:26px 28px 14px}
+  .pp-slip ol{display:grid;gap:0 34px}
+  .pp-slip li:last-child{display:block}
+  .pp-slip li.hd,.pp-slip li:nth-child(2){border-top:0;padding-top:0}
+  .pp .pp-slip h3{font-size:9vw}
+  .pp-slip h4{font-size:clamp(25px,3.700vw,32px)}
+  .pp-wg{display:grid;grid-template-columns:1fr 1fr;gap:12px calc(var(--gap)*2)}
+  .pp-wg header{grid-column:1/-1}
+  .pp .pp-who h3,.pp .pp-op h3{font-size:8.350vw}
+  .pp-op h3 em.sc{display:inline}
+  .pp-essay{columns:2}
+  .pp .pp-essay p{font-size:18.500px}
+
+  .pp-want{padding:46px 60px 38px;margin:0 auto}
+  .pp .pp-want h3{font-size:10vw}
+}
+
+/* the longer ones have room for a few more of the printed words beside the picture */
+@media (min-width:760px) and (max-width:999px) and (max-height:500px){
+  .pp .pp-lead p>.pp-w,.pp .pp-miq .pp-tx .pp-w:not(.pp-deck),.pp .pp-spread .pp-run .pp-w,.pp .pp-pitch p>.pp-w,.pp .pp-home p>.pp-w,.pp .pp-rag p>.pp-w{display:inline!important}
 }
 
 /* ---- nothing moves for people who asked for that ------------------------------------------------------------------------ */
