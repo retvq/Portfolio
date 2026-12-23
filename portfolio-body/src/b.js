@@ -12,9 +12,9 @@
   var AGAIN=7*DAY+420, LAST=7*DAY+539, DAWN=7*DAY+345, STRIPS=['tue','wed','thu','fri'];
 
   // the light. Between two entries with a different sky, one melts into the other. Clock and sky share this list, so they always agree
-  var SKIES=['dawn','day','white','gold','dusk','b-late','night','b-deep'];
-  var LIGHT=[[0,'dawn'],[430,'dawn'],[515,'day'],[590,'day'],[672,'white'],[735,'white'],[835,'gold'],[905,'gold'],[985,'dusk'],[1045,'dusk'],
-    [1180,'b-late'],[1290,'b-late'],[1420,'night'],[5*DAY+1330,'night'],[6*DAY+130,'b-deep'],[DAWN+4,'b-deep'],[DAWN+26,'b-late'],[DAWN+32,'b-late'],[DAWN+66,'dawn'],[8*DAY,'dawn']];
+  var SKIES=['b-dawn','day','white','gold','dusk','b-late','night','b-deep'];
+  var LIGHT=[[0,'b-dawn'],[430,'b-dawn'],[515,'day'],[590,'day'],[672,'white'],[735,'white'],[835,'gold'],[905,'gold'],[985,'dusk'],[1045,'dusk'],
+    [1180,'b-late'],[1290,'b-late'],[1420,'night'],[5*DAY+1330,'night'],[6*DAY+130,'b-deep'],[DAWN+4,'b-deep'],[DAWN+26,'b-late'],[DAWN+32,'b-late'],[DAWN+66,'b-dawn'],[8*DAY,'b-dawn']];
   var DARK={day:1,dusk:1,'b-late':1,night:1,'b-deep':1};
 
   function sm(x){ x=x<0?0:x>1?1:x; return x*x*(3-2*x); }
@@ -32,7 +32,7 @@
 
   // my own evening skies use the same helper as the shared ones
   function sky(n){
-    return n.indexOf('b-')===0 ? Site.sky('night',1,'mo-s').replace('data-sky="night"','data-sky="'+n+'"') : Site.sky(n,{dawn:0,night:1}[n]!=null?{dawn:0,night:1}[n]:2,'mo-s');
+    return n.indexOf('b-')===0 ? Site.sky('night',n==='b-dawn'?0:1,'mo-s').replace('data-sky="night"','data-sky="'+n+'"') : Site.sky(n,n==='night'?1:2,'mo-s');
   }
 
   function more(id){ return '<button class="mo-b" data-story="'+id+'" aria-label="'+C.more+': '+WORK.filter(function(w){ return w.id===id; })[0].n+'">'+C.more+Site.ico.arr+'</button>'; }
@@ -74,11 +74,12 @@
         '<p class="mo-talk dk rv">'+C.hacks.talk+'</p></div>'+
 
       '<section class="mo-z"><div class="mo-zi"><h2><span>'+a.h[0]+'</span>'+time('',a.t,a.ap,'mo-big')+'<em class="sc">'+a.h[1]+'</em></h2><p class="mo-p">'+a.p+'</p></div>'+
-        '<div class="mo-me"><div class="rv">'+head(C.who.h,'h3')+'<p class="mo-p">'+C.who.p+'</p></div><div class="rv">'+head(C.now.h,'h3')+'<p class="mo-p">'+C.now.p+'</p></div></div>'+
-        '<div class="mo-last rv"><div class="win"><div class="bar"><s></s><s></s><s></s><b>'+DAYS[0]+'</b></div><div class="mo-cal">'+
-          '<p class="mo-hr" style="--r:0"><span>8:00</span></p><p class="mo-hr" style="--r:1"><span>8:30</span></p><p class="mo-hr" style="--r:2"><span>9:00</span></p>'+
-          '<i class="mo-now"></i><div class="mo-free">'+head(e.h,'h2')+'<p class="mo-p">'+e.p+'</p><p class="mo-go"><a class="mo-b" href="mailto:'+ME.mail+'">'+e.mail+Site.ico.arr+'</a>'+
-            ME.cv.map(function(c,i){ return '<a class="mo-cv" href="'+c[1]+'" target="_blank" rel="noopener">'+e.cv[i]+Site.ico.up+'</a>'; }).join('')+'</p></div></div></div></div></section>'+
+        '<div class="mo-me rv">'+head(C.who.h,'h3')+'<p class="mo-p">'+C.who.p+'</p></div>'+
+        '<div class="mo-last rv"><div class="win"><div class="bar"><s></s><s></s><s></s><b>Monday</b></div><div class="mo-cal">'+
+          '<div class="mo-free"><p class="mo-hr"><span>8:00</span></p><p class="mo-hr"><span>8:30</span></p><p class="mo-hr"><span>9:00</span></p><div class="mo-nw"><i></i></div>'+
+            head(e.h,'h2')+'<p class="mo-p">'+e.p+'</p><p class="mo-go"><a class="mo-b" href="mailto:'+ME.mail+'">'+e.mail+Site.ico.arr+'</a>'+
+            ME.cv.map(function(c,i){ return '<a class="mo-cv" href="'+c[1]+'" target="_blank" rel="noopener">'+e.cv[i]+Site.ico.up+'</a>'; }).join('')+'</p></div>'+
+          '<div class="mo-nine">'+head(C.now.h,'h3')+'<p class="mo-p">'+C.now.p+'</p></div></div></div></div></section>'+
 
       '</div><i class="mo-end"></i>'+
       '<nav class="mo-ck" aria-label="Days of this page">'+DAYS.map(function(d,i){ return '<button data-d="'+i+'" aria-label="'+(i===7?'The next Monday':d)+'">'+d.charAt(0)+'</button>'; }).join('')+'<span aria-hidden="true"><b></b> <u></u></span></nav></div>';
@@ -120,7 +121,7 @@
 
   function init(R){
     var $=function(s){ return R.querySelector(s); }, all=function(s){ return [].slice.call(R.querySelectorAll(s)); };
-    var quiet=Covers.quiet, W=$('.mo-w'), day=$('.mo-day'), fc=$('.mo-fc'), sun=$('.mo-sun'), moon=$('.mo-moon'), ck=$('.mo-ck'), nowL=$('.mo-now');
+    var quiet=Covers.quiet, W=$('.mo-w'), day=$('.mo-day'), fc=$('.mo-fc'), sun=$('.mo-sun'), moon=$('.mo-moon'), ck=$('.mo-ck'), nowL=$('.mo-nw'), intro=$('.mo-i .mo-p');
     var skies=all('.mo-s'), chs=all('.mo-h'), txt=all('.mo-h .mo-t'), strips=all('.mo-dy'), nights=all('.mo-g'), last=$('.mo-z');
     var ckB=all('.mo-ck button'), ckD=ck.querySelector('b'), ckT=ck.querySelector('u');
     faces=[]; measure();
@@ -143,6 +144,7 @@
       K.push([-.95*vh,360]);
       if(live){
         G.F0=parseFloat(getComputedStyle(fc).fontSize); G.Fs=parseFloat(getComputedStyle(chs[0].querySelector('.mo-n')).fontSize); G.seat=parseFloat(getComputedStyle(txt[0]).top);
+        fc.style.setProperty('--k',(G.F0/G.Fs).toFixed(3));
         G.x0=(w-(own[0].w+.30)*G.F0)/2; G.y0=G.own[0];
         G.s=chs.map(function(c){ var m=c.querySelector('.mo-m'); return top(m)+h(m)/2-(78+vh)/2; });          // the monitor is in the middle of the screen
         G.x=txt.map(function(t){ return t.getBoundingClientRect().left; });
@@ -199,9 +201,11 @@
         var u=quiet?.5:Math.max(0,Math.min(1,(y-s[0])/s[1])), el=strips[j].querySelector('.mo-lt'); if(put['w'+j]===u) return; put['w'+j]=u;
         var up=u<.70, v=up?u/.66:(u-.74)/.5, m=360+u*1079, hh=Math.floor(m/60);
         el.style.transform=at((.02+u*.96)*(w-24),(up?.27-.16*Math.sin(Math.PI*Math.min(1,v)):.25-.13*sm(v))*s[1]);
-        el.className='mo-lt'+(up?'':' ni')+(u>.80?' rt':''); el.style.opacity=(u<.012||u>.996?0:u>.67&&u<.74?Math.min(1,Math.abs(u-.705)/.035):1).toFixed(2);
+        el.className='mo-lt'+(up?'':' ni'); el.style.opacity=(u<.012||u>.996?0:u>.67&&u<.74?Math.min(1,Math.abs(u-.705)/.035):1).toFixed(2);
         el.lastChild.textContent=(hh%12||12)+':'+two(Math.floor(m%60/10)*10)+(hh<12?' am':' pm');
       });
+
+      if(put.z!==dark){ put.z=dark; last.classList.toggle('dk',dark&&T>=7*DAY); }
 
       // the calendar at the end moves on with the clock
       if(y>G.h-vh*2.6&&!quiet) nowL.style.transform='translate3d(0,'+(Math.max(0,Math.min(1,(T-AGAIN-60)/59))*100).toFixed(2)+'%,0)';
@@ -216,22 +220,24 @@
 
     function face(y,T,dark,vh,w){
       big.set(T); fc.classList.toggle('dk',dark);
-      var s=G.Fs/G.F0, X, Y=G.seat, S=s, o=1, i=0, e, a, b, sx, sy, night=0;
+      var s=G.Fs/G.F0, so=1, X, Y=G.seat, S=s, o=1, i=0, e, a, b, sx, sy, night=0;
       if(y<G.run[0][1]){                                                            // rising, then on its way to its place on the left
         e=sm((y-G.run[0][0])/(G.run[0][1]-G.run[0][0])); X=lerp(G.x0,G.x[0],e); Y=lerp(G.y0,G.seat,e); S=lerp(1,s,e);
-        sx=lerp(w/2,G.x[0]+G.Fs*2.2,e); sy=lerp(G.y0+G.F0*.5,G.seat-G.Fs*.05,e); lab.style.opacity=sm(e*3-2).toFixed(2);
+        sx=lerp(w/2,G.x[0]+G.Fs*2.2,e); sy=lerp(G.y0+G.F0*.4,G.seat-G.Fs*.05,e); o=1; so=sm(e*2.2-.5); lab.style.opacity=sm(e*3-2).toFixed(2);
       } else {
         while(i<4&&y>=G.run[i+1][0]) i++; var r=G.run[i+1]; e=r?sm((y-r[0])/(r[1]-r[0])):0; X=G.x[i]; b=i<4?i+1:4; lab.style.opacity=1;
         if(i===1){ X=lerp(G.x[1],G.x[2],e); Y=G.seat-Math.sin(Math.PI*e)*Math.min(vh*.10,G.seat-92); }      // noon: across the sky
-        if(i===3){                                                                  // it sets on the right and comes up on the left as the moon
-          if(e<.5){ Y=G.seat+vh*.62*sm(e*1.9); o=1-sm(e*3.2-.6); } else { X=G.x[4]; Y=G.seat+vh*.34*(1-sm(e*2-1)); o=sm((e-.5)*2.6-.1); night=1; }
+        if(i===3){                                                                  // it sets on the right, and comes up on the left as the moon once the monitor has left
+          var u=r?Math.max(0,Math.min(1,(y-r[0])/(r[1]-r[0]))):0;
+          if(u<.5){ Y=G.seat+vh*.62*sm(u*2); o=1-sm(u*3.4-.6); } else { X=G.x[4]; Y=G.seat+vh*.40*(1-sm(u*2-1)); o=sm((u-.60)*3.6); night=1; }
         }
         if(i===4){ night=1; Y=G.seat-Math.max(0,y-G.off); }
         // the sun sits where it doesn't get in the way of the digits
         var O=[[2.2,-.05],[1.1,.36],[1.2,.10],[2.0,.0],[2.15,.05]]; a=O[i]; b=O[b];
         sx=X+G.Fs*lerp(a[0],b[0],e); sy=Y+G.Fs*lerp(a[1],b[1],e);
       }
-      css('f',fc,at(X,Y,S),o.toFixed(3)); css('s',sun,at(sx,sy),(night?0:o).toFixed(3)); css('m',moon,at(sx,sy),(night?o:0).toFixed(3));
+      var io=(1-sm((y-.02*vh)/(.11*vh))).toFixed(3); if(put.i!==io){ put.i=io; intro.style.opacity=io; }
+      css('f',fc,at(X,Y,S),o.toFixed(3)); css('s',sun,at(sx,sy),(night?0:o*so).toFixed(3)); css('m',moon,at(sx,sy),(night?o:0).toFixed(3));
       txt.forEach(function(t,k){                                                    // the words of an hour come and go with it
         var q=G.s[k], D1=k?q-G.s[k-1]:vh, D2=k<4?G.s[k+1]-q:0, v=Math.min(sm((y-(q-.40*D1))/(.26*D1)),D2?1-sm((y-(q+.36*D2))/(.20*D2)):1), p=v.toFixed(3);
         if(put['t'+k]!==p){ put['t'+k]=p; t.style.opacity=p; t.style.pointerEvents=v>.4?'':'none'; }
