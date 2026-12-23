@@ -314,7 +314,7 @@ COPY.e={
  more:'The long version',
  // s is the line in the list. The thing itself is the subject, so all seven start with a verb. p is for the open row
  projects:{
-  utilpulse:{s:'Shows a company where its working hours go.',p:'About 100 people use it every day. Two of us made it.'},
+  utilpulse:{s:'Shows a company where its working hours go.',p:'About 100 people use it every day. I’m one of the two who made it.'},
   meetingiq:{s:'Writes up the meeting and emails everyone their own tasks.',p:'It takes about two minutes. If the first way of listening fails, there are three more.'},
   crm:{s:'Tells a property sales team which flats are left, and what each one costs.',p:'Made in Frappe to see if a client could leave Salesforce. They could.'},
   utildraw:{s:'Draws three flowcharts from one spoken sentence.',p:'Typing works too, and so does a picture. You pick one, then change any block.'},
