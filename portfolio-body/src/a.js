@@ -96,7 +96,7 @@ BODIES.a={
       '<section class="a-end"><div class="a-bye"><h2 class="rv">'+head(T.end.h)+'</h2><p class="rv" style="--d:.08s">'+T.end.p+'</p>'+
           '<div class="a-links rv" style="--d:.16s"><a class="a-b" href="mailto:'+ME.mail+'">'+T.end.mail+arr+'</a><a class="a-l" href="'+ME.li+'" target="_blank" rel="noopener">LinkedIn</a><a class="a-l" href="'+ME.gh+'" target="_blank" rel="noopener">GitHub</a></div></div>'+
         '<div class="a-cats">'+ME.cv.map(function(c,i){
-          return '<a class="a-cat a-cat'+i+' rv" style="--d:'+(.1+i*.1)+'s" href="'+c[1]+'" target="_blank" rel="noopener"><i></i><b>Ritvik Vasundh</b><span>'+T.end.cv[i]+up+'</span></a>'; }).join('')+'</div>'+
+          return '<a class="a-cat a-cat'+i+' rv" style="--d:'+(.1+i*.1)+'s" href="'+c[1]+'" target="_blank" rel="noopener"><i></i><b>Ritvik Vasundh</b><span>'+T.end.cv[i].replace(/\S+$/,'<span class="a-nb">$&'+up+'</span>')+'</span></a>'; }).join('')+'</div>'+
       '</section>';
   },
 
