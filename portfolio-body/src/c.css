@@ -352,7 +352,8 @@
 
   .pp-wg,.pp-op header,.pp-ag{padding-top:12px}
   .pp .pp-who h3{font-size:12.800vw}
-  .pp-who header p,.pp-op header p{margin-top:6px}
+  .pp-who header p{margin-top:6px}
+  .pp-op header p{margin-top:12px}
   .pp .pp-op h3{font-size:12.800vw}
   .pp-op h3 em.sc{display:block;margin-top:.05em}
   .pp-op header{padding-bottom:14px}

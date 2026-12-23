@@ -14,7 +14,7 @@ BODIES.c=(function(){
       '[Managers at Utilitarian Labs wanted a live screen when they asked for one, and a record of the apps and sites in use. Two developers got one laptop to show its screen on another, and only then agreed to build it.]',
       'The platform now takes about 27,000 screenshots a day and {has held 99.95% uptime.}[ Fifteen managers get a daily report. Staff and managers were soon united on one point: the clock was wrong. See Corrections.]'],
     meetingiq:[
-      'MeetingIQ sends each person at a meeting {their own minutes and their own tasks.}| It has covered 90+ meetings so far.|',
+      'MeetingIQ sends each person at a meeting {their own minutes and their own tasks.}| 90+ meetings so far.|',
       '[The company had been paying for note-taking tools while good transcripts sat unread in Teams.]'],
     brief:[
       '<b>Conferences.</b> {Three international IEEE conferences, about 900 people in all,} had the same organising host. He also writes this paper.',
@@ -22,10 +22,10 @@ BODIES.c=(function(){
       '<b>Public speaking.</b> He has appeared at Microsoft Season of AI, twice.',
       '[<b>Paperwork.</b> A tool that drafts proposals and requirement documents from client conversations is about 60% his work.]'],
     crm:[
-      'A real estate company[, which this paper has agreed not to name,] was paying heavily for Salesforce and wondered whether Frappe would do.[ It got a trial, with both systems on the table.]',
-      'The developer {met the sales team twice before building anything.}[ The cost sheet reached pre-production, and a teammate has since taken the project on.]'],
+      'A real estate company[, which this paper has agreed not to name,] was paying heavily for Salesforce and asked whether Frappe would do.[ It got a trial, with both systems on the table.]',
+      'The developer {met the sales team twice before building it.}[ The cost sheet reached pre-production, and a teammate has since taken the project on.]'],
     utildraw:[
-      'UtilDraw accepts speech, typing or a picture. It works from {1,500+ of the team’s old charts,} which somebody had to clean up first.[ That somebody was also the entire development team.]'],
+      'UtilDraw accepts speech, typing or a picture. It works from {1,500+ of the team’s old charts,} which somebody had to clean up[ first]. [That somebody was also the entire development team.]'],
     sih:[
       'He was called up when a teammate was taken ill, and {ended up in charge of the AI.}[ After two months of late nights in the college labs, the side was one of five picked for its problem.]',
       '[Their entry read paper hospital registers in one scan and proposed 10 new health policies. With judging still under way, one judge joked that they could relax.]'],
@@ -49,7 +49,7 @@ BODIES.c=(function(){
     rag:[
       'Multi-modal RAG. Answers questions about a PDF {from its text, its tables and its figures,} and shows its sources, unlike some.[ When the language model runs out of quota, a set of rules takes over the desk.]'],
     // the small ads, cut down for the phone, where the paper charges by the word
-    ads:['Reads tables.','One careful owner.','Viewings welcome.','Keeps working after the demo.','Asks where it hurts.','House-trained.','One set of meeting minutes.']
+    ads:['Reads tables.','One careful owner.','Viewings welcome.','Survives the demo.','Asks where it hurts.','House-trained.','One set of meeting minutes.']
   };
 
   // ---- the pen ------------------------------------------------------------------------------------------
