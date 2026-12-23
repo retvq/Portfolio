@@ -27,7 +27,8 @@
 /* yellow marker */
 .pp-hi{background:none;color:var(--ink)}
 .pp-hi i{position:relative;font-style:inherit;white-space:nowrap}
-.pp-hi i::before{      /* z -1: behind every letter of its paragraph, which is its own layer */
+.pp-hi i::before{      /* z -1: behind every letter of its paragraph, which is its own layer (on phones, where
+                         the paragraph runs on inline and WebKit makes no layer of it, .pp and .pp-st are) */
   content:'';position:absolute;z-index:-1;left:-.04em;right:-.34em;top:.06em;bottom:0;
   background:var(--sun);transform:scaleX(0);transform-origin:0 50%;
   transition:transform .24s linear var(--i,0ms);
@@ -51,6 +52,8 @@
   transform:rotate(-2deg);transform-origin:0 100%;
   clip-path:inset(-50% 110% -60% -10%);transition:clip-path .5s cubic-bezier(.35,.2,.4,1) var(--i,.6s);
 }
+.pp-slip ins u{text-decoration:none;opacity:0;transition:opacity .15s linear var(--i,0ms)}
+.pp-slip li.on ins u{opacity:1}
 .pp-slip li.on del{color:#7F90AA}
 .pp-slip li.on del::after{clip-path:inset(0 -2% 0 0)}
 .pp-slip li.on ins i{clip-path:inset(-50% -20% -60% -10%)}
@@ -174,7 +177,7 @@
 .pp-sport h3{grid-area:1/2;font-size:clamp(50px,8.300vw,127px);line-height:.92;letter-spacing:-.028em;padding:.14em 0 .26em;margin-left:-.03em!important}
 .pp-sport .pp-ph{grid-area:2/2;--h:clamp(380px,34vw,560px)}
 .pp-sport figcaption{color:#A9C0DE}
-.pp-st{grid-area:1/1/3/2;position:relative;display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(16px,1.900vw,30px)}
+.pp-st{grid-area:1/1/3/2;position:relative;z-index:0;display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(16px,1.900vw,30px)}
 .pp-st .pp-deck{margin-bottom:.5em}
 .pp-st h4{font-size:30px;line-height:1;margin-top:auto!important;padding-top:26px!important}
 .pp-table{width:100%;margin:10px 0 18px!important}
@@ -245,12 +248,18 @@
 .pp-ring path{fill:none;stroke:var(--blue);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1.02;transition:stroke-dashoffset 1.500s cubic-bezier(.45,.1,.35,1) .15s}
 .pp-want.on .pp-ring path{stroke-dashoffset:0}
 .pp-want h3{font-size:clamp(54px,7.400vw,120px);line-height:.92;letter-spacing:-.024em}
-.pp-want>p{max-width:30em;margin-top:20px!important;font-size:clamp(18px,1.450vw,22px)!important}
+.pp .pp-want>p{max-width:30em;text-wrap:balance;margin-top:20px!important;font-size:clamp(18px,1.450vw,22px)!important}
 .pp .pp-mail{margin-top:24px;font:400 clamp(30px,3.600vw,56px)/1.15 var(--se);letter-spacing:-.01em;color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:4px}
 .pp-mail small{display:block;font:italic 400 18px/1.3 var(--tx);letter-spacing:0}
 .pp-cv{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:18px}
 .pp .pp-cv a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:600 15.5px/1.2 var(--sa);color:var(--ink)}
 .pp .pp-imp{margin-top:clamp(30px,3.400vw,54px);text-align:center;font-style:italic}
+
+/* fingers need more room than a mouse */
+@media (pointer:coarse){
+  .pp .pp-inside button{padding:11px 0}
+  .pp .pp-more{padding:16px 0 13px}
+}
 
 /* ---- the tablet edition: pictures the full width of the page, their stories in two columns below --------------------- */
 
@@ -261,7 +270,6 @@
   .pp-lt,.pp-st{display:block;columns:2;column-gap:calc(var(--gap)*2);column-rule:1px solid var(--hair);padding-top:16px}
   .pp-inside,.pp-st h4{break-before:column;break-inside:avoid;padding-top:0!important;margin-top:0!important}
   .pp-inside h4{border:0;padding-top:0}
-  .pp-inside ul{columns:1}
   .pp-table li{break-inside:avoid}
 
   .pp-miq{grid-template-columns:minmax(0,1.700fr) minmax(0,1fr)}
@@ -308,7 +316,7 @@
   /* the text of a story is one paragraph, and "the full story" is its last words */
   .pp-tx,.pp-lt,.pp-st{display:block}
   .pp-lt p:not(.pp-deck),.pp-st p:not(.pp-deck),.pp-miq .pp-tx p,.pp-run,.pp-wrap .pp-tx,.pp-wrap .pp-tx p,.pp-rag .pp-tx p,.pp-two{display:inline}
-  .pp .pp-more,.pp .pp-spread .pp-more{display:inline-flex;margin:-12px 12px -12px 0}
+  .pp .pp-more,.pp .pp-spread .pp-more{display:inline-flex;margin:-14px 12px -13px 0}
   .pp h3{font-size:clamp(34px,10.800vw,64px);line-height:.97}
   .pp-folio{padding-top:7px;font-size:17px}
 
@@ -362,7 +370,7 @@
   .pp-cv{margin-top:8px;gap:0 28px}
   .pp .pp-imp{margin-top:18px}
   .pp .pp-want h3{font-size:16.500vw}
-  .pp-want>p{margin-top:12px!important}
+  .pp .pp-want>p{margin-top:12px!important}
   .pp-ring path{stroke-width:2.6}
 }
 

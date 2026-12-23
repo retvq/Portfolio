@@ -72,12 +72,13 @@ BODIES.c=(function(){
 
   // one correction: the wrong words are struck out, the right ones written in after them.
   // The sentence it belongs to is set large, the rest of the note small.
-  // Written word by word, so that a longer note can wrap like handwriting does; the full stop stays with the last word
+  // Written word by word, so that a longer note can wrap like handwriting does; the full stop (u) stays with
+  // the last word and is not there before it
   function fix(c){
     var end=c.post.indexOf('. ')+1||c.post.length, tail=c.post.slice(0,end).trim(), note=c.post.slice(end).trim();
     var stop=/^[.,]/.test(tail)?tail.charAt(0):'', w=c.right.split(' ');
     var ins=w.map(function(x,i){
-      return '<span><i style="--i:'+(600+i*170)+'ms">'+x+'</i>'+(i===w.length-1?stop:'')+'</span>';
+      return '<span><i style="--i:'+(600+i*170)+'ms">'+x+'</i>'+(i===w.length-1&&stop?'<u style="--i:'+(950+i*170)+'ms">'+stop+'</u>':'')+'</span>';
     }).join(' ');
     return '<li data-pen><h4>'+c.pre+'<del>'+c.wrong+'</del> <ins>'+ins+'</ins> '+tail.slice(stop.length)+'</h4>'+
       (note?text([note]):'')+'</li>';
