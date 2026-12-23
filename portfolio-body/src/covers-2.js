@@ -214,17 +214,19 @@
       // the winning sheet: back to its place in the pile, among the five, then up close
       A(C,'.s-xp',[[1.2,{transform:no}],[2.2,{transform:slot},IO],[3.9,{transform:slot}],[4.9,{transform:row}],[6.5,{transform:row}],[7.4,{transform:no},IO]]);
       A(C,'.s-xp',[[2.15,FULL],[2.3,FADE],[3.8,FADE],[3.9,FULL]]);
-      A(C,'.s-xf',[[0,{transform:slot,opacity:0}],[3.8,{transform:slot,opacity:0}],[3.9,{transform:slot,opacity:1}],[4.9,{transform:row,opacity:1}],[6.2,{transform:row,opacity:1}],[6.8,{transform:'translate(var(--x1),calc(var(--y1) + 30px)) scale(var(--s1))',opacity:0},IO]]);
+      A(C,'.s-xf',[[0,{transform:slot,opacity:0}],[3.8,{transform:slot,opacity:0}],[3.9,{transform:slot,opacity:1}],[4.9,{transform:row,opacity:1}],[6.35,{transform:row,opacity:1}],[6.95,{transform:'translate(var(--x1),calc(var(--y1) + 30px)) scale(var(--s1))',opacity:0},IO]]);
       A(C,'.s-xp>b',[[1.1,{opacity:1,transform:no}],[1.4,{opacity:0,transform:no}],[5.9,{opacity:0,transform:'scale(calc(var(--t1)*.6))'}],[6.3,{opacity:1,transform:'scale(var(--t1))'}],[6.5,{opacity:1,transform:'scale(var(--t1))'}],[7.4,{opacity:1,transform:no},IO]]);
-      // the proposal is on its back: the sheet turns over as it comes closer
-      var front='perspective(900px) rotateY(0deg)', back='perspective(900px) rotateY(180deg)';
-      A(C,'.s-xt',[[1.3,{transform:front}],[1.95,{transform:back},IO],[6.55,{transform:back}],[7.35,{transform:front},IO]]);
+      // the sheet turns over as it comes closer: one face narrows to a line, the other opens from it.
+      // Flat on purpose. With a real 3D turn, WebKit left the sheet out of the picture.
+      var IN='cubic-bezier(.5,0,.9,.5)', OUT='cubic-bezier(.1,.5,.5,1)', thin={transform:'scaleX(.07)',opacity:1}, full={transform:'scaleX(1)',opacity:1}, off={transform:'scaleX(.07)',opacity:0};
+      A(C,'.s-xt .rg',[[1.3,full],[1.6,thin,IN],[6.86,thin],[7.3,full,OUT]]);
+      A(C,'.s-xt .pr',[[1.58,off],[1.6,thin],[1.95,full,OUT],[6.55,full],[6.86,thin,IN],[6.88,off]]);
       // the scan
       A(C,'.s-xl i',[[0,{transform:'translateY(-101%)',opacity:1}],[7.6,{transform:'translateY(-101%)',opacity:1}],[9.3,{transform:'translateY(-2%)',opacity:1},'linear'],[9.6,{transform:'translateY(-2%)',opacity:0}],[9.7,{transform:'translateY(-101%)',opacity:0}],[9.8,{transform:'translateY(-101%)',opacity:1}]]);
       A(C,'.s-xm i',function(e,i){ return [[1.1,{transform:no}],[1.5,{transform:'scaleX(0)'},IO],[7.95+i*.16,{transform:'scaleX(0)'}],[8.35+i*.16,{transform:no}]]; });
       rest(C,'.s-xo',FADE,FULL,1,7.7,.5);
       // what came out of it
-      ['.s-xc .c1','.s-xc .c2'].forEach(function(q,j){ rest(C,q,{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:no},1.15+j*.1,6.75+j*.14,.55); });
+      ['.s-xc .c1','.s-xc .c2'].forEach(function(q,j){ rest(C,q,{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:no},1.15+j*.1,6.5+j*.12,.55); });
       A(C,'.s-xc .c1 i b',function(e,i){ return [[1.1,{transform:no,opacity:1}],[1.5,{transform:'scale(.2)',opacity:0}],[8+i*.06,{transform:'scale(.2)',opacity:0}],[8.4+i*.06,{transform:no,opacity:1}]]; });
       A(C,'.s-xc .c2 i b',function(e,i){ return [[1.1,{transform:no,opacity:1}],[1.5,{transform:'translateY(8px)',opacity:0}],[9.8+i*.1,{transform:'translateY(8px)',opacity:0}],[10.2+i*.1,{transform:no,opacity:1}]]; });
       // the marker pen moves down the three numbers
