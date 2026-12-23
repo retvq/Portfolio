@@ -123,21 +123,25 @@ window.HACKS=[
 //   hero   the one big number of a project, small: the two little ones, both as [number, what it is]
 //   items  lists of [heading, text]
 //   {n} {f} {flat} {k} are filled in by the page. Where there are two forms, the first is for 1, the second for everything else
-window.COPY={};
+window.COPY={
+ head:function(h){ return h[0]+' <em class="sc">'+h[1]+'</em>'; },                       // a heading as html
+ many:function(n,w){ return w[n===1?0:1]; },                                             // [one, more than one]
+ fill:function(t,o){ return t.replace(/\{(\w+)\}/g,function(m,k){ return k in o?o[k]:m; }); }   // puts {n}, {flat} and so on in place
+};
 
 // a: a walk past seven paintings. Voice: standing next to you, not talking too much.
 COPY.a={
  open:{h:['Seven skies,','one window each'],p:'Every window has a piece of my work running in it. Take it slowly. The clouds do.'},
  more:'Read the story',
  projects:{
-  utilpulse:{h:['A workday,','seen from above'],p:'UtilPulse is a live view of a company’s day. Two of us built it from zero, and about 100 people now have it running every working day.',
+  utilpulse:{h:['A workday,','seen from above'],p:'UtilPulse is a live view of a company’s day. Two of us built it from zero, and about 100 people now have it running all working day.',
    hero:['99.95%','uptime'],small:[['about 27,000','screenshots a day'],['15','managers read its daily report']]},
   meetingiq:{h:['Everyone leaves with','their own minutes'],p:'MeetingIQ writes one summary per person, with that person’s tasks in it, and emails it over. You never have to hunt for your name in somebody else’s notes.',
    hero:['2 min','after an hour-long meeting, give or take'],small:[['90+','meetings so far'],['about 450','personal emails sent']]},
   crm:{h:['A whole tower,','flat by flat'],p:'A property company wanted to know if they really needed Salesforce. I rebuilt their sales screen in Frappe, so they could judge the two side by side.',
    hero:['2','sessions with their team before I built anything'],small:[['Frappe','is what they chose'],['Cost sheet','got as far as pre-production']]},
   utildraw:{h:['Say it once,','get three drawings'],p:'Give it a sentence, a picture or a voice note. UtilDraw hands back three flowcharts and puts a number on how much it trusts each one.',
-   hero:['3','versions, every time'],small:[['1,500+','of our own old charts as reference'],['1','developer, me']]},
+   hero:['1,500+','of our own old charts to work from'],small:[['3','versions, every time'],['1','developer, me']]},
   rag:{h:['A PDF that','answers back'],p:'Most document chat walks straight past the tables and figures. This one stops to read them, and every answer comes with the passage it was taken from. The code is open.',
    hero:['3','kinds of content: text, tables, figures'],small:[['Sources','shown each time'],['No model?','Rules step in']]},
   devhack:{h:['A hackathon,','from a blank page'],p:'Our college had never held one that ran for 36 hours. Three of us changed that, and I was the one writing to companies.',
@@ -164,7 +168,7 @@ COPY.b={
  projects:{
   utilpulse:{day:'Monday',t:'9:00',ap:'am',h:['About a hundred','laptops open'],p:'UtilPulse starts its shift with them and keeps track of where the day goes. We’d worried about the live screens. The first complaint was about the clock.'},
   meetingiq:{day:'Monday',t:'11:30',ap:'am',h:['The long call','finally ends'],p:'By the time the kettle has boiled, everyone who was on it has their own summary and their own to-do list from MeetingIQ. Nobody had to take notes.'},
-  crm:{day:'Monday',t:'2:15',ap:'pm',h:['A buyer asks about','flat 1402'],p:'Open the tower, tap floor 14. It’s free, and the price is there line by line before the buyer has finished asking. I built this in Frappe for a client on Salesforce. They looked at both and took this one.'},
+  crm:{day:'Monday',t:'2:15',ap:'pm',h:['A buyer asks about','flat 1402'],p:'Open the tower, tap floor 14. It’s still for sale, and the price is there line by line before the buyer has finished asking. I built this in Frappe for a client on Salesforce. They looked at both and took this one.'},
   utildraw:{day:'Monday',t:'4:45',ap:'pm',h:['“Can someone','draw that?”'],p:'Say it, type it, or hand over a picture. UtilDraw comes back with three flowcharts and a score for each, so the argument is over before five.'},
   rag:{day:'Monday',t:'8:30',ap:'pm',h:['Home, with','one more PDF'],p:'I’d rather ask it than read it. This is my open-source project: it goes through the text, the tables and the figures, and points at the bit it answered from.'},
   devhack:{day:'Saturday',t:'10:00',ap:'pm',h:['200 people and','a lot of Red Bull'],p:'This is DevHack. Our college had no 36-hour hackathon, so three of us started one. It took 500+ companies to get 60+ yeses, and I did most of the asking.'},
@@ -197,19 +201,19 @@ COPY.c={
   meetingiq:{sec:'Office life',h:['Note-taker','no longer needed'],deck:'An hour of talking, two minutes of waiting.',cap:'MeetingIQ at work. The names are samples.',
    p:['MeetingIQ sends each person at a meeting their own minutes and their own tasks. It has covered 90+ meetings and sent about 450 emails. The company had been paying for note-taking tools while good transcripts sat unread in Teams.']},
   crm:{sec:'Property',h:['Client tries Frappe next to Salesforce,','goes with Frappe'],deck:'Licence fees were a factor.',cap:'Pick a floor, see every flat. Sample data.',
-   p:['A real estate company, which this paper has agreed not to name, was paying heavily for Salesforce and wondered whether Frappe would do. The two were set up next to each other and compared.','The developer met the sales team twice before building anything. The cost sheet reached pre-production, and a teammate has since taken the project on.']},
+   p:['A real estate company, which this paper has agreed not to name, was paying heavily for Salesforce and wondered whether Frappe would do. The two were compared side by side.','The developer met the sales team twice before building anything. The cost sheet reached pre-production, and a teammate has since taken the project on.']},
   utildraw:{sec:'Technology',h:['Man describes flowchart,','receives three'],deck:'Each arrives with a confidence score.',cap:'One sentence in, three versions out. Sample data.',
    p:['UtilDraw accepts speech, typing or a picture. It works from 1,500+ of the team’s old charts, which somebody had to clean up first. That somebody was also the entire development team.']},
   rag:{sec:'Books',h:['Software reads','the tables as well'],deck:'And shows its sources, unlike some.',cap:'The table row and the chart bar it answered from. Sample data.',link:'Get the code',
    p:['Multi-modal RAG answers from a document’s text, its tables and its figures. When the language model runs out of quota, a set of rules takes over the desk. Free to a good home on GitHub.']},
   devhack:{sec:'Home news',h:['College without a hackathon','starts one'],deck:'500 companies receive a polite email.',cap:'500+ asked, 60+ said yes.',
-   p:['Three students set up DevHack, their college’s first 36-hour hackathon. Every email was written for the one company it went to, and this paper’s author signed most of the partners.','Registrations went from 2,000+ in 2024 to 3,500+ a year later. Prizes and credits passed INR 50 lakh over the two editions. About 95% of teams came from other colleges, as did two of the three winners.']},
+   p:['Three students set up DevHack, their college’s first 36-hour hackathon. Every email was written for the one company it went to, and this paper’s author signed most of the partners.','Registrations went from 2,000+ in 2024 to 3,500+ a year later, when it became an official Major League Hacking partner. Prizes and credits passed INR 50 lakh over the two editions. About 95% of teams came from other colleges, as did two of the three winners.']},
   sih:{sec:'Sport',h:['Late substitute','helps win national final'],deck:'Smart India Hackathon 2024, Grand Finale, Coimbatore.',cap:'How 500 becomes one.',
    p:['He was called up when a teammate was taken ill, and ended up in charge of the AI. After two months of late nights in the college labs, the side was one of five picked for its problem.','Their entry read paper hospital registers in one scan and proposed 10 new health policies. With judging still under way, one judge joked that they could relax.'],
    table:{cap:'Final table',rows:[['Proposals, nationwide','500+'],['Finalists for the problem','5'],['Hours played','36'],['Winner','1']]}}
  },
  // each one reads: pre + wrong (struck out) + right + post
- corrections:{h:['Corrections','and clarifications'],p:'The paper regrets the following and has fixed it.',items:[
+ corrections:{h:['Corrections','and clarifications'],p:'The paper regrets the following. All of it has been fixed.',items:[
   {at:'UtilPulse',pre:'The hours in early versions were ',wrong:'correct',right:'wrong',post:', as employees and managers both wrote in to say. Idle now means that a real person stopped.'},
   {at:'Overtime',pre:'A script that clicks all night is ',wrong:'a very hard worker',right:'a script',post:'. Its clicks are no longer counted.'},
   {at:'YouTube',pre:'Watching YouTube is ',wrong:'time off',right:'time off, unless the video is about Salesforce',post:'. The most specific rule wins.'},
@@ -244,7 +248,7 @@ COPY.d={
  open:{h:['Go on,','break it'],p:'Small working models of things I’ve built. Real people broke a few of them first. Your turn.'},
  more:'How it really broke',
  projects:{
-  meetingiq:{h:['Cut a wire.','Cut three.'],p:'Every meeting should end with minutes in your inbox. There are four ways to get them there. Tap a plug to pull it out.',win:'An hour-long call, on repeat',
+  meetingiq:{h:['Cut a wire.','Cut three.'],p:'Every meeting should end with minutes in your inbox. Behind that are four ways to write it down, tried in order. Tap a plug to pull it out.',win:'An hour-long call, on repeat',
    start:'Meeting ends',lanes:['Teams transcript','Parakeet, on the laptop','Deepgram','Whisper'],sent:['set of minutes sent','sets of minutes sent']},
   utilpulse:{h:['Try to','look busy'],p:'Wiggle the mouse, switch on a fake clicker, do your worst. Only a real person gets counted.',win:'What counts as work',
    pad:['Move your mouse around in here','Drag a finger around in here'],fake:'Fake clicker',total:'Counted as work',sec:['second','seconds']},
@@ -268,7 +272,7 @@ COPY.d={
   utilpulse:{start:'Nothing counted so far.',move:['Nice wiggle. Managers can switch mouse movement off. This one did.','Still wiggling. Still nothing.','Your wrist is working harder than you are.'],
    key:['That was a person. It counts.','Another one. Look at you, working.'],fakeOn:'A script is clicking for you now. Watch the counter not move.',fakeOff:['{n} click. No time earned.','{n} clicks. No time earned.'],fakeLong:'It’ll happily do this all night. So will the zero.',idle:'You stopped, so the clock did too.',
    log:{idle:'Nobody here yet',move:'Mouse moved',key:'Pressed {k}',fake:['Script clicked {n} time','Script clicked {n} times']}},
-  crm:{start:'Start with a sold one.',floor:'Floor {f}. Now pick a flat.',free:'{flat} is free. There’s the price, line by line.',sold:['Sold. It won’t let you, however nicely you ask.','Also sold.','You have a real gift for finding these.'],held:'Held by management. That’s a no as well.'},
+  crm:{start:'Start with a sold one.',floor:'Floor {f}. Now pick a flat.',free:'{flat} is all yours. Here’s the price, line by line.',sold:['Sold. It won’t let you, however nicely you ask.','Also sold.','You have a real gift for finding these.'],held:'Held by management. That’s a no as well.'},
   rag:{start:'Ask it something first.',ask:'It lights up where it looked.',off:'No model. The rules took over, and they’re not chatty.',askOff:'Shorter answer. Same numbers.',back:'The model’s back, and so are the full sentences.',offAgain:'You can keep doing that. It’ll keep answering.'},
   utildraw:{start:'Pick a prompt, or pick a chart.',prompt:'Here are three. Pick one.',high:'Good eye. It was {n}% sure of that one.',low:'Bold. It was only {n}% sure of that one.',back:'Gone off it already? It won’t sulk.',all:'That’s all three. It has been turned down before.'},
   devhack:{touch:'Nothing to pull. It’s in the past.'},
@@ -312,7 +316,7 @@ COPY.e={
  projects:{
   utilpulse:{s:'Shows a company where its working hours go.',p:'About 100 people use it every day. Two of us made it.'},
   meetingiq:{s:'Writes up the meeting and emails everyone their own tasks.',p:'It takes about two minutes. If the first way of listening fails, there are three more.'},
-  crm:{s:'Tells a property sales team which flats are free, and what each one costs.',p:'Made in Frappe to see if a client could leave Salesforce. They could.'},
+  crm:{s:'Tells a property sales team which flats are left, and what each one costs.',p:'Made in Frappe to see if a client could leave Salesforce. They could.'},
   utildraw:{s:'Draws three flowcharts from one spoken sentence.',p:'Typing works too, and so does a picture. You pick one, then change any block.'},
   rag:{s:'Answers questions about a PDF, tables and charts included.',p:'It shows the passage it used. The code is on GitHub.'},
   devhack:{s:'Kept 200 people awake for 36 hours, on purpose.',p:'The first proper hackathon at our college. Two others and I started it, and 60+ partners helped.'},
@@ -333,7 +337,7 @@ COPY.e={
   ['These days','On-site at L&T Finance, one of five developers on software that compares loan documents field by field'],
   ['Writes','Python and SQL, with React in front'],
   ['Won','Smart India Hackathon 2024 and Smart Agro Hackathon 2023, both national'],
-  ['Started','DevHack, with two others, in 2024'],
+  ['Started','DevHack, with two others. By its second year it had 3,500+ registrations'],
   ['Has spoken at','Microsoft Season of AI, twice'],
   ['Open to','Forward deployed and applied AI roles']],
  now:{h:['At the','moment'],p:'Loan documents, at L&T Finance.'},
