@@ -185,7 +185,7 @@ window.Foot2=(function(){
   function html(){
     return '<footer class="f2" id="contact"><div class="f2-v">'+
       '<div class="f2-t"><h2><span>From the first call</span> <span>to the <em class="sc">Monday after.</em></span></h2>'+
-      '<p class="f2-p">Write to me while it’s still messy. I’m open to full-time and freelance work.</p>'+
+      '<p class="f2-p">Write to me while it’s still messy. Forward deployed and applied AI roles are welcome too.</p>'+
       '<div class="f2-b"><a class="f2-m" href="mailto:'+ME.mail+'">'+ME.mail+ARW+'</a></div></div>'+
       '<div class="f2-l"><p>Ritvik Vasundh, Bengaluru</p><nav aria-label="Profiles">'+link(ME.li,'LinkedIn')+link(ME.gh,'GitHub')+'</nav>'+
       '<nav aria-label="Resumes">'+ME.cv.slice().reverse().map(function(c){ return link(c[1],resume(c[0])); }).join('')+'</nav></div>'+
