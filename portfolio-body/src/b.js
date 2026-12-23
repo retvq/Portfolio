@@ -155,7 +155,7 @@
         G.rel=chs.map(function(c,k){ var e=c.querySelector('.mo-tc'); return top(e)+h(e)-h(txt[k])-G.seat; }); G.off=G.rel[4];   // from here on a text lets go of its place
         G.top4=top(chs[4].querySelector('.mo-tc'));                                                             // the moon comes up together with its words
         // where each hour's words are gone: always before they would slide up behind the clock
-        G.out=G.s.map(function(q,k){ return k<4?Math.min(q+(k===3?.48:.56)*(G.s[k+1]-q),G.rel[k]+6):0; });
+        G.out=G.s.map(function(q,k){ return k<4?Math.min(q+(k===3?.45:.56)*(G.s[k+1]-q),G.rel[k]+6):0; });
         G.free=G.s[1]+(78+vh)/2+h(chs[1].querySelector('.mo-m'))/2-G.seat+46;                               // the second monitor has left the clock's path
         K.push([0,415],[.10*vh,415]); G.run=[[.12*vh,G.s[0]-.10*vh]];
         for(i=0;i<5;i++){ var D=(i<4?G.s[i+1]-G.s[i]:.9*vh); K.push([G.s[i]-.10*vh,MONDAY[i][1]],[G.s[i]+.30*D,MONDAY[i][1]]); if(i<4) G.run.push([G.s[i]+.30*D,G.s[i+1]-.10*vh]); }
@@ -188,7 +188,7 @@
     function frame(n,still){
       var r=W.getBoundingClientRect(), vh=G.vh, w=G.w, y=-r.top, i;
       if(r.top>vh||r.bottom<0){ ck.classList.remove('on'); return false; }
-      var t=clock(y); if(quiet){ t=TO.reduce(function(a,b){ return b<=t+2?b:a; },415); if(y>=G.st[0][0]&&t<1440) t=1439; }
+      var t=clock(y); if(quiet){ t=TO.reduce(function(a,b){ return b<=t+2?b:a; },415); if(t<1440) G.st.forEach(function(s,j){ if(y>=s[0]) t=(j+1)*DAY+899; }); }     // nothing runs: every place has its one time
       if(cur==null||still!=null||quiet||Math.floor(cur/DAY)!==Math.floor(t/DAY)) cur=t; else { cur+=(t-cur)*.24; if(Math.abs(t-cur)<.05) cur=t; }
       var T=cur, L=light(T), dark=!!DARK[L[2]>.5?L[1]:L[0]];
 
