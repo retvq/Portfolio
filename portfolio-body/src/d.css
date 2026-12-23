@@ -40,7 +40,8 @@
 .br .br-i{min-height:calc(100svh - 10px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 24px 40px}
 .br .br-i h2{font:400 clamp(72px,12.600vw,232px)/.8 var(--se);letter-spacing:-.03em;white-space:nowrap}
 .br .br-i h2 span{display:inline-block}
-.br .br-i h2 em.sc{color:var(--blue);font-size:1.3em;display:inline-block;margin-left:-.02em}
+/* the padding is room for the end of the script: Safari cuts a moving piece of text off at its box */
+.br .br-i h2 em.sc{color:var(--blue);font-size:1.3em;display:inline-block;padding:.1em .2em .16em .08em;margin:-.1em -.2em -.16em -.1em}
 .br .br-ip{font-size:clamp(18px,1.550vw,24px);line-height:1.45;max-width:25em;color:#17406F;text-wrap:balance}
 .br .br-i .br-ip{margin-top:clamp(26px,5vh,56px)}
 .br .br-ig{position:relative;margin-top:clamp(22px,4.500vh,52px)}
@@ -228,11 +229,10 @@
 .br .br-l li:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.500fr)}.br .br-l li:nth-child(even) h3{order:2}
 .br .br-l h3{font:400 clamp(46px,5.300vw,96px)/1 var(--se);letter-spacing:-.02em}
 .br .br-l li p{font-size:clamp(17px,1.250vw,20px);line-height:1.5;color:#17406F;max-width:27em}
-.br .br-l h3 button{position:relative;display:inline-block;vertical-align:-.12em;margin:0 .1em}
+.br .br-l h3 button{position:relative;display:inline-block;vertical-align:middle;margin:0 .1em}
 .br .br-l h3 button::after{content:'';position:absolute;left:50%;top:50%;width:100%;height:100%;min-width:46px;min-height:46px;transform:translate(-50%,-50%)}
 .br .br-ho-k{width:.98em;height:.86em;font-size:1em;font-weight:500;border-radius:.2em;box-shadow:0 0 0 1px rgba(11,46,99,.16),0 .08em 0 #BFD2E5;color:var(--blue)}
 .br .br-ho-k{font:500 .56em/1 var(--sa);width:1.6em;height:1.45em}
-.br .br-l h3 .br-ho-k{vertical-align:.08em}
 .br .br-l h3 .br-ho-p{margin:0 .34em 0 .3em}.br .br-ho-p .br-pl{width:1.9em}
 .br .br-ho-b{width:1em;height:.84em;position:relative}.br .br-ho-b i{position:absolute;width:30%;height:26%;border-radius:.05em;background:#9CC3E3;transition:transform .5s cubic-bezier(.3,1.400,.5,1)}
 .br .br-ho-b i:nth-child(1){left:0%;top:74%}.br .br-ho-b i:nth-child(2){left:35%;top:74%}.br .br-ho-b i:nth-child(3){left:70%;top:74%}.br .br-ho-b i:nth-child(4){left:0%;top:37%}.br .br-ho-b i:nth-child(5){left:35%;top:37%}.br .br-ho-b i:nth-child(6){left:70%;top:37%}.br .br-ho-b i:nth-child(7){left:16%;top:0%}.br .br-ho-b i:nth-child(8){left:52%;top:0%}.br .br-ho-b i:nth-child(9){left:70%;top:0%}
@@ -341,5 +341,7 @@
 .br .br-s .br-p{margin-top:46px;font-size:19px}.br .br-ha-t{margin-top:34px;font-size:18px}.br .br-re-s{margin-top:52px;font-size:28px}.br .br-e .br-ip{margin-top:44px;font-size:21px}.br .br-l ol{margin-top:64px;gap:48px}
 .br .br-m .br-win,.br .br-s .br-m .br-win{margin:0 24px}.br .br-l li p{font-size:19px}
 }
+/* the usual small Android phone: a little tighter, so both halves of a line fit */
+@media (max-width:375px){.br .br-ha-b{gap:6px 12px}.br .br-ha-a .br-ha-b .br-ha-x{padding:0 15px}.br .br-s .br-f{gap:0 8px;margin-right:32px;font-size:15px}}
 /* very small phones: let the two halves of a line sit under each other */
 @media (max-width:349px){.br .br-s .br-f,.br .br-ha-b{flex-wrap:wrap}.br .br-s .br-p,.br .br-re-v{margin-right:30px}}
