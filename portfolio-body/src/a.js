@@ -151,7 +151,7 @@ BODIES.a={
           }
         }
         // the title of the room lies under the first painting. It is gone before it is covered
-        var c=clamp(1-(top+L[0].y-L[0].st)/(r.open.offsetHeight*.7)); if(r.c!==c){ r.c=c; r.open.style.opacity=(1-c).toFixed(3); r.open.style.visibility=c>=1?'hidden':''; }
+        var c=clamp(1-(top+L[0].y-L[0].st)/(r.open.offsetHeight*.7)); if(r.c!==c){ r.c=c; r.open.style.opacity=(1-c).toFixed(3); }
       });
       return Math.abs(mx-cx)>.002||Math.abs(my-cy)>.002;
     }
