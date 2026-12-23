@@ -281,6 +281,7 @@
 
   .pp-miq{grid-template-columns:minmax(0,1.700fr) minmax(0,1fr)}
   .pp-miq{--col:clamp(17px,1.750vw,19px)}
+  .pp .pp-miq .pp-deck{font-size:clamp(20px,2.200vw,26px)}
   .pp-miq .pp-ph{--h:clamp(330px,36vw,400px)}
   .pp-miq .pp-mon,.pp-spread .pp-mon{left:5%;right:5%}
   .pp-brief{display:grid;grid-template-columns:1fr 1fr;gap:20px calc(var(--gap)*2);margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
