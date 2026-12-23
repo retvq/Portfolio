@@ -56,5 +56,6 @@
   #sw{right:10px;bottom:10px}
   #swn{width:min(156px,calc(100vw - 216px))}
 }
+@media (max-width:350px){#swn small span{display:none}}
 @media print{#sw{display:none}}
 @media (prefers-reduced-motion:reduce){#sw,.sw-c,.sw-f,.sw-m{transition:none}}

@@ -178,7 +178,7 @@ window.Site=(function(){
       '<span class="sw-k" role="group" aria-label="Footer"><button data-f="1" aria-label="Footer 1">1</button><button data-f="2" aria-label="Footer 2">2</button></span></div></div>';
     document.body.appendChild(el);
     function ids(){ return ['a','b','c','d','e'].filter(function(i){ return BODIES[i]; }); }
-    function name(){ var l=ids(); return news?'<b>'+news+'</b><small>Tap to see it</small>':'<b>'+BODIES[S.b].n+'</b><small>Body '+(l.indexOf(S.b)+1)+' of '+l.length+', footer '+S.f+'</small>'; }
+    function name(){ var l=ids(); return news?'<b>'+news+'</b><small>Tap to see it</small>':'<b>'+BODIES[S.b].n+'</b><small>Body '+(l.indexOf(S.b)+1)+' of '+l.length+'<span>, footer '+S.f+'</span></small>'; }
     function label(){
       if(!S.b||!S.f) return;
       $('swn').innerHTML=name();
@@ -200,25 +200,49 @@ window.Site=(function(){
     function fold(){ if(!full) return; clearTimeout(timer); full=false; news=''; el.classList.remove('full'); $('swc').setAttribute('aria-expanded','false'); label(); settle(); }
     function unfold(ms){ if(!full){ full=true; el.classList.add('full'); $('swc').setAttribute('aria-expanded','true'); settle(); } if(ms) later(ms); else clearTimeout(timer); }
 
-    // where it can stand without lying on something you may want to touch or, in the footer, read
+    // Where it can stand. The open bar is there because you asked for it, so it only makes way for the footer's links.
+    // The small tag stays for long: it looks for a place that lies on no link and on no word, and stays there as long as that is true
+    function overlap(r,b){ return r.width&&r.right>b[0]-6&&r.left<b[2]+6&&r.bottom>b[1]-6&&r.top<b[3]+6; }
+    function onTop(e,r,b){
+      var x=(Math.max(r.left,b[0])+Math.min(r.right,b[2]))/2, y=(Math.max(r.top,b[1])+Math.min(r.bottom,b[3]))/2;
+      var t=document.elementsFromPoint(x,y).filter(function(o){ return !el.contains(o); })[0];
+      return !t||e.contains(t)||t.contains(e);
+    }
+    function weight(list,b){
+      return list.reduce(function(sum,l){
+        if(!overlap(l[1],b)) return sum;
+        var e=l[0], link=e.matches('a,button,input,[data-story]'), words=false;
+        if(e.classList.contains('win')) return onTop(e,l[1],b)?sum+.5:sum;      // a monitor is worth seeing too
+        if(!link){
+          if(e.closest('.win')) return sum;
+          [].forEach.call(e.childNodes,function(n){
+            if(words||n.nodeType!==3||!n.nodeValue.trim()) return;
+            var g=document.createRange(); g.selectNodeContents(n); words=[].some.call(g.getClientRects(),function(r){ return overlap(r,b); });
+          });
+          if(!words) return sum;
+        }
+        return onTop(e,l[1],b)?sum+(link?10:1):sum;
+      },0);
+    }
     function settle(){
-      if(!shown) return;
+      if(!shown||!foot) return;
       var w=innerWidth, h=innerHeight, m=w<760?10:18, box=el.querySelector(full?'.sw-p':'.sw-c'), bw=box.offsetWidth, bh=box.offsetHeight, bar=w<760?64:84;
-      var safe=parseFloat(getComputedStyle(el).paddingBottom)||0, P={br:[w-m-bw,h-m-safe-bh],bl:[m,h-m-safe-bh],tr:[w-m-bw,bar],tl:[m,bar],mr:[w-m-bw,(h-bh)/2]};
-      // the open bar is there because you asked for it: it only makes way in the footer. The small tag stays for long, so it makes way everywhere
-      var hot=all(rest,(full?'':'#bd a,#bd button,#bd input,#bd [data-story],')+'#ft a,#ft button,#ft h2,#ft p,#ft span,#ft b,#ft small').map(function(e){ return e.getBoundingClientRect(); }).filter(function(r){ return r.width&&r.bottom>0&&r.top<h; });
-      function hits(k){ var x=P[k][0]-6, y=P[k][1]-6; return hot.filter(function(r){ return r.right>x&&r.left<x+bw+12&&r.bottom>y&&r.top<y+bh+12; }).length; }
-      var best='br', least=hits(best);
-      if(least) (full?['tr']:[at,'bl','mr','tr','tl']).forEach(function(k){ var n=hits(k); if(n<least){ best=k; least=n; } });
+      var low=h-m-(parseFloat(getComputedStyle(el).paddingBottom)||0)-bh, right=w-m-bw;
+      var P={br:[right,low],bl:[m,low],mr:[right,(h-bh)/2],tr:[right,bar],tl:[m,bar]};
+      var list=all(rest,full?'#ft a,#ft button':'a,button,input,[data-story],.win,h2,h3,h4,p,li,dt,dd,b,em,small,span').map(function(e){ return [e,e.getBoundingClientRect()]; })
+        .filter(function(l){ return l[1].width&&l[1].bottom>0&&l[1].top<h; });
+      function at_(k){ return weight(list,[P[k][0],P[k][1],P[k][0]+bw,P[k][1]+bh]); }
+      var home=full||ft.getBoundingClientRect().top<h*.5, best=home?'br':at, least=at_(best);      // in the footer it goes home if it can
+      if(least) (full?['tr']:['br','bl','mr','tr','tl']).forEach(function(k){ var n=k===best?least:at_(k); if(n<least&&(n===0||least>=10)){ best=k; least=n; } });
       at=best; el.setAttribute('data-at',at);
-      el.style.setProperty('--x',Math.round(P[at][0]+bw-(w-m))+'px'); el.style.setProperty('--y',Math.round(P[at][1]+bh-(h-m-safe))+'px');
+      el.style.setProperty('--x',Math.round(P[at][0]-right)+'px'); el.style.setProperty('--y',Math.round(P[at][1]-low)+'px');
     }
     function frame(y,top){
       var is=top<innerHeight*.35, d=y-y0; y0=y;
       if(is!==shown){ shown=is; el.classList.toggle('on',is); up=0; if(is) unfold(4200); else { menu(false); fold(); } }
       if(!shown) return;
       if(d>0){ up=0; if(d>2&&full&&!isOpen()&&!news&&rested<performance.now()-900) fold(); } else if(d<0&&d>-innerHeight){ up-=d; if(up>innerHeight*.45&&!isOpen()){ up=0; unfold(3200); } }
-      clearTimeout(frame.t); frame.t=setTimeout(settle,170);
+      if(d||is!==frame.is){ frame.is=is; clearTimeout(frame.t); frame.t=setTimeout(settle,170); }      // once the page stands still
     }
     el.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b) return;

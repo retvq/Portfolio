@@ -5,7 +5,7 @@
 #   links and #anchors that lead nowhere, ids used twice         #work, #approach or #contact missing
 #   a project that is not in a body, or a monitor id that does not exist
 #   words that must not be on the page, em dashes, " - " as a dash, anything private
-#   letters under 12px outside the monitors
+#   letters under 12px outside the monitors                       anything that still moves, or stays hidden, when the visitor asked for no motion
 # NOTES, which do not fail: small touch targets, long phone text under 16px, letters under 10.5px in a monitor, text beyond the edge
 import sys, os, re, time, collections
 from urllib.parse import urlparse, unquote
@@ -189,6 +189,43 @@ def check_body(b, port, x):
         pg.context.close()
 
 
+# colours and opacity may still fade, places and sizes may not change
+MOVING = """()=>document.getAnimations().filter(a=>a.playState==='running'&&a.effect&&a.effect.target&&a.effect.target.closest('#rest,.st-box,#sw')
+    &&a.effect.getKeyframes().some(k=>['transform','translate','scale','rotate','left','top','width','height','clipPath','offsetDistance','strokeDashoffset','backgroundPosition'].some(p=>p in k))).map(a=>{
+    var e=a.effect.target; return (a.animationName||'script')+' on .'+(typeof e.className==='string'&&e.className||e.tagName).split(' ')[0]; })"""
+HIDDEN = """()=>[...document.querySelectorAll('#bd h2,#bd h3,#bd p,#ft h2,#ft a')].filter(function(e){
+    if(!e.offsetWidth||e.closest('.win')||e.closest('[aria-hidden=true]')||!e.textContent.trim()) return false;
+    for(var p=e,o=1;p&&p.id!=='rest';p=p.parentElement) o*=+getComputedStyle(p).opacity;
+    return o<.2; }).map(e=>(e.className||e.tagName)+' "'+e.textContent.trim().slice(0,30)+'"')"""
+
+
+def check_calm(b, port, x):
+    """The same body for somebody who has asked for no motion."""
+    log = []
+    pg = opened(b, 360, 682, 1, log, reduced_motion='reduce')
+    pg.goto('http://127.0.0.1:%d/site/dev.html#%s1' % (port, x))
+    pg.wait_for_timeout(500)
+    moving, hidden = collections.Counter(), collections.Counter()
+    y, end, stops = 0, 1, 0
+    while y < end:
+        y += 682 * 1.4
+        end = pg.evaluate('(y)=>{scrollTo(0,y);return document.documentElement.scrollHeight-innerHeight}', y)
+        pg.wait_for_timeout(160)
+        moving.update(set(pg.evaluate(MOVING)))
+        hidden.update(set(pg.evaluate(HIDDEN)))
+        stops += 1
+    where = 'body %s, reduced motion' % x
+    for m, n in moving.items():
+        if n > 1:                                        # once can be a last short step
+            fail('still moving: ' + m, where)
+    for h, n in hidden.items():
+        if n == stops:                                   # never seen at any stop
+            fail('stays hidden: ' + h, where)
+    for l in log:
+        fail(l, where)
+    pg.context.close()
+
+
 def check_stories(b, port):
     """The seven stories and the switcher are the same in every body: once is enough."""
     for W, H in ((360, 682), (1440, 900)):
@@ -237,6 +274,7 @@ if __name__ == '__main__':
         for x in bodies:
             t = time.time()
             check_body(b, port, x)
+            check_calm(b, port, x)
             print('body %s, %.0f s' % (x, time.time() - t), flush=True)
         b.close()
     srv.shutdown()

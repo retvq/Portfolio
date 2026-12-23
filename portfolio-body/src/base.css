@@ -80,6 +80,8 @@
 
 /* ---------- no motion, for people who asked for none ---------- */
 @media (prefers-reduced-motion:reduce){
+  /* the header has the same rule for the whole page; here it also covers dev.html */
+  #rest *,#rest *::before,#rest *::after,.st-box *,#sw *{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none;transition:none}
   .sky>i,.sky>u{animation:none;will-change:auto}
   .sky>i{transform:scale(1.03)}

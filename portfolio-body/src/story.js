@@ -55,7 +55,7 @@ window.Story=(function(){
 
   function fill(w){
     Site.unwire(page); page.innerHTML=sheet(w); page.scrollTop=0; Site.wire(page);
-    // on a phone the lines run under the close button, so once the title is gone a strip of paper with the name comes in behind it
+    // on narrow sheets the lines run under the close button, so once the title is gone a strip of paper with the name comes in behind it
     box.querySelector('.st-top').textContent=w.n; box.classList.remove('rd');
     if(eye) eye.disconnect();
     if(window.IntersectionObserver){ eye=new IntersectionObserver(function(l){ box.classList.toggle('rd',!l[l.length-1].isIntersecting); },{root:page,rootMargin:'-84px 0px 0px 0px'}); eye.observe(page.querySelector('.st-m')); }
