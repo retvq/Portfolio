@@ -350,7 +350,7 @@ window.Foot1=(function(){
   function html(){
     return '<footer class="foot f1'+(WORD?'':' fa-plain')+'" id="contact"><div class="fa-v"><canvas class="fa-c" aria-hidden="true"></canvas>'+
       '<h2 class="fa-t">Got something that has to <em class="sc">work on Monday?</em></h2>'+
-      '<p class="fa-s">Full-time or freelance, one honest paragraph about the problem is enough to start.</p>'+
+      '<p class="fa-s">One honest paragraph about the problem is enough to start. I’m open to forward deployed and applied AI roles.</p>'+
       '<a class="fa-m" href="mailto:'+ME.mail+'" aria-label="Email '+ME.mail+'"><span>'+ME.mail+'</span>'+ARROW+'</a>'+
       '<div class="fa-w" aria-hidden="true"></div>'+
       '<nav class="fa-b" aria-label="Profiles and resumes">'+out(ME.li,'fa-a','','LinkedIn')+out(ME.gh,'fa-a','','GitHub')+

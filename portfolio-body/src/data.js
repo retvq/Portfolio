@@ -19,7 +19,9 @@
 //   BRD pipeline about 60% built by me: fde, ai. Lead tool: ai
 //   Study        B.Tech Computer Science (AI and ML), Dayananda Sagar University, 2026: fde, ai
 //   Open to      forward deployed and applied AI roles: site
-//   NOT in any source, so never used here: freelance, languages spoken, conferences, "about 50 closed by me".
+//   Conferences  organising host of three international IEEE conferences, about 900 people in all: said by Ritvik himself, 24 Dec 2026.
+//                It is not on the live site or in the PDFs yet
+//   NOT in any source, so never used here: freelance, languages spoken, "about 50 closed by me".
 //
 // All text can go in with innerHTML or textContent as it is. There is no markup in it.
 
