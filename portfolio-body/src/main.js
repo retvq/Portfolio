@@ -20,14 +20,17 @@ window.Site=(function(){
   var ICO={arr:icon('M5 12h14M13 6l6 6-6 6'),x:icon('M6 6l12 12M18 6L6 18'),up:icon('M7 17L17 7M9 7h8v8')};
 
   // ---------- the painted sky
-  // n picture, y how far down, w how wide (% of the sky), t seconds to cross, dl where on its way it starts, at where it stands without motion
-  var CLOUD=[{n:2,y:15,w:46,t:130,dl:-50,at:26,o:.92},      // the near one: larger, lower, quicker
-             {n:3,y:4,w:23,t:240,dl:-146,at:236,o:.80},     // the far one: small, high, slow
-             {n:1,y:28,w:36,t:180,dl:-24,at:150,o:.86}];
+  // n picture, y how far down, w how wide (% of the sky), t seconds to cross, s the second it starts at, at where it stands without motion (% of the sky), o how solid
+  var CLOUD=[{n:2,y:15,w:46,t:130,s:50,at:14,o:.92},      // the near one: larger, lower, quicker
+             {n:3,y:3,w:25,t:240,s:146,at:62,o:.72},      // the far one: small, high, slow
+             {n:1,y:28,w:36,t:180,s:24,at:58,o:.86}],
+  // a phone sees a narrow piece of the sky, so everything in it is nearer
+      CLOUDP=[{n:2,y:9,w:92,t:120,s:46,at:12,o:.92},
+              {n:3,y:3,w:46,t:200,s:112,at:52,o:.66}];
   function sky(name,clouds,cls){
-    var n=Math.min(clouds==null?2:clouds,phone.matches?2:3), o='';
-    CLOUD.slice(0,n).forEach(function(c){
-      o+='<u data-cl="cl'+c.n+'-'+name+'" style="--y:'+c.y+'%;--w:'+c.w+'%;--t:'+c.t+'s;--dl:'+c.dl+'s;--o:'+c.o+';--at:'+c.at+'%;--x:'+Math.round(11000/c.w)+'%"></u>';
+    var l=(phone.matches?CLOUDP:CLOUD).slice(0,clouds==null?2:clouds), o='';
+    l.forEach(function(c){
+      o+='<u data-cl="cl'+c.n+'-'+name+'" style="--y:'+c.y+'%;--w:'+c.w+'%;--t:'+c.t+'s;--dl:-'+c.s+'s;--o:'+c.o+';--at:'+Math.round(c.at/c.w*100)+'%;--x:'+Math.round(10400/c.w)+'%"></u>';
     });
     return '<div class="sky off '+(cls||'')+'" data-sky="'+name+'"><i></i>'+o+'</div>';
   }

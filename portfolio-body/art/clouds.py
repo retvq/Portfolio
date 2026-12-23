@@ -14,8 +14,8 @@ W, H = 560, 295
 
 # where each cloud sits in the source picture: left, top, right, bottom
 CUT = {1: (12, 0, 545, 222),        # a long bank with a small one beside it
-       2: (566, 34, 1112, 272),     # one tall cloud trailing a wisp
-       3: (396, 628, 712, 776)}     # a low, round one: the far cloud
+       2: (566, 34, 1010, 262),     # one tall cloud trailing a wisp
+       3: (736, 618, 1000, 762)}    # a low, round one: the far cloud
 
 # per sky: shadow colour, light colour, how solid
 INK = {'day': ('#CBD3DE', '#FFF9F0', .94),
@@ -23,7 +23,7 @@ INK = {'day': ('#CBD3DE', '#FFF9F0', .94),
        'dawn': ('#EBE4EE', '#FFFBF5', .90),
        'gold': ('#E4D6C2', '#FFF8E8', .92),
        'dusk': ('#CDAECB', '#FFE9DC', .88),
-       'night': ('#51669F', '#93A7D6', .72)}
+       'night': ('#43568F', '#8496CB', .92)}
 
 
 def rgb(h):
@@ -65,6 +65,8 @@ for n, box in CUT.items():
     # a brushed edge instead of a cut one, and all four sides of the picture run out to nothing
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     edge = ramp(x, 0, 60) * ramp(W - 1 - x, 0, 60) * ramp(y, 0, 14) * ramp(H - 1 - y, 0, 60)
+    if n == 2:
+        edge = edge * ramp(478 - x, 0, 70)            # the wisp of the tall one ends in a straight line in the source
     a = (soft(al, 1.6) * .6 + soft(al, 5) * .4)
     a = ramp(a, .06, .94) * edge
 
@@ -79,5 +81,5 @@ for n, box in CUT.items():
     for sky, (sh, li, solid) in INK.items():
         o = rgb(sh) * (1 - t[..., None]) + rgb(li) * t[..., None]
         im = Image.fromarray((np.dstack([o, a * solid]).clip(0, 1) * 255).round().astype(np.uint8), 'RGBA')
-        im.save(OUT + 'cl%d-%s.webp' % (n, sky), quality=52, alpha_quality=70, method=6)
+        im.save(OUT + 'cl%d-%s.webp' % (n, sky), quality=52, alpha_quality=100, method=6)
 print('clouds', sum(os.path.getsize(OUT + 'cl%d-%s.webp' % (n, s)) for n in CUT for s in INK) // 1024, 'KB in', len(CUT) * len(INK), 'files')

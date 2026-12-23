@@ -2,7 +2,7 @@
 # Scrolls each body with real finger swipes (the browser's own gestures, not scrollTo) and reports, per body:
 #   jank   share of frames that came later than 50 ms while scrolling, and the longest wait
 #   long   long tasks (over 50 ms) while scrolling, and their total
-#   js / style / layout   main thread time per screen scrolled, in ms (already slowed down)
+#   main / js / style / layout   work of the main thread per screen scrolled, in ms of processor time (already slowed down)
 #   anim   running animations: the most at any stop / the middle stop
 #   layers composited layers: the most at any stop, and how many megabytes they would take on the graphics chip
 #   pics   pictures loaded by the page below the header, decoded, in MB
@@ -48,7 +48,7 @@ def push(s):
 srv, port = serve()
 with sync_playwright() as p:
     b = launch(p)
-    print('%-5s %6s %12s %12s %7s %7s %7s %8s %12s %7s' % ('body', 'screens', 'jank/worst', 'long/total', 'js', 'style', 'layout', 'anim', 'layers', 'pics'))
+    print('%-5s %6s %12s %12s %7s %7s %7s %7s %8s %12s %7s' % ('body', 'screens', 'jank/worst', 'long/total', 'main', 'js', 'style', 'layout', 'anim', 'layers', 'pics'))
     for x in bodies:
         c = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=D, is_mobile=phone, has_touch=phone)
         pg = c.new_page()
@@ -92,7 +92,7 @@ with sync_playwright() as p:
         fr, lo = r['fr'] or [0], r['long']
         big = max(tree, key=megabytes) if tree else []
         per = lambda k: (m1[k] - m0[k]) * 1000 / n
-        print('%-5s %6.1f %6.0f%%/%4.0f %6d/%5d %7.0f %7.0f %7.0f %4d/%3d %5d/%4.0fMB %6.1fMB' % (x, n, 100 * sum(f > 50 for f in fr) / len(fr), max(fr), len(lo), sum(lo), per('ScriptDuration'), per('RecalcStyleDuration'), per('LayoutDuration'), max(anim or [0]), sorted(anim or [0])[len(anim) // 2], len(big), megabytes(big), sum(a * h * 4 for a, h in sizes.values()) / 1e6), flush=True)
+        print('%-5s %6.1f %6.0f%%/%4.0f %6d/%5d %7.0f %7.0f %7.0f %7.0f %4d/%3d %5d/%4.0fMB %6.1fMB' % (x, n, 100 * sum(f > 50 for f in fr) / len(fr), max(fr), len(lo), sum(lo), per('TaskDuration'), per('ScriptDuration'), per('RecalcStyleDuration'), per('LayoutDuration'), max(anim or [0]), sorted(anim or [0])[len(anim) // 2], len(big), megabytes(big), sum(a * h * 4 for a, h in sizes.values()) / 1e6), flush=True)
         c.close()
     b.close()
 srv.shutdown()
