@@ -12,7 +12,7 @@ BODIES.c=(function(){
     hurry:'In a hurry? {Read only the yellow}',
     utilpulse:[
       '[Managers at Utilitarian Labs wanted a live screen when they asked for one, and a record of the apps and sites in use. Two developers got one laptop to show its screen on another, and only then agreed to build it.]',
-      'The platform now takes about 27,000 screenshots a day and {has held 99.95% uptime.} Fifteen managers get a daily report.[ Staff and managers were soon united on one point: the clock was wrong. See Corrections.]'],
+      'The platform now takes about 27,000 screenshots a day and {has held 99.95% uptime.}[ Fifteen managers get a daily report. Staff and managers were soon united on one point: the clock was wrong. See Corrections.]'],
     meetingiq:[
       'MeetingIQ sends each person at a meeting {their own minutes and their own tasks.}| It has covered 90+ meetings so far.|',
       '[The company had been paying for note-taking tools while good transcripts sat unread in Teams.]'],
@@ -27,13 +27,13 @@ BODIES.c=(function(){
     utildraw:[
       'UtilDraw accepts speech, typing or a picture. It works from {1,500+ of the team’s old charts,} which somebody had to clean up first.[ That somebody was also the entire development team.]'],
     sih:[
-      'He was called up when a teammate was taken ill, and {ended up in charge of the AI.} After two months of late nights[ in the college labs], the side was one of five picked for its problem.',
+      'He was called up when a teammate was taken ill, and {ended up in charge of the AI.} [After two months of late nights in the college labs, the]|The| side was one of five picked for its problem.',
       '[Their entry read paper hospital registers in one scan and proposed 10 new health policies. With judging still under way, one judge joked that they could relax.]'],
     devhackL:[
       'Three students set up DevHack, their college’s first 36-hour hackathon.[ Every email was written for the one company it went to.] 60+ companies said yes, and {this paper’s author signed most of them.}'],
     devhackR:[
-      '[In its second edition it was an official Major League Hacking partner. Prizes and credits passed INR 50 lakh over the two years.]',
-      '[About 95% of teams came from other colleges, as did two of the three winners.]'],
+      '[Registrations went from 2,000+ in 2024 to 3,500+ a year later, when it became an official Major League Hacking partner.]',
+      '[Two of its three winners came from other colleges, and so did nearly everybody they beat.]'],
     who:[
       'Ritvik Vasundh, a 2026 computer science graduate of Dayananda Sagar University, has an unusual first request. He wants to be {shown the version that doesn’t work.}',
       'He joined Utilitarian Labs as an intern in February 2026 and {was full-time by April.}[ UtilPulse and MeetingIQ, both in this edition, were built there from scratch by him and one other core developer.]'],
@@ -42,8 +42,10 @@ BODIES.c=(function(){
     opinion:[
       '{I would sooner lose an hour to a phone call than a week to the wrong screen.}[ The property story in this edition began with two conversations and no code at all.]',
       '{Never say yes in the room.} A judge once recommended a model to us during a national final.[ I could have agreed, to look clever, or argued, to look cleverer.] I said we’d check. It had been trained for something else.',
-      'Show me a system with four ways to transcribe a meeting and I’ll show you {the mornings when the minutes didn’t come.}',
-      '{Give people something small that runs,} within days, and they’ll tell you what’s wrong with it. Nobody has ever found a bug in a slide deck, which ought to worry us.'],
+      'Show me a system with four ways to transcribe a meeting and I’ll show you {the mornings when the minutes didn’t come.}[ Every backup in this edition is there because something had already failed.]',
+      '{Give people something small that runs}[, within days], and they’ll tell you what’s wrong with it. Nobody has ever found a bug in a slide deck, which ought to worry us.'],
+    // the monitor on the sports page already has the 500+ proposals and the five finalists, so the table has the rest
+    match:[['Substitutions','1'],['Training','2 months'],['Full time','36 hours'],['Result','Won']],
     rag:[
       'Multi-modal RAG. Answers questions about a PDF {from its text, its tables and its figures,} and shows its sources, unlike some.[ When the language model runs out of quota, a set of rules takes over the desk.]'],
     // the small ads, cut down for the phone, where the paper charges by the word
@@ -78,7 +80,7 @@ BODIES.c=(function(){
       return '<span><i style="--i:'+(600+i*170)+'ms">'+x+'</i>'+(i===w.length-1?stop:'')+'</span>';
     }).join(' ');
     return '<li data-pen><h4>'+c.pre+'<del>'+c.wrong+'</del> <ins>'+ins+'</ins> '+tail.slice(stop.length)+'</h4>'+
-      (note?'<p>'+ink(note)+'</p>':'')+'</li>';
+      (note?text([note]):'')+'</li>';
   }
 
   // ---- pieces of a page ----------------------------------------------------------------------------------
@@ -98,7 +100,7 @@ BODIES.c=(function(){
   }
 
   // a number set large at the foot of a column
-  function fig(n,t){ return '<p class="pp-fig"><b>'+n+'</b>'+t+'</p>'; }
+  function fig(n,t){ return '<p class="pp-fig"><b>'+n+'</b><span>'+t+'</span></p>'; }
 
   // the line at the top of a newspaper page: the section and the page number the index points to
   function folio(sec,n){ return '<div class="pp-folio"><span>'+sec+'</span><span>'+n+'</span></div>'; }
@@ -131,7 +133,7 @@ BODIES.c=(function(){
       '<div class="pp-second">'+
         '<article class="pp-miq">'+
           '<h3>'+title(m.h)+'</h3>'+photo('meetingiq')+
-          '<div class="pp-tx">'+p(m.deck,'pp-deck')+text(T.meetingiq)+more('meetingiq')+fig('90+','meetings covered, and about 450 emails sent')+'</div>'+
+          '<div class="pp-tx">'+p(m.deck,'pp-deck pp-w')+text(T.meetingiq)+more('meetingiq')+fig('90+','meetings covered, and about 450 emails sent')+'</div>'+
         '</article>'+
         '<aside class="pp-brief"><h4>'+title(C.hacks.h)+'</h4>'+text(T.brief)+'</aside>'+
       '</div>'+
@@ -144,6 +146,7 @@ BODIES.c=(function(){
     // three of the deck's notes in shorter words, so that the handwriting stays short.
     // The deck's sixth, about the model a judge recommended, is told in the opinion column
     var SHORT={
+      Overtime:{post:'. [Its clicks are no longer counted.]'},
       UtilPulse:{post:'. [Employees and managers both wrote in to say so.] Idle now means a real person stopped.'},
       MeetingIQ:{post:' to transcribe a meeting. [The others were added as minutes failed to turn up.]'},
       YouTube:{right:'sometimes work',post:'. A video about Salesforce counts.[ The most specific rule wins.]'}
@@ -159,7 +162,7 @@ BODIES.c=(function(){
     function page(id,cls,n,h){
       var x=C.projects[id];
       return '<article class="'+cls+'">'+folio(x.sec,n)+'<h3>'+(h||title(x.h))+'</h3>'+photo(id)+
-        '<div class="pp-tx">'+text(T[id])+more(id)+'</div></article>';
+        '<div class="pp-tx"><div class="pp-run">'+text(T[id])+'</div>'+more(id)+'</div></article>';
     }
     return '<div class="pp-in pp-spread">'+
       page('crm','pp-prop',3,ink('Client tries [Frappe next to Salesforce,]|both,| goes with Frappe'))+
@@ -169,13 +172,13 @@ BODIES.c=(function(){
 
   // the sports page, printed on dark stock
   function sport(C){
-    var s=C.projects.sih, t=s.table, last=t.rows.length-1;
+    var s=C.projects.sih, last=T.match.length-1;
     return '<section class="pp-sport"><div class="pp-in">'+folio(s.sec,5)+
       '<div class="pp-pitch">'+
         '<h3>'+title(s.h)+'</h3>'+
         photo('sih')+
         '<div class="pp-st">'+p(s.deck.replace(/(, Grand Finale.*)/,'[$1]'),'pp-deck')+text(T.sih)+more('sih')+
-          '<h4 class="pp-w">'+t.cap+'</h4><ul class="pp-table pp-w">'+t.rows.map(function(r,i){
+          '<h4 class="pp-w">Match facts</h4><ul class="pp-table pp-w">'+T.match.map(function(r,i){
             return '<li'+(i===last?' class="w" data-pen':'')+'><span>'+r[0]+'</span><b>'+r[1]+'</b></li>';
           }).join('')+'</ul>'+
         '</div>'+
@@ -190,8 +193,8 @@ BODIES.c=(function(){
       '<h3>'+title(d.h)+'</h3>'+p(d.deck,'pp-deck')+
       '<div class="pp-wrap">'+
         photo('devhack')+
-        '<div class="pp-tx l">'+text(T.devhackL)+fig('2,000+','registrations in 2024')+'</div>'+
-        '<div class="pp-tx r">'+text(T.devhackR)+more('devhack')+fig('3,500+','the year after')+'</div>'+
+        '<div class="pp-tx l">'+text(T.devhackL)+fig('50 lakh+','rupees in prizes and credits, over two editions')+'</div>'+
+        '<div class="pp-tx r">'+text(T.devhackR)+more('devhack')+fig('95%','of teams, or close to it, came from outside the college')+'</div>'+
       '</div>'+
     '</article>';
   }
@@ -203,17 +206,17 @@ BODIES.c=(function(){
       '<div class="pp-wg">'+
         '<header><h3>'+title(w.h).replace('the mess','<em class="sc">the mess</em>')+'</h3><p>'+w.by+'</p></header>'+
         '<div class="pp-tx">'+text(T.who)+'</div>'+
-        '<div class="pp-tx now"><h4 class="pp-w">'+title(n.h)+'</h4>'+text(T.now)+'</div>'+
+        '<div class="pp-tx now"><h4 class="pp-w">'+n.h.join('<br>')+'</h4>'+text(T.now)+'</div>'+
       '</div>'+
     '</section>';
   }
 
-  // how I work: one column of opinion, read with a marker in hand
+  // how I work: the opinion column, read with a marker in hand
   function opinion(C){
     var h=C.how;
     return '<section class="pp-in pp-op" id="approach" data-off="100">'+folio(h.sec,8)+
-      '<div class="pp-og"><header><h3>'+script(h.h)+'</h3><p>'+h.by+'</p></header>'+
-      '<div class="pp-essay">'+text(T.opinion)+'</div></div>'+
+      '<header><h3>'+script(h.h)+'</h3><p>'+h.by+'</p></header>'+
+      '<div class="pp-essay">'+text(T.opinion)+'</div>'+
     '</section>';
   }
 
@@ -238,11 +241,11 @@ BODIES.c=(function(){
     var e=C.end;
     return '<section class="pp-in pp-wantw"><div class="pp-want" data-pen><svg class="pp-ring" aria-hidden="true"><path/></svg>'+
       '<h3>'+script(e.h)+'</h3>'+
-      '<p>'+e.p+'</p>'+
+      '<p>'+ink(e.p.replace(/( References .*)/,'[$1]'))+'</p>'+
       '<a class="pp-mail" href="mailto:'+ME.mail+'"><small>'+e.mail+'</small>'+ME.mail+'</a>'+
       '<div class="pp-cv">'+ME.cv.map(function(c,i){ return '<a href="'+c[1]+'" target="_blank" rel="noopener">'+e.cv[i]+Site.ico.up+'</a>'; }).join('')+'</div>'+
     '</div>'+
-    '<p class="pp-imp">Written, broken and corrected by Ritvik Vasundh. Next edition: Monday.</p></section>';
+    '<p class="pp-imp"><span class="pp-w">Written, broken and corrected by Ritvik Vasundh. </span>Next edition: Monday.</p></section>';
   }
 
   // ---- behaviour ---------------------------------------------------------------------------------------

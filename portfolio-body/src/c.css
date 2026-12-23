@@ -32,8 +32,8 @@
   background:var(--sun);transform:scaleX(0);transform-origin:0 50%;
   transition:transform .24s linear var(--i,0ms);
 }
-.pp-hi i:first-child::before{left:-.14em;border-radius:.3em 0 0 .14em}
-.pp-hi i:last-child::before{right:-.16em;border-radius:0 .16em .34em 0}
+.pp-hi i:first-child::before{left:-.1em;border-radius:.3em 0 0 .14em}
+.pp-hi i:last-child::before{right:-.05em;border-radius:0 .16em .34em 0}
 .pp-hi i:only-child::before{border-radius:.3em .16em .34em .14em}
 .pp-hi.on i::before{transform:none}
 
@@ -44,7 +44,7 @@
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M1 11C40 5 72 12 104 8S168 4.500 199 7C170 10 140 13.500 108 14S44 12.500 2 16.500z' fill='%231F7FC0'/%3E%3C/svg%3E") center/100% 100% no-repeat;
   clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.5,.1,.3,1) .1s;
 }
-.pp-slip ins{text-decoration:none}
+.pp-slip ins{text-decoration:none;margin-right:.08em}
 .pp-slip ins span{white-space:nowrap}
 .pp-slip ins i{
   display:inline-block;color:var(--blue);font:400 1.36em/.7 var(--sc);letter-spacing:0;
@@ -153,9 +153,10 @@
 .pp-spread>article{position:relative;display:flex;flex-direction:column}
 .pp-spread h3{font-size:clamp(34px,3.900vw,60px);line-height:.98;padding:.4em 0 .42em}
 .pp-spread .pp-ph{--h:clamp(340px,29.500vw,480px);flex:none}
-.pp-spread .pp-tx{display:block;margin-top:14px}
-.pp-spread .pp-tx p{display:inline}
-.pp-spread .pp-more{display:flex;width:max-content}
+.pp-spread .pp-tx{flex:1;margin-top:14px}
+.pp-run p{display:inline}
+.pp-spread .pp-more{margin-top:auto}
+.pp-run{padding-bottom:8px}
 .pp-prop .pp-folio{flex-direction:row-reverse}
 
 /* ---- sport: dark stock, with the edge the cutter leaves ------------------------------------------------ */
@@ -177,7 +178,7 @@
 .pp-st .pp-deck{margin-bottom:.5em}
 .pp-st h4{font-size:30px;line-height:1;margin-top:auto!important;padding-top:26px!important}
 .pp-table{width:100%;margin:10px 0 18px!important}
-.pp-table li{position:relative;z-index:0;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0 6px;border-top:1px solid var(--hair);font-size:18px;line-height:1.25}
+.pp-table li{position:relative;z-index:0;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0 8px;border-top:1px solid var(--hair);font-size:18px;line-height:1.25}
 .pp .pp-table b{font:400 clamp(34px,3.300vw,52px)/1 var(--se)}
 .pp-table .w{border-color:transparent;transition:color .2s linear .25s}
 .pp-table .w b{transition:color .2s linear .5s}
@@ -198,7 +199,9 @@
 .pp-wrap .pp-ph{--h:clamp(360px,33vw,530px);grid-area:1/2}
 .pp-wrap .l{grid-area:1/1}
 .pp-wrap .r{grid-area:1/3}
-.pp .pp-fig{margin-top:auto!important;font-size:16px;line-height:1.3;padding-bottom:27px}
+.pp .pp-fig{margin-top:auto!important;padding-top:20px;font-size:16px;line-height:1.3}
+.pp .pp-home .pp-fig,.pp .pp-miq .pp-fig{padding-bottom:27px}
+.pp-home .pp-fig span{display:block;min-height:2.6em}         /* both numbers stand on one line, however long their notes are */
 .pp .pp-fig b{display:block;font:400 clamp(48px,5.200vw,84px)/.95 var(--se);letter-spacing:-.02em}
 
 /* ---- profile ------------------------------------------------------------------------------------------------ */
@@ -206,7 +209,7 @@
 .pp-who{margin-top:var(--page)}
 .pp-wg{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr) minmax(0,1fr);gap:0 calc(var(--gap)*2);padding-top:clamp(18px,2.200vw,34px)}
 .pp-who h3{font-size:clamp(46px,6vw,98px);line-height:1.02;letter-spacing:-.024em}
-.pp-who h3 em.sc{margin-right:.12em}
+.pp-who h3 em.sc{margin-right:.1em}
 .pp-who header p{font-style:italic;margin-top:18px}
 .pp-who h4{font-size:clamp(28px,2.200vw,34px);line-height:1.04;margin-bottom:.35em!important}
 .pp-who .now{position:relative}
@@ -215,11 +218,11 @@
 /* ---- opinion -------------------------------------------------------------------------------------------------- */
 
 .pp-op{margin-top:var(--page)}
-.pp-og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.500fr);gap:0 calc(var(--gap)*2);padding-top:clamp(18px,2.200vw,34px)}
-.pp-op h3{font-size:clamp(46px,4.900vw,80px);line-height:.92}
-.pp-op h3 em.sc{display:block;margin-top:.14em;white-space:normal}
-.pp-op header p{font-style:italic;margin-top:20px}
-.pp .pp-essay p{font-size:clamp(21px,2.050vw,32px);line-height:1.42;letter-spacing:-.006em;color:#46628B}
+.pp-op header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 30px;padding:clamp(14px,1.700vw,26px) 0 clamp(20px,2.200vw,34px)}
+.pp-op h3{font-size:clamp(54px,7.600vw,122px);line-height:1;letter-spacing:-.026em}
+.pp-op header p{font-style:italic}
+.pp-essay{columns:2;column-gap:calc(var(--gap)*2);column-rule:1px solid var(--hair)}
+.pp .pp-essay p{font-size:clamp(20px,1.700vw,27px);line-height:1.46;letter-spacing:-.004em;color:#46628B;orphans:2;widows:2}
 
 /* ---- classifieds ------------------------------------------------------------------------------------------------ */
 
@@ -239,7 +242,7 @@
 .pp-wantw{margin-top:var(--page)}
 .pp-want{position:relative;max-width:1080px;margin:0 auto;padding:clamp(54px,6vw,92px) clamp(28px,8vw,130px) clamp(48px,5.200vw,80px);display:flex;flex-direction:column;align-items:center;text-align:center}
 .pp-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.pp-ring path{fill:none;stroke:var(--blue);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.500s cubic-bezier(.45,.1,.35,1) .15s}
+.pp-ring path{fill:none;stroke:var(--blue);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1.02;transition:stroke-dashoffset 1.500s cubic-bezier(.45,.1,.35,1) .15s}
 .pp-want.on .pp-ring path{stroke-dashoffset:0}
 .pp-want h3{font-size:clamp(54px,7.400vw,120px);line-height:.92;letter-spacing:-.024em}
 .pp-want>p{max-width:30em;margin-top:20px!important;font-size:clamp(18px,1.450vw,22px)!important}
@@ -252,30 +255,31 @@
 /* ---- the phone edition: shorter, not smaller ------------------------------------------------------------------------ */
 
 @media (max-width:759px){
-  .pp{--page:28px;padding-top:0}
+  .pp{--page:24px;padding-top:0}
   .pp .pp-w,.pp figcaption,.pp .pp-fig{display:none!important}
   .pp span.pp-s{display:inline}
   .pp .pp-who p,.pp .pp-brief p{display:inline;padding:0;border:0}
   .pp .pp-who header p{display:block}
-  .pp-who .pp-tx.now{display:inline}
+  .pp .pp-who .now p{display:block;text-indent:1.2em}
+  .pp-who .pp-tx.now{padding-top:0}
   .pp p:where(:not(.win *)){font-size:16.5px;line-height:1.44}
 
   /* one column */
-  .pp-lead,.pp-second,.pp-miq,.pp-spread,.pp-pitch,.pp-wrap,.pp-wg,.pp-og,.pp-ag,.pp-slip ol{display:block}
+  .pp-lead,.pp-second,.pp-miq,.pp-spread,.pp-pitch,.pp-wrap,.pp-wg,.pp-op header,.pp-ag,.pp-slip ol{display:block}
   .pp-lt::before,.pp-brief::after,.pp-spread::before,.pp-who .now::before{display:none}
 
   /* pictures run to both edges, so that the monitor is nearly as wide as the phone */
   .pp-sky{margin:0 calc(var(--pad)*-1)}
-  .pp .pp-ph{--h:81vw}
-  .pp-mon{left:11px;right:11px;top:21px}
+  .pp .pp-ph{--h:78.500vw}
+  .pp-mon{left:12px;right:12px;top:15px}
   .pp-tx,.pp-lt,.pp-st{padding-top:11px}
   .pp .pp-tx,.pp .pp-miq .pp-tx{margin-top:0}
   .pp .pp-deck{font-size:19.5px;line-height:1.26;margin-bottom:.4em}
 
   /* the text of a story is one paragraph, and "the full story" is its last words */
   .pp-tx,.pp-lt,.pp-st{display:block}
-  .pp-lt p:not(.pp-deck),.pp-st p:not(.pp-deck),.pp-miq .pp-tx p,.pp-spread .pp-tx p,.pp-wrap .pp-tx,.pp-wrap .pp-tx p,.pp-rag .pp-tx p,.pp-two{display:inline}
-  .pp .pp-more,.pp .pp-spread .pp-more{display:inline-flex;margin:-12px 12px -12px 4px}
+  .pp-lt p:not(.pp-deck),.pp-st p:not(.pp-deck),.pp-miq .pp-tx p,.pp-run,.pp-wrap .pp-tx,.pp-wrap .pp-tx p,.pp-rag .pp-tx p,.pp-two{display:inline}
+  .pp .pp-more,.pp .pp-spread .pp-more{display:inline-flex;margin:-12px 12px -12px 0}
   .pp h3{font-size:clamp(34px,10.800vw,64px);line-height:.97}
   .pp-folio{padding-top:7px;font-size:17px}
 
@@ -286,8 +290,8 @@
   .pp .pp-lead>h3{white-space:normal;font-size:15.600vw;line-height:.88;padding:12px 0 14px;letter-spacing:-.03em}
   .pp .pp-miq h3{padding-bottom:.35em}
   .pp-second{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
-  .pp-brief{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule)}
-  .pp .pp-brief h4{font-size:32px;margin-bottom:6px!important}
+  .pp-brief{display:block;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule)}
+  .pp .pp-brief h4{display:inline;font-size:29px;line-height:1;margin-right:.3em!important}
 
   .pp-slipw{margin-top:26px;padding:0 9px}
   .pp-slip{padding:26px 17px 8px}
@@ -299,7 +303,7 @@
   .pp-slip li:not(.hd) p{margin-top:5px}
 
   .pp-prop .pp-folio{flex-direction:row}
-  .pp-tech{margin-top:26px}
+  .pp-tech{margin-top:var(--page)}
   .pp-spread h3{padding:.3em 0 .4em}
 
   .pp-sport{padding:14px 0 20px}
@@ -309,18 +313,19 @@
   .pp-home>.pp-deck{padding-bottom:.7em}
   .pp-wrap .pp-ph{margin-bottom:11px}
 
-  .pp-wg,.pp-og,.pp-ag{padding-top:12px}
+  .pp-wg,.pp-op header,.pp-ag{padding-top:12px}
   .pp .pp-who h3{font-size:12.800vw}
-  .pp-who header p,.pp-op header p{margin-top:8px}
+  .pp-who header p,.pp-op header p{margin-top:6px}
   .pp .pp-op h3{font-size:12.800vw}
-  .pp-op h3 em.sc{margin-top:.05em}
-  .pp-essay{padding-top:14px}
-  .pp .pp-essay p{font-size:20px;line-height:1.4}
+  .pp-op h3 em.sc{display:block;margin-top:.05em}
+  .pp-op header{padding-bottom:14px}
+  .pp-essay{columns:auto}
+  .pp .pp-essay p{font-size:19.500px;line-height:1.38}
 
   .pp-rag{padding:14px 14px 4px;margin:4px 3px}
   .pp .pp-rag h3{font-size:11.500vw}
   .pp-rag .pp-sky{margin:0 -14px}
-  .pp-small{display:block;padding:16px 0 0}
+  .pp-small{display:block;padding:14px 0 0}
   .pp-small p,.pp-small p+p{display:inline;padding:0;border:0}
 
   .pp-want{padding:42px 20px 34px;margin:0 -6px}
