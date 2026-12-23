@@ -252,10 +252,10 @@
 /* ---- the phone edition: shorter, not smaller ------------------------------------------------------------------------ */
 
 @media (max-width:759px){
-  .pp{--page:30px;padding-top:0}
-  .pp .pp-w,.pp figcaption,.pp .pp-fig,.pp-brief{display:none!important}
+  .pp{--page:28px;padding-top:0}
+  .pp .pp-w,.pp figcaption,.pp .pp-fig{display:none!important}
   .pp span.pp-s{display:inline}
-  .pp .pp-who p,.pp .pp-who p.pp-s{display:inline}
+  .pp .pp-who p,.pp .pp-brief p{display:inline;padding:0;border:0}
   .pp .pp-who header p{display:block}
   .pp-who .pp-tx.now{display:inline}
   .pp p:where(:not(.win *)){font-size:16.5px;line-height:1.44}
@@ -285,7 +285,9 @@
   .pp-date{display:block;text-align:center;font-size:14.500px;padding:8px 0}
   .pp .pp-lead>h3{white-space:normal;font-size:15.600vw;line-height:.88;padding:12px 0 14px;letter-spacing:-.03em}
   .pp .pp-miq h3{padding-bottom:.35em}
-  .pp-second{margin-top:18px;padding-top:16px}
+  .pp-second{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+  .pp-brief{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule)}
+  .pp .pp-brief h4{font-size:32px;margin-bottom:6px!important}
 
   .pp-slipw{margin-top:26px;padding:0 9px}
   .pp-slip{padding:26px 17px 8px}
@@ -321,7 +323,7 @@
   .pp-small{display:block;padding:16px 0 0}
   .pp-small p,.pp-small p+p{display:inline;padding:0;border:0}
 
-  .pp-want{padding:42px 20px 26px;margin:0 -6px}
+  .pp-want{padding:42px 20px 34px;margin:0 -6px}
   .pp .pp-mail{margin-top:14px}
   .pp-cv{margin-top:8px;gap:0 28px}
   .pp .pp-imp{margin-top:18px}
