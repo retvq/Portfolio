@@ -1,6 +1,6 @@
 /* Body b, "One Monday". Everything is scoped with mo-.
    .live = laptop: one clock in the sky, words change under it. .flow = phone, tall screens, reduced motion: every hour has its own clock in the page. */
-.mo-w{position:relative;color:var(--ink);--mh:clamp(400px,calc(100vh - 376px),660px);--n:min(12.4vw,23vh,214px);--big:min(27vw,48vh,520px);--pad:clamp(28px,5vw,104px);--seat:max(100px,calc((100vh + 78px)/2 - 252px))}
+.mo-w{position:relative;overflow-x:clip;color:var(--ink);--mh:clamp(400px,calc(100vh - 376px),660px);--n:min(12.4vw,23vh,214px);--big:min(27vw,48vh,520px);--pad:clamp(28px,5vw,104px);--seat:max(100px,calc((100vh + 78px)/2 - 252px))}
 .mo-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* the sky: eight paintings behind the whole page, one or two of them visible */
@@ -36,10 +36,10 @@
 .mo-w h2>span:first-child,.mo-w h3>span:first-child{display:block}
 .mo-w em.sc{color:var(--blue)}
 .mo-w.nt{color:var(--cream)}                                    /* the sky is dark right now */
-.mo-w.nt em.sc{color:inherit}
+.mo-w.nt em.sc{color:var(--cream)}
 .mo-w .mo-m,.mo-w .mo-last{color:var(--ink)}
 .mo-w .mo-last em.sc{color:var(--blue)}
-.mo-w h2,.mo-w h3,.mo-w .mo-p,.mo-w em.sc,.mo-n,.mo-talk{transition:color .4s ease}
+.mo-w h2,.mo-w h3,.mo-w .mo-p,.mo-w em.sc,.mo-t .mo-n,.mo-gt .mo-n,.mo-talk{transition:color .16s linear}
 .mo-p{font-size:clamp(16.5px,1.24vw,20px);line-height:1.52;text-wrap:pretty}
 .mo-b{display:inline-flex!important;align-items:center;gap:12px;min-height:48px;padding:0 22px!important;border-radius:999px;font-weight:600!important;font-size:15.5px!important;background:var(--ink)!important;color:#fff!important}
 .nt .mo-c :not(.mo-go)>.mo-b{background:var(--cream)!important;color:var(--ink)!important}
@@ -73,7 +73,7 @@
 .mo-face{display:none}
 .live .mo-face{display:block;position:sticky;top:0;height:0;z-index:0}
 .live .mo-h{position:relative;z-index:1}
-.mo-fc{position:absolute;left:0;top:0;font-size:var(--big);transform-origin:0 0;will-change:transform;transition:color .4s ease}
+.mo-fc{position:absolute;left:0;top:0;font-size:var(--big);transform-origin:0 0;will-change:transform;transition:color .16s linear}
 .live .mo-i .mo-n{visibility:hidden}
 .live .mo-i .mo-n .mo-vh{visibility:visible}
 
@@ -107,6 +107,7 @@
 .mo-dt .mo-p{margin-top:12px;max-width:29em;font-size:clamp(16px,1.16vw,19px)}
 .mo-w .mo-tue em.sc{color:var(--blue)}
 .mo-w .mo-thu em.sc{color:var(--ink)}
+.mo-w .mo-wed em.sc,.mo-w .mo-fri em.sc{color:var(--cream)}
 .mo-wed .mo-dt,.mo-fri .mo-dt{color:var(--cream)}
 .mo-tue .mo-dt{left:3.4%}.mo-wed .mo-dt{left:28%}.mo-thu .mo-dt{left:43%}.mo-fri .mo-dt{left:64%;width:32.6%}
 
@@ -150,7 +151,7 @@
 .mo-hr+.mo-hr{top:50%}.mo-hr+.mo-hr+.mo-hr{top:calc(100% + 5px)}
 .mo-hr span{position:absolute;left:30px;top:-10px;background:#FBFDFF;padding-right:10px;font-variant-numeric:tabular-nums}
 .mo-nw{position:absolute;left:-14px;right:-30px;top:0;bottom:-5px;z-index:-1;pointer-events:none}
-.mo-nw i{position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--blue),rgba(31,127,192,.50) 30%,rgba(31,127,192,0) 62%)}
+.mo-nw i{position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--blue) 12px,rgba(31,127,192,0) 48px)}
 .mo-nw i::before{content:'';position:absolute;left:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
 .mo-free h2{font-size:clamp(44px,5.4vw,84px);line-height:.93}
 .mo-free>.mo-p{max-width:min(29em,60%);margin-top:24px;font-size:18px;color:#1F426F}
@@ -234,7 +235,8 @@
 .mo-w .mo-eh .mo-p{margin-top:34px!important}
 .mo-g{padding-top:64px;margin-bottom:0}
 .mo-g .mo-n{order:1;--n:min(27vw,150px)!important;padding-top:34px!important;width:auto}
-.mo-g .mo-m::before{inset:-18% -10%}
+.mo-g .mo-m::before{inset:-18% calc(var(--pad)*-1 + 4px)}
+.flow .mo-h .mo-n::before,.mo-g .mo-n::before{left:.62em;top:-1.2em;width:2.8em;height:2.8em}
 .mo-w .mo-talk{padding:78px var(--pad) 0;font-size:clamp(23px,6.6vw,38px)!important}
 
 /* Monday, again */

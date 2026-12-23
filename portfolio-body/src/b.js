@@ -16,8 +16,8 @@
 
   // the light. Between two entries with a different sky, one melts into the other. Clock and sky share this list, so they always agree
   var SKIES=['b-dawn','day','white','gold','dusk','b-late','night','b-deep'];
-  var LIGHT=[[0,'b-dawn'],[430,'b-dawn'],[515,'day'],[590,'day'],[672,'white'],[735,'white'],[835,'gold'],[905,'gold'],[985,'dusk'],[1045,'dusk'],
-    [1180,'b-late'],[1290,'b-late'],[1420,'night'],[5*DAY+1330,'night'],[6*DAY+130,'b-deep'],[DAWN+4,'b-deep'],[DAWN+26,'b-late'],[DAWN+32,'b-late'],[DAWN+66,'b-dawn'],[8*DAY,'b-dawn']];
+  var LIGHT=[[0,'b-dawn'],[430,'b-dawn'],[505,'day'],[560,'day'],[640,'white'],[720,'white'],[815,'gold'],[872,'gold'],[948,'dusk'],[1045,'dusk'],
+    [1180,'b-late'],[1290,'b-late'],[1420,'night'],[5*DAY+1330,'night'],[6*DAY+130,'b-deep'],[DAWN+3,'b-deep'],[DAWN+17,'b-late'],[DAWN+20,'b-late'],[DAWN+46,'b-dawn'],[8*DAY,'b-dawn']];
   var DARK={day:1,dusk:1,'b-late':1,night:1,'b-deep':1};
 
   function sm(x){ x=x<0?0:x>1?1:x; return x*x*(3-2*x); }
@@ -65,7 +65,7 @@
     return '<div class="mo-w"><div class="mo-tr"><div class="mo-bg">'+SKIES.map(sky).join('')+'<i class="mo-sun"></i><i class="mo-moon"></i></div></div><i class="mo-top"></i><div class="mo-c">'+
 
       '<div class="mo-day"><div class="mo-face" aria-hidden="true"><div class="mo-fc"><em>Monday</em><span class="mo-f"></span></div></div>'+
-        '<section class="mo-i" id="work" data-off="0"><h2><span>'+o.h[0]+'</span>'+time('','6:55','am','mo-big')+'</h2><p class="mo-p">'+o.p+'</p></section>'+
+        '<section class="mo-i" id="work" data-off="1"><h2><span>'+o.h[0]+'</span>'+time('','6:55','am','mo-big')+'</h2><p class="mo-p">'+o.p+'</p></section>'+
         MONDAY.map(chapter).join('')+'</div>'+
 
       '<section class="mo-k" id="approach" data-off="70"><div class="mo-kh rv">'+head(w.h,'h2')+'<p class="mo-p">'+w.p+'</p></div>'+
@@ -133,7 +133,7 @@
     var own=all('.mo-n .mo-f').map(function(e){ return Face(e,!!e.closest('.mo-big')); });   // opening, five chapters, two nights, the last one
     var TO=[415].concat(MONDAY.map(function(m){ return m[1]; }),NIGHTS.map(function(n){ return n[1]; }),[AGAIN]);
     var FROM=[360,415,540,690,855,1005,5*DAY+1170,5*DAY+1320,DAWN];
-    var G={}, cur=null, op=[], put={}, live=false;
+    var G={}, cur=null, was=0, run=false, op=[], put={}, live=false;
 
     // where everything is, in pixels from the top of this body. Read once, not while scrolling
     function size(){
@@ -144,6 +144,7 @@
       faces.forEach(function(f){ f.set(f.t==null?540:f.t,true); });
       own.forEach(function(f,j){ f.set(TO[j]); }); big.set(415);
       var K=[], i, k; G={vh:vh,w:w,h:h(W),day:h(day),small:w<=860||w/vh<.9};
+      $('#approach').setAttribute('data-off',G.small?70:-14);                       // the menu link lands with the whole first day in view
       G.own=own.map(function(f){ return top(f.el); });
       K.push([-.95*vh,360]);
       if(live){
@@ -189,7 +190,8 @@
       var r=W.getBoundingClientRect(), vh=G.vh, w=G.w, y=-r.top, i;
       if(r.top>vh||r.bottom<0){ ck.classList.remove('on'); return false; }
       var t=clock(y); if(quiet){ t=TO.reduce(function(a,b){ return b<=t+2?b:a; },415); if(t<1440) G.st.forEach(function(s,j){ if(y>=s[0]) t=(j+1)*DAY+899; }); }     // nothing runs: every place has its one time
-      if(cur==null||still!=null||quiet||Math.floor(cur/DAY)!==Math.floor(t/DAY)) cur=t; else { cur+=(t-cur)*.24; if(Math.abs(t-cur)<.05) cur=t; }
+      if(cur==null||still!=null||quiet||Math.floor(cur/DAY)!==Math.floor(t/DAY)) cur=t; else { cur+=(t-cur)*(1-Math.exp(-(run?Math.min(400,Math.max(4,n-was)):16)/62)); if(Math.abs(t-cur)<.05) cur=t; }   // same speed on slow and fast screens
+      was=n; run=cur!==t;
       var T=cur, L=light(T), dark=!!DARK[L[2]>.5?L[1]:L[0]];
 
       // the sky
@@ -230,7 +232,7 @@
     }
 
     function face(y,T,dark,vh,w){
-      big.set(T); 
+      big.set(T);
       var s=G.Fs/G.F0, so=1, X, Y=G.seat, S=s, o=1, i=0, e, a, b, sx, sy, night=0;
       if(y<G.run[0][1]){                                                            // rising, then on its way to its place on the left
         e=sm((y-G.run[0][0])/(G.run[0][1]-G.run[0][0])); X=lerp(G.x0,G.x[0],e); Y=lerp(G.y0,G.seat,e); S=lerp(1,s,e);
@@ -264,10 +266,14 @@
       Site.glide(e.getBoundingClientRect().top+scrollY-o,1200);
     }); });
 
+    // with the tab key: bring the hour of a button into view, its words may be faded out
+    function tab(e){ var k=txt.indexOf(e.target.closest('.mo-t')); if(live&&k>=0&&e.target.matches(':focus-visible')) Site.glide(G.s[k]+W.getBoundingClientRect().top+scrollY,500); }
+    R.addEventListener('focusin',tab);
+
     var ro=window.ResizeObserver&&new ResizeObserver(function(){ if(W.offsetHeight!==Math.round(G.h)){ size(); Site.kick(); } });
     size(); if(ro) ro.observe(W);
     if(document.fonts&&document.fonts.load) document.fonts.load('200px "Instrument Serif"').then(function(){ measure(); size(); Site.kick(); });
-    return {size:function(){ if(!live) txt.forEach(function(t){ t.style.opacity=''; t.style.pointerEvents=''; }); size(); if(!live) txt.forEach(function(t){ t.style.opacity=''; }); },frame:frame,kill:function(){ if(ro) ro.disconnect(); faces=[]; }};
+    return {size:function(){ if(!live) txt.forEach(function(t){ t.style.opacity=''; t.style.pointerEvents=''; }); size(); if(!live) txt.forEach(function(t){ t.style.opacity=''; }); },frame:frame,kill:function(){ R.removeEventListener('focusin',tab); if(ro) ro.disconnect(); faces=[]; }};
   }
 
   BODIES.b={n:'One Monday',d:'The page is a working day, then its week. Scroll and the clock runs.',html:html,init:init};
