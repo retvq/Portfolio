@@ -426,8 +426,11 @@
       $('.br-re-g').focus({preventScroll:true});   // the button that was pressed is gone
     };
 
-    // "here" lets the small nudges run only while their model is on screen
-    A('.br-s').forEach(function(s){ watch(s,s.dataset.toy,function(v){ s.classList.toggle('here',v); if(!v) report(); }); });   // the mouse and the fake clicker count without telling the report var pg=$('.br-en-p'); watch(pg,'end',function(v){ if(v) pg.classList.add('in'); });
+    // "here" lets the small nudges run only while their model is on screen. The mouse and the fake clicker count
+    // without telling the report, so it catches up when a model leaves the screen
+    A('.br-s').forEach(function(s){ watch(s,s.dataset.toy,function(v){ s.classList.toggle('here',v); if(!v) report(); }); });
+    // the last plug goes into the button that writes to me as soon as it is seen
+    var pg=$('.br-en-p'); watch(pg,'end',function(v){ if(v) pg.classList.add('in'); });
     report(); cab.size(); later(cab.size,900); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!dead) cab.size(); });
     // the cable follows when the page or the window of the report changes its height
     var tall=[0,0], wait=0, slip=$('.br-d .br-win');

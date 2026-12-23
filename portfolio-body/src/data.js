@@ -288,7 +288,7 @@ COPY.d={
    main:{w:['headline taken out','headline taken out'],fate:'You put it back.',out:'It had no backup.'},
    cut:{w:['wire cut','wires cut'],again:'times you cut a wire',fate:'The minutes still went out.',
     // all four out right now, and: all four were out for a while
-    dark:'Nothing has gone out since.',back:'The minutes stopped until you put one back.'},
+    dark:'Nothing has gone out since.',back:'No minutes until you put one back.'},
    move:{w:['second of wiggling','seconds of wiggling'],fate:'Counted as no work at all.'},
    fake:{w:['fake click','fake clicks'],fate:'Not one got through.',on:'It’s still on. Still not one through.'},
    key:{w:['honest key press','honest key presses'],fate:'Counted. Well done.'},
@@ -316,7 +316,7 @@ COPY.d={
   ['Ask what counts','The first complaint about UtilPulse was that the hours didn’t match real life. What counts as work turned out to be a question for people. These days I ask it before I start counting.','utilpulse'],
   ['Try the heavy one first','UtilDraw went slow on big diagrams because I hadn’t planned for them. Now I pick the case most likely to fall over and start there.','utildraw'],
   ['Each plug has a story','Nobody sat down and designed four ways to write up a meeting. Minutes went missing, we found out why, and another plug went in. It happened more than once.','meetingiq'],
-  ['Hand it over early','Give anything to a new person and they’ll find the weak spot in about a minute. I’d rather they found it in a small version, this week.','crm']]},
+  ['Hand it over early','A new person finds the weak spot in about a minute. I’d rather they found it in a small version, this week.','crm']]},
  who:{h:['And I’m the one','who fixes it'],p:'I’m Ritvik. Computer science, Dayananda Sagar University, class of 2026. Most of what I know about backups I learned from things falling over.'},
  now:{h:['Please don’t','break this one'],p:'It’s too young. I’m on-site at L&T Finance for Utilitarian Labs, one of five people working on loan documents. My bit lines up the same field from about five papers and gives the comparison a confidence score.'},
  hacks:{h:['Also','unbreakable'],items:[['Smart Agro Hackathon 2023','The other national win.'],['Microsoft Season of AI','I’ve been a speaker there twice.'],['Three IEEE conferences','International ones. I was the organising host, for about 900 people in all.']]},
