@@ -207,9 +207,10 @@ window.Covers=(function(){
     } else if(C.d.tick&&!C.on) draw(C,C.pos);
   }
   // the sky this monitor stands in gives it its light (see .win[data-lit] in covers.css)
+  var LIGHT=/^(day|white|gold|dawn|dusk|night)$/;
   function light(host,id){
     var e=host, i, s, w;
-    for(i=0;e&&i<6;i++,e=e.parentElement){ s=e.querySelector(':scope>.sky[data-sky]'); if(s) return s.getAttribute('data-sky'); }
+    for(i=0;e&&i<6;i++,e=e.parentElement){ s=e.querySelector(':scope>.sky[data-sky]'); s=s&&s.getAttribute('data-sky'); if(LIGHT.test(s)) return s; }
     w=(window.WORK||[]).filter(function(x){ return x.id===id; })[0];
     return w?w.sky:'white';
   }

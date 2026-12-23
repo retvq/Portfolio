@@ -72,8 +72,8 @@
           return '<div class="u-p"><div class="u-v">'+screen(['page','video','sheet','form'][i])+(i===1?'<div class="u-v2">'+screen('lesson')+'</div>':'')+(i===3?'<i class="u-c"></i>':'')+'</div><p><b>'+n+'</b><span>'+app+'</span></p></div>';
         })+'<i class="u-f"><i></i></i></div>'+
         '<div class="u-d"><div class="u-t"><span>9:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div><div class="u-b">'+
-          '<div class="u-rs">'+each(DAY,function(r,i){ return '<div class="u-r">'+av(TEAM[i])+'<p>'+X.seg(r)+'</p></div>'; })+'</div>'+
-          '<div class="u-w"><div class="u-w1">'+each(DAY,function(){ return '<div class="u-r"><p></p></div>'; })+'</div></div></div></div>'+
+          '<div class="u-rs">'+each(DAY,function(r,i){ return '<div class="u-r">'+av(TEAM[i])+'<p class="u-dy">'+X.seg(r)+'</p></div>'; })+'</div>'+
+          '<div class="u-w"><div class="u-w1">'+each(DAY,function(){ return '<div class="u-r"><div class="u-dy"></div></div>'; })+'</div></div></div></div>'+
         '<div class="u-e"><h6>Does it count as work?</h6><div class="u-ew"><i class="u-top"></i><ol>'+each(strip,function(k){
           var f=FEED[k];
           return '<li>'+av(TEAM[f[0]])+'<span><b>'+f[1]+'</b><i>'+f[2]+'</i></span>'+verdict(f)+'</li>';
@@ -127,7 +127,7 @@
           return '<li class="r'+i+'"><b>'+(i+1)+'</b><p>'+w[0]+'</p><small>'+w[1]+'</small>'+stack((i?b:a).map(function(s){ return '<span class="'+s[1]+'">'+s[0]+'</span>'; }))+'</li>';
         })+'</ol></div>'+
         '<div class="m-o"><h6>Everyone gets their own minutes</h6><div class="m-s">'+each([0,1,2],function(i){
-          return '<div>'+sheet(MINUTES[1][i],'')+sheet(MINUTES[0][i],'n1')+sheet(MINUTES[1][i],'n2')+'</div>';
+          return '<div>'+sheet(MINUTES[1][i],'n0')+sheet(MINUTES[0][i],'n1')+sheet(MINUTES[1][i],'n2')+'</div>';
         })+'</div></div>'+
         '<div class="m-e"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M4 7.500l8 6 8-6"/></svg><p>Email</p>'+stack(['<span class="no">waiting</span>','<span class="ok">'+OK+'sent</span>','<span class="no">'+NO+'failed</span>'],'e1')+
           '<p>Backup<span class="x-l"> route</span></p>'+stack(['<span class="no">waiting</span>','<span class="ok">'+OK+'sent</span>'],'e2')+'</div>';
@@ -144,9 +144,14 @@
       turns(C,'.r2 .stk',[[3.9,2],[8.5,0]]);
       turns(C,'.r3 .stk',[[0,0]]);
       // three sheets land, for this meeting and then for the next
-      [['.n1',4.5],['.n2',10.3]].forEach(function(n){
-        act(C,n[0],{opacity:0,transform:'translate(-26%,8%) rotate(-2.500deg)'},[[n[1],.13,{opacity:1,transform:'translate(-21%,6.500%) rotate(-2deg)'},'linear'],[n[1]+.13,.62,{transform:'translate(0%,0%) rotate(0deg)'}]],.34);
-      });
+      // once a sheet lies still the one under it goes, so edges and shadows never add up
+      // beside the list they slide over from it, under the list (narrow windows) they drop down from it
+      var side=C.scr.clientWidth>=520, flat={transform:'translate(0%,0%) rotate(0deg)'},
+          away={opacity:0,transform:side?'translate(-26%,8%) rotate(-2.500deg)':'translate(0%,-30%) rotate(-1.500deg)'},
+          lift={opacity:1,transform:side?'translate(-21%,6.500%) rotate(-2deg)':'translate(0%,-24%) rotate(-1.200deg)'};
+      act(C,'.n0',{opacity:1,transform:flat.transform},[[5.3,.3,{opacity:0}]],.34);
+      act(C,'.n1',away,[[4.5,.13,lift,'linear'],[4.63,.62,flat],[11.1,.3,{opacity:0}]],.34);
+      act(C,'.n2',away,[[10.3,.13,lift,'linear'],[10.43,.62,flat]],.34);
       // the mail. The second time the first route fails and the backup sends it.
       turns(C,'.e1',[[.5,0],[6.1,1],[8.5,0],[12,2]]);
       turns(C,'.e2',[[.5,0],[12.9,1]]);
@@ -189,7 +194,8 @@
       // the lit floor
       act(C,'.b-on',{transform:'translateY(0)'},[[1.65,.6,{transform:'translateY('+(y14-y11)+'px)'},IO],[9.05,.6,{transform:'translateY(0)'},IO]]);
       turns(C,'.k1',[[1.9,1],[9.3,0]]);
-      turns(C,'.k2',[[2,1],[9.4,0]]);
+      // the other floor's flats fade in over these, so the four cards never leave the window
+      act(C,'.k2>span:nth-child(2)',{opacity:0},[[1.95,.35,{opacity:1}],[9.35,.35,{opacity:0}]]);
       act(C,'.b-ring',ring(h11,1),[[1.7,.25,{opacity:0}],[4,0,ring(h14,0)],[4.15,.25,{opacity:1}],[9.1,.25,{opacity:0}],[11.4,0,ring(h11,0)],[11.55,.25,{opacity:1}]]);
       // the cost sheet follows line by line, the total last
       turns(C,'.k3',[[4.3,1],[11.7,0]]);
@@ -238,11 +244,11 @@
       // look at the second, take the first, then click one block of it
       hand(C,spot(C,'.d-p',.78,.92),[[3.7,spot(C,v[1],.80,.42)],[5.3,spot(C,v[0],.80,.42),1],[7.6,block,1],[10.6,spot(C,'.d-p',.78,.92)]]);
       act(C,'.d-f',on(2),[[2.42,.24,on(2,-5),'ease-out'],[2.66,.4,on(2)],[3.6,.45,on(1),IO],[5.2,.45,on(0),IO],[14,.7,on(2),IO]]);
-      act(C,'.d-z .g2',{opacity:1},[[3.7,.4,{opacity:0}],[14.1,.6,{opacity:1}]]);
-      act(C,'.d-z .g1',{opacity:0},[[3.7,.4,{opacity:1}],[5.4,.4,{opacity:0}]]);
-      act(C,'.d-z .g0',{opacity:0,transform:'scale(.97)'},[[5.4,.55,{opacity:1,transform:'scale(1)'}],[14.1,.6,{opacity:0}]]);
-      act(C,'.d-s',{opacity:0,transform:'translate(-50%,-50%) scale(1.15)'},[[7.75,.35,{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],[14,.5,{opacity:0}]]);
-      act(C,'.q2',{opacity:0,transform:'translate(-50%,-50%) scale(.9)'},[[10,.5,{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],[14,.5,{opacity:0}]]);
+      act(C,'.d-z .g2',{opacity:1},[[3.7,.24,{opacity:0}],[14.16,.4,{opacity:1}]]);
+      act(C,'.d-z .g1',{opacity:0},[[3.76,.34,{opacity:1}],[5.4,.24,{opacity:0}]]);
+      act(C,'.d-z .g0',{opacity:0,transform:'scale(.97)'},[[5.46,.4,{opacity:1,transform:'scale(1)'}],[14.1,.24,{opacity:0}]]);
+      act(C,'.d-s',{opacity:0,transform:'translate(-50%,-50%) scale(1.15)'},[[7.75,.35,{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],[14.05,.2,{opacity:0}]]);
+      act(C,'.q2',{opacity:0,transform:'translate(-50%,-50%) scale(.9)'},[[10,.5,{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],[14.05,.2,{opacity:0}]]);
       turns(C,'.d-a .stk',[[3.7,1],[5.6,2],[7.9,3],[10.3,4],[14.1,0]]);
       act(C,'.d-a .d-ink',{clipPath:'inset(0 100% 0 0)'},[[8.3,1.3,{clipPath:'inset(0 0% 0 0)'},'linear']]);
       act(C,'.d-a u',{opacity:0},[[5.6,.3,{opacity:1}],[7.8,.2,{opacity:0}],[10.3,.3,{opacity:1}],[14,.4,{opacity:0}]]);
