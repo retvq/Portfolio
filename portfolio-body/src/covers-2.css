@@ -154,6 +154,12 @@
   .r-xf{max-height:42cqh}
 }
 
+/* wide and short: the chart gets the room of its caption */
+@container scr (min-width:521px) and (max-height:330px){
+  .r-xe{display:none}
+  .r-xp{top:4.5cqh;gap:.8em;padding-bottom:1.6em}
+}
+
 /* ---- narrow windows: phones and small cards */
 @container scr (max-width:520px){
   .cv .long{display:none}
