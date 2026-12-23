@@ -165,6 +165,11 @@ window.Covers=(function(){
     });
     sort();
   },{threshold:.18}):null;
+  // A monitor is painted while it is still a screen away. Browsers may leave out what is off screen (content-visibility),
+  // and WebKit then shows a white window first and the picture after it. So the picture is asked for early.
+  var near=window.IntersectionObserver?new IntersectionObserver(function(es){
+    es.forEach(function(e){ var C=e.target._C; if(C) C.scr.style.contentVisibility=e.isIntersecting?'visible':''; });
+  },{rootMargin:'120% 0px'}):null;
   // a monitor that is covered by something else rests
   function hold(win,h){ var C=win&&win._C; if(!C||!!C.held===!!h) return; C.held=!!h; sort(); }
   // jump to a second. The scene goes on from there if it was playing.
@@ -231,13 +236,14 @@ window.Covers=(function(){
       C.ro.observe(C.scr);
     }
     live.push(C);
+    if(near) near.observe(el);
     if(io) io.observe(el); else { C.want=true; sort(); }
     return C;
   }
   function drop(root){
     live=live.filter(function(C){
       if(!root.contains(C.win)) return true;
-      if(io) io.unobserve(C.win); if(C.ro) C.ro.disconnect(); clearTimeout(C.rt);
+      if(io) io.unobserve(C.win); if(near) near.unobserve(C.win); if(C.ro) C.ro.disconnect(); clearTimeout(C.rt);
       C.on=false; C.an.forEach(function(a){ a.cancel(); });
       return false;
     });

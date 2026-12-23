@@ -154,18 +154,25 @@
   .r-xf{max-height:42cqh}
 }
 
-/* wide and short: the chart gets the room of its caption */
-@container scr (min-width:521px) and (max-height:330px){
-  .r-xe{display:none}
-  .r-xp{top:4.5cqh;gap:.8em;padding-bottom:1.6em}
+/* wide and low: the sheet without its caption, the ten policies in one row */
+@container scr (min-width:521px) and (min-height:201px) and (max-height:300px){
+  .s-xn{gap:4cqh}
+  .s-xo{display:none}
+  .s-xk{align-self:center}
+  .s-xc{gap:8px}
+  .s-xc>div{padding:.7em 1em .85em}
+  .s-xi{margin-top:.55em}
+  .s-xc .c1 i{aspect-ratio:auto;height:7cqh;border-radius:4px}
+  .s-xc .c2 .s-xi{grid-template-columns:repeat(10,1fr);gap:4px}
+  .s-xc .c2 i{aspect-ratio:auto;height:12.5cqh;border-radius:3px}
+  .h-xp.st4{top:min(62%,100% - 88px)}
 }
 
-/* ---- narrow windows: phones and small cards */
-@container scr (max-width:520px){
-  .cv .long{display:none}
-  .cv .brief{display:inline}
-
-  .c-devhack,.c-sih{font-size:clamp(10.6px,3.45cqw,14px)}
+/* ---- narrow windows: phones and small cards. A window that is wide but very low (a phone on its side) is laid out the same way. */
+@container scr (max-width:520px) or (max-height:200px){
+  .c-devhack .long,.c-sih .long{display:none}
+  .c-devhack .brief,.c-sih .brief{display:inline}
+  .c-devhack,.c-sih{font-size:clamp(10.6px,min(3.45cqw,7cqh),14px)}
   .h-xc{top:36%}
   .h-xc b{font-size:clamp(40px,min(17cqw,23cqh),84px)}
   .h-xp small{display:none}
@@ -194,8 +201,11 @@
   .s-xc .c1 .s-xi,.s-xc .c2 .s-xi{gap:3px}
   .s-xc .c2 .s-xi{grid-template-columns:repeat(10,1fr)}
   .s-xc .c2 i{aspect-ratio:.8;border-radius:2px}
-
-  .r-x{grid-template-columns:46% 54%;font-size:clamp(10.6px,3.3cqw,13.5px)}
+}
+@container scr (max-width:520px) or (max-height:330px){
+  .c-rag .long{display:none}
+  .c-rag .brief{display:inline}
+  .r-x{grid-template-columns:46% 54%;font-size:clamp(10.6px,min(3.3cqw,5.4cqh),13.5px)}
   .r-xp{--p:.8em;left:9px;right:26px;top:10px;gap:.6em}
   .r-xh{font-size:1.45em}
   .r-xt{line-height:1.3}
@@ -211,23 +221,29 @@
   .r-x .ma{display:grid;margin:0}
   .r-x .ow{display:block;margin-top:.1em}
 }
+@container scr (min-width:521px) and (max-height:330px){
+  .r-x{font-size:clamp(10.6px,min(2.3cqw,5.4cqh),16px)}
+  .r-xp{left:3cqw;right:calc(3cqw + 2em)}
+  .r-xa{padding:0 3cqw 0 2.5cqw}
+}
 /* narrow and fairly tall: more room for the sheet and the ten policies */
 @container scr (max-width:520px) and (min-height:290px){
-  .s-xr{grid-template-columns:45% minmax(0,1fr)}
-  .s-xo{display:block;margin-top:.8em}
+  .s-xr{grid-template-columns:min(45%,46cqh) minmax(0,1fr)}
+  .s-xo{display:block;margin:.8em -1em 0;white-space:nowrap}
   .s-xp>b{bottom:-.6em}
   .s-xc{gap:10px}
   .s-xc .c2 .s-xi{grid-template-columns:repeat(5,1fr);gap:5px}
   .s-xc .c2 i{aspect-ratio:1.1;border-radius:3px}
 }
 /* narrow and short */
-@container scr (max-width:520px) and (max-height:240px){
+@container scr (max-height:240px){
   .r-xe,.r-xn{display:none}
   .r-xf{max-height:none}
+  .r-xp{bottom:0;padding-bottom:.4em}
 }
-@container scr (max-width:520px) and (max-height:215px){
+@container scr (max-height:215px){
   .h-xn s{display:none}
-  .r-xp{bottom:0;padding-bottom:.2em}
+  .r-xp{padding-bottom:.2em}
 }
 @container scr (max-width:299px){
   .r-x{grid-template-columns:47% 53%}
@@ -243,51 +259,66 @@
   .r-xs .hd{font-size:1.55em}
   .r-xd>div{column-gap:.3em;grid-template-columns:1.3fr 1fr 1fr 1fr}
 }
-/* very short windows say less: no figure on the page, then only the table */
-@container scr (max-width:520px) and (max-height:190px){
-  .h-xc{top:34.5%}
-  .h-xc b{font-size:34px}
-  .h-xp.st3,.h-xp.st4{top:60%}
+/* Low windows say less instead of pressing it together. DevHack first: the numbers get a strip of fixed height (--ft),
+   and the four steps stand in the corners of what is left, with the name between them. */
+@container scr (max-height:200px){
+  .c-devhack{--ft:54px}
+  .h-xn{height:var(--ft);align-content:center;padding-top:0;padding-bottom:3px}
+  .h-xn b{font-size:24px}
+  .h-xn .brief{margin-top:0}
+  .h-xc{top:calc((100% - var(--ft))/2)}
+  .h-xc b{font-size:clamp(30px,20cqh,36px)}
+  .h-xp.st1,.h-xp.st2{top:18px}
+  .h-xp.st3,.h-xp.st4{top:calc(100% - var(--ft) - 18px)}
+}
+@container scr (max-height:172px){
+  .h-xc span{display:none}
+}
+/* the figure goes first, and the ten policies */
+@container scr (max-height:190px){
   .s-xr{grid-template-columns:min(39%,43cqh) minmax(0,1fr)}
   .s-xc{gap:5px}
   .s-xc>div{padding:.35em .8em .6em}
   .s-xi{margin-top:.25em}
   .s-xc .c1 i{aspect-ratio:auto;height:8px}
-  .s-xc .c2 i{aspect-ratio:auto;height:12px}
+  .s-xc .c2 i{aspect-ratio:auto;height:13px}
+  .s-xc .c2 i b{gap:2px;padding:2px 5px}
   .r-xe,.r-xf,.r-xs .pt:nth-child(3),.r-xs .li:nth-child(4){display:none}
   .r-xp{gap:.9em;padding-top:1em}
 }
-@container scr (max-width:520px) and (max-height:150px){
-  .h-xc{top:31%}
-  .h-xc span,.h-xp{visibility:hidden}
-  .h-xn{padding:4px 13px 6px}
+@container scr (max-height:172px){
+  .s-xc .c2{display:none}
+  .s-xc .c1 i{height:12px}
+  .s-xc>div{padding:.7em .9em .9em}
+}
+/* then only one line of the answer and the table it came from */
+@container scr (max-height:150px){
+  .c-devhack{--ft:46px}
+  .h-xc b{font-size:34px}
+  .h-xp.st1,.h-xp.st2{top:16px}
+  .h-xp.st3,.h-xp.st4{top:calc(100% - var(--ft) - 16px)}
   .s-xn{height:36px}
   .s-xn b{font-size:22px}
   .s-xg,.s-xr{top:36px}
   .s-xr{grid-template-columns:43px 1fr}
-  .s-xc .c2,.s-xp>b{display:none}
+  .s-xp>b{display:none}
   .r-xt,.r-xq,.r-x .ow,.r-xs .pt:nth-child(1),.r-xs .li:nth-child(2){display:none}
 }
-
-/* ---- the first version of the document page. No scene here uses it any more: it is kept for the model
-   that visitors can try in body d (class t-r). Delete it once body d draws its own. */
-.t-r{display:grid;grid-template-columns:1fr 1.15fr;gap:calc(var(--u)*1.7);padding:calc(var(--u)*1.4) calc(var(--u)*1.6) 0}
-.t-r .r-d{background:#fff;border-radius:10px 10px 0 0;box-shadow:0 0 0 1px rgba(11,46,99,.10),0 10px 26px rgba(11,46,99,.12);padding:calc(var(--u)*1.1);display:flex;flex-direction:column;gap:.7em;overflow:hidden}
-.t-r .r-d>p{height:5px;border-radius:3px;background:#DCE8F4;flex:none}
-.t-r .r-d .t{width:46%;height:9px;background:#9DB9D5}
-.t-r .r-d table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95em}
-.t-r .r-d td{padding:.42em .5em;border-bottom:1px solid rgba(11,46,99,.10);text-align:right}
-.t-r .r-d td:first-child{text-align:left;color:#587294}
-.t-r .r-d tr:first-child td{color:#587294}
-.t-r .r-g{position:relative;flex:1;min-height:40px;display:flex;align-items:flex-end;gap:8%;padding:0 10%}
-.t-r .r-g i{flex:1;background:#BFD6EB;border-radius:4px 4px 0 0}
-.t-r .r-a{align-self:center;display:flex;flex-direction:column;gap:.9em;padding-bottom:calc(var(--u)*1.4)}
-.t-r .r-a .a{background:#E4EFFA;padding:.95em 1.1em;border-radius:16px 16px 16px 4px;font-size:1.1em;line-height:1.5}
-@container scr (max-width:520px){
-  .t-r{grid-template-columns:.92fr 1.1fr;gap:11px;padding:11px 12px 0}
-  .t-r .r-d{padding:9px;gap:6px}
-  .t-r .r-d table{font-size:1em}
-  .t-r .r-d td{padding:.28em .25em}
-  .t-r .r-a{gap:7px;padding-bottom:9px}
-  .t-r .r-a .a{padding:.7em .8em;font-size:1em;line-height:1.42}
+@container scr (max-width:520px) and (max-height:150px){
+  /* no room for the steps: their places move to the edge, so that no line runs over the name */
+  .h-xp{visibility:hidden}
+  .h-xp.st3{left:97%;top:calc(100% - var(--ft))}
+  .h-xp.st4{left:3%;top:calc(100% - var(--ft))}
+}
+/* a strip: the name and the steps, the three numbers, the question's answer */
+@container scr (max-height:100px){
+  .c-devhack{--ft:0px}
+  .h-xn,.s-xr,.c-sih canvas{display:none}
+  .s-xn{height:100%}
+  .s-xg{top:0;opacity:0}
+  .s-xn b{font-size:30px}
+  .r-xw,.r-xd>div:nth-child(3){display:none}
+  .r-xs{margin-top:0}
+  .r-xb{padding:.5em .85em}
+  .r-xp{padding-top:.5em;gap:.3em}
 }

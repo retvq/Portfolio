@@ -123,7 +123,7 @@
       return '<div class="m-c">'+stack(['<h5>Weekly review</h5><small>In the room, 1 hour</small>','<h5>Client call</h5><small>On Teams, 1 hour</small>'],'m-t')+
           '<div class="m-w">'+wave()+'<i class="m-h"></i></div><p class="m-g">'+av('Asha')+av('Rohan')+av('Meera')+'<span>were there</span></p></div>'+
         '<div class="m-l"><h6>Four ways to transcribe</h6><ol><li class="m-d"><i></i></li>'+each(WAYS,function(w,i){
-          var a=[['waiting','no'],[NO+'not a Teams call','no'],[OK+'got it','ok']], b=[['waiting','no'],[NO+'failed','no'],[OK+'got it','ok']];
+          var wait=['<b>waiting</b>','no'], good=[OK+'<b>got it</b>','ok'], a=[wait,[NO+'<b>not a Teams call</b>','no'],good], b=[wait,[NO+'<b>failed</b>','no'],good];
           return '<li class="r'+i+'"><b>'+(i+1)+'</b><p>'+w[0]+'</p><small>'+w[1]+'</small>'+stack((i?b:a).map(function(s){ return '<span class="'+s[1]+'">'+s[0]+'</span>'; }))+'</li>';
         })+'</ol></div>'+
         '<div class="m-o"><h6>Everyone gets their own minutes</h6><div class="m-s">'+each([0,1,2],function(i){
@@ -214,12 +214,19 @@
     {b:[[12,50,'New lead',''],[37.300,50,'Approve?','q'],[62.700,24,'Qualify',''],[88,24,'Won','w'],[62.700,76,'Follow up',''],[88,76,'Close','']],
      l:['M12 50H37.300','M37.300 50V24H88','M37.300 50V76H88'], a:[[26.6,50,'r'],[52,24,'r'],[52,76,'r'],[77.400,24,'r'],[77.400,76,'r']]},
     {b:[[50,16,'New lead',''],[17,50,'Qualify',''],[50,50,'Approve?','q'],[83,50,'Follow up',''],[50,84,'Won','w'],[83,84,'Close','']],
-     l:['M50 16V84','M50 32H17V50','M50 32H83V84'], a:[[50,37,'d'],[17,37,'d'],[83,37,'d'],[50,71,'d'],[83,71,'d']]}
+     l:['M50 16V84','M50 32H17V50','M50 32H83V84'], a:[[50,37,'d'],[17,37,'d'],[83,37,'d'],[50,71,'d'],[83,71,'d']]},
+    // version 3 again, in two rows instead of three, for a board that is low
+    {b:[[50,27,'New lead',''],[17,27,'Qualify',''],[17,75,'Approve?','q'],[83,27,'Follow up',''],[50,75,'Won','w'],[83,75,'Close','']],
+     l:['M17 27H83','M17 27V75H50','M83 27V75'], a:[[29.500,27,'l'],[70.500,27,'r'],[17,60,'d'],[37.500,75,'r'],[83,60,'d']]}
   ];
   var SURE=[92,81,74];
   function chart(k,small){
+    if(k===2) return draw(2,small,'g2 hi')+draw(3,small,'g2 lo');
+    return draw(k,small,'g'+k);
+  }
+  function draw(k,small,cls){
     var c=CHARTS[k];
-    return '<div class="d-g g'+k+'"><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none">'+each(c.l,function(d){ return '<path d="'+d+'"/>'; })+'</svg>'+
+    return '<div class="d-g '+cls+'"><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none">'+each(c.l,function(d){ return '<path d="'+d+'"/>'; })+'</svg>'+
       (small?'':each(c.a,function(a){ return '<i class="ar '+a[2]+'" style="left:'+a[0]+'%;top:'+a[1]+'%"></i>'; }))+
       each(c.b,function(b){ return '<div class="bk '+b[3]+'" style="left:'+b[0]+'%;top:'+b[1]+'%">'+(small?'':'<span>'+b[2]+'</span>')+'</div>'; })+'</div>';
   }

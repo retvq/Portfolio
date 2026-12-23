@@ -1,11 +1,11 @@
 /* Scenes, part 1. Every scene is laid out by the size of its own monitor (container "scr"), never by the screen.
    Colours: navy, blues, pale. Yellow marks the one thing to follow. */
-.c-utilpulse{--f:clamp(11.5px,calc(5.4px + 1.04cqw),16px);font-size:var(--f)}
-.c-meetingiq{--f:clamp(11.5px,calc(5.4px + 1.04cqw),16px);font-size:var(--f)}
-.c-crm{--f:clamp(11.5px,calc(5.4px + 1.04cqw),16px);font-size:var(--f)}
-.c-utildraw{--f:clamp(11.5px,calc(5.4px + 1.04cqw),16px);font-size:var(--f)}
+.c-utilpulse{--f:clamp(11.5px,min(5.4px + 1.04cqw,4.3cqh),16px);font-size:var(--f)}
+.c-meetingiq{--f:clamp(11.5px,min(5.4px + 1.04cqw,4.3cqh),16px);font-size:var(--f)}
+.c-crm{--f:clamp(11.5px,min(5.4px + 1.04cqw,4.3cqh),16px);font-size:var(--f)}
+.c-utildraw{--f:clamp(11.5px,min(5.4px + 1.04cqw,4.3cqh),16px);font-size:var(--f)}
 .cv .av{flex:none;width:1.95em;height:1.95em;border-radius:50%;background:#DCE9F6;color:#0B2E63;display:grid;place-items:center;font:600 .92em/1 'Inter Tight',sans-serif}
-.c-utilpulse h5,.c-meetingiq h5,.c-crm h5{font:400 clamp(20px,calc(9px + 2.35cqw),34px)/1 'Instrument Serif',serif;letter-spacing:-.005em}
+.c-utilpulse h5,.c-meetingiq h5,.c-crm h5{font:400 clamp(20px,min(9px + 2.35cqw,9cqh),34px)/1 'Instrument Serif',serif;letter-spacing:-.005em}
 .c-utilpulse h6,.c-meetingiq h6,.c-crm h6{font-size:.96em;font-weight:600;color:#3A5379}
 
 /* ---------------------------------------------------------------- UtilPulse */
@@ -93,6 +93,7 @@
 .m-l li+li:not(.r0)::before{content:'';position:absolute;z-index:1;left:1.64em;top:calc(-50% + 1.15em);height:calc(100% - 2.3em);width:1.5px;background:#BDD2E7}
 .m-l small{grid-column:2;margin:0;color:#587294;font-size:1em;white-space:nowrap}
 .m-l .stk{grid-column:2;color:#587294;align-self:start}
+.m-l .stk span b{font-weight:inherit}
 .m-l .stk span,.m-e .stk span{display:flex;align-items:center;gap:.3em;white-space:nowrap}
 .cv span.ok{color:#14619B;font-weight:600}
 .m-l li.m-d{position:absolute;left:0;right:0;top:0;height:25%;padding:0;display:block}
@@ -104,8 +105,12 @@
 .m-o{display:flex;flex-direction:column;min-height:0}
 .m-s{flex:1;min-height:0;margin-top:.6em;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:calc(var(--u)*.55)}
 .m-s>div{position:relative;min-height:0}
-.m-n{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.42em;padding:0 1em;border-radius:11px;background:#fff;box-shadow:0 0 0 1px rgba(11,46,99,.11),0 5px 14px rgba(11,46,99,.09);overflow:hidden}
+/* a sheet lets go of the lines it has no height for: they wrap into a second column, which lies outside its edge */
+.m-n{position:absolute;inset:0;display:flex;flex-flow:column wrap;justify-content:center;align-content:flex-start;gap:.42em 3em;padding:0 1em;border-radius:11px;background:#fff;box-shadow:0 0 0 1px rgba(11,46,99,.11),0 5px 14px rgba(11,46,99,.09);overflow:hidden}
 .m-n.n1,.m-n.n2{opacity:0}
+.m-n>*,.m-n li{flex:none;width:100%}
+.m-n ul{display:contents}
+.m-n li+li{margin-top:-.42em}
 .m-n p{display:flex;align-items:center;gap:.55em}
 .m-n p b:not(.av){font-weight:600}
 .m-n p span{margin-left:auto;color:#14619B;font-weight:600;font-size:.94em}
@@ -167,7 +172,7 @@
 .b-c .sml,.b-c .xs{display:none}
 .b-c li>.stk{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .b-s{display:flex;align-items:center;justify-content:space-between;margin-top:.3em;padding:.5em .95em .55em;border-radius:10px;background:#0B2E63;color:#fff;font-weight:600}
-.b-s .stk{font:400 clamp(20px,calc(10px + 1.9cqw),31px)/1.1 'Instrument Serif',serif;text-align:right}
+.b-s .stk{font:400 clamp(20px,min(10px + 1.9cqw,9cqh),31px)/1.1 'Instrument Serif',serif;text-align:right}
 
 /* ---------------------------------------------------------------- UtilDraw */
 .c-utildraw{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,.31fr) minmax(0,1fr);gap:calc(var(--u)*.8);padding:calc(var(--u)*1.05)}
@@ -203,7 +208,10 @@
 .c-utildraw .ar{position:absolute;width:0;height:0;margin:-5px 0 0 -5px;border:5px solid transparent}
 .c-utildraw .ar.r{border-left-color:#5E97C8;border-right-width:0}
 .c-utildraw .ar.d{border-top-color:#5E97C8;border-bottom-width:0}
+.c-utildraw .ar.l{border-right-color:#5E97C8;border-left-width:0}
 .c-utildraw .ar.u{border-bottom-color:#5E97C8;border-top-width:0}
+/* version 3 has a second drawing, in two rows, for boards that are low */
+.d-g.lo{display:none}
 /* the line to ask for a change */
 .d-a{display:flex;align-items:center;gap:.6em;padding:.62em .9em;background:#fff;border-top:1px solid rgba(11,46,99,.12);white-space:nowrap}
 .d-a u{order:2;margin-left:auto;background:#F2E77E;color:#0B2E63;font-size:.94em;opacity:0}
@@ -304,7 +312,7 @@
   .u-w{left:1.95em}
   .u-r .u-dy{height:58%}
   .c-meetingiq{grid-template:auto minmax(0,2.1fr) minmax(0,1fr)/minmax(0,1fr);gap:7px}
-  .m-e,.m-n ul{display:none}
+  .m-e,.m-n li{display:none}
   .m-n p span{display:block;margin:0}
   .m-n p{flex-wrap:wrap;gap:0 .4em}
   .m-n p span{flex-basis:100%}
@@ -326,7 +334,7 @@
   .d-z .bk{width:22.5%;font-size:10.5px}
   .d-z .ar{display:none}
   .d-z .g2 .bk{width:26%}
-  .m-n ul,.m-n p .av{display:none}
+  .m-n li,.m-n p .av{display:none}
   .m-n p{flex-wrap:wrap;gap:0 .4em}
   .m-n p span{display:block;margin:0;flex-basis:100%}
 }
@@ -370,12 +378,228 @@
 @container scr (min-width:520px) and (max-height:425px){
   .m-n em,.m-l small{display:none}
 }
-@container scr (min-width:520px) and (max-height:310px){
+@container scr (min-width:520px) and (max-width:640px){
+  .cv .yt,.m-l small,.m-g>span{display:none}
+  .cv .yt2{display:inline}
+}
+
+/* ---------------------------------------------------------------- low windows
+   A window that is low (a phone on its side, mostly) shows fewer things, each at its normal size.
+   The heights below are what the lines really need. Letters grow with the width, so wide windows let go a little earlier. */
+
+/* --- 520 and wider */
+/* UtilPulse: the feed goes from four lines to three, then two */
+@container scr ((min-width:520px) and (max-height:345px)) or ((min-width:720px) and (max-height:390px)) or ((min-width:880px) and (max-height:440px)){
+  .u-ew ol{height:266.667%}
+  .u-top{height:33.333%}
+}
+@container scr (min-width:520px) and (max-height:280px){
+  .u-ew ol{height:400%}
+  .u-top{height:50%}
+  .u-r .av{height:1.35em;background:none}
+}
+@container scr (min-width:520px) and (min-height:166px) and (max-height:250px){
+  .u-ew li>span i{display:none}
+}
+@container scr (min-width:520px) and (max-height:215px){
+  .c-utilpulse{grid-template-rows:minmax(0,1fr) minmax(0,1.15fr)}
+  .u-h{display:none}
+}
+/* no height for the screens and the day: the day and the verdicts stay */
+@container scr (min-width:520px) and (max-height:165px){
+  .c-utilpulse{grid-template-rows:minmax(0,1fr)}
+  .u-s{display:none}
+}
+@container scr (min-width:520px) and (max-height:105px){
+  .u-t,.u-e h6{display:none}
+  .u-b,.u-ew{margin-top:0}
+}
+/* the CRM: the homes lose a line, then the cost sheet has two rows, then only the total */
+@container scr ((min-width:520px) and (max-height:310px)) or ((min-width:720px) and (max-height:370px)) or ((min-width:880px) and (max-height:425px)){
   .b-f span{display:none}
   .b-f{padding:.55em .8em}
   .b-u{margin:.5em 0 .7em}
 }
-@container scr (min-width:520px) and (max-width:640px){
-  .cv .yt,.m-l small,.m-g>span{display:none}
-  .cv .yt2{display:inline}
+@container scr ((min-width:520px) and (max-height:300px)) or ((min-width:720px) and (max-height:345px)) or ((min-width:880px) and (max-height:405px)){
+  .b-c li{display:none}
+  .b-c li:nth-of-type(1),.b-c li.xs{display:grid}
+  /* the bars of the four small amounts stand side by side in the second row */
+  .b-st i{flex:none;height:50%}
+  .b-st i:nth-child(n+2){position:absolute;left:0;right:0;bottom:0}
+}
+@container scr (min-width:520px) and (max-height:250px){
+  .b-p{padding-top:12px;padding-bottom:12px}
+  .b-f{padding:.4em .7em .45em}
+  .b-f strong{margin:.15em 0 .25em}
+}
+@container scr (min-width:520px) and (max-height:217px){
+  .b-p{padding-top:9px;padding-bottom:9px}
+}
+@container scr (min-width:520px) and (max-height:211px){
+  .b-c ul,.b-k{display:none}
+  .b-w{height:93%}
+  .b-p{justify-content:space-between}
+  .b-c{flex:none}
+  .c-crm .b-s{margin-top:.45em}
+}
+@container scr ((min-width:520px) and (max-height:300px)){
+  .m-n{gap:.25em 3em;padding-top:.15em;padding-bottom:.15em}
+  .m-n li+li{margin-top:-.25em}
+  .m-n p .av{width:1.6em;height:1.6em}
+}
+/* MeetingIQ: first the mail goes, then the second line of the four ways */
+@container scr ((min-width:520px) and (max-height:215px)) or ((min-width:720px) and (max-height:240px)){
+  .c-meetingiq{grid-template-rows:minmax(0,1fr)}
+  .m-c{grid-row:1}
+  .m-e{display:none}
+}
+@container scr (min-width:520px) and (max-height:174px){
+  .c-meetingiq{grid-template-columns:minmax(0,.72fr) minmax(0,1.45fr) minmax(0,1fr)}
+  .m-c small,.m-l .x-l{display:none}
+  .m-l li{grid-template:auto/auto 1fr auto}
+  .m-l li>b{grid-row:1;width:1.5em;height:1.5em}
+  .m-l li>p,.m-l .stk{align-self:center}
+  .m-l .stk{grid-column:3;justify-items:end}
+  .m-l li+li:not(.r0)::before{display:none}
+  .m-d i{left:.72em;width:1.45em;height:1.45em;margin-top:-.725em}
+  .m-n li{display:none}
+  .m-n p .av{width:1.5em;height:1.5em}
+}
+@container scr (min-width:520px) and (max-width:719px) and (max-height:174px){
+  .m-c h5{font-size:18px}
+}
+@container scr (min-width:520px) and (max-height:135px){
+  .m-g{display:none}
+  .m-w{margin:.6em 0 0}
+}
+/* UtilDraw: the small charts become a list of three scores, then the last line and the sentence go */
+@container scr ((min-width:520px) and (max-height:260px)) or ((min-width:720px) and (max-height:305px)){
+  .d-v{justify-content:center}
+  .d-v .d-g,.d-v .d-g.lo{display:none}
+  .d-v p{padding:0 .8em}
+}
+@container scr ((min-width:520px) and (max-height:300px)) or ((min-width:720px) and (max-height:345px)){
+  .d-g.lo{display:block}
+  .d-g.hi{display:none}
+  .d-z .bk,.d-z .g2 .bk{height:clamp(28px,28%,60px)}
+}
+@container scr (min-width:520px) and (max-height:200px){
+  .d-a{display:none}
+  .d-q{padding-top:.5em;padding-bottom:.5em}
+}
+@container scr (min-width:520px) and (max-height:150px){
+  .c-utildraw{grid-template-rows:minmax(0,1fr)}
+  .d-q{display:none}
+}
+
+/* --- narrower than 520 */
+@container scr (max-width:519px) and (max-height:285px){
+  .d-g.lo{display:block}
+  .d-g.hi{display:none}
+  .d-z .bk,.d-z .g2 .bk{height:clamp(25px,30%,60px)}
+  .c-utildraw{grid-template-rows:auto minmax(0,.56fr) minmax(0,1.56fr)}
+  .d-a{padding-top:.3em;padding-bottom:.3em}
+}
+/* the cost sheet with two lines instead of three */
+@container scr (max-width:519px) and (max-height:245px){
+  .b-c li.r1,.b-c li.sml{display:none}
+  .b-c li.xs{display:grid}
+}
+/* the floor's name goes before the cost sheet does: it is lit up on the tower */
+@container scr (max-width:519px) and (max-height:200px){
+  .b-hd{display:none}
+  .b-u{margin-top:0}
+  .c-utildraw{grid-template-rows:auto auto minmax(0,1fr)}
+  .d-v .d-g,.d-v .d-g.lo{display:none}
+  .d-v p{padding:.25em 0 .3em}
+}
+@container scr (max-width:519px) and (max-height:186px){
+  .c-utilpulse{grid-template-rows:minmax(0,1fr) auto}
+  .u-d{display:none}
+}
+@container scr (max-width:519px) and (max-height:180px){
+  /* the four ways and everyone's minutes stand side by side */
+  .c-meetingiq{grid-template:auto minmax(0,1fr)/minmax(0,1.5fr) minmax(0,1fr);gap:7px 10px;padding:9px 11px}
+  .m-c{grid-column:1/3;padding:5px 12px}
+  .m-w{height:20px}
+  .m-w svg{height:18px}
+  .m-l li{padding:0 .4em 0 .35em}
+  .m-d i{left:.35em;width:1.45em;height:1.45em;margin-top:-.725em}
+  .m-l li>b{width:1.45em;height:1.45em}
+  .m-l .x-l{display:none}
+  .m-s{grid-template:repeat(3,minmax(0,1fr))/minmax(0,1fr);gap:5px}
+  .m-n p{flex-wrap:nowrap}
+  .m-n p span{flex:none;margin-left:auto}
+}
+@container scr (max-width:519px) and (max-height:174px){
+  .b-hd{display:flex}
+  .b-u{margin-top:4px}
+  .b-c ul{display:none}
+  .b-p{justify-content:space-between}
+  .b-c{flex:none}
+  .c-crm .b-s{margin-top:.3em}
+  .c-utildraw{grid-template-rows:auto auto minmax(0,1fr);gap:7px;padding:9px 11px}
+  .d-z{margin:5px 6px}
+  .d-z .q2,.d-z .d-s{height:29px}
+}
+@container scr (max-width:519px) and (max-height:140px){
+  .u-ew{height:30px}
+  .u-ew ol{height:800%}
+  .u-top{height:100%}
+  .b-hd,.b-c h6{display:none}
+  .b-p{padding:8px 11px 8px 0}
+  .b-u{margin-top:0}
+  .c-utildraw{grid-template-rows:auto minmax(0,1fr)}
+  .d-q{display:none}
+  .m-c{padding:2px 12px}
+  .m-l li>b,.m-d i{width:1.3em;height:1.3em}
+  .m-d i{margin-top:-.65em}
+}
+/* 450 and wider: the four homes fit in one row */
+@container scr (min-width:450px) and (max-width:519px) and (max-height:140px){
+  .b-u .stk>span>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .b-f strong{display:block;margin:0}
+}
+@container scr (max-width:519px) and (max-height:112px){
+  .m-c,.d-r{display:none}
+  .c-meetingiq,.c-utildraw{grid-template-rows:minmax(0,1fr)}
+}
+@container scr (max-width:449px) and (max-height:112px){
+  .b-c{display:none}
+}
+@container scr (max-width:300px) and (max-height:174px){
+  .d-z .q2,.d-z .d-s{height:25px;line-height:1.05}
+}
+@container scr (max-width:340px) and (max-height:180px){
+  .m-l .stk span b{display:none}
+}
+
+/* --- fewer floors on a low tower, so that the numbers keep their room */
+@container scr (max-height:190px){
+  .b-fl .f16,.b-fl .f9{display:none}
+}
+@container scr (max-height:160px){
+  .b-fl .f15{display:none}
+}
+@container scr (min-width:520px) and (max-height:160px){
+  .b-p{padding:9px 14px 9px 0}
+  .b-hd,.b-c h6{display:none}
+  .b-u{margin:0 0 6px}
+}
+
+/* --- a strip: one thing only */
+@container scr (max-height:100px){
+  .u-s,.b-c,.m-l,.d-p,.b-f span,.c-utildraw .cur,.c-utildraw .tap{display:none}
+  .m-c{display:flex}
+  .d-r{display:grid}
+  .b-u{margin:0}
+  .b-fl .f10,.b-r{display:none}
+  .c-meetingiq{grid-template:minmax(0,1fr)/minmax(0,.7fr) minmax(0,2fr);padding:9px 11px}
+  .m-c{grid-column:1}
+  .m-o h6{display:none}
+  .m-s{height:100%;margin:0;grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr))}
+  .c-utildraw{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+  .d-r{grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr))}
+  .d-v .d-g.g0,.d-v .d-g.g1,.d-v .d-g.lo{display:block}
+  .d-v p{text-align:center;padding:.1em 0 .3em}
 }
