@@ -100,7 +100,7 @@
   // ------------------------------------------------------------------ MeetingIQ
   // Two meetings, one after the other. The yellow marker goes down the four ways to transcribe until one works,
   // then everyone's own minutes land on the right. The first meeting needs three tries, the second one.
-  var WAYS=[['Teams transcript','when the call is on Teams'],['Parakeet<span class="lg">, on the laptop</span>','the audio never leaves it'],['Deepgram','takes over if that fails'],['Whisper','the last resort']];
+  var WAYS=[['Teams transcript','when the call is on Teams'],['Parakeet<span class="x-l">, on the laptop</span>','the audio never leaves it'],['Deepgram','takes over if that fails'],['Whisper','the last resort']];
   // per meeting: who, the one line that matters to them, their tasks
   var MINUTES=[
     [['Asha','You own the quote.',['Send the revised quote','Book the next review']],['Rohan','One bug blocks the demo.',['Fix the export bug']],['Meera','Finance asked for numbers.',['Share the Q3 numbers','Call the vendor']]],
@@ -130,7 +130,7 @@
           return '<div>'+sheet(MINUTES[1][i],'')+sheet(MINUTES[0][i],'n1')+sheet(MINUTES[1][i],'n2')+'</div>';
         })+'</div></div>'+
         '<div class="m-e"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M4 7.500l8 6 8-6"/></svg><p>Email</p>'+stack(['<span class="no">waiting</span>','<span class="ok">'+OK+'sent</span>','<span class="no">'+NO+'failed</span>'],'e1')+
-          '<p>Backup<span class="lg"> route</span></p>'+stack(['<span class="no">waiting</span>','<span class="ok">'+OK+'sent</span>'],'e2')+'</div>';
+          '<p>Backup<span class="x-l"> route</span></p>'+stack(['<span class="no">waiting</span>','<span class="ok">'+OK+'sent</span>'],'e2')+'</div>';
     },
     run:function(C){
       function row(n){ return {transform:'translateY('+n*100+'%)'}; }
@@ -219,11 +219,11 @@
   }
   D.utildraw={T:15,ttl:'UtilDraw',smp:1,fit:1,at:.1,fin:12,
     html:function(){
-      var say='Lead <span class="lg">to opportunity </span>flow, with an approval step', ask='Two people must approve this';
+      var say='Lead <span class="x-l">to opportunity </span>flow, with an approval step', ask='Two people must approve this';
       return '<div class="d-q"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/></svg><p>'+say+'<i>'+say+'</i></p></div>'+
         '<div class="d-r">'+each(SURE,function(n,i){ return '<div class="d-v">'+chart(i,1)+'<p><b>'+n+'%</b> sure</p></div>'; })+'<i class="d-f"></i></div>'+
         '<div class="d-p"><div class="d-z">'+chart(2)+chart(1)+chart(0)+'<div class="bk q2" style="left:62.700%;top:27%"><span>Two must approve</span></div><i class="bk d-s" style="left:62.700%;top:27%"></i></div>'+
-        '<div class="d-a"><u>'+OK+'</u>'+stack(['Version 3, 74% sure','Version 2, 81% sure','Version 1, picked','<i class="ph">'+ask+'</i><i class="ink">'+ask+'</i>','Only that block changed'])+'</div></div>'+HAND;
+        '<div class="d-a"><u>'+OK+'</u>'+stack(['Version 3, 74% sure','Version 2, 81% sure','Version 1, picked','<i class="d-ph">'+ask+'</i><i class="d-ink">'+ask+'</i>','Only that block changed'])+'</div></div>'+HAND;
     },
     run:function(C){
       function q(s){ return C.el.querySelector(s); }
@@ -244,7 +244,7 @@
       act(C,'.d-s',{opacity:0,transform:'translate(-50%,-50%) scale(1.15)'},[[7.75,.35,{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],[14,.5,{opacity:0}]]);
       act(C,'.q2',{opacity:0,transform:'translate(-50%,-50%) scale(.9)'},[[10,.5,{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],[14,.5,{opacity:0}]]);
       turns(C,'.d-a .stk',[[3.7,1],[5.6,2],[7.9,3],[10.3,4],[14.1,0]]);
-      act(C,'.d-a .ink',{clipPath:'inset(0 100% 0 0)'},[[8.3,1.3,{clipPath:'inset(0 0% 0 0)'},'linear']]);
+      act(C,'.d-a .d-ink',{clipPath:'inset(0 100% 0 0)'},[[8.3,1.3,{clipPath:'inset(0 0% 0 0)'},'linear']]);
       act(C,'.d-a u',{opacity:0},[[5.6,.3,{opacity:1}],[7.8,.2,{opacity:0}],[10.3,.3,{opacity:1}],[14,.4,{opacity:0}]]);
     }};
 })();
