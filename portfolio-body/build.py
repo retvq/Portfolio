@@ -8,9 +8,9 @@ def strong(c):                                # the monitors' own styles win ove
         if t.startswith('@') or re.match(r'^(from|to|[\d.]+%)',t): out.append(sel+'{'); continue
         out.append(lead+','.join(p.strip() if p.strip().startswith('.win') else '.win '+p.strip() for p in t.split(','))+'{')
     return ''.join(out)+c[i:]
-rd=lambda f: strong(open(W+f).read()) if f=='covers.css' else open(W+f).read(); bodies=[b for b in 'abcdefg' if os.path.exists(W+b+'.js')]
-css='\n'.join(rd(f) for f in ['base.css','covers.css','main.css','story.css' if os.path.exists(W+'story.css') else 'main.css']+[b+'.css' for b in bodies]+['foot.css']) if os.path.exists(W+'story.css') else '\n'.join(rd(f) for f in ['base.css','covers.css','main.css']+[b+'.css' for b in bodies]+['foot.css'])
-js='window.BODIES={};\n'+'\n'.join(rd(f) for f in ['data.js','covers.js','foot.js','main.js','story.js']+[b+'.js' for b in bodies])+'\nSite.start();'
+rd=lambda f: strong(open(W+f).read()) if f.startswith('covers') and f.endswith('.css') else open(W+f).read(); bodies=[b for b in 'abcdefg' if os.path.exists(W+b+'.js')]
+css='\n'.join(rd(f) for f in ['base.css','covers.css','covers-1.css','covers-2.css','main.css','story.css']+[b+'.css' for b in bodies]+['foot-1.css','foot-2.css'])
+js='window.BODIES={};\n'+'\n'.join(rd(f) for f in ['data.js','covers.js','covers-1.js','covers-2.js','foot-1.js','foot-2.js','foot.js','main.js','story.js']+[b+'.js' for b in bodies])+'\nSite.start();'
 new='<style>\n'+css+'\n</style>\n<section class="rest" id="rest"><div id="bd"></div><div id="ft"></div></section>'
 h=open(S+'header/index.html').read()
 a=h.index('<section class="rest" id="rest">'); b=h.index('</section>',a)+len('</section>'); assert h.count('<section class="rest" id="rest">')==1
