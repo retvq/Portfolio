@@ -40,15 +40,15 @@
 /* ---- what every painting carries ---- */
 .a-dk{color:var(--cream)}
 .a-dk .a-txt,.a-dk .a-nums{text-shadow:0 1px 16px rgba(8,20,60,.28)}
-.a-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7em;font:500 14.5px/1.25 var(--sa)}
-.a-k b{font:400 clamp(23px,2cqw,34px)/1.1 var(--se)}
+.a-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7em;font:500 clamp(14.5px,min(1cqw,1.8cqh),20px)/1.25 var(--sa)}
+.a-k b{font:400 clamp(23px,2cqw,44px)/1.1 var(--se)}
 .a-t{font:400 min(6cqw,11.4cqh)/.94 var(--se);letter-spacing:-.018em}
 .rest .a-t em.sc{display:block;font-size:1.18em;line-height:.8;margin-top:.1em}
 .a-lt .a-t em.sc{color:#176BA8}
-.a-o{font-size:clamp(16px,min(1.36cqw,2.5cqh),21px);line-height:1.46}
+.a-o{font-size:clamp(16px,min(1.36cqw,2.5cqh),28px);line-height:1.46}
 .a-num b{display:block;font:400 min(9.4cqw,17cqh)/.8 var(--se);letter-spacing:-.03em}
-.a-num>span{display:block;font:500 clamp(14.5px,1.14cqw,17px)/1.35 var(--sa);}
-.a-few{font-size:clamp(14.5px,1.1cqw,17px);line-height:1.4}.rest .a-few li+li{margin-top:.35em}.a-few b{font-weight:600}
+.a-num>span{display:block;font:500 clamp(14.5px,min(1.14cqw,2.1cqh),23px)/1.35 var(--sa);}
+.a-few{font-size:clamp(14.5px,min(1.1cqw,2cqh),22px);line-height:1.4}.rest .a-few li+li{margin-top:.35em}.a-few b{font-weight:600}
 .rest .a-b{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15.5px;line-height:1;white-space:nowrap;
   background:var(--ink);color:#fff;text-shadow:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
 .rest .a-dk .a-b{background:var(--cream);color:var(--ink)}
