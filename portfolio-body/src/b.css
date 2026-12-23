@@ -78,11 +78,12 @@
 .live .mo-i .mo-n .mo-vh{visibility:visible}
 
 /* light behind the words, on the side they stand on */
-.mo-s[data-sky=day]::after{background:linear-gradient(90deg,rgba(4,56,116,.62),rgba(6,66,128,.40) 34%,rgba(8,72,136,0) 62%)}
+.mo-s[data-sky=day]::after{background:linear-gradient(90deg,rgba(4,50,106,.86),rgba(5,56,114,.79) 28%,rgba(6,64,126,.42) 42%,rgba(8,72,136,0) 64%)}
 .mo-s[data-sky=white]::after{background:linear-gradient(90deg,rgba(240,247,253,.80),rgba(240,247,253,.56) 34%,rgba(240,247,253,0) 62%)}
 .mo-s[data-sky=gold]::after{background:linear-gradient(270deg,rgba(255,245,222,.82),rgba(255,245,222,.56) 34%,rgba(255,245,222,0) 62%)}
 .mo-s[data-sky=dusk]{scale:-1 1}
-.mo-s[data-sky=dusk]::after{background:linear-gradient(90deg,rgba(43,30,96,.74),rgba(56,40,112,.50) 36%,rgba(58,42,112,0) 66%)}
+.mo-s[data-sky=dusk]::after{background:linear-gradient(90deg,rgba(43,30,96,.78),rgba(52,37,108,.62) 34%,rgba(58,42,112,0) 68%)}
+.mo-s[data-sky=night]::after{background:rgba(13,23,72,.40)}
 .mo-s[data-sky=b-late]{scale:-1 1}
 .mo-s[data-sky=b-late]::after{background:linear-gradient(270deg,rgba(20,20,70,.62),rgba(28,24,80,.36) 38%,rgba(28,24,80,0) 64%)}
 
@@ -92,7 +93,9 @@
 .mo-kh h2{font-size:clamp(52px,7.4vw,128px);line-height:.92}
 .mo-kh .mo-p{font-size:clamp(18px,1.6vw,24px);padding-bottom:.9em;max-width:22em}
 .mo-k .mo-kh .mo-p{font:400 clamp(26px,2.5vw,42px)/1.12 var(--se);max-width:9.5em;padding-bottom:.35em}
-.mo-ax{display:flex;margin:6vh 12px 12px;font-size:13.5px;color:rgba(255,248,230,.86)}
+.mo-ax{display:flex;margin:6vh 12px 12px;font-size:13.5px;color:var(--cream)}
+.mo-ax{position:relative}
+.mo-ax::before{content:'';position:absolute;z-index:-1;inset:-34px -12px -12px;background:linear-gradient(rgba(16,24,76,0),rgba(16,24,76,.62) 55%,rgba(16,24,76,0))}
 .mo-ax span{position:relative;width:33.333%;padding-left:14px}
 .mo-ax span:last-child{position:absolute;right:26px;width:auto}
 .mo-dy{position:relative;height:clamp(350px,47vh,480px);margin:0 12px 12px;border-radius:22px;overflow:hidden;background:#24407f}
@@ -105,10 +108,11 @@
 .mo-dt h3{font-size:clamp(32px,3.3vw,56px);line-height:1}
 .mo-dt h3 em.sc{display:block;font-size:1.3em;margin-bottom:.02em}
 .mo-dt .mo-p{margin-top:12px;max-width:29em;font-size:clamp(16px,1.16vw,19px)}
-.mo-w .mo-tue em.sc{color:var(--blue)}
+.mo-w .mo-tue em.sc{color:#1A6CAB}
 .mo-w .mo-thu em.sc{color:var(--ink)}
 .mo-w .mo-wed em.sc,.mo-w .mo-fri em.sc{color:var(--cream)}
 .mo-wed .mo-dt,.mo-fri .mo-dt{color:var(--cream)}
+.mo-wed .mo-dt::before{content:'';position:absolute;z-index:-1;inset:-70px -110px -90px;background:radial-gradient(closest-side,rgba(4,56,118,.93),rgba(4,58,122,.88) 54%,rgba(6,70,140,.30) 80%,rgba(6,70,140,0))}
 .mo-tue .mo-dt{left:3.4%}.mo-wed .mo-dt{left:28%}.mo-thu .mo-dt{left:43%}.mo-fri .mo-dt{left:64%;width:32.6%}
 
 /* the weekend: the monitor is the only lamp on */
@@ -122,6 +126,7 @@
 .mo-gt h3{font-size:clamp(30px,2.9vw,50px);line-height:1}
 .mo-w .mo-gt h3>span:first-child{display:inline}
 .mo-gp .mo-p{margin-top:12px}
+.mo-gp .mo-p,.mo-dt .mo-p,.mo-i .mo-p,.mo-zi .mo-p{text-wrap:balance}
 /* fewer stars between the letters, on the darkest sky */
 .mo-g-sih .mo-p,.mo-talk{position:relative}
 .mo-g-sih .mo-p::before,.mo-talk::before{content:'';position:absolute;z-index:-1;inset:-46px calc(var(--pad)*-1);background:radial-gradient(closest-side,rgba(20,32,88,.72),rgba(20,32,88,.62) 45%,rgba(20,32,88,.30) 74%,rgba(20,32,88,0));opacity:0;transition:opacity .4s ease}
@@ -140,6 +145,8 @@
 .mo-me h3{font-size:clamp(56px,8.4vw,146px);line-height:.90}
 .mo-me h3 em.sc{margin-left:.62em}
 .mo-me .mo-p{margin:34px 0 0 46%!important;max-width:27em;font-size:clamp(18px,1.5vw,23px);line-height:1.48;color:#1B4070}
+
+.mo-z em.sc{color:#1A6CAB}
 
 /* his Monday: the last window is a calendar, the free hour in it is yours */
 .mo-last{padding:15vh var(--pad) 13vh}
@@ -186,10 +193,10 @@
 .flow .mo-h:last-child .mo-n::before,.mo-g .mo-n::before{background:radial-gradient(closest-side,rgba(240,244,255,.55) 0,rgba(216,226,255,.30) 9%,rgba(184,202,250,.13) 28%,transparent 72%)}
 
 /* tint the whole painting, words can be anywhere on it */
-.flow .mo-s[data-sky=day]::after{background:linear-gradient(rgba(4,58,120,.46),rgba(6,70,136,.50))}
+.flow .mo-s[data-sky=day]::after{background:linear-gradient(rgba(4,56,116,.62),rgba(5,62,124,.70))}
 .flow .mo-s[data-sky=white]::after{background:linear-gradient(rgba(244,249,254,.50),rgba(244,249,254,.56))}
 .flow .mo-s[data-sky=gold]::after{background:linear-gradient(rgba(255,247,228,.56),rgba(255,247,228,.44))}
-.flow .mo-s[data-sky=dusk]::after{background:linear-gradient(rgba(43,30,96,.46),rgba(56,36,104,.52))}
+.flow .mo-s[data-sky=dusk]::after{background:linear-gradient(rgba(43,30,96,.58),rgba(50,33,100,.66))}
 .flow .mo-s[data-sky=b-late]::after{background:linear-gradient(rgba(16,18,66,.30),rgba(24,20,72,.46))}
 
 /* ---------------------------------------------------------------- phone and tall screens */
@@ -204,7 +211,7 @@
 .mo-i .mo-p{margin-top:34px;font-size:clamp(17px,2.6vw,22px)}
 
 /* an hour: clock, headline, monitor, words */
-.mo-h,.mo-g{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 var(--pad);margin-bottom:clamp(76px,12svh,130px)}
+.mo-h,.mo-g{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 var(--pad);margin-bottom:clamp(62px,10svh,130px)}
 .mo-tc,.mo-t,.mo-gt,.mo-gp{display:contents}
 .mo-h .mo-n{order:1;padding-top:0!important}
 .mo-h .mo-n>em{display:none}
@@ -225,10 +232,12 @@
 .mo-ax,.mo-lt{display:none}
 .mo-k ol{margin-top:26px!important}
 .mo-dy{height:auto;margin:0 0 -1px;border-radius:0;overflow:visible;background:none;aspect-ratio:auto}
-.mo-dt,.mo-w .mo-dt{position:relative;left:0!important;bottom:0;width:auto!important;padding:94px var(--pad) 116px}
+.mo-dt,.mo-w .mo-dt{position:relative;left:0!important;bottom:0;width:auto!important;padding:84px var(--pad) 100px}
 .mo-dt h3{font-size:clamp(34px,9.8vw,62px)}
 .mo-dt h3 em.sc{font-size:1.24em}
 .mo-dt .mo-p{font-size:clamp(16.5px,2.3vw,20px);margin-top:14px;max-width:34em}
+.mo-fri .mo-dt::before,.mo-wed .mo-dt::before{content:'';position:absolute;z-index:-1;inset:24px 0 40px;background:linear-gradient(rgba(52,36,104,0),rgba(52,36,104,.62) 26%,rgba(48,34,100,.62) 78%,rgba(48,34,100,0))}
+.mo-wed .mo-dt::before{background:linear-gradient(rgba(4,62,130,0),rgba(4,62,130,.50) 26%,rgba(4,62,130,.50) 78%,rgba(4,62,130,0))}
 
 /* the weekend */
 .mo-e{padding:74px 0 0}
@@ -240,7 +249,7 @@
 .mo-w .mo-talk{padding:78px var(--pad) 0;font-size:clamp(23px,6.6vw,38px)!important}
 
 /* Monday, again */
-.mo-z{padding-top:clamp(60px,14svh,130px)}
+.mo-z{padding-top:clamp(40px,8svh,130px)}
 .mo-zi{min-height:0;padding:70px 20px 40px}
 .mo-zi .mo-big{--big:min(45vw,320px)}
 .mo-zi .mo-p{margin-top:20px;font-size:clamp(17px,2.6vw,22px)}

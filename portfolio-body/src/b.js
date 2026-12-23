@@ -162,7 +162,7 @@
         for(i=0;i<5;i++){ var D=(i<4?G.s[i+1]-G.s[i]:.9*vh); K.push([G.s[i]-.10*vh,MONDAY[i][1]],[G.s[i]+.30*D,MONDAY[i][1]]); if(i<4) G.run.push([G.s[i]+.30*D,G.s[i+1]-.10*vh]); }
       } else {
         K.push([-.02*vh,415]);
-        for(i=0;i<5;i++) K.push([Math.max(G.own[i+1]-.88*vh,.04*vh),FROM[i+1]],[G.own[i+1]-.46*vh,TO[i+1]]);
+        for(i=0;i<5;i++) K.push([Math.max(G.own[i+1]-.79*vh,.04*vh),FROM[i+1]],[G.own[i+1]-.42*vh,TO[i+1]]);
         K.push([G.own[5]+.1*vh,1230]);
       }
       // the week: a day passes while its strip passes the reading line
