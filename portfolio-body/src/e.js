@@ -68,9 +68,10 @@
     return '<li><h3 class="ix-ink ix-k'+i+'" aria-label="'+l[0]+'"><span aria-hidden="true">'+words(l[0])+'</span></h3><p class="rv">'+link(l[1])+'</p></li>';
   }
 
-  // The facts from the deck, and one Ritvik confirmed himself after the deck was written
+  // The facts from the deck, and one Ritvik confirmed himself after the deck was written.
+  // DevHack's registrations are already told in the list, so here only how it began.
   function facts(){
-    var f=COPY.e.facts.slice(), at=f.map(function(x){ return x[0]; }).indexOf('Has spoken at');
+    var f=COPY.e.facts.map(function(x){ return x[0]==='Started'?['Started','DevHack, with two others, in 2024']:x; }), at=f.map(function(x){ return x[0]; }).indexOf('Has spoken at');
     f.splice(at<0?f.length:at,0,['Has hosted','Three international IEEE conferences, about 900 people between them']);
     return f;
   }
