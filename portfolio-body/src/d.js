@@ -17,6 +17,7 @@
     pile:{ w:['block piled on','blocks piled on'], fate:'It only redraws the one you move.', line:['piled on {n} block','piled on {n} blocks'] },
     fact:{ meetingiq:'90+ meetings so far', utilpulse:'About 100 daily users', crm:'Client project', rag:'Open source', utildraw:'Solo build' },
     seen:[['key','keys pressed',1],['move','seconds of mouse',0],['fake','clicks by a script',0]],
+    lane1:'No Teams? The laptop does it, and the audio stays there.',
     ragStart:'Ask it something. Then flip the switch.',
     tape:{ b:'Not yet', no:['It’s taped down. It’s early days.','Still taped.','You really don’t listen, do you?'] },
     spare:'The big cable is dead, by the way. This button has its own.'
@@ -247,7 +248,7 @@
       function flip(i){
         var was=first(); cut[i]=cut[i]?0:1; var now=first(), l=L[i], b=$('button',l), n=cut[0]+cut[1]+cut[2]+cut[3], nm=$('span',l).textContent; l.classList.toggle('out',!!cut[i]); b.setAttribute('aria-pressed',cut[i]?'true':'false'); b.setAttribute('aria-label',(cut[i]?'Plug back in: ':'Unplug ')+nm);
         A('.l'+i+'.b',svg).forEach(function(p){ p.classList.toggle('off',!!cut[i]); }); if(cut[i]){ T.cut++; spark(b,8); }
-        down=n===4; lamp('wires',!down); o.classList.toggle('down',down); lit(first()); cab.power(); say('wires',!cut[i]?(n===3?M.back:M.plug):down?M.dark:now>was?M.lane[now-1]:i===3&&n===1?M.lane[3]:M.cut[n-1]); if(quiet&&first()>=0) done(); used('wires');
+        down=n===4; lamp('wires',!down); o.classList.toggle('down',down); lit(first()); cab.power(); say('wires',!cut[i]?(n===3?M.back:M.plug):down?M.dark:now>was?(now===1?X.lane1:M.lane[now-1]):i===3&&n===1?M.lane[3]:M.cut[n-1]); if(quiet&&first()>=0) done(); used('wires');
       }
       L.forEach(function(l,i){ $('button',l).onclick=function(){ flip(i); }; });
       if(window.ResizeObserver){ var ro=new ResizeObserver(lay); ro.observe(o); kills.push(function(){ ro.disconnect(); }); }
