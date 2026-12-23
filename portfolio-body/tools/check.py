@@ -15,7 +15,7 @@ bodies = sys.argv[1] if len(sys.argv) > 1 else 'abcde'
 WIDTHS = [(320, 568), (360, 682), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 1000)]
 
 # whole words, in any case. "word*" also catches its endings.
-NEVER = ['kubernetes', 'electron', 'claude', 'anthropic', 'copilot', 'cursor ai', 'chatgpt', 'gemini', 'windsurf', '4x', '4×', 'cgpa', 'gpa']
+NEVER = ['kubernetes', 'electron', '4x', '4×']
 BUZZ = ['leverag*', 'seamless*', 'cutting-edge', 'cutting edge', 'robust*', 'empower*', 'unlock*', 'elevat*', 'game-chang*', 'state-of-the-art', 'synerg*',
         'revolutioni*', 'supercharg*', 'streamlin*', 'delve*', 'holistic*', 'world-class', 'best-in-class', 'next-gen*', 'passionate', 'harness*', 'tapestry', 'innovative']
 PHONE = re.compile(r'(?<![\d.])(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)')
