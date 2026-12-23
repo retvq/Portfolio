@@ -108,7 +108,7 @@ BODIES.c=(function(){
 
   // ---- the pages -------------------------------------------------------------------------------------------
 
-  var INDEX=[['Corrections',2,'.pp-slip'],['Property',3,'.pp-prop'],['Technology',4,'.pp-tech'],['Sport',5,'.pp-sport'],
+  var INDEX=[['Corrections',2,'.pp-slipw'],['Property',3,'.pp-prop'],['Technology',4,'.pp-tech'],['Sport',5,'.pp-sport'],
              ['Home news',6,'.pp-home'],['Profile',7,'.pp-who'],['Opinion',8,'.pp-op'],['Classifieds',9,'.pp-ads']];
 
   function front(C){
