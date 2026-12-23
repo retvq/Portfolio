@@ -53,6 +53,10 @@
 .ix-b span{padding-bottom:3px;box-shadow:0 2px 0 var(--sun)}
 .ix-b .ic{transition:transform .3s ease}
 
+/* a closed monitor shows its title bar only, so the browser is not asked to draw the rest of it */
+.ix-m .scr,.ix-pk .scr{visibility:hidden;transition:visibility 0s .7s}
+.open .ix-m .scr,.peek .ix-pk .scr{visibility:visible;transition:none}
+
 /* first seen, a slit is drawn from left to right: its frame comes in while the picture stands still */
 .ix-c,.ix-c>*{transition:translate .95s cubic-bezier(.4,.1,.1,1)}
 .new .ix-c{translate:-101% 0}
@@ -75,7 +79,7 @@
 .ix-r.peek{z-index:4}
 .ix-pk{position:absolute;right:0;top:var(--s);transform:translate3d(0,-100%,0);width:clamp(290px,29.2vw,540px);aspect-ratio:1.47;border-radius:16px;pointer-events:none;transition:opacity .2s linear .42s}
 .ix-pk::before{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:0 24px 60px -10px rgba(8,26,58,.42);opacity:0;transition:opacity .1s linear}
-.peek .ix-pk::before{opacity:1;transition-duration:.3s}
+.peek .ix-pk::before{opacity:1;transition:opacity .3s linear .18s}
 .ix-p{transition:opacity .2s linear}
 .ix-r .ix-ps{transition:opacity .2s linear}
 .ix-r:has(+.peek) .ix-p,.peek .ix-p,.ix-r:has(+.peek) .ix-ps{opacity:0}
@@ -112,7 +116,7 @@
 
 /* the plain facts, set like the credits at the end of a film */
 .ix-a{padding:clamp(120px,20vh,200px) calc(var(--gut) + var(--in)) 0;--ax:34%}
-.body-e .ix-a h2{margin-left:calc(var(--ax) + 14px)}
+.body-e .ix-a h2{margin-left:calc(var(--ax) + 28px)}
 .ix-a dl{margin-top:clamp(36px,6vh,64px)!important}
 .ix-a dl div{display:grid;grid-template-columns:var(--ax) 1fr;column-gap:28px;align-items:baseline;padding:9px 0}
 .ix-a dt{text-align:right;font-size:17px;color:var(--soft)}
@@ -147,6 +151,7 @@
   .ix-k1{font-size:14.4vw}
   .ix-k2{font-size:12vw}
   .ix-k3{font-size:9.8vw}
+  .ix-r:not(.open) .sky>i,.ix-r:not(.open) .sky>u{animation-play-state:paused;will-change:auto}
   .ix-z .ix-pk{width:100%}
   .ix-z .ix-pm{left:5%;right:5%}
   .ix-l p{font-size:17px}
