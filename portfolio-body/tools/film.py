@@ -1,22 +1,67 @@
-# films a body from top to bottom, one frame at a time, on a clock of its own.  python3 film.py b1 laptop|phone out.mp4 [seconds] [from-selector] [to]
-import sys,base64,subprocess,time,re,os,math; from shot import *
-tag,kind,out=sys.argv[1:4]; SEC=float(sys.argv[4]) if len(sys.argv)>4 else 40; FPS=30; srv,port=serve(); W,H,d=(1440,810,1) if kind=='laptop' else (360,682,2); t00=time.time()
-CLOCK=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'clock.js')).read()
-ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium','-crf','21','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE); nf=0
+# Films a body from top to bottom at a reader's pace, one frame at a time, so the film is smooth on any machine. Needs ffmpeg.
+#   python3 tools/film.py <body and footer, b1> <laptop|phone> <out.mp4> [seconds, 40]
+import sys, os, base64, subprocess, time, math, shutil
+from shot import *
+
+tag, kind, out = sys.argv[1:4]
+SECONDS = float(sys.argv[4]) if len(sys.argv) > 4 else 40
+FPS = 30
+W, H, d = (1440, 810, 1) if kind == 'laptop' else (360, 682, 2)
+if not shutil.which('ffmpeg'):
+    sys.exit('film.py needs ffmpeg')
+t0, frames, log = time.time(), 0, []
+clock = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clock.js')).read()
+srv, port = serve()
+ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', str(FPS), '-i', '-',
+                       '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+# the reader stops at the parts of the body, wherever they are
+STOPS = """()=>{ var bar=innerWidth<700?64:70, y=[];
+  document.querySelectorAll('#bd section,#bd article,#bd [data-cover],#bd h2').forEach(function(e){ if(e.offsetHeight) y.push(Math.max(0,Math.round(e.getBoundingClientRect().top+scrollY-bar))); });
+  y.sort(function(a,b){ return a-b; });
+  return y.filter(function(v,i){ return !i||v-y[i-1]>1; }).reduce(function(l,v){ if(!l.length||v-l[l.length-1]>innerHeight*.45) l.push(v); return l; },[]); }"""
+
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=CHROME,args=ARGS); c=b.new_context(viewport={'width':W,'height':H},device_scale_factor=d,is_mobile=kind=='phone',has_touch=kind=='phone'); pg=c.new_page(); L=[]; pg.on('pageerror',lambda e: L.append('ERR '+str(e)[:300])); pg.add_init_script(CLOCK); pg.goto(f'http://127.0.0.1:{port}/site/dev.html#{tag}'); pg.wait_for_timeout(1200); pg.add_style_tag(content='#sw{display:none!important}'); s=c.new_cdp_session(pg)
-    def shot():
-        global nf
-        ff.stdin.write(base64.b64decode(s.send('Page.captureScreenshot',{'format':'jpeg','quality':90,'optimizeForSpeed':True})['data'])); nf+=1
-    def tick(): pg.evaluate(f'()=>__tick({1000/FPS})')
-    end=pg.evaluate("()=>document.documentElement.scrollHeight-innerHeight"); n=round(SEC*FPS)
-    # a reader's pace: moves on, rests a little, moves on
-    stops=pg.evaluate("""()=>{var q={a:'.a-p,.a-l,.a-a',b:'.mo-i,.mo-h,.mo-z',c:'.pp,.pp-lead .pp-cols,.pp-corr,.pp-two,.pp-sport,.pp-home,.pp-op,.pp-ads',d:'.br-i,.br-s,.br-n,.br-l,.br-e',e:'.ix-i,.ix-w,.ix-l,.ix-a',f:'.lk-i,.lk-s'}[location.hash[1]];var v=innerWidth<700?64:70;return [...document.querySelectorAll(q)].map(e=>Math.max(0,e.getBoundingClientRect().top+scrollY-v))}""")
-    f0=pg.evaluate("()=>document.querySelector('.foot').getBoundingClientRect().top+scrollY"); stops=[x for x in stops if x<f0-H]+[f0-H*.8]; tr=sum(abs(stops[i+1]-stops[i]) for i in range(len(stops)-1)) or 1; rest=.42*SEC/len(stops); mv=.38*SEC; foot=SEC-rest*len(stops)-mv
-    def go(a,z,sec,ease=True):
-        m=max(1,round(sec*FPS))
-        for i in range(1,m+1): x=i/m; e=.5-.5*math.cos(math.pi*x) if ease else x; pg.evaluate(f'()=>window.scrollTo(0,{a+(z-a)*e})'); tick(); shot()
-    pg.evaluate(f'()=>window.scrollTo(0,{stops[0]})'); [tick() for _ in range(12)]; y=stops[0]
-    for x in stops: go(y,x,mv*abs(x-y)/tr) if abs(x-y)>1 else None; go(x,x,rest); y=x
-    go(y,end,foot*.8); go(end,end,foot*.2+1.2); b.close()
-srv.shutdown(); ff.stdin.close(); ff.wait(); print(tag,kind,nf,'frames',round(nf/FPS,1),'s',os.path.getsize(out)//1024,'KB in',round(time.time()-t00),'s',set(L))
+    b = launch(p)
+    pg = opened(b, W, H, d, log)
+    pg.add_init_script(clock)
+    pg.goto(f'http://127.0.0.1:{port}/site/dev.html#{tag}')
+    pg.wait_for_load_state('networkidle')
+    pg.add_style_tag(content='#sw{display:none!important}')
+    cdp = pg.context.new_cdp_session(pg)
+
+    def tick():
+        pg.evaluate('(ms)=>{__tick(ms)}', 1000 / FPS)
+
+    def shoot():
+        global frames
+        ff.stdin.write(base64.b64decode(cdp.send('Page.captureScreenshot', {'format': 'jpeg', 'quality': 90, 'optimizeForSpeed': True})['data']))
+        frames += 1
+
+    def go(y0, y1, seconds):
+        steps = max(1, round(seconds * FPS))
+        for i in range(1, steps + 1):
+            pg.evaluate('(y)=>{scrollTo(0,y)}', y0 + (y1 - y0) * (.5 - .5 * math.cos(math.pi * i / steps)))
+            tick()
+            shoot()
+
+    end = pg.evaluate('()=>document.documentElement.scrollHeight-innerHeight')
+    foot = pg.evaluate("()=>document.getElementById('ft').getBoundingClientRect().top+scrollY")
+    stops = [y for y in pg.evaluate(STOPS) if y < foot - H] + [foot - H * .8]
+    way = sum(abs(b_ - a_) for a_, b_ in zip(stops, stops[1:])) or 1
+    rest, moving = .42 * SECONDS / len(stops), .38 * SECONDS
+    y = stops[0]
+    pg.evaluate('(y)=>{scrollTo(0,y)}', y)
+    for i in range(12):
+        tick()
+    for s in stops:
+        if abs(s - y) > 1:
+            go(y, s, moving * abs(s - y) / way)
+        go(s, s, rest)
+        y = s
+    go(y, end, .16 * SECONDS)
+    go(end, end, .04 * SECONDS + 1.2)
+    b.close()
+srv.shutdown()
+ff.stdin.close()
+ff.wait()
+print(tag, kind, frames, 'frames,', round(frames / FPS, 1), 's,', os.path.getsize(out) // 1024, 'KB, made in', round(time.time() - t0), 's', sorted(set(log)) or '')
