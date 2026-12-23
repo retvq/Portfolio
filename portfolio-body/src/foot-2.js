@@ -19,6 +19,13 @@ window.Foot2=(function(){
   // 0 before a, 1 after b, soft at both ends
   function S(a,b,x){ x=clamp((x-a)/(b-a),0,1); return x*x*(3-2*x); }
 
+  // The colours of the light, from warm white in the middle to navy in the corners: colour, and between
+  // which two distances from the middle it takes over from the one before.
+  var RAMP=[[1,.990,.962],[.972,.982,.990,0,.42],[.850,.916,.972,.30,.70],[.580,.775,.930,.55,.96],[.255,.545,.810,.78,1.16],[.085,.360,.640,.98,1.36],[.040,.180,.400,1.16,1.62]];
+
+  // from a on, d grows k times as fast. The bend is round: a corner there would show as a ring
+  function bend(d,a,k){ var x=d-a; return a+k*x+(1-k)*.5*(x-Math.sqrt(x*x+.05)); }
+
   // ---------------------------------------------------------------- shaders
   var HEAD='#version 300 es\nprecision highp float;precision highp int;\n'+
     // R size of the layer, C middle of the light, H how far the light reaches (all in css pixels)
@@ -31,16 +38,7 @@ window.Foot2=(function(){
 
   // First pass, on a very small picture: the light itself. p opens it, t lets it breathe.
   var LIGHT=HEAD+'uniform vec2 Z;out vec4 o;\n'+
-    // from warm white in the middle to navy in the corners
-    'vec3 ramp(float d){\n'+
-    ' vec3 k=mix(vec3(1.,.990,.962),vec3(.972,.982,.990),ss(.0,.42,d));\n'+
-    ' k=mix(k,vec3(.850,.916,.972),ss(.30,.70,d));\n'+
-    ' k=mix(k,vec3(.580,.775,.930),ss(.55,.96,d));\n'+
-    ' k=mix(k,vec3(.255,.545,.810),ss(.78,1.16,d));\n'+
-    ' k=mix(k,vec3(.085,.360,.640),ss(.98,1.36,d));\n'+
-    ' k=mix(k,vec3(.040,.180,.400),ss(1.16,1.62,d));\n'+
-    ' return k;}\n'+
-    // from a on, d grows k times as fast; the bend itself is round, a corner there would show as a ring
+    'vec3 ramp(float d){vec3 k;'+RAMP.map(function(r,i){ var v='vec3('+r.slice(0,3).map(function(x){ return x.toFixed(3); })+')'; return i?'k=mix(k,'+v+',ss('+r[3].toFixed(2)+','+r[4].toFixed(2)+',d));':'k='+v+';'; }).join('')+'return k;}\n'+
     'float bend(float d,float a,float k){float x=d-a;return a+k*x+(1.-k)*.5*(x-sqrt(x*x+.05));}\n'+
     // pools of light: place, size, how near they are, how soft their edge is, how bright
     'const int N=10;const vec3 P[N]=vec3[N](vec3(-.92,-.60,.30),vec3(.80,-.82,.22),vec3(1.0,.16,.34),vec3(-1.0,.36,.24),vec3(.66,1.02,.20),vec3(-.50,1.20,.17),vec3(.36,-1.0,.13),vec3(-.36,-1.04,.10),vec3(.94,.86,.11),vec3(-.80,.92,.10));\n'+
@@ -199,28 +197,41 @@ window.Foot2=(function(){
     host.innerHTML=html(); host.style.pointerEvents='none';          // it lies over the last screen of the body
     var el=host.querySelector('.f2'), v=el.querySelector('.f2-v'), fog=host.querySelector('.f-fog'), cv=fog.querySelector('canvas'), layers=[].slice.call(fog.querySelectorAll('i')), veil=fog.querySelectorAll('b');
     var h2=v.querySelector('h2'), parts=[h2.children[0],h2.children[1],v.querySelector('.f2-p'),v.querySelector('.f2-b')], row=v.querySelector('.f2-l');
-    var F={el:el}, gl=null, asked=false, dead=false, T0=performance.now(), cur=null, last=0, drawn=0, before='', vh=1, top=0, end=1, cx=0, cy=0, hx=1, hy=1, by=0, W=0, inked=false, slow=0, seen=0;
-    var phone=function(){ return W<700||matchMedia('(pointer:coarse)').matches; };
+    var F={el:el}, gl=null, asked=false, dead=false, T0=performance.now(), cur=null, last=0, drawn=0, before='', vh=1, top=0, end=1, cx=0, cy=0, hx=1, hy=1, by=0, W=0, FH=1, inked=false, slow=0, seen=0;
+    function phone(){ return innerWidth<700||matchMedia('(pointer:coarse)').matches; }
     if(quiet){ el.classList.add('still','on'); el.insertBefore(fog,el.firstChild); fog.classList.add('still'); }
 
     // how much blur this device gets: 2 laptop, 1 phone, 0 mist only. It goes down when frames come late.
-    var level=0, fixed=false;
+    var level=0, best=0, res=phone()?2:1.5, warm=false, fixed=false, can=!!(window.CSS&&CSS.supports&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')));
     function setLevel(n){ level=n; fog.setAttribute('data-blur',n); }
-    setLevel(quiet?0:navigator.deviceMemory&&navigator.deviceMemory<=3||navigator.connection&&navigator.connection.saveData?0:innerWidth<700||matchMedia('(pointer:coarse)').matches?1:2);
+    if(!quiet&&can&&!(navigator.deviceMemory<=3)&&!(navigator.connection&&navigator.connection.saveData)) best=phone()?1:2;
+    setLevel(best);
 
-    function noGL(){ gl=null; inked=false; el.classList.remove('gl'); fog.classList.add('nogl'); grain(); }
-    // fine grain for the CSS version, so that its gradients do not band
-    function grain(){
-      if(fog.style.getPropertyValue('--grain')) return; var c=document.createElement('canvas'), x, d, i; c.width=c.height=96; x=c.getContext('2d'); if(!x) return;
-      d=x.createImageData(96,96); for(i=0;i<d.data.length;i+=4){ d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()<.5?0:255; d.data[i+3]=Math.random()*7; } x.putImageData(d,0,0); fog.style.setProperty('--grain','url('+c.toDataURL()+')');
+    function noGL(){ gl=null; inked=false; el.classList.remove('gl'); fog.classList.add('nogl'); if(!fixed) setLevel(0); measure(); }   // no graphics card, no blur over the whole screen
+    // The same light without WebGL: two small pictures, stretched. The first one has a hole in the middle
+    // and closes in, the second one is the finished light.
+    function plain(){
+      var w=W>FH?160:100, h=Math.round(w*FH/W), key=[W,FH,cx,cy,hx,hy,by].map(Math.round).join(); if(key===plain.key) return; plain.key=key;
+      for(var k=0;k<2;k++){
+        var q=document.createElement('canvas'), x=q.getContext('2d'); if(!x) return; q.width=w; q.height=h;
+        // k 0: in the middle of the screen, the same above and below. k 1: around the words, dark where the links are
+        var o=x.createImageData(w,h), a=o.data, i=0, my=k?cy:FH*.47, up=k?hy:FH*.5, down=k?Math.max(60,(by-cy)/1.2):FH*.53;
+        for(var Y=0;Y<h;Y++) for(var X=0;X<w;X++){
+          var py=(Y+.5)/h*FH, nx=((X+.5)/w*W-cx)/hx, ny=(py-my)/(py>my?down:up), d=Math.sqrt(nx*nx+ny*ny), g=RAMP[0].slice(0,3), n=Math.random()-.5;
+          if(k){ d+=S(by-FH*.15,by,py+FH*.08*nx*nx)*Math.max(0,1.16+(py-by)/FH*1.1-d); if(ny>0) d=bend(d,1.24,1-.6*S(.2,1.2,ny)); } else d=bend(d,.95,.5);
+          for(var j=1;j<RAMP.length;j++){ var f=S(RAMP[j][3],RAMP[j][4],d); g=g.map(function(v,z){ return v+(RAMP[j][z]-v)*f; }); }
+          a[i++]=g[0]*255+n; a[i++]=g[1]*255+n; a[i++]=g[2]*255+n; a[i++]=k?255:255*S(.30,1.20,d)+n;
+        }
+        x.putImageData(o,0,0); veil[k].style.backgroundImage='url('+q.toDataURL()+')';
+      }
     }
     function begin(){
       if(asked) return; asked=true; gl=new Light(cv); if(!gl||!gl.draw){ noGL(); return; }
       el.classList.add('gl'); measure();
-      if(document.fonts&&document.fonts.load) Promise.all(['400 60px "Instrument Serif"','400 60px Hurricane','400 18px "Inter Tight"'].map(function(f){ return document.fonts.load(f); })).then(function(){ inked=false; if(!dead&&quiet) F.frame(0); },function(){});
+      if(document.fonts&&document.fonts.load) Promise.all(['400 60px "Instrument Serif"','400 60px Hurricane','400 18px "Inter Tight"'].map(function(f){ return document.fonts.load(f); })).then(function(){ if(dead) return; measure(); if(quiet) F.frame(0); else setTimeout(ink,60); },function(){});
     }
     function lost(e){ e.preventDefault(); noGL(); if(window.Site) Site.kick(); }
-    function back(){ if(dead) return; asked=false; fog.classList.remove('nogl'); begin(); if(window.Site) Site.kick(); }
+    function back(){ if(dead) return; asked=false; fog.classList.remove('nogl'); if(!fixed) setLevel(best); begin(); if(window.Site) Site.kick(); }
     cv.addEventListener('webglcontextlost',lost); cv.addEventListener('webglcontextrestored',back);
 
     // sizes are read here only, never while scrolling
@@ -230,16 +241,17 @@ window.Foot2=(function(){
       // very large text or a very low window: let the screen grow, and stick by its lower edge
       var need=row.offsetHeight+v.querySelector('.f2-t').scrollHeight+(parseFloat(getComputedStyle(v).paddingTop)||0)+(parseFloat(getComputedStyle(v).paddingBottom)||0);
       if(!quiet&&need>vh+1){ v.style.height=need+'px'; v.style.top=(vh-need)+'px'; }
-      var a=h2.getBoundingClientRect(), z=parts[3].getBoundingClientRect(), b=v.getBoundingClientRect(), fh=fog.offsetHeight;
+      var a=h2.getBoundingClientRect(), z=parts[3].getBoundingClientRect(), b=v.getBoundingClientRect(); FH=fog.offsetHeight||vh;
       cx=W/2; cy=(a.top+z.bottom)/2-b.top-vh*.045; v._at=quiet?0:Math.min(0,vh-v.offsetHeight); cy+=v._at; by=row.getBoundingClientRect().top-b.top+v._at;
-      hx=Math.max(W*.5,a.width*.80); hy=Math.max(Math.min(vh*.46,cy*.96),(z.bottom-a.top)*.7);
-      if(gl) gl.size(W,fh,phone()?2:1.5);
+      hx=Math.max(W*.5,a.width*.98); hy=Math.max(Math.min(vh*.46,cy*.96),(z.bottom-a.top)*.7);
+      if(gl) gl.size(W,FH,res); else if(asked) plain();
       inked=false;
     }
-    F.size=function(){ measure(); cur=null; };
+    // a phone's address bar coming and going also counts as a resize, but changes nothing here
+    F.size=function(){ var s=[el.clientWidth,fog.offsetHeight,window.devicePixelRatio,res].join(); if(s===F._s) return; F._s=s; measure(); before=''; if(quiet) F.frame(0); };
 
     function ink(){
-      if(inked||!gl||quiet) return; if(document.fonts&&document.fonts.status==='loading'&&!asked) return;
+      if(inked||!gl||quiet||dead) return;
       var f=parseFloat(getComputedStyle(h2).fontSize), q=inkOf([h2,parts[2]],v,gl.dpr(),f*.17); inked=true; el.classList.toggle('gl',!!q); if(q) gl.ink(q.c,q.b);
     }
 
@@ -253,7 +265,7 @@ window.Foot2=(function(){
       // u: 0 when the body's end reaches the bottom of the screen, 1 when the page is over. It follows the
       // finger softly and never runs, so that even the End key lets the eye adjust.
       var fin=Math.min(1.12,(r.height-innerHeight)/vh-.03), u=y/fin, dt=clamp(now-last,0,100); last=now;
-      if(cur==null||still!=null) cur=Math.min(u,still!=null?9:.0>u?u:u); else cur+=clamp((u-cur)*(1-Math.exp(-dt/130)),-dt*.0022,dt*.0016);
+      if(still!=null) cur=u; else if(cur==null) cur=Math.min(u,-.25); else cur+=clamp((u-cur)*(1-Math.exp(-dt/130)),-dt*.0022,dt*.0016);
       if(Math.abs(u-cur)<.0004) cur=u;
       var c=S(-.20,.51,cur), h=S(.40,.86,cur), m=level?S(.27,.53,cur):S(.17,.44,cur), w=clamp((cur-.31)/.66,0,1), p=S(.34,1,cur), on=cur>.80;
 
@@ -263,16 +275,19 @@ window.Foot2=(function(){
         if(show){
           var hide=m>.995; layers.forEach(function(e,i){ var r=hide?0:Math.round([S(.06,.36,cur)*5,S(.10,.42,cur)*(level>1?10:7),S(.15,.43,cur)*(level>1?13:9)][i]*4)/4; if(e._r!==r){ e._r=r; e.style.display=r?'block':'none'; e.style.webkitBackdropFilter=e.style.backdropFilter=r?'blur('+r+'px)':'none'; } });
           // the real text: under the canvas version it only shows at the very end; without a canvas it is blurred by CSS
-          var sharp=S(.93,.99,w); parts.forEach(function(e,i){ var canvas=gl&&gl.has()&&i<3, k=S(i*.20,.46+i*.18,w); if(canvas){ e.style.opacity=sharp.toFixed(3); e.style.filter=''; } else { e.style.opacity=S(0,.5,k).toFixed(3); e.style.filter=k<.995&&k>0?'blur('+((1-k)*(i<2?18:10)).toFixed(1)+'px)':''; } });
+          var sharp=S(.93,.99,w); parts.forEach(function(e,i){ var canvas=gl&&gl.has()&&i<3, k=S(i*.20,.46+i*.18,w); if(canvas){ e.style.opacity=sharp.toFixed(3); e.style.filter=''; } else { e.style.opacity=(i<3?S(0,.24,w)*(.55+.45*k):S(0,.5,k)).toFixed(3); e.style.filter=k<.995&&w>0?'blur('+((1-k)*(i<2?18:10)).toFixed(1)+'px)':''; } });
           var g=S(.70,.98,w); row.style.opacity=g.toFixed(3); row.style.transform=g<1?'translate3d(0,'+((1-g)*10).toFixed(1)+'px,0)':'';
-          if(!gl){ veil[0].style.opacity=c.toFixed(3); veil[0].style.transform='scale('+(1.7-.7*c).toFixed(4)+')'; veil[1].style.opacity=m.toFixed(3); }
+          if(!gl){ veil[0].style.opacity=c.toFixed(3); veil[0].style.transform='scale('+(1.6-.6*c).toFixed(4)+')'; veil[1].style.opacity=m.toFixed(3); }
         }
       }
+      // one hidden drawing beforehand, so that nothing has to be prepared when the light first shows
+      if(!show&&gl&&!warm&&gl.has()) warm=gl.draw({t:t,p:0,c:0,m:0,w:.5,a:1,cx:cx,cy:cy,hx:hx,hy:hy,b:by});
       if(show&&gl){ if(!inked) ink();
         // once everything stands still the light only breathes: half the frames are enough
         var rest=cur===u&&w>=1; if(still!=null||!rest||now-drawn>30){ drawn=now; gl.draw({t:t,p:p,c:c,m:m,w:w,a:w>=1?0:1,cx:cx,cy:vh*.47+(cy-vh*.47)*h,hx:hx,hy:hy,b:vh*1.02+(by-vh*1.02)*h}); } }
-      // frames that come late while the blur is on: take a layer away
-      if(show&&level&&!fixed&&still==null&&m<.99&&cur!==u){ if(dt>24&&dt<100) slow++; if(++seen>=24){ if(slow>9) setLevel(level-1); seen=slow=0; } }
+      // frames that come late: take a blur layer away, and at last draw the light at half the size
+      if(show&&!fixed&&still==null&&cur!==u&&(level?m<.99:res>1)){
+        if(dt>24&&dt<100) slow++; if(++seen>=24){ if(slow>9){ if(level) setLevel(best=level-1); else { res=1; F.size(); } } seen=slow=0; } }
       return show&&(!!gl||cur!==u)||cur!==u;
     };
 
