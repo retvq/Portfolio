@@ -30,15 +30,16 @@
   }
   var FADE={opacity:0}, FULL={opacity:1};
 
-  // draws the canvas again when the window changes size while the scene is standing still
+  // measures and draws a canvas scene again when the window changes size, and once more when the letters have arrived
   function watch(C){
-    if(!window.ResizeObserver) return;
-    new ResizeObserver(function(){
+    function again(force){
       var w=C.scr.clientWidth, h=C.scr.clientHeight, d=Math.min(2,window.devicePixelRatio||1);
-      if(!C.g||!w||!h||(C.w===w&&C.h===h)) return;
+      if(!C.g||!w||!h||(!force&&C.w===w&&C.h===h)) return;
       C.w=w; C.h=h; C.cv.width=w*d; C.cv.height=h*d; C.g.setTransform(d,0,0,d,0,0);
-      C.d.size(C,w,h); C.d.tick(C,C.g,C.t||0,w,h);
-    }).observe(C.scr);
+      C.clear=false; C.d.size(C,w,h); C.d.tick(C,C.g,C.t||0,w,h);
+    }
+    if(window.ResizeObserver) new ResizeObserver(function(){ again(); }).observe(C.scr);
+    if(document.fonts&&document.fonts.status!=='loaded') document.fonts.ready.then(function(){ if(C.win.isConnected) again(true); });
   }
   // a small picture kept aside, drawn once
   function stamp(w,h,f){
@@ -65,10 +66,10 @@
     ['And then the rest','The rest','60+ in all']
   ];
   var NUMS=[
-    ['500+','companies asked','companies asked'],
+    ['500+','companies asked','<s>companies </s>asked'],
     ['60+','signed','signed'],
-    ['3,500+','registrations in 2025','sign-ups in 2025'],
-    ['200+','people on site','people on site']
+    ['3,500+','registrations in 2025','sign-ups<s> in 2025</s>'],
+    ['200+','people on site','<s>people </s>on site']
   ];
 
   D.devhack={
@@ -77,7 +78,7 @@
       return '<canvas></canvas><div class="h-c"><b>DevHack</b><span>36 hours, built from zero</span></div>'+
         STEPS.map(function(s,i){
           var t='<span class="lg">'+s[0]+'</span><span class="sh">'+s[1]+'</span><small>'+s[2]+'</small>';
-          return '<div class="h-p p'+(i+1)+'"><div>'+t+'</div><div class="on">'+t+'</div></div>';
+          return '<div class="h-p h'+(i+1)+'"><div>'+t+'</div><div class="on">'+t+'</div></div>';
         }).join('')+
         '<div class="h-n">'+NUMS.map(function(n){
           return '<div><b><i></i>'+n[0]+'</b><span class="lg">'+n[1]+'</span><span class="sh">'+n[2]+'</span></div>';
@@ -85,8 +86,8 @@
     },
     run:function(C){
       [[2.0,3.3],[1.8,4.7],[1.6,6.2],[1.3,7.8]].forEach(function(p,i){
-        rest(C,'.p'+(i+1)+' .on',FADE,FULL,p[0],p[1],.35);
-        A(C,'.p'+(i+1),[[p[1]-.1,{transform:'translate(-50%,-50%)'}],[p[1]+.15,{transform:'translate(-50%,-50%) scale(1.09)'}],[p[1]+.7,{transform:'translate(-50%,-50%)'}]]);
+        rest(C,'.h'+(i+1)+' .on',FADE,FULL,p[0],p[1],.35);
+        A(C,'.h'+(i+1),[[p[1]-.1,{transform:'translate(-50%,-50%)'}],[p[1]+.15,{transform:'translate(-50%,-50%) scale(1.09)'}],[p[1]+.7,{transform:'translate(-50%,-50%)'}]]);
       });
       // the marker pen sits under the number being talked about
       A(C,'.h-n div:nth-child(1) i',[[2.1,{transform:'scaleX(0)'}],[2.7,{transform:'none'}],[6.7,{transform:'none'}],[7.1,{transform:'scaleX(0)'}]]);
@@ -181,7 +182,7 @@
   function register(rows){
     var r=rnd(5), o='', y, i;
     for(i=0;i<rows;i++){ y=70+i*25; o+='<path class="ln" d="M10 '+(y+7)+'H180"/><path d="'+scrawl(r,13,y,18)+scrawl(r,46,y,34+r()*30)+scrawl(r,126,y,26+r()*22)+'"/>'; }
-    return '<svg class="rg" viewBox="0 0 190 250"><text x="12" y="31">Paper register</text><path class="hd" d="M10 43H180"/><path class="ln" d="M39 43V245M119 43V245"/>'+o+'</svg>';
+    return '<svg viewBox="0 0 190 250"><text x="12" y="31">Paper register</text><path class="hd" d="M10 43H180"/><path class="ln" d="M39 43V245M119 43V245"/>'+o+'</svg>';
   }
   // a proposal: title, a few lines of text, and one of three small drawings
   function proposal(k){
@@ -191,7 +192,7 @@
     if(k===0) [36,62,48,88,70].forEach(function(h,i){ o+='<rect class="'+(i===3?'f2':'f1')+'" x="'+(14+i*34)+'" y="'+(226-h)+'" width="24" height="'+h+'" rx="3"/>'; });
     else if(k===1){ o+='<path class="hd" d="M44 160H146M95 160V206"/>'; [[14,143],[68,143],[122,143],[68,195]].forEach(function(b,i){ o+='<rect class="'+(i===1?'f2':'f1')+'" x="'+b[0]+'" y="'+b[1]+'" width="54" height="34" rx="6"/>'; }); }
     else { o+='<rect class="f1" x="12" y="138" width="78" height="90" rx="5"/>'; y=146; [68,60,66,52,64,40].forEach(function(w){ o+='<path class="tx" d="M102 '+y+'H'+(102+w)+'"/>'; y+=15; }); }
-    return '<svg class="pr" viewBox="0 0 190 250"><text x="12" y="31">Proposal</text><path class="hd" d="M12 43H178"/>'+o+'</svg>';
+    return '<svg viewBox="0 0 190 250"><text x="12" y="31">Proposal</text><path class="hd" d="M12 43H178"/>'+o+'</svg>';
   }
   function times(n,s){ return new Array(n+1).join(s); }
 
@@ -203,7 +204,8 @@
           return '<div><b><i></i>'+n[0]+'</b><span class="lg">'+n[1]+'</span><span class="sh">'+n[2]+'</span></div>';
         }).join('')+'</div>'+
         '<div class="s-r"><div class="s-k"><div class="s-h">'+[2,0,1,2].map(function(k){ return '<div class="s-f">'+proposal(k)+'</div>'; }).join('')+
-          '<div class="s-p">'+proposal(0)+register(7)+'<div class="s-m">'+times(7,'<i></i>')+'</div><div class="s-l"><i></i></div><b>Winner</b></div></div><p>One scan reads the page</p></div>'+
+          '<div class="s-p"><div class="s-t"><div class="rg">'+register(7)+'<div class="s-m">'+times(7,'<i></i>')+'</div></div><div class="pr">'+proposal(0)+'</div></div>'+
+          '<div class="s-l"><i></i></div><b>Winner</b></div></div><p>One scan reads the page</p></div>'+
           '<div class="s-c"><div class="c1"><p><b>22</b><span>disease categories</span></p><div>'+times(22,'<i><b></b></i>')+'</div></div>'+
           '<div class="c2"><p><b>10</b><span class="lg">new policies, each with a budget</span><span class="sh">policies with budgets</span></p><div>'+times(10,'<i><b><s></s><s></s><em></em></b></i>')+'</div></div></div></div>';
     },
@@ -213,16 +215,16 @@
       A(C,'.s-p',[[1.2,{transform:no}],[2.2,{transform:slot},IO],[3.9,{transform:slot}],[4.9,{transform:row}],[6.5,{transform:row}],[7.4,{transform:no},IO]]);
       A(C,'.s-p',[[2.15,FULL],[2.3,FADE],[3.8,FADE],[3.9,FULL]]);
       A(C,'.s-f',[[0,{transform:slot,opacity:0}],[3.8,{transform:slot,opacity:0}],[3.9,{transform:slot,opacity:1}],[4.9,{transform:row,opacity:1}],[6.2,{transform:row,opacity:1}],[6.8,{transform:'translate(var(--x1),calc(var(--y1) + 30px)) scale(var(--s1))',opacity:0},IO]]);
-      rest(C,'.s-p>b',{opacity:0,transform:'scale(.6)'},{opacity:1,transform:no},1.1,5.9,.45);
-      A(C,'.s-p .rg',[[1.5,FULL],[2,FADE],[6.7,FADE],[7.2,FULL]]);
-      A(C,'.s-p .pr',[[1.5,FADE],[2,FULL],[6.7,FULL],[7.2,FADE]]);
+      A(C,'.s-p>b',[[1.1,{opacity:1,transform:no}],[1.4,{opacity:0,transform:no}],[5.9,{opacity:0,transform:'scale(calc(var(--t1)*.6))'}],[6.3,{opacity:1,transform:'scale(var(--t1))'}],[6.5,{opacity:1,transform:'scale(var(--t1))'}],[7.4,{opacity:1,transform:no},IO]]);
+      // the proposal is on its back: the sheet turns over as it comes closer
+      var front='perspective(900px) rotateY(0deg)', back='perspective(900px) rotateY(180deg)';
+      A(C,'.s-t',[[1.3,{transform:front}],[1.95,{transform:back},IO],[6.55,{transform:back}],[7.35,{transform:front},IO]]);
       // the scan
-      A(C,'.s-l',[[7.6,{transform:'translateY(-102%)'}],[9.2,{transform:'translateY(6%)'},'linear']]);
-      A(C,'.s-l i',[[0,FADE],[7.5,FADE],[7.6,FULL],[9,FULL],[9.3,FADE]]);
-      rest(C,'.s-m i',{transform:'scaleX(0)'},{transform:no},.9,7.95,.4,.16);
+      A(C,'.s-l i',[[0,{transform:'translateY(-101%)',opacity:1}],[7.6,{transform:'translateY(-101%)',opacity:1}],[9.3,{transform:'translateY(-2%)',opacity:1},'linear'],[9.6,{transform:'translateY(-2%)',opacity:0}],[9.7,{transform:'translateY(-101%)',opacity:0}],[9.8,{transform:'translateY(-101%)',opacity:1}]]);
+      A(C,'.s-m i',function(e,i){ return [[1.1,{transform:no}],[1.5,{transform:'scaleX(0)'},IO],[7.95+i*.16,{transform:'scaleX(0)'}],[8.35+i*.16,{transform:no}]]; });
       rest(C,'.s-k>p',FADE,FULL,1,7.7,.5);
       // what came out of it
-      ['.c1','.c2'].forEach(function(q,j){ rest(C,q,{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:no},1.1,7.1+j*.15,.55); });
+      ['.c1','.c2'].forEach(function(q,j){ rest(C,q,{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:no},1.15+j*.1,6.75+j*.14,.55); });
       A(C,'.c1 i b',function(e,i){ return [[1.1,{transform:no,opacity:1}],[1.5,{transform:'scale(.2)',opacity:0}],[8+i*.06,{transform:'scale(.2)',opacity:0}],[8.4+i*.06,{transform:no,opacity:1}]]; });
       A(C,'.c2 i b',function(e,i){ return [[1.1,{transform:no,opacity:1}],[1.5,{transform:'translateY(8px)',opacity:0}],[9.8+i*.1,{transform:'translateY(8px)',opacity:0}],[10.2+i*.1,{transform:no,opacity:1}]]; });
       // the marker pen moves down the three numbers
@@ -239,11 +241,11 @@
       C.sh=o; C.sw=sw; C.shh=sh; C.G=G;
       // the five, and where they stand once they are picked
       C.five=[[.2,.24],[.34,.72],[.52,.42],[.68,.8],[.84,.3]].map(function(f){ return Math.floor(rows*f[1])*cols+Math.floor(cols*f[0]); });
-      var fw=Math.min(G.w*.25,G.h*.52*.76), pages=C.el.querySelectorAll('.s-f'), pg=C.el.querySelector('.s-p');
+      var fw=Math.min(G.w*.29,G.h*.60*.76), pages=C.el.querySelectorAll('.s-f'), pg=C.el.querySelector('.s-p');
       C.five.forEach(function(k,j){
-        o[k].five=1; var e=j===2?pg:pages[j>2?j-1:j], a=(j-2)/2, x=G.x+G.w*.5+a*Math.min(G.w*.335,fw*1.5), y=G.y+G.h*(.47+a*a*.045), set={
+        o[k].five=1; var e=j===2?pg:pages[j>2?j-1:j], a=(j-2)/2, x=G.x+G.w*.5+a*Math.min(G.w*.31,fw*1.35), y=G.y+G.h*(.47+a*a*.045), set={
           '--x0':(o[k].x-P.x-P.w/2)+'px','--y0':(o[k].y-P.y-P.h/2)+'px','--s0':sw/P.w,
-          '--x1':(x-P.x-P.w/2)+'px','--y1':(y-P.y-P.h/2)+'px','--s1':fw/P.w,'--r1':(a*9)+'deg'};
+          '--x1':(x-P.x-P.w/2)+'px','--y1':(y-P.y-P.h/2)+'px','--s1':fw/P.w,'--t1':.92*P.w/fw,'--r1':(a*9)+'deg'};
         for(var q in set) e.style.setProperty(q,set[q]);
       });
       function sheet(bg,ln){ return stamp(sw+4,sh+4,function(g){
@@ -253,12 +255,12 @@
       C.s1=sheet('#FFFFFF','#A9C6E2'); C.s2=sheet('#1F7FC0','#D9EAF8');
     },
     tick:function(C,g,t,w,h){
-      C.t=t; var on=t>1.25&&t<5.1; if(!on&&C.clear) return;
+      C.t=t; var on=t>.9&&t<5.1; if(!on&&C.clear) return;
       C.clear=!on; g.clearRect(0,0,w,h); if(!on) return;
       var W=C.sw+4, H=C.shh+4, G=C.G, d=Math.min(2,window.devicePixelRatio||1), i, p, a, f, z, y;
       g.save(); g.beginPath(); g.rect(G.x,G.y,G.w,G.h); g.clip();
       for(i=0;i<C.sh.length;i++){
-        p=C.sh[i]; a=out((t-1.3-p.u*.45-p.r*.25)/.5); if(a<=0) continue;
+        p=C.sh[i]; a=out((t-.95-p.u*.4-p.r*.3)/.5); if(a<=0) continue;
         y=p.y-(1-a)*14; z=0; f=0;
         if(p.five){ if(t>3.86) continue; }
         else { f=(t-3.55-p.u*.55-p.r*.4)/.75; if(f>=1) continue; if(f>0){ y+=f*f*G.h*.30; z=f*p.s*1.3; a*=1-f; } }
@@ -287,15 +289,16 @@
         }).join('')+'</table>'+
         '<div class="r-f"><div>'+[['Q1',41],['Q2',52],['Q3',78]].map(function(b,i){
           return '<p><span>'+b[1]+'</span><u style="height:'+Math.round(b[1]/78*100)+'%">'+(i===2?'<i></i>':'')+'</u><span>'+b[0]+'</span></p>';
-        }).join('')+'</div><em><span>3</span></em></div><p class="r-e"><span class="lg">Figure 1. Leads per quarter.</span><span class="sh">Leads per quarter</span></p><p class="r-x">Closed deals rose as well, from 9 in the first quarter to 21 in the third.</p></div></div>'+
+        }).join('')+'</div><em><span>3</span></em></div><p class="r-e"><span class="lg">Figure 1. Leads per quarter.</span><span class="sh">Leads per quarter</span></p><p class="r-x"><span class="lg">Closed deals rose as well, from 9 in the first quarter to 21 in the third.</span><span class="sh">Closed deals rose too, from 9 to 21.</span></p></div></div>'+
         '<div class="r-a"><p class="q"><span class="lg">Which quarter brought the most leads, and why?</span><span class="sh">Which quarter was best, and why?</span></p>'+
         '<div class="r-b"><div class="r-w"><i></i><span class="mo">Model<s></s></span><span>Rules</span></div>'+
         '<div class="r-s"><div class="v1"><h5>Q3, with 78 leads</h5><p>'+
           [['Site visits began in July',',','Site visits in July'],['the table counts 78','','78 in the table'],['and the chart shows the jump','.','The tallest bar']].map(function(l,i){
-            return '<span>'+mark(i+1)+'<span class="lg">'+l[0]+'<b class="mk">'+(i+1)+'</b>'+l[1]+'</span><span class="sh">'+l[2]+'</span></span>';
+            var w=l[0].split(' '), last=w.pop();
+            return '<span>'+mark(i+1)+'<span class="lg">'+w.join(' ')+' <span class="nb">'+last+'<b class="mk">'+(i+1)+'</b>'+l[1]+'</span></span><span class="sh">'+l[2]+'</span></span>';
           }).join(' ')+'</p></div>'+
         '<div class="v0"><h5>Looking it up</h5><ul>'+['The text','The table','The figure'].map(function(l){ return '<li>'+OK+'<span>'+l+'</span></li>'; }).join('')+'</ul></div>'+
-        '<div class="v2"><h5>Q3, 78 leads</h5><p>Straight from the table<b class="mk">2</b><span class="lg">. The model was out of quota, so rules answered.</span></p><p class="sh">Model out of quota, so rules answered.</p></div></div></div>'+
+        '<div class="v2"><h5>Q3, with 78 leads</h5><p>Straight from the <span class="nb">table<b class="mk">2</b></span><span class="lg">. The model was out of quota, so rules answered.</span></p><p class="sh">Model out of quota, so rules answered.</p></div></div></div>'+
         '<p class="n">No quota left? Rules answer, not an error page.</p></div>';
     },
     run:function(C){
@@ -303,21 +306,21 @@
       // the page: the marker pen goes over the text, the table row and the bar
       var OFF=1.3, OUT=9.6, BACK=12.6;      // everything goes back; the model runs out of quota; the model returns
       [['.r-t>i','.r-t>em',2.9],['td i','td em',3.7],['.r-f u i','.r-f>em',4.5]].forEach(function(p,j){
-        var a=j===2?FADE:flat, b=j===2?FULL:wide, f=[[OFF,b],[OFF+.45,a,IO],[p[2],a],[p[2]+.55,b]], g=[[OFF,there],[OFF+.4,gone,IO],[p[2]+.3,gone],[p[2]+.7,there]];
+        var a=j===2?{transform:'scaleY(0)'}:flat, b=wide, f=[[OFF,b],[OFF+.45,a,IO],[p[2],a],[p[2]+.55,b]], g=[[OFF,there],[OFF+.4,gone,IO],[p[2]+.3,gone],[p[2]+.7,there]];
         if(j!==1){ f.push([OUT,b],[OUT+.45,a,IO],[BACK,a],[BACK+.55,b]); g.push([OUT,there],[OUT+.4,gone,IO],[BACK+.2,gone],[BACK+.6,there]); }
         A(C,p[0],f); A(C,p[1],g);
       });
       // the answer: looking, found, then the same answer without the model
-      A(C,'.v1',[[1.2,FULL],[1.5,FADE],[5.3,FADE],[5.6,FULL],[OUT,FULL],[OUT+.3,FADE],[BACK+.2,FADE],[BACK+.6,FULL]]);
-      A(C,'.v1 p>span',function(e,i){ return [[1.2,FULL],[1.5,{opacity:0}],[5.6+i*.5,{opacity:0}],[6+i*.5,FULL]]; });
-      A(C,'.v0',[[1.5,FADE],[1.8,FULL],[5,FULL],[5.25,FADE]]);
+      A(C,'.v1 h5',[[1.2,FULL],[1.4,FADE],[5.3,FADE],[5.6,FULL]]);
+      A(C,'.v1 p>span',function(e,i){ return [[1.2,FULL],[1.4,FADE],[5.5+i*.5,FADE],[5.9+i*.5,FULL],[OUT,FULL],[OUT+.3,FADE],[BACK+.2,FADE],[BACK+.55,FULL]]; });
+      A(C,'.v0',[[1.35,FADE],[1.65,FULL],[5.1,FULL],[5.35,FADE]]);
       A(C,'.v0 li',function(e,i){ var s=2.9+i*.8; return [[1.6,{opacity:.55}],[s+.3,{opacity:.55}],[s+.6,FULL]]; });
       A(C,'.v0 svg',function(e,i){ var s=2.9+i*.8; return [[1.6,{transform:'scale(0)'}],[s+.3,{transform:'scale(0)'}],[s+.7,wide]]; });
-      A(C,'.v2',[[OUT+.3,FADE],[OUT+.65,FULL],[BACK,FULL],[BACK+.25,FADE]]);
+      A(C,'.v2',[[OUT+.2,FADE],[OUT+.55,FULL],[BACK,FULL],[BACK+.3,FADE]]);
       A(C,'.r-w s',[[OUT-.9,flat],[OUT-.4,wide],[BACK-.1,wide],[BACK+.2,flat]]);
       A(C,'.r-w>i',[[OUT-.2,wide],[OUT+.3,{transform:'translateX(100%)'},IO],[BACK,{transform:'translateX(100%)'}],[BACK+.45,wide,IO]]);
       // each mark in the answer nudges its tab on the page
-      A(C,'.r-p em span',function(e,i){ var s=5.8+i*.5; return [[s,wide],[s+.15,{transform:'scale(1.45)'}],[s+.6,wide]]; });
+      A(C,'.r-p em span',function(e,i){ var s=5.7+i*.5; return [[s,wide],[s+.15,{transform:'scale(1.45)'}],[s+.6,wide]]; });
     }
   };
 })();
