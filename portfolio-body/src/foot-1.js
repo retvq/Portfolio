@@ -51,7 +51,7 @@ window.Foot1=(function(){
       'float big=fb(vec2(n.x*1.25-w,y*2.3+w*.3)),str=fb(vec2(n.x*1.5-w*1.7+big*1.4,y*13.)),fine=vn(vec2(n.x*5.-w*3.,y*46.+big*9.));',
       'float s=y+(big-.5)*.40+(str-.5)*.085;vec2 q=vec2(n.x+(str-.5)*.10,s);',
       // each colour opens where, and when, the petals of that colour melt
-      'float s0=C-.52;q.y-=s0;float g=max(ss(.12,.60,p-.16*n.x+(big-.5)*.25),.34*X.x*ss(C-.10,1.,n.y)),late=max(ss(.36,.84,p-.10*n.x),.30*X.x);',
+      'float s0=C-.52;q.y-=s0;float g=max(ss(.12,.60,p-.16*n.x+(big-.5)*.25),.58*X.x*ss(C-.22,.95,n.y)),late=max(ss(.36,.84,p-.10*n.x),.50*X.x);',
       'vec3 c=mix(PG,vec3(.955,.972,.990),g*.8);',
       'c=mix(c,vec3(.700,.840,.960),g*.62*pool(q,vec2(1.02,.44),vec2(.36,.20)));',
       'c=mix(c,vec3(.962,.735,.810),g*.88*pool(q,vec2(.02,.70),vec2(.46,.17)));',
@@ -61,7 +61,7 @@ window.Foot1=(function(){
       'c=mix(c,vec3(.560,.760,.940),late*.55*pool(q,vec2(.16,.98),vec2(.30,.10)));',
       'c+=(str-.5)*.050*g+(fine-.5)*.020*g;',
       // the light itself: it swells while the petals melt into it, then calms down behind the word
-      'float L=ss(.20,.60,p)*(1.-.30*ss(.64,.95,p));vec2 m=(M/R-vec2(.5,C))*.10*step(0.,M.x);',
+      'float L=max(ss(.20,.60,p)*(1.-.30*ss(.64,.95,p)),.34*X.x);vec2 m=(M/R-vec2(.5,C))*.10*step(0.,M.x);',
       'float l=pool(q,vec2(.50,.52)+m,vec2(.30+.26*L,.085+.125*L))+.45*pool(n,vec2(.46,C-.02)+m,vec2(.55,.34));',
       'c=mix(c,vec3(1.,.998,.992),clamp(L*l*1.05,0.,1.));',
       'o=vec4(c,1.);}'
@@ -206,9 +206,11 @@ window.Foot1=(function(){
       }
       W.dots.forEach(function(o,n){ P.push([o.x,o.y,.74+.06*n,o.r*1.42,.62,.5,.5,0,n?.97:.03,.99,1]); });
     } else {
-      // no letters: a loose trail of petals, thin at both ends, resting on the curve of the breeze
+      // no letters: a loose trail of petals, thin at both ends, resting on the curve of the breeze.
+      // On an upright screen it keeps to the free space between the line above and the button below
+      var free=box.w<box.h*.9?Math.max(60,box.y-box.words):1e9, wave=Math.min(.135*box.h,free*.52), loose=Math.min(.17*box.h,free*.44);
       for(i=0;i<74;i++){ u=r(); a=(r()+r()+r())/1.5-1; q=Math.pow(r(),2.2); k=r();
-        P.push([box.w*(-.04+1.08*u),box.y+box.h*(.135*Math.sin(6.2832*(.8*u-.30))+a*.17*(1.1-.7*Math.abs(u-.5))),.50+.30*u+.08*r(),box.u*(.010+.030*q),r(),r(),r(),r(),k<.62?clamp(u*.95+(r()-.5)*.3,0,1):k<.81?.96:.04,k>.5&&k<.75?.62+.25*r():.10+.40*r()]); }
+        P.push([box.w*(-.04+1.08*u),box.y+wave*Math.sin(6.2832*(.8*u-.30))+a*loose*(1.1-.7*Math.abs(u-.5)),.50+.30*u+.08*r(),box.u*(.010+.030*q),r(),r(),r(),r(),k<.62?clamp(u*.95+(r()-.5)*.3,0,1):k<.81?.96:.04,k>.5&&k<.75?.62+.25*r():.10+.40*r()]); }
     }
     return P.sort(function(a,b){ return a[9]-b[9]; }).map(function(q){ if(q[10]) q[9]=.16; return q; });
   }
@@ -408,12 +410,12 @@ window.Foot1=(function(){
       if(e<=0||r.bottom<0){ if(cv.style.visibility!=='hidden') cv.style.visibility='hidden'; if(held) flat.style.opacity=0; cur=null; seen=''; last=0; return false; }
       cv.style.visibility=held?'hidden':'visible';
 
-      var pin=Math.max(.2,(r.height-v.offsetHeight)/vh), q=clamp((e-.84)/(.16+pin*.90),0,1), dt=last?Math.min(.1,(now-last)/1000):.016; last=now;
-      if(e<.84) q=(e-.84)*.6;                                                           // below zero: only the first light, no petal yet
+      var pin=Math.max(.2,(r.height-v.offsetHeight)/vh), q=clamp((e-.80)/(.20+pin*.90),0,1), dt=last?Math.min(.1,(now-last)/1000):.016; last=now;
+      if(e<.80) q=(e-.80)*.6;                                                           // below zero: only the first light, no petal yet
       if(cur==null||hand) cur=q; else cur+=(q-cur)*(1-Math.exp(-dt/.26));
       if(Math.abs(q-cur)<.0004) cur=q; moved=cur!==q||seen==='';
       var calm=clamp(1-((now-awake)/1000-7)/5,0,1); speed+=((e>.2?calm:0)-speed)*(1-Math.exp(-dt/.8)); if(speed<.004) speed=0; if(hand) wind=man; else wind+=dt*speed;
-      el.classList.toggle('fa-go',cur>.10); el.classList.toggle('fa-lit',cur>.46);
+      el.classList.toggle('fa-go',cur>.10); el.classList.toggle('fa-lit',cur>.50);
 
       if(held){ flat.style.opacity=smooth(.05,.60,cur).toFixed(3); return cur!==q; }
 
