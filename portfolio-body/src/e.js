@@ -164,8 +164,9 @@
 
       function esc(e){
         var r=q(R,'.ix-r.open'); if(e.key!=='Escape'||!r||document.querySelector('.s-box.in')) return;
-        var b=r.getBoundingClientRect(), inside=r.contains(document.activeElement);
-        if(b.bottom<0||b.top>innerHeight) return;           // out of sight, leave it alone
+        var b=r.getBoundingClientRect(), at=document.activeElement, inside=r.contains(at);
+        // out of sight, or the reader has moved on to another line: leave it alone, or that line would jump
+        if(b.bottom<0||b.top>innerHeight||(!inside&&at&&at!==document.body)) return;
         toggle(r); if(inside) q(r,'.ix-h').focus({preventScroll:true});
       }
 
