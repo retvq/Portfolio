@@ -322,3 +322,9 @@
   .r-xb{padding:.5em .85em}
   .r-xp{padding-top:.5em;gap:.3em}
 }
+/* two lines of the table are all that fits: the quarters and their leads, without the page's title */
+@container scr (max-height:64px){
+  .r-xh{display:none}
+  .r-xp{padding-top:.35em}
+  .r-xd>div{padding:.2em .3em;line-height:1.35}
+}
