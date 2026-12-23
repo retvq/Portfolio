@@ -1,74 +1,385 @@
-// Body 4. Nothing to read about: five small working models, up in the clouds, that you are asked to break.
-BODIES.d={n:'Go on, break it',d:'Five small working models. Cut the wires, fake the clicks, take the AI away.',
- html:function(){ var OK=Covers.OK, NO=Covers.NO;
-  function win(t,b,s){ return '<div class="win"><div class="bar"><s></s><s></s><s></s><b>'+t+'</b>'+(s===0?'':'<small>sample data</small>')+'</div><div class="scr">'+b+'</div></div>'; }
-  function st(id,fl,k,h,p,w,f){ return '<section class="br-s q-'+id+(fl?' fl':'')+'" data-toy="'+id+'" data-fl="'+f[1]+'"><div class="br-g"><div class="br-t"><p class="br-k rv">'+k+'</p><h3 class="rv" style="--d:.05s">'+h+'</h3><p class="br-p rv" style="--d:.1s">'+p+'</p><p class="br-say" aria-live="polite"><span></span></p></div><div class="br-m rv" style="--d:.06s"><img class="br-f a" src="sc/'+f[0]+'.webp" alt="">'+w+'<img class="br-f b" src="sc/'+f[0]+'.webp" alt=""><img class="br-f c" src="sc/'+f[1]+'.webp" alt=""></div></div></section>'; }
-  var wires='<div class="w-o"><div class="w-a">Meeting<br>ends</div><div class="w-r">'+['Teams transcript','Parakeet, on the laptop','Deepgram','Whisper'].map(function(n,i){ return '<div class="w-l" data-i="'+i+'"><span>'+n+'</span><div class="w-w"><i></i><button aria-pressed="true" aria-label="'+n+', plugged in"><svg viewBox="0 0 64 30"><path class="pl" d="M2 15h13M15 5h11a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H15z"/><path class="so" d="M62 15H49M49 5H39a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h10z"/><path class="pn" d="M31 11h5M31 19h5"/></svg></button><i></i></div></div>'; }).join('')+'</div><div class="w-b"><b>0</b>minutes<br>sent</div><u class="w-d"></u></div>';
-  var busy='<div class="y-o"><div class="y-p"><p class="y-h">Move around in here</p><canvas></canvas><div class="y-k"><button data-k="W">W</button><button data-k="O">O</button><button data-k="R">R</button><button data-k="K">K</button><button class="y-f" aria-pressed="false">Fake clicker</button></div></div><div class="y-c"><p>Counted as work</p><b><span>0</span> sec</b><ul></ul></div></div>';
-  var fl='',i,u,S=['Sold','Available','Held','Available','Sold','Sold','Available','Held']; for(i=16;i>8;i--){ fl+='<button data-f="'+i+'"'+(i===14?' class="on"':'')+' aria-label="Floor '+i+'"><b>'+i+'</b>'; for(u=0;u<4;u++) fl+='<i class="'+S[(i*3+u*5)%8].charAt(0).toLowerCase()+'"></i>'; fl+='</button>'; }
-  var flat='<div class="cv c-crm t-f"><div class="b-t">'+fl+'</div><div class="b-p"><h6></h6><div class="b-u"></div><h6 class="b-h">Cost sheet</h6><ul class="b-c"></ul></div></div>';
-  var rag='<div class="cv c-rag t-r"><div class="r-d"><p class="t"></p><p></p><p style="width:92%"></p><table><tr><td></td><td>Q1</td><td>Q2</td><td>Q3</td></tr><tr data-r="1"><td>Leads</td><td>41</td><td>52</td><td>78</td></tr><tr data-r="2"><td>Closed</td><td>9</td><td>12</td><td>21</td></tr></table><div class="r-g"><i style="height:38%"></i><i style="height:50%"></i><i style="height:86%"></i></div></div><div class="r-a"><button class="t-sw" role="switch" aria-checked="true"><i></i><span>Language model</span></button><div class="t-q"><button data-q="0">Which quarter brought the most leads?</button><button data-q="1">How many did we close in Q2?</button><button data-q="2">Is it getting better?</button></div><p class="a"></p></div></div>';
-  var draw='<div class="cv c-utildraw t-d"><div class="t-ps">'+['Lead to opportunity, with an approval','A new hire’s first week','A refund, but only under 30 days'].map(function(p,i){ return '<button data-p="'+i+'">'+p+'</button>'; }).join('')+'</div><div class="d-z"><div class="d-c"></div><div class="d-b"></div></div></div>';
-  return '<div class="br"><svg class="br-w" aria-hidden="true"><path/></svg><div class="br-ps" aria-hidden="true"><i></i><i></i><i></i><i></i></div><svg class="br-pg" viewBox="0 0 36 40" aria-hidden="true"><path d="M4 4h28v12a10 10 0 0 1-10 10h-8A10 10 0 0 1 4 16z"/><path class="pn" d="M12 26v10M24 26v10"/></svg>'+
-  '<section class="br-i" id="work" data-off="110"><h2 class="rv">Don’t read about it.<br><em class="sc">Break it.</em></h2><p class="rv" style="--d:.12s">These are small working models of things I’ve built. Each one is on this page because something in it once went wrong. Try to make it happen again.</p></section>'+
-  st('wires',0,'MeetingIQ','Cut a wire. Cut three.','Every meeting should end with minutes in your inbox. There are four ways to get there, tried in order. Click a plug to pull it.',win('An hour-long call, on repeat',wires,0),['f3','p3'])+
-  st('busy',1,'UtilPulse','Try to look busy.','Wiggle the mouse, switch on a clicker, do your worst. Only a real person at the keyboard counts here.',win('What counts as work',busy,0),['f1','p2'])+
-  st('flat',0,'Real estate CRM','Buy a flat that’s already sold.','Pick a floor, then a flat. The client’s sales team works like this now, in Frappe instead of Salesforce.',win('Inventory, one tower',flat),['f7','p1'])+
-  st('rag',1,'Multi-modal RAG','Take its model away.','It answers from the table and the chart, not just the text. Switch the language model off and ask again.',win('Ask the document',rag),['f4','p4'])+
-  st('draw',0,'UtilDraw','Change your mind.','One sentence in, three flowcharts out, each with how sure it is. Pick one, then ask for something else.',win('UtilDraw',draw),['f2','p3'])+
-  '<section class="br-n"><h2 class="rv">Two you can’t break. <em class="sc">They already happened.</em></h2><div class="br-2"><article class="rv"><div class="br-pc">'+Site.sky('dusk',1)+'<div class="br-cm" data-cover="devhack"></div></div><h3>DevHack</h3><p>Our college had no hackathon, so three of us built one. 500+ companies asked, 60+ signed, about 50 of them closed by me.</p><button data-story="devhack">The story'+Site.ico.arr+'</button></article><article class="rv" style="--d:.1s"><div class="br-pc">'+Site.sky('night',1)+'<div class="br-cm" data-cover="sih"></div></div><h3>Smart India Hackathon</h3><p>Joined as a last-minute substitute, led the AI work, won the 2024 Grand Finale out of 500+ proposals.</p><button data-story="sih">The story'+Site.ico.arr+'</button></article></div></section>'+
-  '<section class="br-l" id="approach" data-off="120"><h2 class="rv">What broke first <em class="sc">taught me this</em></h2><ol>'+LESSONS.map(function(l,i){ return '<li class="rv"><h3>'+l[0]+'</h3><p>'+l[1]+'</p></li>'; }).join('')+'</ol></section>'+
-  '<section class="br-e"><p class="br-sum rv"></p><div class="br-ab rv">'+ME.about.map(function(p){ return '<p>'+p+'</p>'; }).join('')+'</div></section></div>'; },
- init:function(R){ var $=function(q,e){ return (e||R).querySelector(q); }, A=function(q,e){ return [].slice.call((e||R).querySelectorAll(q)); }, OK=Covers.OK, NO=Covers.NO, quiet=Covers.quiet, tally={cut:0,move:0,fake:0,sold:0,off:0,pick:0}, timers=[], dead=false, vis={};
-  var box=$('.br'), wire=$('.br-w path'), ps=$('.br-ps'), plug=$('.br-pg');
-  // one long wire runs down the page behind the monitors; it goes dark with the first model
-  function run(){ var B=box.getBoundingClientRect(); if(B.width<700){ var h0=$('.br-i').getBoundingClientRect(), y0=h0.bottom-B.top-20, e0=$('.br-n').getBoundingClientRect().top-B.top+54, d0='M'+B.width/2+' '+(y0-70)+' C'+B.width/2+' '+(y0+10)+' 9 '+(y0-10)+' 9 '+(y0+90)+' L9 '+(e0-150)+' C9 '+(e0-60)+' '+B.width/2+' '+(e0-90)+' '+B.width/2+' '+e0; plug.style.transform='translate('+(B.width/2)+'px,'+e0+'px)'; wire.setAttribute('d',d0); [].forEach.call(ps.children,function(c){ c.style.offsetPath='path("'+d0+'")'; }); return; } M=A('.br-s .br-m').map(function(m){ var r=m.getBoundingClientRect(); return [r.left-B.left+r.width/2,r.top-B.top,r.bottom-B.top]; }), i=$('.br-i').getBoundingClientRect(), x=B.width/2, y=i.bottom-B.top-innerHeight*.05, d='M'+x+' '+y; M.forEach(function(m){ var k=Math.max(60,(m[1]-y)*.62); d+=' C'+x.toFixed(0)+' '+(y+k).toFixed(0)+' '+m[0].toFixed(0)+' '+(m[1]-k).toFixed(0)+' '+m[0].toFixed(0)+' '+m[1].toFixed(0)+' L'+m[0].toFixed(0)+' '+m[2].toFixed(0); x=m[0]; y=m[2]; }); var e=$('.br-n').getBoundingClientRect().top-B.top+54, k=(e-y)*.6; d+=' C'+x+' '+(y+k)+' '+(B.width/2)+' '+(e-k)+' '+(B.width/2)+' '+e; plug.style.transform='translate('+(B.width/2)+'px,'+e+'px)'; wire.setAttribute('d',d); [].forEach.call(ps.children,function(c){ c.style.offsetPath='path("'+d+'")'; }); }
-  function burst(t){ var s=$('[data-toy='+t+']'), f=$('.br-f.a',s), h=$('.br-m',s); if(quiet||!f.animate) return; for(var i=0;i<9;i++){ (function(){ var p=document.createElement('img'); p.src='sc/'+s.dataset.fl+'.webp'; p.className='br-pt'; h.appendChild(p); var a=Math.random()*6.28, r=90+Math.random()*190, x=f.offsetLeft+f.offsetWidth/2, y=f.offsetTop+f.offsetHeight/2, z=Math.random()*360; p.animate([{transform:'translate('+x+'px,'+y+'px) rotate('+z+'deg) scale(.5)',opacity:1},{transform:'translate('+(x+Math.cos(a)*r)+'px,'+(y+Math.sin(a)*r*.6-30)+'px) rotate('+(z+160)+'deg) scale(1)',opacity:1,offset:.45,easing:'cubic-bezier(.3,0,.7,1)'},{transform:'translate('+(x+Math.cos(a)*r*1.3+60)+'px,'+(y+Math.sin(a)*r*.6+170)+'px) rotate('+(z+380)+'deg) scale(.9)',opacity:0}],{duration:1900+Math.random()*700,easing:'cubic-bezier(.15,.7,.4,1)'}).onfinish=function(){ p.remove(); }; })(); } f.animate([{rotate:'0deg'},{rotate:'26deg'},{rotate:'-10deg'},{rotate:'0deg'}],{duration:900,easing:'ease-out'}); }
-  var io=window.IntersectionObserver&&new IntersectionObserver(function(l){ l.forEach(function(e){ vis[e.target.dataset.toy]=e.isIntersecting; }); },{threshold:.2}); A('.br-s').forEach(function(s){ io?io.observe(s):vis[s.dataset.toy]=true; });
-  function say(t,x){ var s=$('[data-toy='+t+'] .br-say span'); s.textContent=x; s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); sum(); }
-  function later(f,ms){ var h=setTimeout(function(){ if(!dead) f(); },ms); timers.push(h); return h; }
-  function pl(n,a,b){ return n===1?a:b; }
-  function sum(){ var o=[]; if(tally.cut) o.push('pulled '+tally.cut+pl(tally.cut,' plug',' plugs')); if(tally.move) o.push('wiggled the mouse for '+Math.max(1,Math.round(tally.move/20))+pl(Math.max(1,Math.round(tally.move/20)),' second',' seconds')); if(tally.fake) o.push('faked '+tally.fake+pl(tally.fake,' click',' clicks')); if(tally.sold) o.push('tried to buy '+tally.sold+pl(tally.sold,' sold flat',' sold flats')); if(tally.off) o.push('switched off an AI'); var s=o.length>1?o.slice(0,-1).join(', ')+' and '+o[o.length-1]:o[0]; $('.br-sum').innerHTML=s?'You '+s+'. <em class="sc">Still running.</em>':'You didn’t touch anything. That’s how most demos survive. <em class="sc">Go back and try.</em>'; }
-  // 1. the wires
-  (function(){ var o=$('.w-o'), d=$('.w-d'), L=A('.w-l'), n=0, out=$('.w-b b'), cut=[0,0,0,0], busy=false, M=['Didn’t even notice.','Two down. Still going.','One left. The minutes still arrive.','All four at once. Fair enough, that would do it.'];
-    L.forEach(function(l,i){ $('button',l).onclick=function(){ cut[i]=cut[i]?0:1; l.classList.toggle('cut',!!cut[i]); this.setAttribute('aria-pressed',cut[i]?'false':'true'); this.setAttribute('aria-label',$('span',l).textContent+(cut[i]?', unplugged':', plugged in')); var c=cut[0]+cut[1]+cut[2]+cut[3]; if(cut[i]) tally.cut++; o.classList.toggle('dead',c===4); box.classList.toggle('dark',c===4); if(cut[i]) burst('wires'); say('wires',cut[i]?M[c-1]:c===3?'And we’re back.':'Plugged back in.'); }; });
-    function at(e,x){ var a=e.getBoundingClientRect(), b=o.getBoundingClientRect(); return [a.left-b.left+a.width*x,a.top-b.top+a.height/2]; }
-    function mv(p,q,ms){ return new Promise(function(ok){ if(!d.animate){ ok(); return; } var a=d.animate([{transform:'translate('+p[0]+'px,'+p[1]+'px)'},{transform:'translate('+q[0]+'px,'+q[1]+'px)'}],{duration:ms,easing:'cubic-bezier(.5,.1,.4,1)',fill:'forwards'}); a.onfinish=ok; later(ok,ms+400); }); }
-    function trip(){ if(dead) return; if(!vis.wires||quiet){ later(trip,500); return; } var p=at($('.w-a'),1), i=0; d.classList.add('on'); function tryLane(){ if(dead) return; if(i>3){ d.classList.remove('on'); mv(p,at($('.w-a'),1),420).then(function(){ later(trip,900); }); return; } var w=$('.w-w',L[i]), a=at(w,0), m=at(w,.36), z=at(w,1); mv(p,a,i?230:330).then(function(){ p=a; if(cut[i]){ L[i].classList.add('no'); mv(a,m,200).then(function(){ later(function(){ L[i]&&L[i].classList.remove('no'); },300); mv(m,a,240).then(function(){ p=a; i++; tryLane(); }); }); return; } mv(a,z,620).then(function(){ mv(z,at($('.w-b'),0),260).then(function(){ n++; out.textContent=n; out.classList.remove('go'); void out.offsetWidth; out.classList.add('go'); d.classList.remove('on'); later(trip,420); }); }); }); } tryLane(); }
-    later(trip,600); if(quiet) out.textContent='12'; say('wires','Go on, the first one’s free.'); })();
-  // 2. looking busy
-  (function(){ var pad=$('.y-p'), cv=$('canvas',pad), g=cv.getContext('2d'), sec=0, out=$('.y-c b span'), log=$('.y-c ul'), last=null, tr=[], lastSay=0, fake=null, raf=0, touch=matchMedia('(hover:none)').matches;
-    $('.y-h').textContent=touch?'Drag a finger around in here':'Move your mouse around in here';
-    function line(ok,t){ var l=document.createElement('li'); l.innerHTML='<u class="'+(ok?'y':'n')+'">'+(ok?OK:NO)+'</u><span>'+t+'</span>'; log.insertBefore(l,log.firstChild); while(log.children.length>4) log.removeChild(log.lastChild); }
-    function fit(){ var r=pad.getBoundingClientRect(), k=Math.min(2,devicePixelRatio||1); cv.width=r.width*k; cv.height=r.height*k; g.setTransform(k,0,0,k,0,0); }
-    function paint(){ raf=0; var n=performance.now(); tr=tr.filter(function(p){ return n-p[2]<900; }); g.clearRect(0,0,cv.width,cv.height); g.lineCap='round'; for(var i=1;i<tr.length;i++){ var a=1-(n-tr[i][2])/900; g.strokeStyle='rgba(185,97,122,'+(.55*a)+')'; g.lineWidth=1+5*a; g.beginPath(); g.moveTo(tr[i-1][0],tr[i-1][1]); g.lineTo(tr[i][0],tr[i][1]); g.stroke(); } if(tr.length) raf=requestAnimationFrame(paint); }
-    pad.addEventListener('pointermove',function(e){ var r=pad.getBoundingClientRect(), n=performance.now(); if(!cv.width||Math.abs(cv.width/Math.min(2,devicePixelRatio||1)-r.width)>2) fit(); tr.push([e.clientX-r.left,e.clientY-r.top,n]); tally.move++; if(!raf) raf=requestAnimationFrame(paint); if(n-lastSay>2600&&tr.length>8){ lastSay=n; line(false,'Mouse moved'); say('busy','Nice wiggle. A manager switched that off, so it counts for nothing.'); } },{passive:true});
-    A('[data-k]',pad).forEach(function(b){ b.onclick=function(e){ if(e&&e.isTrusted===false) return; key(b.dataset.k); }; });
-    function key(k){ sec+=1; out.textContent=sec; line(true,'Pressed '+k); say('busy','That was a person. It counts.'); }
-    function onkey(e){ if(!vis.busy||e.metaKey||e.ctrlKey||e.altKey||e.key.length!==1||/input|textarea/i.test((e.target||{}).tagName)) return; key(e.key.toUpperCase()); } document.addEventListener('keydown',onkey); timers.kill=function(){ document.removeEventListener('keydown',onkey); };
-    $('.y-f').onclick=function(){ var b=this; if(fake){ clearInterval(fake); fake=null; b.classList.remove('on'); b.setAttribute('aria-pressed','false'); say('busy','Clicker off. '+tally.fake+' clicks, zero seconds.'); return; } b.classList.add('on'); b.setAttribute('aria-pressed','true'); say('busy','A script is clicking for you. Watch the counter not move.'); burst('busy'); var c=0; line(false,'Script clicked <b>0</b> times'); var li=log.firstChild; fake=setInterval(function(){ if(dead){ clearInterval(fake); return; } tally.fake++; c++; var t=li.querySelector('b'); if(li.parentNode&&t) t.textContent=c; else { line(false,'Script clicked <b>'+c+'</b> times'); li=log.firstChild; } var r=pad.getBoundingClientRect(), p=document.createElement('i'); p.className='y-r'; p.style.left=(14+Math.random()*72)+'%'; p.style.top=(12+Math.random()*52)+'%'; pad.appendChild(p); later(function(){ p.remove(); },620); if(c%14===0) sum(); },170); };
-    line(false,'Nobody here yet'); say('busy','Counting nothing so far.'); })();
-  // 3. the flats
-  (function(){ var S=['Sold','Available','Held','Available','Sold','Sold','Available','Held'], f=14, box=$('.t-f .b-u'), cs=$('.t-f .b-c'), h=$('.t-f h6'), hh=$('.t-f .b-h');
-    function inr(n){ var s=String(Math.round(n)), t=s.slice(-3), r=s.slice(0,-3); return (r?r.replace(/\B(?=(\d{2})+(?!\d))/g,',')+',':'')+t; }
-    function floor(n){ f=n; A('.t-f .b-t button').forEach(function(b){ b.classList.toggle('on',+b.dataset.f===n); }); h.textContent='Floor '+n; box.innerHTML=[0,1,2,3].map(function(u){ var s=S[(n*3+u*5)%8]; return '<button data-u="'+u+'" class="'+s.charAt(0).toLowerCase()+'"><b>'+n+'0'+(u+1)+'</b><span>'+(u%2?'2 BHK':'3 BHK')+'</span><em>'+s+'</em></button>'; }).join(''); }
-    function sheet(u){ var a=u%2?980:1420, b=a*7200, r=(f-8)*a*45, t=(b+r)*.05, o=285000, m=b+r+t+o, L=[['Base price',b],['Floor rise',r],['Taxes',t],['Other charges',o]]; hh.textContent='Cost sheet, flat '+f+'0'+(u+1); cs.innerHTML=L.map(function(l){ return '<li><span>'+l[0]+'</span><i><s style="width:'+Math.max(2,l[1]/m*100).toFixed(1)+'%"></s></i><em>'+inr(l[1])+'</em></li>'; }).join('')+'<li class="tt"><span>Total, INR</span><i></i><em>'+inr(m)+'</em></li>'; }
-    $('.t-f .b-t').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; floor(+b.dataset.f); say('flat','Floor '+b.dataset.f+'. Now pick a flat.'); };
-    box.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var u=+b.dataset.u, s=S[(f*3+u*5)%8]; A('button',box).forEach(function(x){ x.classList.remove('sel','no'); }); void b.offsetWidth; if(s==='Available'){ b.classList.add('sel'); sheet(u); say('flat',f+'0'+(u+1)+' is free. That’s what it costs, line by line.'); } else { b.classList.add('no'); if(s==='Sold'){ tally.sold++; burst('flat'); } say('flat',s==='Sold'?'Sold. It won’t let you, however nicely you ask.':'Held by management. Also no.'); } };
-    floor(14); sheet(3); say('flat','Start with a sold one.'); })();
-  // 4. the model
-  (function(){ var on=true, q=0, a=$('.t-r .a'), sw=$('.t-sw'), T=[['Q3 brought the most, with 78 leads. The table and the chart agree.','Leads: Q1 41, Q2 52, Q3 78. Highest: Q3.','1'],['You closed 12 in Q2, three more than the quarter before.','Closed, Q2: 12.','2'],['Yes. Leads and closed deals both went up every quarter, and Q3 was the biggest jump.','Leads: 41, 52, 78. Closed: 9, 12, 21. Both rows go up.','12']];
-    function show(){ a.innerHTML='<b class="'+(on?'':'ru')+'">'+(on?'Answered by the model':'Answered by rules')+'</b>'+T[q][on?0:1]; a.classList.remove('go'); void a.offsetWidth; a.classList.add('go'); A('.t-q button').forEach(function(b,i){ b.classList.toggle('on',i===q); }); A('.t-r tr[data-r]').forEach(function(r){ r.classList.toggle('hl',T[q][2].indexOf(r.dataset.r)>=0); }); $('.t-r .r-g').classList.toggle('hl',q!==1); }
-    $('.t-q').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; q=+b.dataset.q; show(); say('rag',on?'It shows you where it looked.':'Plainer, but it still answers.'); };
-    sw.onclick=function(){ on=!on; sw.setAttribute('aria-checked',on?'true':'false'); if(!on){ tally.off=1; burst('rag'); } show(); say('rag',on?'Model’s back. Nicer sentences again.':'No model. The rules took over, a bit more plainly.'); }; show(); say('rag','Ask it something first.'); })();
-  // 5. the flowcharts
-  (function(){ var N=[['New lead','Qualify','Approve?','Won'],['Laptop','Meet the team','First task?','First commit'],['Request','Check date','Under 30?','Refund']], C=[[92,81,74],[88,83,69],[94,86,71]], c=$('.t-d .d-c'), b=$('.t-d .d-b'), cur=0;
-    function lay(k,big){ var P=big?[[[6,70],[172,70],[338,62],[516,70]],[[20,14],[200,90],[380,90],[490,176]],[[250,8],[60,92],[250,92],[440,92]]][k]:[[[2,26],[27,26],[52,24],[77,26]],[[4,8],[30,28],[56,28],[72,50]],[[38,6],[8,40],[38,40],[68,40]]][k]; return P; }
-    function svg(p,k,big){ var P=lay(k,big), w=big?[124,124,140,116]:[20,20,22,20], h=big?[52,52,68,52]:[13,13,17,13], E=k===2?[[0,1],[0,2],[0,3]]:[[0,1],[1,2],[2,3]], o=''; E.forEach(function(e){ var a=e[0], z=e[1], ax=P[a][0]+(k===2?w[a]/2:w[a]), ay=P[a][1]+(k===2?h[a]:h[a]/2), bx=P[z][0]+(k===2?w[z]/2:0), by=P[z][1]+(k===2?0:h[z]/2), m=(ax+bx)/2, n=(ay+by)/2; o+='<path pathLength="1" d="M'+ax+' '+ay+(k===2?' C'+ax+' '+n+' '+bx+' '+n+' '+bx+' '+by:' C'+m+' '+ay+' '+m+' '+by+' '+bx+' '+by)+'"/>'; }); P.forEach(function(q,i){ o+='<g class="nd '+(i===2?'q':i===3?'w':'')+'"><rect x="'+q[0]+'" y="'+q[1]+'" width="'+w[i]+'" height="'+h[i]+'" rx="'+(big?10:3)+'"/>'+(big?'<text x="'+(q[0]+w[i]/2)+'" y="'+(q[1]+h[i]/2)+'" dy=".35em">'+N[p][i]+'</text>':'')+'</g>'; }); return '<svg viewBox="'+(big?'0 0 640 236':'0 0 100 66')+'">'+o+'</svg>'; }
-    function set(p){ cur=p; b.classList.remove('on'); A('.t-ps button').forEach(function(x,i){ x.classList.toggle('on',i===p); }); c.innerHTML=[0,1,2].map(function(k){ return '<button data-v="'+k+'" style="--d:'+(k*.09)+'s">'+svg(p,k)+'<p><b>'+C[p][k]+'%</b> sure</p></button>'; }).join(''); }
-    $('.t-ps').onclick=function(e){ var x=e.target.closest('button'); if(!x) return; set(+x.dataset.p); say('draw','Three versions. Pick one.'); };
-    c.onclick=function(e){ var x=e.target.closest('button'); if(!x) return; var k=+x.dataset.v; tally.pick++; b.innerHTML=svg(cur,k,true)+'<button class="t-bk">See the other two</button>'; b.style.transformOrigin=(k*50)+'% 50%'; b.classList.add('on'); say('draw',C[cur][k]>85?'Good choice. It was '+C[cur][k]+'% sure of that one.':'Bold. It was only '+C[cur][k]+'% sure of that one.'); };
-    b.onclick=function(e){ if(e.target.closest('.t-bk')){ b.classList.remove('on'); say('draw','Changed your mind already. It doesn’t judge.'); } };
-    set(0); say('draw','Pick a prompt, or pick a chart.'); })();
-  sum(); run(); setTimeout(run,1200); var F=A('.br-f');
-  return {size:run,frame:function(){ var r=box.getBoundingClientRect(), vh=innerHeight; if(r.bottom<0||r.top>vh) return false; F.forEach(function(f,i){ var q=f.parentNode.getBoundingClientRect(); if(q.bottom<-200||q.top>vh+200) return; f.style.transform='rotate('+((q.top/vh)*(i%2?-34:26)+i*40).toFixed(1)+'deg)'; }); return false; }, kill:function(){ dead=true; timers.forEach(clearTimeout); if(timers.kill) timers.kill(); if(io) io.disconnect(); }}; }};
+// Body d, "Go on, break it".
+// In a sentence: don't read about my work, try to break it.
+// Five working models sit on their monitors in their own painted skies. One cable runs down the page
+// and carries a pulse from one to the next. Everything the visitor does is counted, and handed back
+// to them as a damage report near the end.
+(function(){
+  var OK=Covers.OK, NO=Covers.NO, quiet=Covers.quiet;
+
+  // ---------------------------------------------------------------- the words
+  // Most of them come from COPY.d in data.js. The few below belong to things only this page has:
+  // the big plug on the first screen, the pile of flowchart blocks and the switch on the wall.
+  var C=COPY.d, X={
+    plug:{ start:'Start with this one. Pull it.', off:'There goes the headline. It had no backup.', on:'And it’s back. The next five put up more of a fight.' },
+    draw:{ h:['Make it','too big'], ask:['Draw me','a sale','a first week','a refund'], p:'You say it once and it draws three. Pick your favourite, then keep piling on until it slows down.',
+      pile:['A hundred more. Now drag a block.','Still smooth. Drag something.','Only the part on screen stays awake.','You’re enjoying this.','That’s a wall now, and it still drags.'], end:'Fine, you win on size. It still drags.', stop:'Somebody has to read it, you know.', drag:'{n} blocks. You moved one, so it redrew one.', add:'Pile on 100 more' },
+    pile:{ w:['block piled on','blocks piled on'], fate:'It only redraws the one you move.', line:['piled on {n} block','piled on {n} blocks'] },
+    fact:{ meetingiq:'90+ meetings so far', utilpulse:'About 100 daily users', crm:'Client project', rag:'Open source', utildraw:'Solo build' },
+    seen:[['key','keys pressed',1],['move','seconds of mouse',0],['fake','clicks by a script',0]],
+    tape:{ b:'Not yet', no:['It’s taped down. It’s early days.','Still taped.','You really don’t listen, do you?'] },
+    spare:'The big cable is dead, by the way. This button has its own.'
+  };
+  var MODEL={ wires:'meetingiq', busy:'utilpulse', flat:'crm', rag:'rag', draw:'utildraw' };
+  function fill(t,o){ return t.replace(/\{(\w+)\}/g,function(m,k){ return o[k]; }); }
+  function num(n){ return n.toLocaleString('en-IN'); }
+  function form(two,n){ return fill(two[n===1?0:1],{n:num(n)}); }
+  // a heading: the plain part, then the script part
+  function H(h,br){ return h[0]+(br?'<br>':' ')+'<em class="sc">'+h[1]+'</em>'; }
+  function work(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
+
+  // ---------------------------------------------------------------- small drawings
+  // the plug and its socket; class "out" on any parent pulls them apart
+  function plug(){
+    return '<svg class="br-pl" viewBox="0 0 120 48" aria-hidden="true">'+
+      '<g class="pa"><path class="cb" d="M0 24H20"/><path class="pin" d="M44 17.500H64M44 30.500H64"/><path class="bd" d="M24 11H41a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8H24a11 11 0 0 1-11-11v-4a11 11 0 0 1 11-11z"/><path class="hl" d="M24 16.500H39"/></g>'+
+      '<g class="pb"><path class="cb" d="M100 24H120"/><path class="bd" d="M54 6H88a14 14 0 0 1 14 14v8a14 14 0 0 1-14 14H54a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><path class="hl" d="M58 12H87"/></g></svg>';
+  }
+  var hand='<svg class="br-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.200-6.300 1.600-3.200 5.900z"/></svg>';
+
+  // a monitor: title bar, the stage the model lives on, and one line where the model talks back
+  function monitor(t,note,stage,cls){
+    return '<div class="win br-win '+(cls||'')+'"><div class="bar"><s></s><s></s><s></s><b>'+t+'</b><small>'+note+'</small></div>'+
+      '<div class="scr"><div class="br-st">'+stage+'</div><p class="br-say"><i></i><span aria-live="polite"></span></p></div></div>';
+  }
+  // one model's screen: the dare, what the thing is, and its monitor in its sky
+  function model(k,kind,n,sky,win,extra){
+    var id=MODEL[k], c=k==='draw'?X.draw:C.projects[id], p=work(id);
+    return '<section class="br-s br-k'+kind+' q-'+k+'" data-toy="'+k+'">'+
+      '<h3 class="br-h rv">'+H(c.h,kind!=='w')+'</h3>'+
+      '<div class="br-t"><p class="br-p rv" style="--d:.08s"><b>'+p.n+'.</b> '+c.p+'</p>'+
+      '<p class="br-f rv" style="--d:.14s"><span>'+X.fact[id]+'</span><button data-story="'+p.id+'">'+C.more+Site.ico.arr+'</button></p></div>'+
+      '<div class="br-m">'+Site.sky(sky,n)+(extra||'')+win+'</div></section>';
+  }
+
+  // ---------------------------------------------------------------- the five stages
+  function stWires(){
+    return '<div class="br-wi-o"><svg class="br-wi-c" aria-hidden="true"></svg><div class="br-wi-a">'+C.projects.meetingiq.start+'</div><div class="br-wi-r">'+
+      C.projects.meetingiq.lanes.map(function(n,i){
+        return '<div class="br-wi-l" data-i="'+i+'"><span>'+n+'</span><button aria-pressed="false" aria-label="Unplug '+n+'">'+plug()+'</button></div>'; }).join('')+
+      '</div><div class="br-wi-b"><b>0</b><span>'+C.projects.meetingiq.sent[1]+'</span><em></em></div><u class="br-wi-d"></u></div>';
+  }
+  function stBusy(){
+    return '<div class="br-bu-o"><div class="br-bu-c"><p>'+C.projects.utilpulse.total+'</p><b>0</b><span>'+C.projects.utilpulse.sec[1]+'</span></div><ul class="br-bu-l">'+X.seen.map(function(r){ return '<li class="'+r[0]+'"><b>0</b><span>'+r[1]+'</span><u>'+(r[2]?OK:NO)+'</u></li>'; }).join('')+'</ul>'+
+      '<div class="br-bu-k">'+['W','O','R','K'].map(function(k){ return '<button data-k="'+k+'">'+k+'</button>'; }).join('')+
+      '<button class="br-bu-f" role="switch" aria-checked="false"><i></i><span>'+C.projects.utilpulse.fake+'</span></button></div></div>';
+  }
+  var FLOOR={16:'ssah',15:'sass',14:'saha',13:'assa',12:'ssas',11:'hsss',10:'sass',9:'sssa'}, STATE={s:'Sold',a:'Available',h:'Held'};
+  function stFlat(){
+    var o='',f,u;
+    for(f=16;f>8;f--){ o+='<div class="br-fl-r"><b>'+f+'</b>'; for(u=0;u<4;u++) o+='<button class="'+FLOOR[f][u]+'" data-f="'+f+'" data-u="'+u+'" aria-label="Flat '+f+'0'+(u+1)+', '+STATE[FLOOR[f][u]].toLowerCase()+'"></button>'; o+='</div>'; }
+    return '<div class="br-fl-o"><div class="br-fl-t">'+o+'<p class="br-fl-k"><span class="s">sold</span><span class="h">held</span><span class="a">free</span></p></div><div class="br-fl-p"></div></div>';
+  }
+  function stRag(){
+    return '<div class="br-do-o"><div class="br-do-d"><p class="t"></p><p></p><p style="width:88%"></p>'+
+      '<table><tr><td></td><td>Q1</td><td>Q2</td><td>Q3</td></tr><tr data-r="1"><td>Leads</td><td>41</td><td>52</td><td>78</td></tr><tr data-r="2"><td>Closed</td><td>9</td><td>12</td><td>21</td></tr></table>'+
+      '<div class="br-do-c"><i style="height:52%"><b>Q1</b></i><i style="height:66%"><b>Q2</b></i><i style="height:98%"><b>Q3</b></i></div></div>'+
+      '<div class="br-do-a"><div class="br-do-q">'+C.projects.rag.qa.map(function(q,i){ return '<button data-q="'+i+'">'+q[0]+'</button>'; }).join('')+'</div><div class="br-do-r"></div></div></div>';
+  }
+  function stDraw(){
+    return '<div class="br-ch-o"><div class="br-ch-q"><span>'+X.draw.ask[0]+'</span>'+X.draw.ask.slice(1).map(function(p,i){ return '<button data-p="'+i+'">'+p+'</button>'; }).join('')+'</div>'+
+      '<div class="br-ch-v"></div><div class="br-ch-b" hidden><svg class="br-ch-e" aria-hidden="true"></svg><div class="br-ch-n"></div><div class="br-ch-m"><canvas></canvas></div></div>'+
+      '<div class="br-ch-c" hidden><button class="br-ch-add">'+X.draw.add+'</button><button class="br-ch-bk">'+C.projects.utildraw.back+'</button><p class="br-ch-s"></p></div></div>';
+  }
+
+  // the switch on the wall next to the document model
+  function SWITCH(){ return '<div class="br-do-w"><button class="br-do-s" role="switch" aria-checked="true" aria-label="Language model"><i></i></button><p>'+C.projects.rag.sw+'</p></div>'; }
+
+  // the loose part that sits inside each line of "what the breakages taught me"
+  var BIT={
+    key:'<button class="br-ho-k" data-bit="key" aria-label="Press a key">W</button>',
+    pile:'<button class="br-ho-b" data-bit="pile" aria-label="Pile on more blocks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>',
+    plug:'<button class="br-ho-p" data-bit="plug" aria-label="Pull or push the first plug">'+plug()+'</button>',
+    go:'<button class="br-ho-g" data-bit="go" aria-label="Send it"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="3" y="3" width="58" height="38" rx="7"/><path d="M5 8l27 18L59 8"/></svg></button>'
+  };
+
+  // ---------------------------------------------------------------- the page
+  function html(){
+    var P=C.projects;
+    function done(id){ var p=work(id); return '<article class="br-ha-a br-ha-'+id+'" data-id="'+id+'"><div class="br-ha-c" data-cover="'+id+'"></div><div class="br-ha-w"><h3>'+H(P[id].h)+'</h3><p class="br-ha-t" aria-live="polite"><b>'+p.n+'.</b> '+P[id].p+'</p><p class="br-ha-b"><button class="br-ha-x">Try anyway</button><button data-story="'+id+'">'+C.more.replace('How it really broke','What really happened')+Site.ico.arr+'</button></p></div></article>'; }
+    function how(i,at,bit,word){ var h=C.how.items[i], k=h[0].indexOf(at), a=h[0].slice(0,k), z=h[0].slice(k); if(word){ z='<span class="br-vh">'+word+'</span>'+z.slice(word.length); } return '<li><h3 class="rv">'+a+BIT[bit]+z+'</h3><p class="rv" style="--d:.08s">'+h[1]+'</p></li>'; }
+    return '<div class="br"><div class="br-ws" aria-hidden="true"></div>'+
+
+    '<section class="br-i" id="work" data-off="0"><h2><span class="rv">'+C.open.h[0]+'</span> <em class="sc rv" style="--d:.1s">'+C.open.h[1]+'</em></h2><p class="br-ip rv" style="--d:.16s">'+C.open.p+'</p>'+
+      '<div class="br-ig"><button class="br-gp" aria-pressed="false" aria-label="Pull the plug">'+plug()+'</button></div><p class="br-is" aria-live="polite">'+X.plug.start+'</p></section>'+
+
+    model('wires','r',2,'white',monitor(P.meetingiq.win,'working model',stWires()))+
+    model('busy','w',2,'day',monitor(P.utilpulse.win,'working model',stBusy()),'<canvas class="br-bu-t"></canvas><p class="br-bu-h"></p>')+
+    model('flat','l',2,'gold',monitor(P.crm.win,'sample data',stFlat()))+
+    model('rag','w',1,'white',monitor(P.rag.win,'sample data',stRag()),Site.sky('night',0,'br-do-n')+SWITCH())+
+    model('draw','r',2,'dawn',monitor(P.utildraw.win,'sample data',stDraw()))+
+
+    '<section class="br-n"><div class="br-ha-h"><h2 class="br-h rv">'+H(C.fixed.h)+'</h2><p class="br-p rv" style="--d:.08s">'+C.fixed.p+'</p></div>'+
+      '<div class="br-ha-p">'+Site.sky('dusk',1)+'<div class="br-ha-n">'+Site.sky('night',0)+'</div>'+done('devhack')+done('sih')+'</div>'+
+      '<dl class="br-ha-o rv"><dt>'+C.hacks.h.join(' ')+'</dt>'+C.hacks.items.map(function(h){ return '<dd><b>'+h[0]+'.</b> '+h[1]+'</dd>'; }).join('')+'</dl></section>'+
+
+    '<section class="br-l" id="approach" data-off="0"><h2 class="br-h rv">'+H(C.how.h)+'</h2><ol>'+how(0,'counts','key')+how(1,'one first','pile')+how(2,'plug','plug','plug')+how(3,'early','go')+'</ol></section>'+
+
+    '<section class="br-o"><div class="br-wh-w"><h2 class="br-h rv">'+H(C.who.h,1)+'</h2><p class="rv" style="--d:.08s">'+C.who.p+'</p></div>'+
+      '<div class="br-wh-n rv"><button class="br-wh-x" aria-label="'+X.tape.b+'">'+plug()+'<span>'+X.tape.b+'</span></button><h3>'+C.now.h.join(' ')+'</h3><p>'+C.now.p+'</p><p class="br-wh-s" aria-live="polite"></p></div></section>'+
+
+    '<section class="br-d"><div class="br-re-v"><h2 class="br-h"></h2><p class="br-re-s"></p><p class="br-re-b"><button class="br-re-g"></button><button class="br-re-z">'+C.report.reset+'</button></p></div>'+
+      '<div class="br-m">'+Site.sky('day',2)+'<div class="win br-win"><div class="bar"><s></s><s></s><s></s><b>'+C.report.h.join(' ')+'</b><small>live</small></div><div class="scr"><ul class="br-re-t"></ul></div></div></div></section>'+
+
+    '<section class="br-e"><h2 class="br-h rv">'+H(C.end.h,1)+'</h2><p class="br-ip rv" style="--d:.08s">'+C.end.p+'</p>'+
+      '<div class="br-en-c"><p class="br-en-b"><a class="br-en-m" href="mailto:'+ME.mail+'">'+C.end.mail+Site.ico.arr+'</a><span class="br-en-p">'+plug()+'</span></p><p class="br-en-n"></p><p class="br-en-r">'+ME.cv.map(function(c,i){ return '<a href="'+c[1]+'" target="_blank" rel="noopener">'+C.end.cv[i]+Site.ico.up+'</a>'; }).join('')+'</p></div></section></div>';
+  }
+
+  // ---------------------------------------------------------------- everything that moves
+  function init(R){
+    function $(q,e){ return (e||R).querySelector(q); }
+    function A(q,e){ return [].slice.call((e||R).querySelectorAll(q)); }
+    var box=$('.br'), dead=false, timers=[], vis={}, kills=[], reset=[];
+    // what this visitor has done so far
+    var T={cut:0,move:0,fake:0,key:0,sold:0,off:0,pick:0,pile:0}, main=false, down=false, brain=true, SAY=C.say;
+
+    function later(f,ms){ var h=setTimeout(function(){ if(!dead) f(); },ms); timers.push(h); return h; }
+    function pause(ms){ return new Promise(function(ok){ later(ok,ms); }); }
+    function say(t,x){ var s=$('[data-toy='+t+'] .br-say span'); if(s.textContent===x) return; s.textContent=x; if(!quiet){ s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); } }
+    function lamp(t,on){ $('[data-toy='+t+'] .br-say').classList.toggle('dead',!on); }
+    function used(t){ $('[data-toy='+t+']').classList.add('used'); report(); }
+
+    var io=window.IntersectionObserver&&new IntersectionObserver(function(l){ l.forEach(function(e){ vis[e.target._v]=e.isIntersecting; if(e.target._f) e.target._f(e.isIntersecting); }); },{threshold:.12});
+    function watch(e,name,f){ e._v=name; e._f=f; if(io) io.observe(e); else { vis[name]=true; if(f) f(true); } }
+
+    // short yellow strokes that fly off when something is pulled out
+    function spark(at,n){
+      if(quiet||!at.animate) return;
+      for(var i=0;i<(n||8);i++){ (function(){
+        var s=document.createElement('u'), a=(i/(n||8))*360+Math.random()*30, r=26+Math.random()*34; s.className='br-sp'; at.appendChild(s);
+        s.animate([{transform:'rotate('+a+'deg) translateX(8px) scaleX(.2)',opacity:1},{transform:'rotate('+a+'deg) translateX('+r+'px) scaleX(1)',opacity:1,offset:.45},{transform:'rotate('+a+'deg) translateX('+(r+16)+'px) scaleX(.1)',opacity:0}],{duration:420+Math.random()*200,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=function(){ s.remove(); };
+      })(); }
+    }
+
+    // ======================================================== the cable down the page
+    var cab=(function(){
+      var host=$('.br-ws'), segs=[];
+      function mk(){ var e=document.createElement('div'); e.className='br-w'; e.innerHTML='<svg><path class="c1"/><path class="c2"/><path class="c3"/></svg><i></i>'; host.appendChild(e); var s={e:e,svg:$('svg',e),p:A('path',e),dot:$('i',e),an:null,on:false}; watch(e,'',function(v){ s.on=v; play(s); }); segs.push(s); return s; }
+      function play(s){ if(!s.an) return; if(s.on&&s.live&&!quiet) s.an.play(); else s.an.pause(); s.dot.style.visibility=s.live&&!quiet?'':'hidden'; }
+      function set(s,d,y0,y1){
+        s.e.style.top=y0+'px'; s.e.style.height=(y1-y0)+'px'; s.p.forEach(function(p){ p.setAttribute('d',d); });
+        if(s.an) s.an.cancel(); s.an=null; if(quiet||!s.dot.animate) return;
+        var L=s.p[1].getTotalLength(), n=Math.max(10,Math.min(60,Math.round(L/26))), k=[], T=L/430, rest=1.6, i, q;
+        for(i=0;i<=n;i++){ q=s.p[1].getPointAtLength(L*i/n); k.push({transform:'translate('+q.x.toFixed(1)+'px,'+q.y.toFixed(1)+'px)',opacity:i===0||i===n?0:1,offset:(i/n)*T/(T+rest)}); }
+        k.push({transform:k[n].transform,opacity:0,offset:1}); s.an=s.dot.animate(k,{duration:(T+rest)*1000,iterations:Infinity,delay:segs.indexOf(s)*300}); s.an.pause(); play(s);
+      }
+      function size(){
+        var B=box.getBoundingClientRect(), w=B.width, slim=getComputedStyle(box).getPropertyValue('--slim').trim()==='1', S=[], i;
+        function at(q,fx,side){ var r=(typeof q==='string'?$(q):q).getBoundingClientRect(); return [r.left-B.left+r.width*fx,(side==='b'?r.bottom:side==='m'?r.top+r.height/2:r.top)-B.top]; }
+        // 0: from the left edge into the big plug, and from its socket down into the first monitor
+        var g=$('.br-gp'), a=at(g,.12,'m'), b=at(g,.88,'m'), M=A('.br-s .br-win');
+        S.push(['M-12 '+(a[1]+26)+' C'+(a[0]*.35)+' '+(a[1]+34)+' '+(a[0]*.55)+' '+a[1]+' '+a[0]+' '+a[1]]);
+        var IN=slim?[.84,.84,.84,.84,.84]:[.5,.36,.62,.52,.5], OUT=slim?[.84,.84,.84,.84,.84]:[.36,.4,.3,.6,.5];
+        var c=at(M[0],IN[0],'t'), lane=w-15;
+        if(slim) S.push(['M'+b[0]+' '+b[1]+' C'+(b[0]+40)+' '+b[1]+' '+lane+' '+(b[1]-6)+' '+lane+' '+(b[1]+60)+' L'+lane+' '+(c[1]-90)+drop([lane,c[1]-90],c)]);
+        else S.push(['M'+b[0]+' '+b[1]+' C'+(b[0]+(c[0]-b[0])*.75)+' '+b[1]+' '+c[0]+' '+(b[1]+20)+' '+c[0]+' '+c[1]]);
+        function drop(p,q){ var k=(q[1]-p[1])*.55; return ' C'+p[0].toFixed(1)+' '+(p[1]+k).toFixed(1)+' '+q[0].toFixed(1)+' '+(q[1]-k).toFixed(1)+' '+q[0].toFixed(1)+' '+q[1].toFixed(1); }
+        function hop(p,q,mid){ // slim: swing out to the margin, run past the words, swing back in
+          if(slim){ var o=[lane,p[1]+92], n=[lane,q[1]-92]; return ['M'+p[0]+' '+p[1]+drop(p,o)+' C'+(lane-5)+' '+(o[1]+(n[1]-o[1])*.33)+' '+(lane+5)+' '+(o[1]+(n[1]-o[1])*.66)+' '+n[0]+' '+n[1]+drop(n,q)]; }
+          return ['M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+(mid?drop(p,mid)+drop(mid,q):drop(p,q))]; }
+        for(i=1;i<5;i++){ var p=at(M[i-1],OUT[i-1],'b'), q=at(M[i],IN[i],'t'), sec=M[i].closest('.br-s'), sky=at($('.br-m',sec),0,'t'); S.push(hop(p,q,!slim&&sec.classList.contains('br-kw')?[q[0],sec.getBoundingClientRect().top-B.top]:null)); }
+        // 5: out of the last model and left hanging: nothing after it needs power
+        var h=at('.br-n',slim?(w-34)/w:.7,'t'), l=at(M[4],OUT[4],'b'); h[1]+=slim?74:96;
+        S.push(['M'+l[0]+' '+l[1]+drop(l,h)]); $('.br-hp').style.transform='translate('+h[0]+'px,'+h[1]+'px)';
+        // 6: out of the damage report, round the words, and into the side of the button that writes to me
+        var r=at('.br-d .br-win',slim?.84:.72,'b'), e=at('.br-en-p',1,'m'), he=$('.br-e h2 em').getBoundingClientRect().right-B.left, ex=slim?lane:Math.min(w-40,Math.max(e[0]+190,he+60));
+        S.push(['M'+r[0]+' '+r[1]+drop(r,[ex,e[1]-230])+' C'+ex+' '+(e[1]-80)+' '+(ex-(ex-e[0])*.1)+' '+e[1]+' '+e[0]+' '+e[1]]);
+        // 7: from the switch on the wall to the monitor it feeds
+        var x=at('.br-do-w',slim?.5:0,slim?'b':'m'), y=slim?[x[0],at('.q-rag .br-win',.5,'t')[1]]:at('.q-rag .br-win',1,'m');
+        S.push(slim?['M'+x[0]+' '+x[1]+' L'+y[0]+' '+y[1]]:['M'+x[0]+' '+x[1]+' C'+(x[0]-40)+' '+(x[1]+50)+' '+(y[0]+44)+' '+(y[1]+54)+' '+y[0]+' '+y[1]]);
+        while(segs.length<S.length) mk();
+        S.forEach(function(d,i){ var s=segs[i]; s.svg.setAttribute('viewBox','0 0 10 10'); s.svg.removeAttribute('viewBox'); s.p[1].setAttribute('d',d[0]); var bb=s.p[1].getBBox(), y0=bb.y-20, y1=bb.y+bb.height+20; set(s,shift(d[0],y0),y0,y1); });
+        power();
+      }
+      // paths are worked out in page positions; every piece is drawn from its own top
+      function shift(d,y0){ var n=0; return d.replace(/-?\d+(\.\d+)?/g,function(v){ n++; return n%2?v:(+v-y0).toFixed(1); }); }
+      function power(){ segs.forEach(function(s,i){ s.live=i===7?brain:i===0||(!main&&(i===1||!down)); s.e.classList.toggle('dark',!s.live); play(s); }); box.classList.toggle('nopower',main||down); }
+      var hp=document.createElement('div'); hp.className='br-hp'; hp.innerHTML=plug(); host.appendChild(hp);
+      return {size:size,power:power};
+    })();
+
+    // ======================================================== the plug on the first screen
+    (function(){
+      var b=$('.br-gp'), n=$('.br-is'), sec=$('.br-i');
+      function flip(){ main=!main; b.setAttribute('aria-pressed',main?'true':'false'); b.setAttribute('aria-label',main?'Plug it back in':'Pull the plug'); sec.classList.toggle('out',main); sec.classList.add('used'); if(main) spark($('.br-ig'),12); n.textContent=main?X.plug.off:X.plug.on; cab.power(); report(); }
+      b.onclick=flip; reset.push(function(){ if(main) flip(); });
+    })();
+
+    // ======================================================== 1. four ways to write the minutes
+    var wires=(function(){
+      var o=$('.br-wi-o'), svg=$('.br-wi-c'), d=$('.br-wi-d'), L=A('.br-wi-l'), out=$('.br-wi-b b'), wd=$('.br-wi-b span'), wt=$('.br-wi-b em'), cut=[0,0,0,0], P=[], sent=0, waiting=0, an=null;
+      var M=SAY.meetingiq;
+      L.forEach(function(l,i){ svg.insertAdjacentHTML('beforeend','<path class="l'+i+' a"/><path class="l'+i+' b"/>'); });
+      function rel(e){ var a=e.getBoundingClientRect(), b=o.getBoundingClientRect(); return {l:a.left-b.left,t:a.top-b.top,w:a.width,h:a.height,r:a.right-b.left,m:a.top-b.top+a.height/2}; }
+      function lay(){
+        var a=rel($('.br-wi-a')), b=rel($('.br-wi-b')); if(!a.w) return;
+        P=L.map(function(l,i){ var k=rel($('button',l)), y=k.m, x0=k.l+k.w*.14, x1=k.r-k.w*.14, c0=(x0-a.r)*.62, c1=(b.l-x1)*.62,
+            left='M'+(a.r-4)+' '+a.m+' C'+(a.r+c0)+' '+a.m+' '+(x0-c0)+' '+y+' '+x0+' '+y, right='M'+x1+' '+y+' C'+(x1+c1)+' '+y+' '+(b.l-c1)+' '+b.m+' '+(b.l+4)+' '+b.m;
+          var pa=$('.l'+i+'.a',svg), pb=$('.l'+i+'.b',svg); pa.setAttribute('d',left); pb.setAttribute('d',right);
+          function walk(p,n){ var T=p.getTotalLength(), q=[], j, z; for(j=0;j<=n;j++){ z=p.getPointAtLength(T*j/n); q.push([z.x,z.y]); } return q; }
+          return {a:walk(pa,12),b:walk(pb,14)}; });
+      }
+      function go(pts,ms,ease){ return new Promise(function(ok){ var f=pts.map(function(p){ return {transform:'translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px)'}; }); if(an) an.cancel(); an=d.animate(f,{duration:ms,easing:ease||'linear',fill:'forwards'}); later(ok,ms); }); }
+      function lit(i){ A('path',svg).forEach(function(p){ p.classList.toggle('on',p.classList.contains('l'+i)); }); L.forEach(function(l,j){ l.classList.toggle('on',i===j); }); }
+      function first(){ for(var i=0;i<4;i++) if(!cut[i]) return i; return -1; }
+      function done(){ sent++; out.textContent=sent; wd.textContent=C.projects.meetingiq.sent[sent===1?0:1]; if(!quiet&&out.animate) out.animate([{transform:'scale(1.25)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,1.3,.4,1)'}); }
+      async function trip(fast){
+        d.classList.add('on');
+        for(var i=0;i<4;i++){
+          await go(P[i].a,fast?150:cut[i]?300:420,'cubic-bezier(.4,0,.6,1)');
+          if(dead) return;
+          if(cut[i]){ L[i].classList.add('no'); await go(P[i].a.slice().reverse(),fast?120:240,'cubic-bezier(.3,0,.5,1)'); L[i].classList.remove('no'); continue; }
+          await go([P[i].a[12]].concat(P[i].b),fast?190:520,'cubic-bezier(.3,0,.5,1)'); d.classList.remove('on'); done(); return;
+        }
+        d.classList.remove('on'); waiting++; wt.textContent=waiting+' waiting';
+      }
+      async function loop(){
+        while(!dead){
+          if(!vis.wires||document.hidden||!P.length){ await pause(350); continue; }
+          if(first()<0){ if(waiting<9){ waiting++; wt.textContent=waiting+' waiting'; } await pause(1500); continue; }
+          if(waiting){ waiting--; wt.textContent=waiting?waiting+' waiting':''; await trip(true); await pause(60); } else { await trip(false); await pause(520); }
+        }
+      }
+      function flip(i){
+        var was=first(); cut[i]=cut[i]?0:1; var now=first(), l=L[i], b=$('button',l), n=cut[0]+cut[1]+cut[2]+cut[3], nm=$('span',l).textContent; l.classList.toggle('out',!!cut[i]); b.setAttribute('aria-pressed',cut[i]?'true':'false'); b.setAttribute('aria-label',(cut[i]?'Plug back in: ':'Unplug ')+nm);
+        A('.l'+i+'.b',svg).forEach(function(p){ p.classList.toggle('off',!!cut[i]); }); if(cut[i]){ T.cut++; spark(b,8); }
+        down=n===4; lamp('wires',!down); o.classList.toggle('down',down); lit(first()); cab.power(); say('wires',!cut[i]?(n===3?M.back:M.plug):down?M.dark:now>was?M.lane[now-1]:i===3&&n===1?M.lane[3]:M.cut[n-1]); if(quiet&&first()>=0) done(); used('wires');
+      }
+      L.forEach(function(l,i){ $('button',l).onclick=function(){ flip(i); }; });
+      if(window.ResizeObserver){ var ro=new ResizeObserver(lay); ro.observe(o); kills.push(function(){ ro.disconnect(); }); }
+      lay(); lit(0); reset.push(function(){ cut.forEach(function(c,i){ if(c) flip(i); }); say('wires',M.start); }); say('wires',M.start); if(!quiet&&d.animate) later(loop,500);
+      return {flip:flip,cut:cut,lay:lay};
+    })();
+
+    // ======================================================== 2. looking busy
+    var busy=(function(){
+      var pad=$('.q-busy .br-m'), cv=$('.br-bu-t'), g=cv.getContext('2d'), out=$('.br-bu-c b'), unit=$('.br-bu-c span'), log=$('.br-bu-l'), hint=$('.br-bu-h'), sec=0, tr=[], raf=0, last=0, said=0, fake=null, F=$('.br-bu-f'), run=0, wigs=0;
+      var M=SAY.utilpulse, moves=0, sm=0, stop=0; hint.textContent=matchMedia('(hover:none)').matches?'Rub the sky':'Wiggle in here';
+      function tick(k,n,hit){ var l=$('.'+k,log); $('b',l).textContent=num(n); l.classList.add('on'); if(hit&&!quiet){ l.classList.remove('go'); void l.offsetWidth; l.classList.add('go'); } }
+      function fit(){ var k=Math.min(1.5,devicePixelRatio||1); cv.width=cv.clientWidth*k; cv.height=cv.clientHeight*k; g.setTransform(k,0,0,k,0,0); g.lineCap='round'; }
+      function paint(n){ raf=0; tr=tr.filter(function(p){ return-p[2]<1100; }); g.clearRect(0,0,cv.clientWidth,cv.clientHeight);
+        for(var i=1;i<tr.length;i++){ if(tr[i][2]-tr[i-1][2]>140) continue; var a=1-(n-tr[i][2])/1100; g.strokeStyle='rgba(255,255,255,'+(.85*a).toFixed(3)+')'; g.lineWidth=2+15*a; g.beginPath(); g.moveTo(tr[i-1][0],tr[i-1][1]); g.lineTo(tr[i][0],tr[i][1]); g.stroke(); }
+        if(tr.length) raf=requestAnimationFrame(paint); }
+      pad.addEventListener('pointermove',function(e){
+        var r=pad.getBoundingClientRect(), n=performance.now(); if(Math.abs(cv.width/Math.min(1.5,devicePixelRatio||1)-cv.clientWidth)>2) fit();
+        if(n-last<160){ T.move+=(n-last)/1000; wigs+=(n-last)/1000; if(Math.floor(T.move)>sm){ sm=Math.floor(T.move); tick('move',sm); } } last=n;
+        if(!quiet){ tr.push([e.clientX-r.left,e.clientY-r.top,n]); if(!raf) raf=requestAnimationFrame(paint); }
+        if(wigs>.7&&n-said>2600){ said=n; wigs=0; say('busy',M.move[Math.min(moves++,2)]); hint.classList.add('gone'); used('busy'); }
+      },{passive:true});
+      function key(k){ sec++; T.key++; out.textContent=sec; unit.textContent=C.projects.utilpulse.sec[sec===1?0:1]; if(!quiet&&out.animate) out.animate([{transform:'translateY(6px)',opacity:.4},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'}); tick('key',sec,1); say('busy',M.key[sec===1?0:1]); used('busy'); clearTimeout(stop); stop=later(function(){ if(!fake) say('busy',M.idle); },5200); }
+      A('[data-k]').forEach(function(b){ b.onclick=function(e){ if(e.isTrusted===false&&!window.__test) return; key(b.dataset.k); }; });
+      function onkey(e){ if(!vis.busy||e.repeat||e.metaKey||e.ctrlKey||e.altKey||!/^[a-z0-9]$/i.test(e.key)||/input|textarea/i.test((e.target||{}).tagName)||$('.s-box.in',document)) return; key(e.key.toUpperCase()); }
+      document.addEventListener('keydown',onkey); kills.push(function(){ document.removeEventListener('keydown',onkey); clearInterval(fake); cancelAnimationFrame(raf); });
+      var ghost=document.createElement('div'); ghost.className='br-bu-g'; ghost.innerHTML=hand+'<i></i>'; pad.insertBefore(ghost,$('.br-win',pad));
+      function click(){ if(dead||!vis.busy) return; run++; T.fake++; tick('fake',T.fake); if(!quiet){ ghost.style.transform='translate('+(6+Math.random()*86)*pad.clientWidth/100+'px,'+(6+Math.random()*70)*pad.clientHeight/100+'px)'; ghost.classList.remove('go'); void ghost.offsetWidth; ghost.classList.add('go'); } if(run===48) say('busy',M.fakeLong); if(run%10===0) report(); }
+      function flip(){
+        if(fake){ clearInterval(fake); fake=null; F.setAttribute('aria-checked','false'); pad.classList.remove('faking'); say('busy',form(M.fakeOff,run)); run=0; used('busy'); return; }
+        F.setAttribute('aria-checked','true'); pad.classList.add('faking'); say('busy',M.fakeOn); used('busy'); click(); fake=setInterval(click,240); }
+      F.onclick=flip; reset.push(function(){ if(fake) flip(); sec=0; out.textContent=0; unit.textContent=C.projects.utilpulse.sec[1]; sm=0; A('li',log).forEach(function(l){ l.classList.remove('on'); $('b',l).textContent=0; }); clearTimeout(stop); say('busy',M.start); });
+      say('busy',M.start);
+      return {key:key};
+    })();
+
+    // ======================================================== 3. the flat that's sold
+    (function(){
+      var t=$('.br-fl-t'), p=$('.br-fl-p'), M=SAY.crm, n=0;
+      function inr(n){ var s=String(Math.round(n)), t=s.slice(-3), r=s.slice(0,-3); return (r?r.replace(/\B(?=(\d{2})+(?!\d))/g,',')+',':'')+t; }
+      function pick(f,u,quietly){
+        var s=FLOOR[f][u], no=f+'0'+(u+1), a=u%2?980:1420, b=a*7200, r=(f-8)*a*45, x=(b+r)*.05, o=285000, m=b+r+x+o, top=b*1.02;
+        A('button',t).forEach(function(e){ e.classList.toggle('sel',+e.dataset.f===f&&+e.dataset.u===u); });
+        p.className='br-fl-p '+s; p.innerHTML='<h4>'+no+'</h4><p class="br-fl-s"><span>'+(u%2?'2 BHK':'3 BHK')+'</span><b>'+STATE[s]+'</b></p>'+(s==='a'?
+          '<ul>'+[['Base price',b],['Floor rise',r],['Taxes',x],['Other charges',o]].map(function(l){ return '<li><span>'+l[0]+'</span><em>'+inr(l[1])+'</em><i><s style="transform:scaleX('+Math.max(.02,l[1]/top).toFixed(3)+')"></s></i></li>'; }).join('')+'<li class="tt"><span>Total, INR</span><em>'+inr(m)+'</em></li></ul>':
+          '<p class="br-fl-x">'+(s==='s'?'Sold':'Held')+'</p>');
+        if(quietly) return; var bt=$('[data-f="'+f+'"][data-u="'+u+'"]',t); if(s!=='a'&&!quiet&&bt.animate) bt.animate([0,-5,5,-4,4,0].map(function(x){ return {transform:'translateX('+x+'px)'}; }),{duration:380});
+        if(s==='s'){ T.sold++; say('flat',M.sold[Math.min(n++,2)]); } else say('flat',s==='h'?M.held:fill(M.free,{flat:no}));
+        used('flat');
+      }
+      t.onclick=function(e){ var b=e.target.closest('button'); if(b) pick(+b.dataset.f,+b.dataset.u); };
+      pick(14,1,true); say('flat',M.start); reset.push(function(){ n=0; pick(14,1,true); say('flat',M.start); });
+    })();
+
+    // ======================================================== 4. the document, with and without its model
+    var rag=(function(){
+      var q=0, a=$('.br-do-r'), sw=$('.br-do-s'), sec=$('.q-rag'), P=C.projects.rag, M=SAY.rag;
+      function show(){
+        a.innerHTML='<b>'+P.by[brain?0:1]+'</b><p>'+P.qa[q][brain?1:2]+'</p>'; if(!quiet){ a.classList.remove('go'); void a.offsetWidth; a.classList.add('go'); }
+        A('.br-do-q button').forEach(function(b,i){ b.classList.toggle('on',i===q); b.setAttribute('aria-pressed',i===q?'true':'false'); });
+        A('.br-do-d tr[data-r]').forEach(function(r){ r.classList.toggle('hl',P.qa[q][3].indexOf(r.dataset.r)>=0); }); $('.br-do-c').classList.toggle('hl',P.qa[q][3].indexOf('1')>=0); }
+      function flip(){ brain=!brain; sw.setAttribute('aria-checked',brain?'true':'false'); sec.classList.toggle('lights',!brain); cab.power(); if(!brain) T.off++; show(); say('rag',brain?M.back:T.off>1?M.offAgain:M.off); used('rag'); }
+      sw.onclick=flip;
+      $('.br-do-q').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; q=+b.dataset.q; show(); say('rag',brain?M.ask:M.askOff); used('rag'); };
+      show(); say('rag',M.start); reset.push(function(){ if(!brain) flip(); q=0; show(); say('rag',M.start); });
+      return {flip:flip};
+    })();
+
+    // ======================================================== 5. one flowchart, then far too much of it
+    var draw=(function(){
+      var NAME=[['New lead','Qualify','Approve?','Won'],['Laptop','Meet the team','First task','First commit'],['Request','Check date','Under 30?','Refund']], SURE=[[92,81,74],[88,83,69],[94,86,71]];
+      // where the four blocks sit in each of the three versions, 0 to 100 across and down
+      var LAY=[[[50,12],[50,37],[50,63],[50,88]],[[24,14],[24,48],[72,48],[72,84]],[[50,14],[18,50],[50,84],[82,50]]], LINK=[[[0,1],[1,2],[2,3]],[[0,1],[1,2],[2,3]],[[0,1],[0,2],[0,3]]];
+      var WIDE=[[[13,38],[38,38],[64,38],[88,38]],[[14,26],[38,56],[62,26],[86,48]],[[50,18],[18,60],[48,72],[82,48]]], SLIM=[[[24,15],[74,15],[74,46],[25,46]],[[22,15],[33,46],[74,20],[78,48]],[[50,14],[19,52],[50,76],[80,46]]];
+      var M=SAY.utildraw, Y=X.draw, seen=[], o=$('.br-ch-o'), v=$('.br-ch-v'), b=$('.br-ch-b'), c=$('.br-ch-c'), e=$('.br-ch-e'), nd=$('.br-ch-n'), st=$('.br-ch-s'), cv=$('.br-ch-m canvas'), cur=0, big=-1, N=[], extra=0, redrawn=0;
+      function mini(k){ var L=LAY[k], o=''; LINK[k].forEach(function(l){ var a=L[l[0]], z=L[l[1]]; o+='<path d="M'+a[0]+' '+a[1]*1.3+(LINK[k]===LINK[2]?' C'+a[0]+' '+(a[1]+z[1])*.65+' '+z[0]+' '+(a[1]+z[1])*.65+' '+z[0]+' '+z[1]*1.3:'L'+z[0]+' '+z[1]*1.3)+'"/>'; }); L.forEach(function(q,i){ o+='<rect class="k'+i+'" x="'+(q[0]-17)+'" y="'+(q[1]*1.3-10)+'" width="34" height="20" rx="5.500"/>'; }); return '<svg viewBox="0 0 100 130" aria-hidden="true">'+o+'</svg>'; }
+      function set(p){ cur=p; big=-1; b.hidden=c.hidden=true; v.hidden=false; o.classList.remove('big'); A('.br-ch-q button').forEach(function(x,i){ x.classList.toggle('on',i===p); x.setAttribute('aria-pressed',i===p?'true':'false'); }); v.innerHTML=[0,1,2].map(function(k){ return '<button data-v="'+k+'" style="--d:'+(k*.07)+'s" aria-label="Version '+(k+1)+', '+SURE[p][k]+'% sure">'+mini(k)+'<span><b>'+SURE[p][k]+'%</b> '+C.projects.utildraw.sure+'</span></button>'; }).join(''); }
+      function edges(only){ LINK[big].forEach(function(l,i){ if(only!=null&&l[0]!==only&&l[1]!==only) return; var a=N[l[0]], z=N[l[1]], m; a={x:a.x,y:a.y}; m=(a.y+z.y)/2; e.children[i].setAttribute('d',Math.abs(z.x-a.x)>Math.abs(z.y-a.y)*1.2?'M'+a.x+' '+a.y+' C'+(a.x+z.x)/2+' '+a.y+' '+(a.x+z.x)/2+' '+z.y+' '+z.x+' '+z.y:'M'+a.x+' '+a.y+' C'+a.x+' '+m+' '+z.x+' '+m+' '+z.x+' '+z.y); }); }
+      function place(){ if(big<0) return; var w=b.clientWidth, h=b.clientHeight, L=(w<420?SLIM:WIDE)[big]; if(!w) return; N=L.map(function(q,i){ return {x:q[0]/100*w,y:q[1]/100*h,e:nd.children[i]}; }); N.forEach(function(n){ n.e.style.transform='translate('+n.x+'px,'+n.y+'px) translate(-50%,-50%)'; }); edges(); map(); }
+      function open_(k){ big=k; extra=0; redrawn=0; v.hidden=true; b.hidden=c.hidden=false; o.classList.add('big'); b.classList.remove('full'); e.innerHTML=LINK[k].map(function(){ return '<path/>'; }).join(''); nd.innerHTML=NAME[cur].map(function(n,i){ return '<button class="k'+i+'" data-n="'+i+'">'+n+'</button>'; }).join('')+'<i></i><i></i><i></i><i></i>'; place(); stat(); if(!quiet&&b.animate) b.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}); }
+      function stat(){ st.innerHTML='<b>'+(extra+4).toLocaleString('en-IN')+'</b> blocks, <b>4</b> on screen, <b>'+redrawn+'</b> redrawn'; }
+      // the whole chart, very small: only what's on screen is awake
+      function map(upto){ var w=cv.clientWidth, h=cv.clientHeight, k=Math.min(2,devicePixelRatio||1), g=cv.getContext('2d'), n=upto==null?extra:upto, i; if(!w) return; cv.width=w*k; cv.height=h*k; g.setTransform(k,0,0,k,0,0);
+        var cols=Math.ceil(Math.sqrt(1008*w/h/1.7)), rows=Math.ceil(1008/cols), cw=w/cols, ch=h/rows, mx=Math.floor(cols/2)-1, my=Math.floor(rows/2)-1, seen=0, R=Covers.rnd(7);
+        var cells=[]; for(i=0;i<cols*rows;i++) cells.push(i); cells.sort(function(a,z){ function d(q){ return Math.abs(q%cols-mx-.5)+Math.abs(Math.floor(q/cols)-my-.5)*1.4+(q*37%11)*.12; } return d(a)-d(z); });
+        g.fillStyle='#BCD3E8'; for(i=4;i<Math.min(cells.length,n+4);i++) g.fillRect((cells[i]%cols)*cw+cw*.14,Math.floor(cells[i]/cols)*ch+ch*.22,cw*.72,ch*.52);
+        g.fillStyle='#1F7FC0'; for(i=0;i<4;i++) g.fillRect((cells[i]%cols)*cw+cw*.08,Math.floor(cells[i]/cols)*ch+ch*.14,cw*.84,ch*.7);
+        g.strokeStyle='#0B2E63'; g.lineWidth=1.5; g.strokeRect((mx-.6)*cw,(my-.6)*ch,cw*3.200,ch*3.200); }
+      function pile(){ if(extra>=1000){ say('draw',Y.stop); return; } var from=extra, t0=0; extra+=100; T.pile+=100; b.classList.add('full'); stat();
+        if(quiet) map(); else requestAnimationFrame(function f(n){ if(dead) return; t0=t0||n; var k=Math.min(1,(n-t0)/420); map(Math.round(from+(extra-from)*k)); if(k<1) requestAnimationFrame(f); });
+        say('draw',extra>=1000?Y.end:Y.pile[Math.min(extra/100-1,4)]); used('draw'); }
+      v.onclick=function(x){ var q=x.target.closest('button'); if(!q) return; var k=+q.dataset.v; open_(k); T.pick++; if(seen.indexOf(k)<0) seen.push(k); say('draw',seen.length===3&&T.pick===3?M.all:fill(SURE[cur][k]>85?M.high:M.low,{n:SURE[cur][k]})); used('draw'); };
+      $('.br-ch-q').onclick=function(x){ var q=x.target.closest('button'); if(!q) return; set(+q.dataset.p); say('draw',M.prompt); used('draw'); };
+      $('.br-ch-add').onclick=pile; $('.br-ch-bk').onclick=function(){ set(cur); say('draw',M.back); };
+      var hold=null;
+      nd.addEventListener('pointerdown',function(x){ var q=x.target.closest('button'); if(!q) return; var i=+q.dataset.n; hold={i:i,dx:N[i].x-x.clientX,dy:N[i].y-x.clientY,m:0}; q.setPointerCapture(x.pointerId); q.classList.add('up'); });
+      nd.addEventListener('pointermove',function(x){ if(!hold) return; var n=N[hold.i]; n.x=Math.max(20,Math.min(b.clientWidth-20,x.clientX+hold.dx)); n.y=Math.max(16,Math.min(b.clientHeight-16,x.clientY+hold.dy)); n.e.style.transform='translate('+n.x+'px,'+n.y+'px) translate(-50%,-50%)'; edges(hold.i); if(!hold.m){ hold.m=1; redrawn=1; stat(); } });
+      function drop(){ if(!hold) return; if(hold.m){ say('draw',fill(Y.drag,{n:num(extra+4)})); used('draw'); } N[hold.i].e.classList.remove('up'); hold=null; }
+      nd.addEventListener('pointerup',drop); nd.addEventListener('pointercancel',drop);
+      nd.addEventListener('keydown',function(x){ var q=x.target.closest('button'), m={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[x.key]; if(!q||!m) return; x.preventDefault(); var i=+q.dataset.n; N[i].x+=m[0]; N[i].y+=m[1]; N[i].e.style.transform='translate('+N[i].x+'px,'+N[i].y+'px) translate(-50%,-50%)'; edges(i); redrawn=1; stat(); });
+      if(window.ResizeObserver){ var ro=new ResizeObserver(place); ro.observe(b); kills.push(function(){ ro.disconnect(); }); }
+      set(0); say('draw',M.start); reset.push(function(){ set(0); seen=[]; say('draw',M.start); });
+      return {pile:function(){ if(big<0) open_(0); pile(); }};
+    })();
+
+    // ======================================================== the two that already happened
+    A('.br-ha-x').forEach(function(b){ b.onclick=function(){ var a=b.closest('article'), id=a.dataset.id, w=$('.win',a); $('.br-ha-t',a).textContent=SAY[id].touch; b.disabled=true; b.textContent='Told you'; if(!quiet&&w&&w.animate) w.animate([{transform:'none'},{transform:'rotate(-1.200deg)'},{transform:'rotate(.8deg)'},{transform:'none'}],{duration:420,easing:'ease-out'}); }; });
+
+    // ======================================================== the one that isn't ready to be broken
+    (function(){ var b=$('.br-wh-x'), t=$('.br-wh-s'), n=0; b.onclick=function(){ t.textContent=X.tape.no[Math.min(n++,2)]; if(!quiet&&b.animate) $('.br-pl',b).animate([0,-6,6,-4,3,0].map(function(x){ return {transform:'translateX('+x+'px)'}; }),{duration:360}); }; })();
+
+    // ======================================================== the loose parts inside "what the breakages taught me"
+    A('[data-bit]').forEach(function(b){ b.onclick=function(){ var k=b.dataset.bit;
+      if(k==='key') busy.key('W'); if(k==='pile'){ draw.pile(); b.classList.add('full'); } if(k==='plug') wires.flip(0);
+      if(!quiet&&b.animate){ if(k==='go') b.animate([{transform:'none',opacity:1},{transform:'translate(90px,-40px) rotate(8deg)',opacity:0,offset:.5},{transform:'translate(-40px,10px)',opacity:0,offset:.51},{transform:'none',opacity:1}],{duration:1100,easing:'cubic-bezier(.4,0,.3,1)'}); } }; });
+
+    // ======================================================== the damage report
+    function report(){
+      var N={}, keys=['cut','move','fake','key','sold','off'], G=C.report; if(!$('.br-re-t')) return;
+      keys.forEach(function(k){ N[k]=Math.round(T[k]); }); if(T.pile) { N.pile=T.pile; keys.push('pile'); } else { N.pick=T.pick; keys.push('pick'); }
+      var on=keys.filter(function(k){ return N[k]; }), h=$('.br-re-v h2'), p=$('.br-re-s');
+      $('.br-re-t').innerHTML=keys.map(function(k){ var r=k==='pile'?X.pile:G.rows[k]; return '<li class="'+(N[k]?'on':'')+'"><b>'+num(N[k])+'</b><span>'+r.w[N[k]===1?0:1]+'</span><em>'+(N[k]?r.fate:'left alone')+'</em></li>'; }).join('');
+      if(!on.length){ h.innerHTML=H(G.none.h,1); p.textContent=G.none.p; }
+      else { var l=on.map(function(k){ return form(k==='pile'?X.pile.line:G.line[k],N[k]); }), big=on.length>=5||T.cut>=8;
+        h.innerHTML=H(down||big?G.verdict.heavy:on.length>1?G.verdict.medium:G.verdict.light,1);
+        p.textContent=G.line.lead+(l.length>1?l.slice(0,-1).join(', ')+G.line.and+l[l.length-1]:l[0])+'.'+(down?' '+G.dark:''); }
+      $('.br-re-g').textContent=G.none.b; $('.br-re-g').hidden=!!on.length; $('.br-re-z').hidden=!on.length&&!main; $('.br-en-n').textContent=down||main?X.spare:'';
+      $('.br-ho-p').classList.toggle('out',!!wires.cut[0]);
+    }
+    $('.br-re-g').onclick=function(){ Site.glide($('.q-wires').getBoundingClientRect().top+scrollY-70,900); };
+    $('.br-re-z').onclick=function(){ Object.keys(T).forEach(function(k){ T[k]=0; }); reset.forEach(function(f){ f(); }); Object.keys(T).forEach(function(k){ T[k]=0; }); A('.used').forEach(function(e){ e.classList.remove('used'); }); report(); };
+
+    A('.br-s').forEach(function(s){ watch(s,s.dataset.toy); }); var pg=$('.br-en-p'); watch(pg,'end',function(v){ if(v) pg.classList.add('in'); });
+    report(); cab.size(); later(cab.size,900); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!dead) cab.size(); });
+    var tall=0, wait=0; if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ var h=box.offsetHeight; if(Math.abs(h-tall)<2) return; tall=h; clearTimeout(wait); wait=later(cab.size,60); }); ro.observe(box); kills.push(function(){ ro.disconnect(); }); }
+    return {size:cab.size,frame:function(){ return false; },kill:function(){ dead=true; timers.forEach(clearTimeout); kills.forEach(function(f){ f(); }); if(io) io.disconnect(); }};
+  }
+
+  BODIES.d={n:'Go on, break it',d:'Five working models. Cut the wires, fake the clicks, take the AI away.',html:html,init:init};
+})();
