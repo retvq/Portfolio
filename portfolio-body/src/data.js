@@ -134,7 +134,7 @@ COPY.a={
  open:{h:['Seven skies,','one window each'],p:'Every window has a piece of my work running in it. Take it slowly. The clouds do.'},
  more:'Read the story',
  projects:{
-  utilpulse:{h:['A workday,','seen from above'],p:'UtilPulse is a live view of a company’s day. Two of us built it from zero, and about 100 people now have it running all working day.',
+  utilpulse:{h:['A workday,','seen from above'],p:'UtilPulse is a live view of a company’s day. Two of us built it from zero, and it now runs all day for about 100 people.',
    hero:['99.95%','uptime'],small:[['about 27,000','screenshots a day'],['15','managers read its daily report']]},
   meetingiq:{h:['Everyone leaves with','their own minutes'],p:'MeetingIQ writes one summary per person, with that person’s tasks in it, and emails it over. You never have to hunt for your name in somebody else’s notes.',
    hero:['2 min','after an hour-long meeting, give or take'],small:[['90+','meetings so far'],['about 450','personal emails sent']]},
@@ -201,7 +201,7 @@ COPY.c={
   meetingiq:{sec:'Office life',h:['Note-taker','no longer needed'],deck:'An hour of talking, two minutes of waiting.',cap:'MeetingIQ at work. The names are samples.',
    p:['MeetingIQ sends each person at a meeting their own minutes and their own tasks. It has covered 90+ meetings and sent about 450 emails. The company had been paying for note-taking tools while good transcripts sat unread in Teams.']},
   crm:{sec:'Property',h:['Client tries Frappe next to Salesforce,','goes with Frappe'],deck:'Licence fees were a factor.',cap:'Pick a floor, see every flat. Sample data.',
-   p:['A real estate company, which this paper has agreed not to name, was paying heavily for Salesforce and wondered whether Frappe would do. The two were compared side by side.','The developer met the sales team twice before building anything. The cost sheet reached pre-production, and a teammate has since taken the project on.']},
+   p:['A real estate company, which this paper has agreed not to name, was paying heavily for Salesforce and wondered whether Frappe would do. It got a trial, with both systems on the table.','The developer met the sales team twice before building anything. The cost sheet reached pre-production, and a teammate has since taken the project on.']},
   utildraw:{sec:'Technology',h:['Man describes flowchart,','receives three'],deck:'Each arrives with a confidence score.',cap:'One sentence in, three versions out. Sample data.',
    p:['UtilDraw accepts speech, typing or a picture. It works from 1,500+ of the team’s old charts, which somebody had to clean up first. That somebody was also the entire development team.']},
   rag:{sec:'Books',h:['Software reads','the tables as well'],deck:'And shows its sources, unlike some.',cap:'The table row and the chart bar it answered from. Sample data.',link:'Get the code',
