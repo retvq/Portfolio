@@ -6,6 +6,9 @@
   var DAY=1440, C=COPY.b, P=C.projects;
   var DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Monday'];
 
+  // the community part of the weekend that has no window of its own
+  var HOST='Three international IEEE conferences, about 900 people in all, had me as their organising host.';
+
   // every project turns up at its own minute. All times are minutes since Monday 0:00
   var MONDAY=[['utilpulse',540,'day','l'],['meetingiq',690,'white','l'],['crm',855,'gold','r'],['utildraw',1005,'dusk','r'],['rag',1230,'b-late','l']];
   var NIGHTS=[['devhack',5*DAY+1320],['sih',6*DAY+185]];
@@ -71,14 +74,15 @@
 
       '<div class="mo-e"><section class="mo-kh mo-eh dk rv">'+head(C.hacks.h,'h2')+'<p class="mo-p">'+C.hacks.p+'</p></section>'+
         NIGHTS.map(night).join('')+
-        '<p class="mo-talk dk rv">'+C.hacks.talk+'</p></div>'+
+        '<p class="mo-talk dk rv">'+C.hacks.talk+' '+HOST+'</p></div>'+
 
       '<section class="mo-z"><div class="mo-zi"><h2><span>'+a.h[0]+'</span>'+time('',a.t,a.ap,'mo-big')+'<em class="sc">'+a.h[1]+'</em></h2><p class="mo-p">'+a.p+'</p></div>'+
         '<div class="mo-me rv">'+head(C.who.h,'h3')+'<p class="mo-p">'+C.who.p+'</p></div>'+
         '<div class="mo-last rv"><div class="win"><div class="bar"><s></s><s></s><s></s><b>Monday</b></div><div class="mo-cal">'+
           '<div class="mo-free"><p class="mo-hr"><span>8:00</span></p><p class="mo-hr"><span>8:30</span></p><p class="mo-hr"><span>9:00</span></p><div class="mo-nw"><i></i></div>'+
             head(e.h,'h2')+'<p class="mo-p">'+e.p+'</p><p class="mo-go"><a class="mo-b" href="mailto:'+ME.mail+'">'+e.mail+Site.ico.arr+'</a>'+
-            ME.cv.map(function(c,i){ return '<a class="mo-cv" href="'+c[1]+'" target="_blank" rel="noopener">'+e.cv[i]+Site.ico.up+'</a>'; }).join('')+'</p></div>'+
+            ME.cv.map(function(c,i){ return '<a class="mo-cv" href="'+c[1]+'" target="_blank" rel="noopener">'+e.cv[i]+Site.ico.up+'</a>'; }).join('')+'</p>'+
+            '<div class="mo-ag"><p>We could talk about</p><ul>'+ME.can.map(function(c){ return '<li>'+c+'</li>'; }).join('')+'</ul></div></div>'+
           '<div class="mo-nine">'+head(C.now.h,'h3')+'<p class="mo-p">'+C.now.p+'</p></div></div></div></div></section>'+
 
       '</div><i class="mo-end"></i>'+
@@ -101,16 +105,16 @@
       var c=q[n], A=c.firstChild, B=c.lastChild;
       c.style.transform='translate3d('+x.toFixed(4)+'em,0,0)';
       if(A.textContent!==a) A.textContent=a; if(B.textContent!==b) B.textContent=b;
-      A.style.transform='translate3d(0,'+(-f*.5).toFixed(3)+'em,0)'; A.style.opacity=(1-f).toFixed(3);
-      B.style.transform='translate3d(0,'+((1-f)*.5).toFixed(3)+'em,0)'; B.style.opacity=f.toFixed(3);
+      A.style.transform='translate3d(0,'+(-f*.24).toFixed(3)+'em,0)'; A.style.opacity=(1-f).toFixed(3);
+      B.style.transform='translate3d(0,'+((1-f)*.24).toFixed(3)+'em,0)'; B.style.opacity=f.toFixed(3);
     }
     self.set=function(t,force){
       if(!force&&self.t===t) return; self.t=t; if(force) last=[];
-      var m=((t%DAY)+DAY)%DAY, h=Math.floor(m/60), mi=m-h*60, one=Math.floor(mi%10), f=sm((mi%1-.45)/.55), ten=Math.floor(mi/10);
+      var m=((t%DAY)+DAY)%DAY, h=Math.floor(m/60), mi=m-h*60, one=Math.floor(mi%10), f=sm((mi%1-.55)/.45), ten=Math.floor(mi/10);
       var fT=one===9?f:0, fH=mi>=59?f:0, a=h%12||12, b=(h+1)%12||12;
       var v=[[a>9?'1':'',b>9?'1':'',fH],[String(a%10),String(b%10),fH],null,[String(ten),String((ten+1)%6),fT],[String(one),String((one+1)%10),f]], x=0, w=[0,0,0,0,0], i;
       for(i=0;i<5;i++) w[i]=v[i]?lerp(EM[v[i][0]],EM[v[i][1]],v[i][2]):EM[':'];
-      self.w=w[0]+w[1]+w[2]+w[3]+w[4]; if(mid) x=-(self.w+.30)/2;
+      self.w=w[0]+w[1]+w[2]+w[3]+w[4]; if(mid) x=-(self.w+.37)/2;
       for(i=0;i<5;i++){ if(v[i]) cell(i,x,v[i][0],v[i][1],v[i][2]); else q[2].style.transform='translate3d('+x.toFixed(4)+'em,0,0)'; x+=w[i]; }
       ap.style.transform='translate3d('+((x+.06)/.32).toFixed(3)+'em,0,0)'; var s=h<12?'am':'pm'; if(ap.textContent!==s) ap.textContent=s;
     };
@@ -139,13 +143,13 @@
       function h(e){ return e.getBoundingClientRect().height; }
       faces.forEach(function(f){ f.set(f.t==null?540:f.t,true); });
       own.forEach(function(f,j){ f.set(TO[j]); }); big.set(415);
-      var K=[], i, k; G={vh:vh,w:w,h:h(W),day:h(day)};
+      var K=[], i, k; G={vh:vh,w:w,h:h(W),day:h(day),small:w<=860||w/vh<.9};
       G.own=own.map(function(f){ return top(f.el); });
       K.push([-.95*vh,360]);
       if(live){
         G.F0=parseFloat(getComputedStyle(fc).fontSize); G.Fs=parseFloat(getComputedStyle(chs[0].querySelector('.mo-n')).fontSize); G.seat=parseFloat(getComputedStyle(txt[0]).top);
         fc.style.setProperty('--k',(G.F0/G.Fs).toFixed(3));
-        G.x0=(w-(own[0].w+.30)*G.F0)/2; G.y0=G.own[0];
+        G.x0=(w-(own[0].w+.37)*G.F0)/2; G.y0=G.own[0];
         G.s=chs.map(function(c){ var m=c.querySelector('.mo-m'); return top(m)+h(m)/2-(78+vh)/2; });          // the monitor is in the middle of the screen
         G.x=txt.map(function(t){ return t.getBoundingClientRect().left; });
         var c4=chs[4].querySelector('.mo-tc'); G.off=top(c4)+h(c4)-h(txt[4])-G.seat;                            // from here on the last text lets go of its place
@@ -213,7 +217,7 @@
       // the small marker
       var d=Math.min(7,Math.floor(T/DAY)), zz=y>G.sleep[0]&&y<G.sleep[1], mm=Math.floor(((T%DAY)+DAY)%DAY+.02), H=Math.floor(mm/60);
       ck.classList.toggle('on',y>-vh*.4&&r.bottom>vh*.62);
-      if(put.d!==d){ put.d=d; ckD.textContent=DAYS[d]; ckB.forEach(function(b,j){ b.classList.toggle('on',j===d); b.classList.toggle('was',j<d); }); }
+      if(put.d!==d){ put.d=d; ckD.textContent=G.small?DAYS[d].slice(0,3):DAYS[d]; ckB.forEach(function(b,j){ b.classList.toggle('on',j===d); b.classList.toggle('was',j<d); }); }
       ckT.textContent=zz?'asleep':(H%12||12)+':'+two(mm%60)+(H<12?' am':' pm');
       return still==null&&cur!==t;
     }
@@ -229,7 +233,7 @@
         if(i===1){ X=lerp(G.x[1],G.x[2],e); Y=G.seat-Math.sin(Math.PI*e)*Math.min(vh*.10,G.seat-92); }      // noon: across the sky
         if(i===3){                                                                  // it sets on the right, and comes up on the left as the moon once the monitor has left
           var u=r?Math.max(0,Math.min(1,(y-r[0])/(r[1]-r[0]))):0;
-          if(u<.5){ Y=G.seat+vh*.62*sm(u*2); o=1-sm(u*3.4-.6); } else { X=G.x[4]; Y=G.seat+vh*.40*(1-sm(u*2-1)); o=sm((u-.60)*3.6); night=1; }
+          if(u<.5){ Y=G.seat+vh*.62*sm(u*2); o=1-sm(u*3.4-.6); } else { X=G.x[4]; Y=G.seat+vh*.44*(1-sm((u-.62)/.38)); o=sm((u-.70)*4.2); night=1; }
         }
         if(i===4){ night=1; Y=G.seat-Math.max(0,y-G.off); }
         // the sun sits where it doesn't get in the way of the digits
