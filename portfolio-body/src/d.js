@@ -55,7 +55,7 @@
   function stWires(){
     return '<div class="br-wi-o"><svg class="br-wi-c" aria-hidden="true"></svg><div class="br-wi-a">'+C.projects.meetingiq.start+'</div><div class="br-wi-r">'+
       C.projects.meetingiq.lanes.map(function(n,i){
-        return '<div class="br-wi-l" data-i="'+i+'"><span>'+n+'</span><button aria-pressed="false" aria-label="Unplug '+n+'">'+plug()+'</button></div>'; }).join('')+
+        return '<div class="br-wi-l" data-i="'+i+'"><span>'+n.replace(/(,.*)/,'<small>$1</small>')+'</span><button aria-pressed="false" aria-label="Unplug '+n+'">'+plug()+'</button></div>'; }).join('')+
       '</div><div class="br-wi-b"><b>0</b><span>'+C.projects.meetingiq.sent[1]+'</span><em></em></div><u class="br-wi-d"></u></div>';
   }
   function stBusy(){
@@ -96,7 +96,7 @@
   function html(){
     var P=C.projects;
     function done(id){ var p=work(id); return '<article class="br-ha-a br-ha-'+id+'" data-id="'+id+'"><div class="br-ha-c" data-cover="'+id+'"></div><div class="br-ha-w"><h3>'+H(P[id].h)+'</h3><p class="br-ha-t" aria-live="polite"><b>'+p.n+'.</b> '+P[id].p+'</p><p class="br-ha-b"><button class="br-ha-x">Try anyway</button><button data-story="'+id+'">'+C.more.replace('How it really broke','What really happened')+Site.ico.arr+'</button></p></div></article>'; }
-    function how(i,at,bit,word){ var h=C.how.items[i], k=h[0].indexOf(at), a=h[0].slice(0,k), z=h[0].slice(k); if(word){ z='<span class="br-vh">'+word+'</span>'+z.slice(word.length); } return '<li><h3 class="rv">'+a+BIT[bit]+z+'</h3><p class="rv" style="--d:.08s">'+h[1]+'</p></li>'; }
+    function how(i,at,bit,word){ var h=C.how.items[i], k=h[0].indexOf(at), a=h[0].slice(0,k), z=h[0].slice(k); if(word){ z='<span class="br-vh">'+word+'</span>'+z.slice(word.length); } if(z.charAt(0)!==' '&&!word) z=' '+z; return '<li><h3 class="rv">'+a+BIT[bit]+z+'</h3><p class="rv" style="--d:.08s">'+h[1]+'</p></li>'; }
     return '<div class="br"><div class="br-ws" aria-hidden="true"></div>'+
 
     '<section class="br-i" id="work" data-off="0"><h2><span class="rv">'+C.open.h[0]+'</span> <em class="sc rv" style="--d:.1s">'+C.open.h[1]+'</em></h2><p class="br-ip rv" style="--d:.16s">'+C.open.p+'</p>'+
@@ -179,7 +179,7 @@
         for(i=1;i<5;i++){ var p=at(M[i-1],OUT[i-1],'b'), q=at(M[i],IN[i],'t'), sec=M[i].closest('.br-s'), sky=at($('.br-m',sec),0,'t'); S.push(hop(p,q,!slim&&sec.classList.contains('br-kw')?[q[0],sec.getBoundingClientRect().top-B.top]:null)); }
         // 5: out of the last model and left hanging: nothing after it needs power
         var h=at('.br-n',slim?(w-34)/w:.7,'t'), l=at(M[4],OUT[4],'b'); h[1]+=slim?74:96;
-        S.push(['M'+l[0]+' '+l[1]+drop(l,h)]); $('.br-hp').style.transform='translate('+h[0]+'px,'+h[1]+'px)';
+        var out=[lane,l[1]+92]; S.push(['M'+l[0]+' '+l[1]+(slim?drop(l,out)+drop(out,h):drop(l,h))]); $('.br-hp').style.transform='translate('+h[0]+'px,'+h[1]+'px)';
         // 6: out of the damage report, round the words, and into the side of the button that writes to me
         var r=at('.br-d .br-win',slim?.84:.72,'b'), e=at('.br-en-p',1,'m'), he=$('.br-e h2 em').getBoundingClientRect().right-B.left, ex=slim?lane:Math.min(w-40,Math.max(e[0]+190,he+60));
         S.push(['M'+r[0]+' '+r[1]+drop(r,[ex,e[1]-230])+' C'+ex+' '+(e[1]-80)+' '+(ex-(ex-e[0])*.1)+' '+e[1]+' '+e[0]+' '+e[1]]);
@@ -256,7 +256,7 @@
       var M=SAY.utilpulse, moves=0, sm=0, stop=0; hint.textContent=matchMedia('(hover:none)').matches?'Rub the sky':'Wiggle in here';
       function tick(k,n,hit){ var l=$('.'+k,log); $('b',l).textContent=num(n); l.classList.add('on'); if(hit&&!quiet){ l.classList.remove('go'); void l.offsetWidth; l.classList.add('go'); } }
       function fit(){ var k=Math.min(1.5,devicePixelRatio||1); cv.width=cv.clientWidth*k; cv.height=cv.clientHeight*k; g.setTransform(k,0,0,k,0,0); g.lineCap='round'; }
-      function paint(n){ raf=0; tr=tr.filter(function(p){ return-p[2]<1100; }); g.clearRect(0,0,cv.clientWidth,cv.clientHeight);
+      function paint(n){ raf=0; tr=tr.filter(function(p){ return n-p[2]<1100; }); g.clearRect(0,0,cv.clientWidth,cv.clientHeight);
         for(var i=1;i<tr.length;i++){ if(tr[i][2]-tr[i-1][2]>140) continue; var a=1-(n-tr[i][2])/1100; g.strokeStyle='rgba(255,255,255,'+(.85*a).toFixed(3)+')'; g.lineWidth=2+15*a; g.beginPath(); g.moveTo(tr[i-1][0],tr[i-1][1]); g.lineTo(tr[i][0],tr[i][1]); g.stroke(); }
         if(tr.length) raf=requestAnimationFrame(paint); }
       pad.addEventListener('pointermove',function(e){
@@ -318,8 +318,11 @@
       var LAY=[[[50,12],[50,37],[50,63],[50,88]],[[24,14],[24,48],[72,48],[72,84]],[[50,14],[18,50],[50,84],[82,50]]], LINK=[[[0,1],[1,2],[2,3]],[[0,1],[1,2],[2,3]],[[0,1],[0,2],[0,3]]];
       var WIDE=[[[13,38],[38,38],[64,38],[88,38]],[[14,26],[38,56],[62,26],[86,48]],[[50,18],[18,60],[48,72],[82,48]]], SLIM=[[[24,15],[74,15],[74,46],[25,46]],[[22,15],[33,46],[74,20],[78,48]],[[50,14],[19,52],[50,76],[80,46]]];
       var M=SAY.utildraw, Y=X.draw, seen=[], o=$('.br-ch-o'), v=$('.br-ch-v'), b=$('.br-ch-b'), c=$('.br-ch-c'), e=$('.br-ch-e'), nd=$('.br-ch-n'), st=$('.br-ch-s'), cv=$('.br-ch-m canvas'), cur=0, big=-1, N=[], extra=0, redrawn=0;
-      function mini(k){ var L=LAY[k], o=''; LINK[k].forEach(function(l){ var a=L[l[0]], z=L[l[1]]; o+='<path d="M'+a[0]+' '+a[1]*1.3+(LINK[k]===LINK[2]?' C'+a[0]+' '+(a[1]+z[1])*.65+' '+z[0]+' '+(a[1]+z[1])*.65+' '+z[0]+' '+z[1]*1.3:'L'+z[0]+' '+z[1]*1.3)+'"/>'; }); L.forEach(function(q,i){ o+='<rect class="k'+i+'" x="'+(q[0]-17)+'" y="'+(q[1]*1.3-10)+'" width="34" height="20" rx="5.500"/>'; }); return '<svg viewBox="0 0 100 130" aria-hidden="true">'+o+'</svg>'; }
-      function set(p){ cur=p; big=-1; b.hidden=c.hidden=true; v.hidden=false; o.classList.remove('big'); A('.br-ch-q button').forEach(function(x,i){ x.classList.toggle('on',i===p); x.setAttribute('aria-pressed',i===p?'true':'false'); }); v.innerHTML=[0,1,2].map(function(k){ return '<button data-v="'+k+'" style="--d:'+(k*.07)+'s" aria-label="Version '+(k+1)+', '+SURE[p][k]+'% sure">'+mini(k)+'<span><b>'+SURE[p][k]+'%</b> '+C.projects.utildraw.sure+'</span></button>'; }).join(''); }
+      // on a phone the cards are narrow and tall, so the small charts are drawn that way too
+      var slender=false; function narrow(){ return o.clientWidth>0&&o.clientWidth<420; }
+      function mini(k){ var L=LAY[k], o='', f=slender?2:1.3, rw=slender?42:34, rh=slender?27:20, fx=slender?function(x){ return 50+(x-50)*.9; }:function(x){ return x; }; LINK[k].forEach(function(l){ var a=L[l[0]], z=L[l[1]], x0=fx(a[0]), x1=fx(z[0]), y0=a[1]*f, y1=z[1]*f, m=(y0+y1)/2;
+        o+='<path d="M'+x0+' '+y0+(k===2?' C'+x0+' '+m+' '+x1+' '+m+' '+x1+' '+y1:'L'+x1+' '+y1)+'"/>'; }); L.forEach(function(q,i){ o+='<rect class="k'+i+'" x="'+(fx(q[0])-rw/2)+'" y="'+(q[1]*f-rh/2)+'" width="'+rw+'" height="'+rh+'" rx="6"/>'; }); return '<svg viewBox="0 0 100 '+100*f+'" aria-hidden="true">'+o+'</svg>'; }
+      function set(p){ cur=p; big=-1; slender=narrow(); b.hidden=c.hidden=true; v.hidden=false; o.classList.remove('big'); A('.br-ch-q button').forEach(function(x,i){ x.classList.toggle('on',i===p); x.setAttribute('aria-pressed',i===p?'true':'false'); }); v.innerHTML=[0,1,2].map(function(k){ return '<button data-v="'+k+'" style="--d:'+(k*.07)+'s" aria-label="Version '+(k+1)+', '+SURE[p][k]+'% sure">'+mini(k)+'<span><b>'+SURE[p][k]+'%</b> '+C.projects.utildraw.sure+'</span></button>'; }).join(''); }
       function edges(only){ LINK[big].forEach(function(l,i){ if(only!=null&&l[0]!==only&&l[1]!==only) return; var a=N[l[0]], z=N[l[1]], m; a={x:a.x,y:a.y}; m=(a.y+z.y)/2; e.children[i].setAttribute('d',Math.abs(z.x-a.x)>Math.abs(z.y-a.y)*1.2?'M'+a.x+' '+a.y+' C'+(a.x+z.x)/2+' '+a.y+' '+(a.x+z.x)/2+' '+z.y+' '+z.x+' '+z.y:'M'+a.x+' '+a.y+' C'+a.x+' '+m+' '+z.x+' '+m+' '+z.x+' '+z.y); }); }
       function place(){ if(big<0) return; var w=b.clientWidth, h=b.clientHeight, L=(w<420?SLIM:WIDE)[big]; if(!w) return; N=L.map(function(q,i){ return {x:q[0]/100*w,y:q[1]/100*h,e:nd.children[i]}; }); N.forEach(function(n){ n.e.style.transform='translate('+n.x+'px,'+n.y+'px) translate(-50%,-50%)'; }); edges(); map(); }
       function open_(k){ big=k; extra=0; redrawn=0; v.hidden=true; b.hidden=c.hidden=false; o.classList.add('big'); b.classList.remove('full'); e.innerHTML=LINK[k].map(function(){ return '<path/>'; }).join(''); nd.innerHTML=NAME[cur].map(function(n,i){ return '<button class="k'+i+'" data-n="'+i+'">'+n+'</button>'; }).join('')+'<i></i><i></i><i></i><i></i>'; place(); stat(); if(!quiet&&b.animate) b.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}); }
@@ -343,7 +346,7 @@
       function drop(){ if(!hold) return; if(hold.m){ say('draw',fill(Y.drag,{n:num(extra+4)})); used('draw'); } N[hold.i].e.classList.remove('up'); hold=null; }
       nd.addEventListener('pointerup',drop); nd.addEventListener('pointercancel',drop);
       nd.addEventListener('keydown',function(x){ var q=x.target.closest('button'), m={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[x.key]; if(!q||!m) return; x.preventDefault(); var i=+q.dataset.n; N[i].x+=m[0]; N[i].y+=m[1]; N[i].e.style.transform='translate('+N[i].x+'px,'+N[i].y+'px) translate(-50%,-50%)'; edges(i); redrawn=1; stat(); });
-      if(window.ResizeObserver){ var ro=new ResizeObserver(place); ro.observe(b); kills.push(function(){ ro.disconnect(); }); }
+      if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ if(big<0&&narrow()!==slender) set(cur); place(); }); ro.observe(b); ro.observe(o); kills.push(function(){ ro.disconnect(); }); }
       set(0); say('draw',M.start); reset.push(function(){ set(0); seen=[]; say('draw',M.start); });
       return {pile:function(){ if(big<0) open_(0); pile(); }};
     })();
