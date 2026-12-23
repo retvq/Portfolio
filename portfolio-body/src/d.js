@@ -10,7 +10,8 @@
   // Most of them come from COPY.d in data.js. The few below belong to things only this page has:
   // the big plug on the first screen, the pile of flowchart blocks and the switch on the wall.
   var C=COPY.d, X={
-    plug:{ start:'Start with this one. Pull it.', off:'There goes the headline. It had no backup.', on:'And it’s back. The next five put up more of a fight.' },
+    plug:{ start:'Start with this one. Pull it.', off:'There goes the headline. It had no backup.', on:'And it’s back. The next five put up more of a fight.',
+      only:['You took out one headline, and then you put it back.','You took out the headline and left it off. The other five have backups.'] },
     draw:{ h:['Make it','too big'], ask:['Draw me','a sale','a first week','a refund'], p:'You say it once and it draws three. Pick your favourite, then keep piling on until it slows down.',
       pile:['A hundred more. Now drag a block.','Still smooth. Drag something.','Only the part on screen stays awake.','You’re enjoying this.','That’s a wall now, and it still drags.'], end:'Fine, you win on size. It still drags.', stop:'Somebody has to read it, you know.', drag:'{n} blocks. You moved one, so it redrew one.', add:'Pile on 100 more' },
     pile:{ w:['block piled on','blocks piled on'], fate:'It only redraws the one you move.', line:['piled on {n} block','piled on {n} blocks'] },
@@ -131,7 +132,7 @@
     function A(q,e){ return [].slice.call((e||R).querySelectorAll(q)); }
     var box=$('.br'), dead=false, timers=[], vis={}, kills=[], reset=[];
     // what this visitor has done so far
-    var T={cut:0,move:0,fake:0,key:0,sold:0,off:0,pick:0,pile:0}, main=false, down=false, brain=true, SAY=C.say;
+    var T={cut:0,move:0,fake:0,key:0,sold:0,off:0,pick:0,pile:0}, main=false, pulled=false, down=false, brain=true, SAY=C.say;
 
     function later(f,ms){ var h=setTimeout(function(){ if(!dead) f(); },ms); timers.push(h); return h; }
     function pause(ms){ return new Promise(function(ok){ later(ok,ms); }); }
@@ -177,16 +178,17 @@
         function hop(p,q,mid){ // slim: swing out to the margin, run past the words, swing back in
           if(slim){ var o=[lane,p[1]+92], n=[lane,q[1]-92]; return ['M'+p[0]+' '+p[1]+drop(p,o)+' C'+(lane-5)+' '+(o[1]+(n[1]-o[1])*.33)+' '+(lane+5)+' '+(o[1]+(n[1]-o[1])*.66)+' '+n[0]+' '+n[1]+drop(n,q)]; }
           return ['M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+(mid?drop(p,mid)+drop(mid,q):drop(p,q))]; }
+        // 2 to 5: from each model to the next
         for(i=1;i<5;i++){ var p=at(M[i-1],OUT[i-1],'b'), q=at(M[i],IN[i],'t'), sec=M[i].closest('.br-s'), wide=!slim&&sec.classList.contains('br-kw');
           if(wide) q[0]=Math.max(q[0],$('.br-h em',sec).getBoundingClientRect().right-B.left+66);   // past the end of the heading
           S.push(hop(p,q,wide?[q[0],sec.getBoundingClientRect().top-B.top]:null)); }
-        // 5: out of the last model and left hanging: nothing after it needs power
+        // 6: out of the last model and left hanging: nothing after it needs power
         var h=at('.br-n',slim?(w-34)/w:.7,'t'), l=at(M[4],OUT[4],'b'); h[1]+=slim?74:96;
         var out=[lane,l[1]+92]; S.push(['M'+l[0]+' '+l[1]+(slim?drop(l,out)+drop(out,h):drop(l,h))]); $('.br-hp').style.transform='translate('+h[0]+'px,'+h[1]+'px)';
-        // 6: out of the damage report, round the words, and into the side of the button that writes to me
+        // 7: out of the damage report, round the words, and into the side of the button that writes to me
         var r=at('.br-d .br-win',slim?.84:.72,'b'), e=at('.br-en-p',1,'m'), he=$('.br-e h2 em').getBoundingClientRect().right-B.left, ex=slim?lane:Math.min(w-40,Math.max(e[0]+190,he+60));
         S.push(['M'+r[0]+' '+r[1]+drop(r,[ex,e[1]-230])+' C'+ex+' '+(e[1]-80)+' '+(ex-(ex-e[0])*.1)+' '+e[1]+' '+e[0]+' '+e[1]]);
-        // 7: from the switch on the wall to the monitor it feeds
+        // 8: from the switch on the wall to the monitor it feeds
         var x=at('.br-do-w',slim?.5:0,slim?'b':'m'), y=slim?[x[0],at('.q-rag .br-win',.5,'t')[1]]:at('.q-rag .br-win',1,'m');
         S.push(slim?['M'+x[0]+' '+x[1]+' L'+y[0]+' '+y[1]]:['M'+x[0]+' '+x[1]+' C'+(x[0]-40)+' '+(x[1]+50)+' '+(y[0]+44)+' '+(y[1]+54)+' '+y[0]+' '+y[1]]);
         while(segs.length<S.length) mk();
@@ -195,7 +197,7 @@
       }
       // paths are worked out in page positions; every piece is drawn from its own top
       function shift(d,y0){ var n=0; return d.replace(/-?\d+(\.\d+)?/g,function(v){ n++; return n%2?v:(+v-y0).toFixed(1); }); }
-      function power(){ segs.forEach(function(s,i){ s.live=i===7?brain:i===0||(!main&&(i===1||!down)); s.e.classList.toggle('dark',!s.live); play(s); }); box.classList.toggle('nopower',main||down); }
+      function power(){ segs.forEach(function(s,i){ s.live=i===8?brain:i===0||(!main&&(i===1||!down)); s.e.classList.toggle('dark',!s.live); play(s); }); box.classList.toggle('nopower',main||down); }
       var hp=document.createElement('div'); hp.className='br-hp'; hp.innerHTML=plug(); host.appendChild(hp);
       return {size:size,power:power};
     })();
@@ -203,7 +205,7 @@
     // ======================================================== the plug on the first screen
     (function(){
       var b=$('.br-gp'), n=$('.br-is'), sec=$('.br-i');
-      function flip(){ main=!main; b.setAttribute('aria-pressed',main?'true':'false'); b.setAttribute('aria-label',main?'Plug it back in':'Pull the plug'); sec.classList.toggle('out',main); sec.classList.add('used'); if(main) spark($('.br-ig'),12); n.textContent=main?X.plug.off:X.plug.on; cab.power(); report(); }
+      function flip(){ main=!main; pulled=true; b.setAttribute('aria-pressed',main?'true':'false'); b.setAttribute('aria-label',main?'Plug it back in':'Pull the plug'); sec.classList.toggle('out',main); sec.classList.add('used'); if(main) spark($('.br-ig'),12); n.textContent=main?X.plug.off:X.plug.on; cab.power(); report(); }
       b.onclick=flip; reset.push(function(){ if(main) flip(); });
     })();
 
@@ -378,15 +380,16 @@
       keys.forEach(function(k){ N[k]=Math.round(T[k]); }); if(T.pile) { N.pile=T.pile; keys.push('pile'); } else { N.pick=T.pick; keys.push('pick'); }
       var on=keys.filter(function(k){ return N[k]; }), h=$('.br-re-v h2'), p=$('.br-re-s');
       $('.br-re-t').innerHTML=keys.map(function(k){ var r=k==='pile'?X.pile:G.rows[k]; return '<li class="'+(N[k]?'on':'')+'"><b>'+num(N[k])+'</b><span>'+r.w[N[k]===1?0:1]+'</span><em>'+(N[k]?r.fate:'left alone')+'</em></li>'; }).join('');
-      if(!on.length){ h.innerHTML=H(G.none.h,1); p.textContent=G.none.p; }
+      if(!on.length&&!pulled){ h.innerHTML=H(G.none.h,1); p.textContent=G.none.p; }
+      else if(!on.length){ h.innerHTML=H(G.verdict.light,1); p.textContent=X.plug.only[main?1:0]; }
       else { var l=on.map(function(k){ return form(k==='pile'?X.pile.line:G.line[k],N[k]); }), big=on.length>=5||T.cut>=8;
         h.innerHTML=H(down||big?G.verdict.heavy:on.length>1?G.verdict.medium:G.verdict.light,1);
         p.textContent=G.line.lead+(l.length>1?l.slice(0,-1).join(', ')+G.line.and+l[l.length-1]:l[0])+'.'+(down?' '+G.dark:''); }
-      $('.br-re-g').textContent=G.none.b; $('.br-re-g').hidden=!!on.length; $('.br-re-z').hidden=!on.length&&!main; $('.br-en-n').textContent=down||main?X.spare:'';
+      $('.br-re-g').textContent=G.none.b; $('.br-re-g').hidden=!!on.length||pulled; $('.br-re-z').hidden=!on.length&&!pulled; $('.br-en-n').textContent=down||main?X.spare:'';
       $('.br-ho-p').classList.toggle('out',!!wires.cut[0]);
     }
     $('.br-re-g').onclick=function(){ Site.glide($('.q-wires').getBoundingClientRect().top+scrollY-70,900); };
-    $('.br-re-z').onclick=function(){ Object.keys(T).forEach(function(k){ T[k]=0; }); reset.forEach(function(f){ f(); }); Object.keys(T).forEach(function(k){ T[k]=0; }); A('.used').forEach(function(e){ e.classList.remove('used'); }); report(); };
+    $('.br-re-z').onclick=function(){ Object.keys(T).forEach(function(k){ T[k]=0; }); reset.forEach(function(f){ f(); }); pulled=false; Object.keys(T).forEach(function(k){ T[k]=0; }); A('.used').forEach(function(e){ e.classList.remove('used'); }); report(); };
 
     A('.br-s').forEach(function(s){ watch(s,s.dataset.toy); }); var pg=$('.br-en-p'); watch(pg,'end',function(v){ if(v) pg.classList.add('in'); });
     report(); cab.size(); later(cab.size,900); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!dead) cab.size(); });
