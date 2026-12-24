@@ -75,7 +75,7 @@
 .br .br-kw .br-h{padding-left:var(--g)}.br .br-kw .br-t{padding-right:var(--g)}
 .br .br-kw .br-m{grid-column:1/3;margin-top:46px}.br .br-kw .br-h{white-space:nowrap}
 .br .br-win{position:absolute;z-index:3;border-radius:16px}
-.br .br-kr .br-win,.br .br-d .br-win{left:8.500%;right:7%;top:12%;bottom:11%}
+.br .br-kr .br-win{left:8.500%;right:7%;top:12%;bottom:11%}
 .br .br-kl .br-win{left:7%;right:8.500%;top:12%;bottom:11%}
 .br .q-busy .br-win{left:33%;right:6%;top:9%;bottom:10%}
 .br .q-rag .br-win{left:6%;right:26%;top:9%;bottom:10%}
@@ -206,7 +206,7 @@
 .br .br-ch-c{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-top:12px}.br .br-ch-add{min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;transition:transform .1s}.br .br-ch-add:active{transform:scale(.96)}.br .br-ch-bk{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold);text-decoration-thickness:2px}.br .br-ch-s{margin-left:auto;color:#3A5379;font-variant-numeric:tabular-nums}.br .br-ch-s b{color:var(--ink);font-weight:600}
 
 /* ---- the two that already happened: one evening that turns into night ---- */
-.br .br-n{margin-top:clamp(180px,28vh,270px);padding:0 clamp(16px,2.500vw,40px)}
+.br .br-n{margin-top:clamp(110px,16vh,165px);padding:0 clamp(16px,2.500vw,40px)}
 .br .br-ha-h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px;padding:0 calc(var(--g) - clamp(16px,2.500vw,40px))}.br .br-ha-h .br-p{max-width:17em;padding-bottom:.5em}
 .br .br-ha-p{position:relative;margin-top:44px;border-radius:38px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;isolation:isolate}
 .br .br-ha-n{position:absolute;inset:0;-webkit-mask-image:linear-gradient(100deg,transparent 34%,#000 64%);mask-image:linear-gradient(100deg,transparent 34%,#000 64%)}
@@ -224,12 +224,12 @@
 .br .br-ha-o{display:flex;flex-wrap:wrap;gap:4px 34px;justify-content:center;margin-top:26px;font-size:17px;color:#17406F}.br .br-ha-o dt{font:400 25px/1.1 var(--sc);font-size:32px;line-height:.8;color:var(--blue)}.br .br-ha-o b{font-weight:600;color:var(--ink)}
 
 /* ---- what the breakages taught me ---- */
-.br section.br-l{max-width:1760px;margin:0 auto;padding:clamp(130px,20vh,210px) var(--g) 0}
+.br section.br-l{max-width:1760px;margin:0 auto;padding:clamp(112px,17vh,176px) var(--g) 0}
 .br .br-l ol{margin-top:clamp(50px,9vh,96px);display:grid;gap:clamp(44px,7.500vh,84px)}
 .br .br-l li{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr);gap:20px 5vw;align-items:center}
 .br .br-l li:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.500fr)}.br .br-l li:nth-child(even) h3{order:2}
 .br .br-l h3{font:400 clamp(46px,5.300vw,96px)/1 var(--se);letter-spacing:-.02em}
-.br .br-l li p{font-size:clamp(17px,1.250vw,20px);line-height:1.5;color:#17406F;max-width:27em}
+.br .br-l li p{font-size:clamp(17px,1.250vw,20px);line-height:1.5;color:#17406F;max-width:27em;text-wrap:pretty}
 .br .br-l h3 button{position:relative;display:inline-block;vertical-align:middle;margin:0 .1em}
 .br .br-l h3 button::after{content:'';position:absolute;left:50%;top:50%;width:100%;height:100%;min-width:46px;min-height:46px;transform:translate(-50%,-50%)}
 .br .br-ho-k{width:.98em;height:.86em;font-size:1em;font-weight:500;border-radius:.2em;box-shadow:0 0 0 1px rgba(11,46,99,.16),0 .08em 0 #BFD2E5;color:var(--blue)}
@@ -241,24 +241,34 @@
 .br .br-ho-g{width:1.250em;height:.86em}.br .br-ho-g svg{width:100%;height:100%;overflow:visible}.br .br-ho-g rect{fill:var(--gold)}.br .br-ho-g path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---- who fixes it, and what is not ready to be broken ---- */
-.br .br-o{display:grid;grid-template-columns:minmax(0,1.350fr) minmax(0,1fr);gap:6vw;align-items:end;max-width:1760px;margin:0 auto;padding:clamp(130px,20vh,210px) var(--g) 0}
+.br .br-o{display:grid;grid-template-columns:minmax(0,1.350fr) minmax(0,1fr);gap:6vw;align-items:end;max-width:1760px;margin:0 auto;padding:clamp(112px,17vh,176px) var(--g) 0}
 .br .br-wh-w p{margin-top:32px;font-size:clamp(18px,1.450vw,22px);line-height:1.5;max-width:28em;color:#17406F}
 .br .br-wh-n{position:relative;background:var(--cream);border-radius:28px;padding:36px 36px 30px;box-shadow:0 26px 60px -24px rgba(11,46,99,.3)}
 .br .br-wh-n h3{font:400 clamp(32px,2.700vw,44px)/1 var(--se);margin-top:22px}.br .br-wh-n p{margin-top:12px;font-size:17px;line-height:1.5;color:#26456F}
 .br .br-wh-x{position:relative;display:block;width:220px;height:76px}.br .br-wh-x .br-pl{width:190px}.br .br-wh-x span{position:absolute;left:34px;top:19px;height:38px;padding:0 20px;display:flex;align-items:center;background:#F2E77E;font:400 25px/1 var(--se);transform:rotate(-4deg);box-shadow:0 3px 8px rgba(11,46,99,.18);white-space:nowrap}
 .br .br-wh-n .br-wh-s{font:400 22px/1.15 var(--se);color:var(--ink);min-height:1.2em;margin-top:14px}
 
-/* ---- the damage report ---- */
-.br .br-d{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(28px,3.400vw,60px);align-items:center;padding-left:var(--g);margin-top:clamp(140px,21vh,220px)}
-.br .br-d .br-m{border-radius:38px 0 0 38px}.br .br-d .br-win{left:8.500%;right:7%;top:11%;bottom:11%}
+/* ---- the damage report: the window is as tall as what there is to report ---- */
+.br .br-d{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(28px,3.400vw,60px);align-items:center;padding-left:var(--g);margin-top:clamp(96px,14vh,150px)}
+.br .br-d .br-m{display:grid;align-content:center;height:auto;min-height:clamp(380px,56vh,560px);padding:clamp(48px,8vh,84px) 0;border-radius:38px 0 0 38px}
+.br .br-d .br-win{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0 7% 0 8.500%;height:auto}
+.br .br-d .scr{position:relative;inset:auto;margin-top:38px;container-type:inline-size;content-visibility:visible}
 .br .br-re-s{margin-top:42px;font:400 clamp(24px,2vw,32px)/1.22 var(--se);color:#17406F;max-width:17em;text-wrap:pretty}
-.br .br-re-b{margin-top:18px}
+.br .br-re-b{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:18px}
 .br .br-re-b .br-re-g{min-height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none}
-.br .br-re-t{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(8px,2cqh,18px) clamp(20px,3.600cqw,40px)}
-.br .br-re-t li{flex:1;display:grid;grid-template-columns:2.300em minmax(0,.9fr) minmax(0,1fr);gap:0 18px;align-items:center;border-top:1px solid rgba(11,46,99,.1);font:500 clamp(15px,2cqw,18px)/1.25 var(--sa);color:#58708F}.br .br-re-t li:first-child{border-top:0}
-.br .br-re-t b{font:400 clamp(38px,7cqw,66px)/.9 var(--se);color:#7A93B0;text-align:right;letter-spacing:-.02em;min-width:1.500em;font-variant-numeric:tabular-nums}.br .br-re-t em{font:400 clamp(19px,2.700cqw,25px)/1.12 var(--se)}
-.br .br-re-t{--c:3.6em}.br .br-re-t li{grid-template-columns:clamp(70px,14cqw,132px) minmax(0,.85fr) minmax(0,1fr)}
-.br .br-re-t .on{color:var(--ink)}.br .br-re-t .on b{color:var(--blue)}
+.br .br-re-t{padding:clamp(6px,1vh,14px) clamp(20px,3.600cqw,40px)}
+.br .br-re-t li{min-height:clamp(58px,7.600vh,84px);display:grid;grid-template-columns:clamp(70px,14cqw,132px) minmax(0,.85fr) minmax(0,1fr);gap:0 18px;align-items:center;border-top:1px solid rgba(11,46,99,.1);font:500 clamp(15px,2cqw,18px)/1.25 var(--sa);color:var(--ink)}
+.br .br-re-t li:first-child{border-top:0}
+.br .br-re-t b{font:400 clamp(38px,7cqw,66px)/.9 var(--se);color:var(--blue);text-align:right;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.br .br-re-t em{font:400 clamp(19px,2.700cqw,25px)/1.12 var(--se)}
+/* one to three rows get more room each */
+.br .br-re-t.few li{min-height:clamp(76px,11.500vh,120px)}.br .br-re-t.few b{font-size:clamp(50px,10cqw,92px)}.br .br-re-t.few em{font-size:clamp(23px,3.800cqw,32px)}
+/* a last line instead of the rows that would all say zero */
+.br .br-re-t li.last,.br .br-re-t.few li.last{min-height:clamp(50px,6.500vh,66px)}.br .br-re-t .last em{grid-column:2/4;color:#4A6488;font-size:clamp(19px,2.700cqw,25px)}
+/* nothing broken: one big number and one line */
+.br .br-re-t li.zero{grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 clamp(24px,5cqw,48px);padding:clamp(10px,2vh,22px) 0 clamp(16px,3vh,30px)}
+.br .br-re-t .zero b{grid-row:1/5;font-size:clamp(130px,27cqw,240px);line-height:.86}
+.br .br-re-t .zero span{grid-row:2;grid-column:2;font-size:clamp(17px,2.400cqw,21px)}.br .br-re-t .zero em{grid-row:3;grid-column:2;margin-top:8px;font-size:clamp(28px,4.800cqw,42px);line-height:1.04;max-width:11em;text-wrap:balance}
 
 /* ---- last screen ---- */
 .br .br-e{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(150px,24vh,250px) 24px clamp(90px,13vh,150px)}
@@ -297,9 +307,11 @@
 .br .big .br-ch-q{display:none}.br .big .br-ch-b{margin-top:0}
 .br .br-ch-c{margin-top:8px;gap:0 14px}.br .br-ch-add{padding:0 18px}.br .br-ch-s{order:-1;flex:0 0 100%;margin:0 0 6px;text-align:center}
 .br .br-ch-m{right:8px;bottom:8px;width:112px;padding:5px}
-.br .br-re-t{padding:4px 14px}.br .br-re-t li{grid-template-columns:58px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 12px;font-size:15px}.br .br-re-t b{grid-row:1/5;font-size:36px;min-width:0}.br .br-re-t span{grid-row:2}.br .br-re-t em{grid-row:3;grid-column:2;font-size:18px}
-/* what was left alone only takes one short line */
-.br .br-re-t li{flex:1 1 auto}.br .br-re-t li:not(.on) em{display:none}.br .br-re-t li:not(.on) b{font-size:28px}
+.br .br-re-t{padding:4px 14px}.br .br-re-t li,.br .br-re-t.few li{min-height:56px;padding:6px 0;grid-template-columns:58px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 12px;font-size:15px}
+.br .br-re-t b,.br .br-re-t.few b{grid-row:1/5;font-size:36px}.br .br-re-t span{grid-row:2}.br .br-re-t em{grid-row:3;grid-column:2;font-size:18px}
+.br .br-re-t.few li{min-height:78px}.br .br-re-t.few b{font-size:48px}.br .br-re-t.few em{font-size:20px}
+.br .br-re-t li.last,.br .br-re-t.few li.last{min-height:46px}.br .br-re-t .last em{grid-column:2}
+.br .br-re-t.few li.zero{grid-template-columns:auto minmax(0,1fr);gap:0 20px;padding:14px 4px 20px}.br .br-re-t.few .zero b{font-size:132px}.br .br-re-t.few .zero span{font-size:16px}.br .br-re-t.few .zero em{margin-top:6px;font-size:26px}
 }
 
 /* ================================================================ phones and upright tablets */
@@ -313,11 +325,11 @@
 .br .br-s .br-h{padding:0 36px 0 var(--g);white-space:normal;align-self:stretch}
 .br .br-s .br-t{display:contents}
 .br .br-s .br-p{margin:22px 42px 0 var(--g);font-size:17px;max-width:34em}
-.br .br-s .br-m,.br .br-d .br-m{order:2;margin:20px 8px 0;border-radius:26px;height:auto;padding:36px 0 32px}
+.br .br-s .br-m,.br .br-d .br-m{order:2;margin:20px 8px 0;border-radius:26px;height:auto;padding:36px 0 32px}.br .br-d .br-m{min-height:0}
 .br .br-s .br-f{order:3;margin:8px 44px 0 var(--g);font-size:15.5px;gap:0 18px;justify-content:space-between;flex-wrap:nowrap;white-space:nowrap;max-width:420px}.br .br-s .br-f button{gap:6px}
-.br .br-m .br-win,.br .br-s .br-m .br-win{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0 10px;height:var(--wh);border-radius:14px}
-.br .br-win .bar{height:36px}.br .br-win .scr{inset:36px 0 0 0}
-.br .q-wires{--wh:420px}.br .q-busy{--wh:404px}.br .q-flat{--wh:474px}.br .q-rag{--wh:482px}.br .q-draw{--wh:392px}.br .br-d{--wh:404px}
+.br .br-m .br-win,.br .br-s .br-m .br-win{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0 10px;height:var(--wh);border-radius:14px}.br .br-d .br-m .br-win{height:auto}
+.br .br-win .bar{height:36px}.br .br-win .scr{inset:36px 0 0 0}.br .br-d .scr{inset:auto;margin-top:36px}
+.br .q-wires{--wh:420px}.br .q-busy{--wh:404px}.br .q-flat{--wh:474px}.br .q-rag{--wh:482px}.br .q-draw{--wh:392px}
 .br .q-busy .br-m{padding-top:124px}.br .br-bu-h{left:0;right:0;top:38px;text-align:center;font-size:58px;color:#fff;text-shadow:0 2px 18px rgba(10,52,108,.55)}
 .br .q-rag .br-m{padding:116px 0 26px}
 .br .br-do-w{right:auto;left:50%;top:12px;margin:0 0 0 -124px;width:248px;flex-direction:row;justify-content:space-between;padding:9px 11px 9px 20px;border-radius:20px;gap:10px}.br .br-do-w p{order:-1;text-align:left;font-size:17px;max-width:none}
@@ -333,12 +345,12 @@
 .br section.br-l{padding:88px var(--g) 0}.br .br-l ol{margin-top:36px;gap:34px}.br .br-l li,.br .br-l li:nth-child(even){display:block}.br .br-l h3{font-size:clamp(33px,10.600vw,84px)}.br .br-l li p{margin-top:9px;font-size:17px;max-width:32em}
 .br .br-l li:nth-child(even){padding-left:0}
 .br .br-o{display:block;padding:92px var(--g) 0}.br .br-wh-w p{margin-top:22px;font-size:18px}.br .br-wh-n{margin-top:40px;padding:26px 22px 24px;border-radius:24px}
-.br .br-d{display:flex;flex-direction:column;align-items:stretch;padding:0;margin-top:92px;gap:0}.br .br-re-v{padding:0 42px 0 var(--g)}.br .br-re-s{font-size:24px;margin-top:28px}
+.br .br-d{display:flex;flex-direction:column;align-items:stretch;padding:0;margin-top:92px;gap:0}.br .br-re-v{padding:0 42px 0 var(--g)}.br .br-re-v .br-h em.sc{margin-left:.08em}.br .br-re-s{font-size:24px;margin-top:28px}
 .br .br-e{align-items:flex-start;text-align:left;padding:92px 40px 96px var(--g)}.br .br-e .br-h{font-size:clamp(38px,12vw,104px)}.br .br-e .br-ip{margin-top:24px}.br .br-en-c{align-items:flex-start;margin-top:30px}.br .br-en-m{min-height:62px;padding:0 26px;font-size:18px}.br .br-en-r{justify-content:flex-start;flex-direction:column}.br .br-en-n{max-width:15em}
 }
 /* upright tablets: the wide versions of the models need more height, the scripts more air */
 @media (max-aspect-ratio:9/10) and (min-width:600px){
-.br .q-wires{--wh:560px}.br .q-busy{--wh:520px}.br .q-flat{--wh:590px}.br .q-rag{--wh:560px}.br .q-draw{--wh:520px}.br .br-d{--wh:540px}
+.br .q-wires{--wh:560px}.br .q-busy{--wh:520px}.br .q-flat{--wh:590px}.br .q-rag{--wh:560px}.br .q-draw{--wh:520px}
 .br .br-s .br-p{margin-top:46px;font-size:19px}.br .br-ha-t{margin-top:34px;font-size:18px}.br .br-re-s{margin-top:52px;font-size:28px}.br .br-e .br-ip{margin-top:44px;font-size:21px}.br .br-l ol{margin-top:64px;gap:48px}
 .br .br-m .br-win,.br .br-s .br-m .br-win{margin:0 24px}.br .br-l li p{font-size:19px}
 }

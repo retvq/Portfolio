@@ -273,7 +273,7 @@ COPY.d={
  fixed:{h:['Two you','can’t break'],p:'They’ve already happened, for 36 hours each.'},
  // what each model says. Lists go in order and the last one stays
  say:{
-  meetingiq:{start:'Go on, the first one’s free.',cut:['It didn’t even notice.','Two down. The minutes took the long way round.','One wire left. That’s all it needs.'],dark:'All four at once. Fair enough, that would do it.',back:'And we’re back.',plug:'Plugged in again.',
+  meetingiq:{start:'Go on, the first one’s free.',cut:['It didn’t even notice.','Two down, and the one doing the work is still in.','One wire left. That’s all it needs.'],dark:'All four at once. Fair enough, that would do it.',back:'And we’re back.',plug:'Plugged in again.',
    // said instead of cut[0] when the visitor pulls this wire first, or whenever there is room for a second line
    lane:['No Teams transcript? Then Parakeet does it on the laptop, and the audio stays there.','Parakeet’s out. Deepgram has it.','Deepgram’s gone. Whisper has been waiting for this.','You went for the last resort first. Interesting.']},
   utilpulse:{start:'Nothing counted so far.',move:['Nice wiggle. Managers can switch mouse movement off. This one did.','Still wiggling. Still nothing.','Your wrist is working harder than you are.'],
@@ -285,30 +285,42 @@ COPY.d={
   devhack:{touch:'Nothing to pull. It’s in the past.'},
   sih:{touch:'A judge did try, once. We went away and checked, and came back with numbers.'}
  },
- // the report adds up what this visitor did, from the keys of rows. Leave out every row that is zero
- report:{h:['Damage','report'],p:'Everything you’ve done since you got here.',
+ // the report adds up what this visitor did. A row that is zero is left out.
+ // w: the words next to the number, for one and for more. fate: what came of it. The other fates replace it when they are truer
+ report:{h:['Damage','report'],
   rows:{
-   cut:{w:['wire cut','wires cut'],fate:'The minutes still went out.'},
+   main:{w:['headline taken out','headline taken out'],fate:'You put it back.',out:'It had no backup.'},
+   cut:{w:['wire cut','wires cut'],again:'times you cut a wire',fate:'The minutes still went out.',
+    // all four out right now, and: all four were out for a while
+    dark:'Nothing has gone out since.',back:'No minutes until you put one back.'},
    move:{w:['second of wiggling','seconds of wiggling'],fate:'Counted as no work at all.'},
-   fake:{w:['fake click','fake clicks'],fate:'Not one got through.'},
+   fake:{w:['fake click','fake clicks'],fate:'Not one got through.',on:'It’s still on. Still not one through.'},
    key:{w:['honest key press','honest key presses'],fate:'Counted. Well done.'},
    sold:{w:['go at a sold flat','goes at a sold flat'],fate:'It still belongs to someone else.'},
-   off:{w:['AI switched off','times you switched the AI off'],fate:'It answered anyway.'},
-   pick:{w:['flowchart picked','flowcharts picked'],fate:'No hard feelings from the others.'}},
+   off:{w:['AI switched off','times you switched the AI off'],fate:'It answered anyway.',out:'It’s still off, and still answering.'},
+   pick:{w:['flowchart picked','flowchart picks'],fate:'No hard feelings from the others.'}},
+  // the last line of the list while there is room for one: next to some damage, and next to none
+  rest:['Nothing else was hurt.','Nothing was hurt.'],
   // the same thing as one sentence: "You cut 3 wires and faked 41 clicks."
-  line:{lead:'You ',comma:', ',and:' and ',cut:['cut {n} wire','cut {n} wires'],move:['wiggled for {n} second','wiggled for {n} seconds'],fake:['faked {n} click','faked {n} clicks'],key:['pressed {n} key like an honest person','pressed {n} keys like an honest person'],sold:['tried to buy {n} sold flat','tried to buy {n} sold flats'],off:['switched off an AI','switched off an AI {n} times'],pick:['picked {n} flowchart','picked {n} flowcharts']},
-  // light: one kind of damage, medium: two to four, heavy: five or more
+  line:{lead:'You ',comma:', ',and:' and ',main:['took out the headline','took out the headline'],cut:['cut {n} wire','cut {n} wires'],again:'cut a wire {n} times',move:['wiggled for {n} second','wiggled for {n} seconds'],fake:['faked {n} click','faked {n} clicks'],key:['pressed {n} key like an honest person','pressed {n} keys like an honest person'],sold:['tried to buy a sold flat','tried to buy a sold flat {n} times'],off:['switched off an AI','switched off an AI {n} times'],pick:['picked a flowchart','picked a flowchart {n} times']},
+  // light: one kind of damage, medium: two to four, heavy: five or more, or something that really is off
   verdict:{light:['Barely','a scratch'],medium:['All of it','still running'],heavy:['You’d make a','good tester']},
-  // shown in place of the first fate while all four wires are out
+  // follows the sentence while all four wires are out
   dark:'All four are still out, so the minutes really have stopped. One plug will do it.',
-  none:{h:['No damage','to report'],p:'You didn’t touch anything, which is how most demos survive. The wires are just up there.',b:'Take me back'},
+  // nothing broken. zero is the only line in the window then, and each way of getting there has its own words:
+  // never touched anything, tried things that can't do harm, put it all back, only did what the models are for
+  none:{h:['No damage','to report'],zero:'things broken',b:'Take me back',
+   still:{p:'You didn’t touch anything, which is how most demos survive. The wires are just up there.',why:'Suspected cause: good manners.'},
+   tried:{p:'You had a go and nothing broke. The wires are just up there, if you’d like to try harder.',why:'They’ve had worse.'},
+   undone:{p:'You put it all back. Nobody needs to know.',why:'Good as new.'},
+   honest:'That’s just called using it.'},
   reset:'Put it all back'},
  // the third part is the model each lesson comes from
  how:{h:['What the breakages','taught me'],items:[
   ['Ask what counts','The first complaint about UtilPulse was that the hours didn’t match real life. What counts as work turned out to be a question for people. These days I ask it before I start counting.','utilpulse'],
   ['Try the heavy one first','UtilDraw went slow on big diagrams because I hadn’t planned for them. Now I pick the case most likely to fall over and start there.','utildraw'],
   ['Each plug has a story','Nobody sat down and designed four ways to write up a meeting. Minutes went missing, we found out why, and another plug went in. It happened more than once.','meetingiq'],
-  ['Hand it over early','It took you about a minute to find the weak spots. Real users are just as quick, so I’d rather they met a small version this week.','crm']]},
+  ['Hand it over early','A new person finds the weak spot in about a minute. I’d rather they found it in a small version, this week.','crm']]},
  who:{h:['And I’m the one','who fixes it'],p:'I’m Ritvik. Computer science, Dayananda Sagar University, class of 2026. Most of what I know about backups I learned from things falling over.'},
  now:{h:['Please don’t','break this one'],p:'It’s too young. I’m on-site at L&T Finance for Utilitarian Labs, one of five people working on loan documents. My bit lines up the same field from about five papers and gives the comparison a confidence score.'},
  hacks:{h:['Also','unbreakable'],items:[['Smart Agro Hackathon 2023','The other national win.'],['Microsoft Season of AI','I’ve been a speaker there twice.'],['Three IEEE conferences','International ones. I was the organising host, for about 900 people in all.']]},

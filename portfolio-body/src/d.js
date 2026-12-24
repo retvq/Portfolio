@@ -16,7 +16,7 @@
       pile:['A hundred more. Now drag a block.','Still smooth. Drag something.','Only the part on screen stays awake.','You’re enjoying this.','That’s a wall now, and it still drags.'], end:'Fine, you win on size. It still drags.', stop:'Somebody has to read it, you know.', drag:'{n} blocks. You moved one, so it redrew one.', add:'Pile on 100 more' },
     pile:{ w:['block piled on','blocks piled on'], fate:'It only redraws the one you move.', line:['piled on {n} block','piled on {n} blocks'] },
     fact:{ meetingiq:'90+ meetings so far', utilpulse:'About 100 daily users', crm:'Client project', rag:'Open source', utildraw:'Solo build' },
-    seen:[['key','keys pressed',1],['move','seconds of mouse',0],['fake','clicks by a script',0]],
+    seen:[['key',['key pressed','keys pressed'],1],['move',['second of mouse','seconds of mouse'],0],['fake',['click by a script','clicks by a script'],0]],
     lane1:'No Teams? The laptop does it, and the audio stays there.',
     ragStart:'Ask it something. Then flip the switch.',
     tape:{ b:'Not yet', no:['It’s taped down. It’s early days.','Still taped.','You really don’t listen, do you?'] },
@@ -62,7 +62,7 @@
       '</div><div class="br-wi-b"><b>0</b><span>'+C.projects.meetingiq.sent[1]+'</span><em></em></div><u class="br-wi-d"></u></div>';
   }
   function stBusy(){
-    return '<div class="br-bu-o"><div class="br-bu-c"><p>'+C.projects.utilpulse.total+'</p><b>0</b><span>'+C.projects.utilpulse.sec[1]+'</span><ol class="br-bu-e" aria-hidden="true"></ol></div><ul class="br-bu-l">'+X.seen.map(function(r){ return '<li class="'+r[0]+'"><b>0</b><span>'+r[1]+'</span><u>'+(r[2]?OK:NO)+'</u></li>'; }).join('')+'</ul>'+
+    return '<div class="br-bu-o"><div class="br-bu-c"><p>'+C.projects.utilpulse.total+'</p><b>0</b><span>'+C.projects.utilpulse.sec[1]+'</span><ol class="br-bu-e" aria-hidden="true"></ol></div><ul class="br-bu-l">'+X.seen.map(function(r){ return '<li class="'+r[0]+'"><b>0</b><span>'+r[1][1]+'</span><u>'+(r[2]?OK:NO)+'</u></li>'; }).join('')+'</ul>'+
       '<div class="br-bu-k">'+['W','O','R','K'].map(function(k){ return '<button data-k="'+k+'">'+k+'</button>'; }).join('')+
       '<button class="br-bu-f" role="switch" aria-checked="false"><i></i><span>'+C.projects.utilpulse.fake+'</span></button></div></div>';
   }
@@ -120,7 +120,7 @@
     '<section class="br-o"><div class="br-wh-w"><h2 class="br-h rv">'+H(C.who.h,1)+'</h2><p class="rv" style="--d:.08s">'+C.who.p+'</p></div>'+
       '<div class="br-wh-n rv"><button class="br-wh-x" aria-label="'+X.tape.b+'">'+plug()+'<span>'+X.tape.b+'</span></button><h3>'+C.now.h.join(' ')+'</h3><p>'+C.now.p+'</p><p class="br-wh-s" aria-live="polite"></p></div></section>'+
 
-    '<section class="br-d"><div class="br-re-v"><h2 class="br-h"></h2><p class="br-re-s"></p><p class="br-re-b"><button class="br-re-g"></button><button class="br-re-z">'+C.report.reset+'</button></p></div>'+
+    '<section class="br-d"><div class="br-re-v"><h2 class="br-h"></h2><p class="br-re-s"></p><p class="br-re-b"><button class="br-re-g">'+C.report.none.b+'</button><button class="br-re-z">'+C.report.reset+'</button></p></div>'+
       '<div class="br-m">'+Site.sky('day',2)+'<div class="win br-win"><div class="bar"><s></s><s></s><s></s><b>'+C.report.h.join(' ')+'</b><small>live</small></div><div class="scr"><ul class="br-re-t"></ul></div></div></div></section>'+
 
     '<section class="br-e"><h2 class="br-h rv">'+H(C.end.h,1)+'</h2><p class="br-ip rv" style="--d:.08s">'+C.end.p+'</p>'+
@@ -133,13 +133,18 @@
     function A(q,e){ return [].slice.call((e||R).querySelectorAll(q)); }
     var box=$('.br'), dead=false, timers=[], vis={}, kills=[], reset=[];
     // what this visitor has done so far
-    var T={cut:0,move:0,fake:0,key:0,sold:0,off:0,pick:0,pile:0}, main=false, pulled=false, down=false, brain=true, SAY=C.say;
+    var T={cut:0,move:0,fake:0,key:0,sold:0,off:0,pick:0,pile:0}, SAY=C.say;
+    // how things stand right now: the headline plug, all four wires, the language model, the fake clicker
+    var main=false, down=false, brain=true, clicking=false;
+    // and what the numbers alone can't tell: the headline was out once, all four were out once, which wires were ever cut,
+    // the mouse was really wiggled and not just passing, something was tried at all, everything was put back
+    var pulled=false, blackout=false, everCut={}, wiggled=false, touched=false, undone=false;
 
     function later(f,ms){ var h=setTimeout(function(){ if(!dead) f(); },ms); timers.push(h); return h; }
     function pause(ms){ return new Promise(function(ok){ later(ok,ms); }); }
     function say(t,x){ var s=$('[data-toy='+t+'] .br-say span'); if(s.textContent===x) return; s.textContent=x; if(!quiet){ s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); } }
     function lamp(t,on){ $('[data-toy='+t+'] .br-say').classList.toggle('dead',!on); }
-    function used(t){ $('[data-toy='+t+']').classList.add('used'); report(); }
+    function used(t){ $('[data-toy='+t+']').classList.add('used'); touched=true; report(); }
 
     var io=window.IntersectionObserver&&new IntersectionObserver(function(l){ l.forEach(function(e){ vis[e.target._v]=e.isIntersecting; if(e.target._f) e.target._f(e.isIntersecting); }); },{threshold:.12});
     function watch(e,name,f){ e._v=name; e._f=f; if(io) io.observe(e); else { vis[name]=true; if(f) f(true); } }
@@ -247,8 +252,8 @@
       }
       function flip(i){
         var was=first(); cut[i]=cut[i]?0:1; var now=first(), l=L[i], b=$('button',l), n=cut[0]+cut[1]+cut[2]+cut[3], nm=$('span',l).textContent; l.classList.toggle('out',!!cut[i]); b.setAttribute('aria-pressed',cut[i]?'true':'false'); b.setAttribute('aria-label',(cut[i]?'Plug back in: ':'Unplug ')+nm);
-        A('.l'+i+'.b',svg).forEach(function(p){ p.classList.toggle('off',!!cut[i]); }); if(cut[i]){ T.cut++; spark(b,8); }
-        down=n===4; lamp('wires',!down); o.classList.toggle('down',down); lit(first()); cab.power(); say('wires',!cut[i]?(n===3?M.back:M.plug):down?M.dark:now>was?(now===1?X.lane1:M.lane[now-1]):i===3&&n===1?M.lane[3]:M.cut[n-1]); if(quiet&&first()>=0) done(); used('wires');
+        A('.l'+i+'.b',svg).forEach(function(p){ p.classList.toggle('off',!!cut[i]); }); if(cut[i]){ T.cut++; everCut[i]=1; spark(b,8); }
+        down=n===4; blackout=blackout||down; lamp('wires',!down); o.classList.toggle('down',down); lit(first()); cab.power(); say('wires',!cut[i]?(n===3?M.back:M.plug):down?M.dark:now>was?(now===1?X.lane1:M.lane[now-1]):i===3&&n===1?M.lane[3]:M.cut[n-1]); if(quiet&&first()>=0) done(); used('wires');
       }
       L.forEach(function(l,i){ $('button',l).onclick=function(){ flip(i); }; });
       if(window.ResizeObserver){ var ro=new ResizeObserver(lay); ro.observe(o); kills.push(function(){ ro.disconnect(); }); }
@@ -260,7 +265,8 @@
     var busy=(function(){
       var pad=$('.q-busy .br-m'), cv=$('.br-bu-t'), g=cv.getContext('2d'), out=$('.br-bu-c b'), unit=$('.br-bu-c span'), log=$('.br-bu-l'), hint=$('.br-bu-h'), sec=0, tr=[], raf=0, last=0, said=0, fake=null, F=$('.br-bu-f'), run=0, wigs=0;
       var M=SAY.utilpulse, moves=0, sm=0, stop=0; hint.textContent=matchMedia('(hover:none)').matches?'Rub the sky':'Wiggle in here';
-      function tick(k,n,hit){ var l=$('.'+k,log); $('b',l).textContent=num(n); l.classList.add('on'); if(hit&&!quiet){ l.classList.remove('go'); void l.offsetWidth; l.classList.add('go'); } }
+      function word(k,n){ return X.seen.filter(function(r){ return r[0]===k; })[0][1][n===1?0:1]; }
+      function tick(k,n,hit){ var l=$('.'+k,log); $('b',l).textContent=num(n); $('span',l).textContent=word(k,n); l.classList.add('on'); if(hit&&!quiet){ l.classList.remove('go'); void l.offsetWidth; l.classList.add('go'); } }
       // the feed next to the big number: the last four things that happened. The same thing twice in a row stays one line
       var feed=$('.br-bu-e'), G=M.log, lastk='';
       function note(k,t){
@@ -273,10 +279,11 @@
         for(var i=1;i<tr.length;i++){ if(tr[i][2]-tr[i-1][2]>140) continue; var a=1-(n-tr[i][2])/1100; g.strokeStyle='rgba(255,255,255,'+(.85*a).toFixed(3)+')'; g.lineWidth=2+15*a; g.beginPath(); g.moveTo(tr[i-1][0],tr[i-1][1]); g.lineTo(tr[i][0],tr[i][1]); g.stroke(); }
         if(tr.length) raf=requestAnimationFrame(paint); }
       pad.addEventListener('pointermove',function(e){
-        var r=pad.getBoundingClientRect(), n=performance.now(); if(Math.abs(cv.width/Math.min(1.5,devicePixelRatio||1)-cv.clientWidth)>2) fit();
+        var r=pad.getBoundingClientRect(), n=performance.now(); if(n-last>1200) wigs=0;   // a mouse on its way past is not wiggling
+        if(Math.abs(cv.width/Math.min(1.5,devicePixelRatio||1)-cv.clientWidth)>2) fit();
         if(n-last<160){ T.move+=(n-last)/1000; wigs+=(n-last)/1000; if(Math.floor(T.move)>sm){ sm=Math.floor(T.move); tick('move',sm); note('move',G.move); } } last=n;
         if(!quiet){ tr.push([e.clientX-r.left,e.clientY-r.top,n]); if(!raf) raf=requestAnimationFrame(paint); }
-        if(wigs>.7&&n-said>2600){ said=n; wigs=0; say('busy',M.move[Math.min(moves++,2)]); hint.classList.add('gone'); used('busy'); }
+        if(wigs>.7&&sm&&n-said>2600){ said=n; wigs=0; wiggled=true; say('busy',M.move[Math.min(moves++,2)]); hint.classList.add('gone'); used('busy'); }
       },{passive:true});
       function key(k){ sec++; T.key++; out.textContent=sec; unit.textContent=C.projects.utilpulse.sec[sec===1?0:1]; if(!quiet&&out.animate) out.animate([{transform:'translateY(6px)',opacity:.4},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'}); tick('key',sec,1); note('key',fill(G.key,{k:k})); say('busy',M.key[sec===1?0:1]); used('busy'); clearTimeout(stop); stop=later(function(){ if(!fake) say('busy',M.idle); },5200); }
       A('[data-k]').forEach(function(b){ b.onclick=function(e){ if(e.isTrusted===false&&!window.__test) return; key(b.dataset.k); }; });
@@ -285,9 +292,9 @@
       var ghost=document.createElement('div'); ghost.className='br-bu-g'; ghost.innerHTML=hand+'<i></i>'; pad.insertBefore(ghost,$('.br-win',pad));
       function click(){ if(dead||!vis.busy) return; run++; T.fake++; tick('fake',T.fake); note('fake',form(G.fake,run)); if(!quiet){ ghost.style.transform='translate('+(6+Math.random()*86)*pad.clientWidth/100+'px,'+(6+Math.random()*70)*pad.clientHeight/100+'px)'; ghost.classList.remove('go'); void ghost.offsetWidth; ghost.classList.add('go'); } if(run===48) say('busy',M.fakeLong); if(run%10===0) report(); }
       function flip(){
-        if(fake){ clearInterval(fake); fake=null; F.setAttribute('aria-checked','false'); pad.classList.remove('faking'); say('busy',form(M.fakeOff,run)); run=0; used('busy'); return; }
-        F.setAttribute('aria-checked','true'); pad.classList.add('faking'); say('busy',M.fakeOn); used('busy'); click(); fake=setInterval(click,240); }
-      F.onclick=flip; reset.push(function(){ if(fake) flip(); sec=0; out.textContent=0; unit.textContent=C.projects.utilpulse.sec[1]; sm=0; A('li',log).forEach(function(l){ l.classList.remove('on'); $('b',l).textContent=0; }); clearTimeout(stop); calm(); say('busy',M.start); });
+        if(fake){ clearInterval(fake); fake=null; clicking=false; F.setAttribute('aria-checked','false'); pad.classList.remove('faking'); say('busy',form(M.fakeOff,run)); run=0; used('busy'); return; }
+        clicking=true; F.setAttribute('aria-checked','true'); pad.classList.add('faking'); say('busy',M.fakeOn); used('busy'); click(); fake=setInterval(click,240); }
+      F.onclick=flip; reset.push(function(){ if(fake) flip(); sec=0; out.textContent=0; unit.textContent=C.projects.utilpulse.sec[1]; sm=moves=said=wigs=0; hint.classList.remove('gone'); X.seen.forEach(function(r){ tick(r[0],0); $('.'+r[0],log).classList.remove('on'); }); clearTimeout(stop); calm(); say('busy',M.start); });
       calm(); say('busy',M.start);
       return {key:key};
     })();
@@ -350,8 +357,8 @@
       function pile(){ if(extra>=1000){ say('draw',Y.stop); return; } var from=extra, t0=0; extra+=100; T.pile+=100; b.classList.add('full'); stat();
         if(quiet) map(); else requestAnimationFrame(function f(n){ if(dead) return; t0=t0||n; var k=Math.min(1,(n-t0)/420); map(Math.round(from+(extra-from)*k)); if(k<1) requestAnimationFrame(f); });
         say('draw',extra>=1000?Y.end:Y.pile[Math.min(extra/100-1,4)]); used('draw'); }
-      v.onclick=function(x){ var q=x.target.closest('button'); if(!q) return; var k=+q.dataset.v; open_(k); T.pick++; if(seen.indexOf(k)<0) seen.push(k); say('draw',seen.length===3&&T.pick===3?M.all:fill(SURE[cur][k]>85?M.high:M.low,{n:SURE[cur][k]})); used('draw'); };
-      $('.br-ch-q').onclick=function(x){ var q=x.target.closest('button'); if(!q) return; set(+q.dataset.p); say('draw',M.prompt); used('draw'); };
+      v.onclick=function(x){ var q=x.target.closest('button'); if(!q) return; var k=+q.dataset.v; open_(k); T.pick++; var more=seen.indexOf(k)<0; if(more) seen.push(k); say('draw',more&&seen.length===3?M.all:fill(SURE[cur][k]>85?M.high:M.low,{n:SURE[cur][k]})); used('draw'); };
+      $('.br-ch-q').onclick=function(x){ var q=x.target.closest('button'); if(!q) return; if(+q.dataset.p!==cur) seen=[]; set(+q.dataset.p); say('draw',M.prompt); used('draw'); };
       $('.br-ch-add').onclick=pile; $('.br-ch-bk').onclick=function(){ set(cur); say('draw',M.back); };
       var hold=null;
       nd.addEventListener('pointerdown',function(x){ var q=x.target.closest('button'); if(!q) return; var i=+q.dataset.n; hold={i:i,dx:N[i].x-x.clientX,dy:N[i].y-x.clientY,m:0}; q.setPointerCapture(x.pointerId); q.classList.add('up'); });
@@ -365,37 +372,74 @@
     })();
 
     // ======================================================== the two that already happened
-    A('.br-ha-x').forEach(function(b){ b.onclick=function(){ var a=b.closest('article'), id=a.dataset.id, w=$('.win',a); $('.br-ha-t',a).textContent=SAY[id].touch; b.disabled=true; b.textContent='Told you'; if(!quiet&&w&&w.animate) w.animate([{transform:'none'},{transform:'rotate(-1.200deg)'},{transform:'rotate(.8deg)'},{transform:'none'}],{duration:420,easing:'ease-out'}); }; });
+    A('.br-ha-x').forEach(function(b){ var was=b.closest('article').querySelector('.br-ha-t').innerHTML; reset.push(function(){ b.disabled=false; b.textContent='Try anyway'; b.closest('article').querySelector('.br-ha-t').innerHTML=was; });
+      b.onclick=function(){ var a=b.closest('article'), id=a.dataset.id, w=$('.win',a); $('.br-ha-t',a).textContent=SAY[id].touch; b.disabled=true; b.textContent='Told you'; touched=true; report(); if(!quiet&&w&&w.animate) w.animate([{transform:'none'},{transform:'rotate(-1.200deg)'},{transform:'rotate(.8deg)'},{transform:'none'}],{duration:420,easing:'ease-out'}); }; });
 
     // ======================================================== the one that isn't ready to be broken
-    (function(){ var b=$('.br-wh-x'), t=$('.br-wh-s'), n=0; b.onclick=function(){ t.textContent=X.tape.no[Math.min(n++,2)]; if(!quiet&&b.animate) $('.br-pl',b).animate([0,-6,6,-4,3,0].map(function(x){ return {transform:'translateX('+x+'px)'}; }),{duration:360}); }; })();
+    (function(){ var b=$('.br-wh-x'), t=$('.br-wh-s'), n=0; reset.push(function(){ n=0; t.textContent=''; }); b.onclick=function(){ t.textContent=X.tape.no[Math.min(n++,2)]; touched=true; report(); if(!quiet&&b.animate) $('.br-pl',b).animate([0,-6,6,-4,3,0].map(function(x){ return {transform:'translateX('+x+'px)'}; }),{duration:360}); }; })();
 
     // ======================================================== the loose parts inside "what the breakages taught me"
+    reset.push(function(){ $('.br-ho-b').classList.remove('full'); });
     A('[data-bit]').forEach(function(b){ b.onclick=function(){ var k=b.dataset.bit;
       if(k==='key') busy.key('W'); if(k==='pile'){ draw.pile(); b.classList.add('full'); } if(k==='plug') wires.flip(0);
       if(!quiet&&b.animate){ if(k==='go') b.animate([{transform:'none',opacity:1},{transform:'translate(90px,-40px) rotate(8deg)',opacity:0,offset:.5},{transform:'translate(-40px,10px)',opacity:0,offset:.51},{transform:'none',opacity:1}],{duration:1100,easing:'cubic-bezier(.4,0,.3,1)'}); } }; });
 
     // ======================================================== the damage report
+    // the numbers as the visitor saw them on the models
+    function count(){
+      return {main:pulled?1:0, cut:T.cut, move:wiggled?Math.floor(T.move):0, fake:T.fake, key:T.key, sold:T.sold, off:T.off, pile:T.pile, pick:T.pile?0:T.pick};
+    }
+    // what came of it, as things stand now
+    function fate(k,r){
+      if(k==='main'&&main||k==='off'&&!brain) return r.out;
+      if(k==='fake'&&clicking) return r.on;
+      if(k==='cut'&&blackout) return down?r.dark:r.back;
+      return r.fate;
+    }
+    var written='';
     function report(){
-      var N={}, keys=['cut','move','fake','key','sold','off'], G=C.report; if(!$('.br-re-t')) return;
-      keys.forEach(function(k){ N[k]=Math.round(T[k]); }); if(T.pile) { N.pile=T.pile; keys.push('pile'); } else { N.pick=T.pick; keys.push('pick'); }
-      var on=keys.filter(function(k){ return N[k]; }), h=$('.br-re-v h2'), p=$('.br-re-s');
-      $('.br-re-t').innerHTML=keys.map(function(k){ var r=k==='pile'?X.pile:G.rows[k]; return '<li class="'+(N[k]?'on':'')+'"><b>'+num(N[k])+'</b><span>'+r.w[N[k]===1?0:1]+'</span><em>'+(N[k]?r.fate:'left alone')+'</em></li>'; }).join('');
-      if(!on.length&&!pulled){ h.innerHTML=H(G.none.h,1); p.textContent=G.none.p; }
-      else if(!on.length){ h.innerHTML=H(G.verdict.light,1); p.textContent=X.plug.only[main?1:0]; }
-      else { var l=on.map(function(k){ return form(k==='pile'?X.pile.line:G.line[k],N[k]); }), big=on.length>=5||T.cut>=8;
-        h.innerHTML=H(down||big?G.verdict.heavy:on.length>1?G.verdict.medium:G.verdict.light,1);
-        p.textContent=G.line.lead+(l.length>1?l.slice(0,-1).join(', ')+G.line.and+l[l.length-1]:l[0])+'.'+(down?' '+G.dark:''); }
-      $('.br-re-g').textContent=G.none.b; $('.br-re-g').hidden=!!on.length||pulled; $('.br-re-z').hidden=!on.length&&!pulled; $('.br-en-n').textContent=down||main?X.spare:'';
-      $('.br-ho-p').classList.toggle('out',!!wires.cut[0]);
+      var G=C.report, N=count(), on=Object.keys(N).filter(function(k){ return N[k]; }), again=T.cut>Object.keys(everCut).length;
+      var harm=on.filter(function(k){ return k!=='key'&&k!=='pick'; }), h, p, list;
+      if(on.length){
+        undone=false;
+        // the window: one row for everything that was done
+        list=on.map(function(k){ var r=k==='pile'?X.pile:G.rows[k];
+          return '<li><b>'+num(N[k])+'</b><span>'+(k==='cut'&&again?r.again:r.w[N[k]===1?0:1])+'</span><em>'+fate(k,r)+'</em></li>'; }).join('')+(on.length<6?'<li class="last"><em>'+G.rest[harm.length?0:1]+'</em></li>':'');
+        // and the same as a sentence
+        var l=on.map(function(k){ return k==='cut'&&again?fill(G.line.again,{n:num(N.cut)}):form(k==='pile'?X.pile.line:G.line[k],N[k]); });
+        p=on.length===1&&pulled?X.plug.only[main?1:0]:G.line.lead+(l.length>1?l.slice(0,-1).join(G.line.comma)+G.line.and+l[l.length-1]:l[0])+'.'+(down?' '+G.dark:harm.length?'':' '+G.none.honest);
+        h=!harm.length?G.none.h:down||on.length>=5||T.cut>=8||main&&on.length>1?G.verdict.heavy:on.length>1||blackout?G.verdict.medium:G.verdict.light;
+      } else {
+        var z=undone?G.none.undone:touched?G.none.tried:G.none.still;
+        h=G.none.h; p=z.p; list='<li class="zero"><b>0</b><span>'+G.none.zero+'</span><em>'+z.why+'</em></li>';
+      }
+      $('.br-ho-p').classList.toggle('out',!!wires.cut[0]); $('.br-en-n').textContent=down||main?X.spare:'';
+      if(written===(written=p+list)) return;
+      $('.br-re-v h2').innerHTML=H(h,1); $('.br-re-s').textContent=p; $('.br-re-t').innerHTML=list; $('.br-re-t').classList.toggle('few',on.length<4);
+      $('.br-re-g').hidden=harm.length>0; $('.br-re-z').hidden=!on.length;
     }
     $('.br-re-g').onclick=function(){ Site.glide($('.q-wires').getBoundingClientRect().top+scrollY-70,900); };
-    $('.br-re-z').onclick=function(){ Object.keys(T).forEach(function(k){ T[k]=0; }); reset.forEach(function(f){ f(); }); pulled=false; Object.keys(T).forEach(function(k){ T[k]=0; }); A('.used').forEach(function(e){ e.classList.remove('used'); }); report(); };
+    $('.br-re-z').onclick=function(){
+      reset.forEach(function(f){ f(); }); Object.keys(T).forEach(function(k){ T[k]=0; });
+      pulled=blackout=wiggled=touched=false; everCut={}; undone=true;
+      A('.used').forEach(function(e){ e.classList.remove('used'); }); report();
+      $('.br-re-g').focus({preventScroll:true});   // the button that was pressed is gone
+    };
 
-    // "here" lets the small nudges run only while their model is on screen
-    A('.br-s').forEach(function(s){ watch(s,s.dataset.toy,function(v){ s.classList.toggle('here',v); }); }); var pg=$('.br-en-p'); watch(pg,'end',function(v){ if(v) pg.classList.add('in'); });
+    // "here" lets the small nudges run only while their model is on screen. The mouse and the fake clicker count
+    // without telling the report, so it catches up when a model leaves the screen
+    A('.br-s').forEach(function(s){ watch(s,s.dataset.toy,function(v){ s.classList.toggle('here',v); if(!v) report(); }); });
+    // the last plug goes into the button that writes to me as soon as it is seen
+    var pg=$('.br-en-p'); watch(pg,'end',function(v){ if(v) pg.classList.add('in'); });
     report(); cab.size(); later(cab.size,900); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!dead) cab.size(); });
-    var tall=0, wait=0; if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ var h=box.offsetHeight; if(Math.abs(h-tall)<2) return; tall=h; clearTimeout(wait); wait=later(cab.size,60); }); ro.observe(box); kills.push(function(){ ro.disconnect(); }); }
+    // the cable follows when the page or the window of the report changes its height
+    var tall=[0,0], wait=0, slip=$('.br-d .br-win');
+    if(window.ResizeObserver){
+      var ro=new ResizeObserver(function(){
+        var h=[box.offsetHeight,slip.offsetHeight]; if(Math.abs(h[0]-tall[0])<2&&Math.abs(h[1]-tall[1])<2) return;
+        tall=h; clearTimeout(wait); wait=later(cab.size,60); });
+      ro.observe(box); ro.observe(slip); kills.push(function(){ ro.disconnect(); });
+    }
     return {size:cab.size,frame:function(){ return false; },kill:function(){ dead=true; timers.forEach(clearTimeout); kills.forEach(function(f){ f(); }); if(io) io.disconnect(); }};
   }
 
