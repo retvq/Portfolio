@@ -83,13 +83,14 @@ def serve():
     return srv, srv.server_address[1]
 
 
-def is_phone(w):
-    return w < 700
+def is_phone(w, h=1000):
+    """Upright or on its side."""
+    return w < 700 or h < 500
 
 
 def opened(b, w, h, dpr, log, **more):
     """A new page of this size. Everything that goes wrong in it is added to the list `log`."""
-    c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=dpr, is_mobile=is_phone(w), has_touch=is_phone(w), **more)
+    c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=dpr, is_mobile=is_phone(w, h), has_touch=is_phone(w, h), **more)
     pg = c.new_page()
     here = lambda url: url.split('/', 3)[-1][:90]
     pg.on('pageerror', lambda e: log.append('script error: ' + str(e)[:300]))

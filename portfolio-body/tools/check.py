@@ -1,10 +1,11 @@
 # One command that says whether the page is fit to show.   python3 tools/check.py [bodies, abcde]
 #
 # FAILS (exit code 1) on
-#   script and console errors, files that are missing            sideways scrolling at 7 widths from 320 to 1920
+#   script and console errors, files that are missing            sideways scrolling at 9 sizes from 320 to 1920 wide
 #   links and #anchors that lead nowhere, ids used twice         #work, #approach or #contact missing
 #   a project that is not in a body, or a monitor id that does not exist
 #   words that must not be on the page, em dashes, " - " as a dash, anything private
+#   text that lies on other text in a monitor, at any of those sizes
 #   letters under 12px outside the monitors                       anything that still moves, or stays hidden, when the visitor asked for no motion
 # NOTES, which do not fail: small touch targets, long phone text under 16px, letters under 10.5px in a monitor, text beyond the edge
 import sys, os, re, time, collections
@@ -12,7 +13,7 @@ from urllib.parse import urlparse, unquote
 from shot import *
 
 bodies = sys.argv[1] if len(sys.argv) > 1 else 'abcde'
-WIDTHS = [(320, 568), (360, 682), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 1000)]
+SIZES = [(320, 568), (360, 682), (390, 844), (667, 375), (844, 390), (768, 1024), (1024, 768), (1440, 900), (1920, 1000)]      # two are phones on their side
 
 # whole words, in any case. "word*" also catches its endings.
 NEVER = ['kubernetes', 'electron', '4x', '4×']
@@ -73,6 +74,77 @@ SMALL = """()=>[...document.querySelectorAll('#bd a,#bd button,#ft a,#ft button,
     return [((typeof e.className==='string'&&e.className)||e.tagName).split(' ')[0]+' "'+e.textContent.trim().slice(0,20)+'"',Math.round(w),Math.round(h),r.width>0&&getComputedStyle(e).visibility!=='hidden']; }).filter(x=>x[3]&&(x[2]<43.5||x[1]<43.5)).map(x=>x[0]+' '+x[1]+'x'+x[2])"""
 
 IDS = """()=>{ var c={}; document.querySelectorAll('[id]').forEach(e=>{c[e.id]=(c[e.id]||0)+1}); return Object.keys(c).filter(k=>c[k]>1); }"""
+
+# Text on text. Every line of letters is a box of about the height of its small letters; two boxes that share a piece are a fault,
+# unless something solid lies between them (a card that slides over another one).
+CLASH = r"""
+function clash(root){
+  var LINES=[], w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), n, seen=new Map(), out=[];
+  function name(e){ while(e!==root&&!(typeof e.className==='string'&&e.className||e.className&&e.className.baseVal)) e=e.parentElement; var c=e.className; return '.'+(c.baseVal!==undefined?c.baseVal:c).trim().split(/\s+/)[0]; }
+  // how much of it shows, and the frame it is cut off by
+  function look(e){
+    var k=seen.get(e); if(k) return k;
+    var s=getComputedStyle(e), up=e===root?{o:1,l:-1e6,t:-1e6,r:1e6,b:1e6}:look(e.parentElement), c={o:up.o*s.opacity*(s.display==='none'?0:1),l:up.l,t:up.t,r:up.r,b:up.b,v:s.visibility==='visible'};
+    if((s.overflowX!=='visible'||s.clipPath!=='none')&&!(e instanceof SVGElement)){ var r=e.getBoundingClientRect(); c.l=Math.max(c.l,r.left); c.t=Math.max(c.t,r.top); c.r=Math.min(c.r,r.right); c.b=Math.min(c.b,r.bottom); }
+    seen.set(e,c); return c;
+  }
+  while(n=w.nextNode()){
+    var t=n.nodeValue.replace(/\s+/g,' ').trim(), e=n.parentElement; if(!t) continue;
+    var k=look(e); if(k.o<.55||!k.v) continue;
+    var g=document.createRange(); g.selectNodeContents(n);
+    [].forEach.call(g.getClientRects(),function(r){
+      var h=r.height*.27, m=(r.top+r.bottom)/2, b={e:e,t:t,h:2*h,l:Math.max(k.l,r.left),r:Math.min(k.r,r.right),a:Math.max(k.t,m-h),z:Math.min(k.b,m+h)};
+      if(b.r-b.l>2&&b.z-b.a>h) LINES.push(b);
+    });
+  }
+  function solid(m,pseudo){
+    var s=getComputedStyle(m,pseudo||null); if(pseudo&&(s.content==='none'||s.position!=='absolute')) return false;
+    var c=(s.backgroundColor.match(/[\d.]+/g)||[0,0,0,0]); return s.backgroundImage!=='none'||(c.length<4||+c[3]>.6)&&s.backgroundColor!=='transparent';
+  }
+  function between(a,b){
+    var x=(Math.max(a.l,b.l)+Math.min(a.r,b.r))/2, y=(Math.max(a.a,b.a)+Math.min(a.z,b.z))/2;
+    if(y<0||y>innerHeight||x<0||x>innerWidth) return true;                    // not on the screen: can't be judged
+    var l=document.elementsFromPoint(x,y), i=l.indexOf(a.e), j=l.indexOf(b.e), low=i>j?a.e:b.e;
+    if(i<0||j<0) return !(a.e instanceof SVGElement||b.e instanceof SVGElement);
+    return l.slice(0,Math.max(i,j)).some(function(m){ return !m.contains(low)&&look0(m)>.6&&(solid(m)||solid(m,'::before')||solid(m,'::after')); });
+  }
+  function look0(m){ return root.contains(m)?look(m).o:0; }
+  for(var i=0;i<LINES.length;i++) for(var j=i+1;j<LINES.length;j++){
+    var a=LINES[i], b=LINES[j]; if(a.e===b.e||a.t===b.t) continue;                                                // the same words on themselves: a highlight
+    var x=Math.min(a.r,b.r)-Math.max(a.l,b.l), y=Math.min(a.z,b.z)-Math.max(a.a,b.a);
+    if(x<3||y<2||y<.3*Math.min(a.h,b.h)||between(a,b)) continue;
+    out.push([name(a.e)+' '+name(b.e),'"'+a.t.slice(0,22)+'" on "'+b.t.slice(0,22)+'"']);
+  }
+  return out;
+}"""
+# the monitors with a moving cover: each one is built again on its own, in the size it has on the page, and looked at in seven moments.
+# One moment can be a change of texts, so a fault has to be there in two
+COVERS = """(ids)=>{""" + CLASH + """
+  var st=document.createElement('style'), host=document.createElement('div'), done={}, out=[];
+  st.textContent='#probe,#probe *{pointer-events:auto!important}#probe .scr{content-visibility:visible!important}'; document.head.appendChild(st);
+  host.id='probe'; host.style.cssText='position:fixed;left:0;top:0;z-index:9999'; document.getElementById('bd').appendChild(host);
+  var list=ids?ids.map(function(i){ var r=document.querySelector('.st-m').getBoundingClientRect(); return [WORK.find(w=>w.id===i).cover,r.width,r.height]; })
+    :Covers.live().filter(C=>document.getElementById('bd').contains(C.win)).map(C=>[C.id,C.win.offsetWidth,C.win.offsetHeight]);
+  list.forEach(function(l){
+    var id=l[0], w=Math.round(l[1]), h=Math.round(l[2]), k=id+' '+w+'x'+h, hits={}; if(done[k]||w<80||h<60) return; done[k]=1;
+    host.style.width=w+'px'; host.style.height=h+'px';
+    var box=document.createElement('div'); box.style.cssText='position:absolute;inset:0'; host.appendChild(box);
+    var C=Covers.mount(box,id); C.win.style.cssText='position:absolute;inset:0'; Covers.hold(C.win,true);
+    [.08,.22,.36,.5,.64,.78,.9].forEach(function(p){
+      Covers.at(C.win,C.T*p); var once={};
+      for(var top=0;top<h;top+=innerHeight*.9){ host.style.top=-top+'px'; clash(C.win).forEach(function(c){ if(!once[c[0]]){ once[c[0]]=1; (hits[c[0]]=hits[c[0]]||[]).push(c[1]); } }); }
+    });
+    host.style.top=0; Covers.drop(host); host.innerHTML='';
+    Object.keys(hits).forEach(function(c){ if(hits[c].length>1) out.push([k,hits[c][0]]); });
+  });
+  host.remove(); st.remove(); return out; }"""
+# the monitors a body has built itself, where they stand
+OWN = """(i)=>{""" + CLASH + """
+  var l=[...document.querySelectorAll('#bd .win')].filter(e=>!e._C&&e.offsetWidth>80&&e.offsetHeight>60), e=l[i]; if(!e) return null;
+  e.scrollIntoView({block:'center',behavior:'instant'});
+  return new Promise(function(ok){ setTimeout(function(){
+    var st=document.createElement('style'); st.textContent='#bd .win *{pointer-events:auto!important}#bd .win .scr{content-visibility:visible!important}'; document.head.appendChild(st);
+    var r=clash(e).map(function(c){ return [((e.querySelector('.bar b')||e).textContent).slice(0,24)+' '+e.offsetWidth+'x'+e.offsetHeight,c[1]]; }); st.remove(); ok(r); },260); }); }"""
 
 # where is each project? Its own monitor, or a button that opens its story next to one
 WHERE = """(ids)=>{ var got={}; ids.forEach(function(id){
@@ -137,9 +209,14 @@ def ride(pg, H):
         pg.wait_for_timeout(45)
 
 
+def clash(list_, where):
+    for monitor, what in list_:
+        fail('text on text in a monitor: ' + what, '%s, %s' % (where, monitor))
+
+
 def check_body(b, port, x):
     for W, H in ((360, 682), (1440, 900)):
-        size = 'phone' if is_phone(W) else 'laptop'
+        size = 'phone' if is_phone(W, H) else 'laptop'
         log = []
         pg = opened(b, W, H, 1, log)
         pg.goto('http://127.0.0.1:%d/site/dev.html#%s1' % (port, x))
@@ -175,15 +252,22 @@ def check_body(b, port, x):
                 fail('project missing: ' + i, where)
             elif not win:
                 note('project without a monitor of its own name: ' + i, where)
-        # the seven widths
-        for w, h in [z for z in WIDTHS if is_phone(z[0]) == is_phone(W)]:
+        # all the sizes
+        for w, h in [z for z in SIZES if is_phone(*z) == is_phone(W, H)]:
             pg.set_viewport_size({'width': w, 'height': h})
             pg.wait_for_timeout(330)
+            at = 'body %s at %dx%d' % (x, w, h)
             over, who = pg.evaluate(WIDE, w)
             if over > 0:
-                fail('scrolls sideways by %dpx' % over, 'body %s at %d: %s' % (x, w, '; '.join(who)))
+                fail('scrolls sideways by %dpx' % over, '%s: %s' % (at, '; '.join(who)))
             elif who:
-                note('text beyond the edge: ' + who[0], 'body %s at %d' % (x, w))
+                note('text beyond the edge: ' + who[0], at)
+            clash(pg.evaluate(COVERS, None), at)
+            for i in range(20):
+                own = pg.evaluate(OWN, i)
+                if own is None:
+                    break
+                clash(own, at)
         for l in log:
             fail(l, where)
         pg.context.close()
@@ -229,7 +313,7 @@ def check_calm(b, port, x):
 def check_stories(b, port):
     """The seven stories and the switcher are the same in every body: once is enough."""
     for W, H in ((360, 682), (1440, 900)):
-        size, log = 'phone' if is_phone(W) else 'laptop', []
+        size, log = 'phone' if is_phone(W, H) else 'laptop', []
         pg = opened(b, W, H, 1, log)
         pg.goto('http://127.0.0.1:%d/site/dev.html' % port)
         pg.wait_for_timeout(400)
@@ -249,6 +333,10 @@ def check_stories(b, port):
                 for t in pg.evaluate(SMALL.replace('#bd a,#bd button,#ft a,#ft button,#sw button,', '')):
                     note('touch target under 44px: ' + t, where)
         words(pg.query_selector('#sw').evaluate(TEXT), 'switcher, ' + size)
+        for w, h in [z for z in SIZES if is_phone(*z) == is_phone(W, H)]:
+            pg.set_viewport_size({'width': w, 'height': h})
+            pg.wait_for_timeout(250)
+            clash(pg.evaluate(COVERS, PROJECTS), 'story at %dx%d' % (w, h))
         for l in log:
             fail(l, 'stories, ' + size)
         pg.context.close()

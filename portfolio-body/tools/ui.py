@@ -20,7 +20,7 @@ srv, port = serve()
 with sync_playwright() as p:
     b = launch(p)
     for W, H in ((360, 682), (1440, 900)):
-        ph = is_phone(W)
+        ph = is_phone(W, H)
         if only not in ('both', 'phone' if ph else 'laptop'):
             continue
         c = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=2 if ph else 1, is_mobile=ph, has_touch=ph)
@@ -30,7 +30,7 @@ with sync_playwright() as p:
         ev = pg.evaluate
         size = 'phone' if ph else 'laptop'
         snap = lambda n: pg.screenshot(path=os.path.join(pics, f'{size}-{n}.jpg'), type='jpeg', quality=88) if pics else None
-        rest = lambda: (pg.wait_for_function("()=>{var y=scrollY,s=window.__s||{y:-1,n:0};s.n=y===s.y?s.n+1:0;s.y=y;window.__s=s;return s.n>14}", timeout=15000), ev("()=>{delete window.__s}"))
+        rest = lambda: (pg.wait_for_function("()=>{var y=scrollY,s=window.__s||{y:-1,n:0};s.n=y===s.y?s.n+1:0;s.y=y;window.__s=s;return s.n>24}", timeout=15000), ev("()=>{delete window.__s}"))
         press = (lambda s: pg.tap(s)) if ph else (lambda s: pg.click(s))
 
         pg.goto(f'http://127.0.0.1:{port}/site/dev.html#{bodies[-1]}2')
@@ -39,6 +39,23 @@ with sync_playwright() as p:
         ev("(h)=>{location.hash=h}", bodies[0] + '1')
         pg.wait_for_timeout(500)
         check(f'{size} changing the link by hand', ev("()=>Site.state.b+Site.state.f+location.hash") == bodies[0] + '1#' + bodies[0] + '1', ev("()=>Site.state.b+Site.state.f+location.hash"))
+
+        # ---- a body starts where "See the work" goes, whether it was chosen in the list, with the arrows or by a link.
+        # The header is not here, so a piece of empty page stands in for it: without it everything would stop at 0
+        ev("()=>{var d=document.createElement('div');d.id='above';d.style.height='1600px';document.getElementById('rest').before(d);dispatchEvent(new Event('resize'))}")
+        pg.wait_for_timeout(300)
+        for x in bodies:
+            other = 'b' if x == 'a' else 'a'
+            at = {}
+            for way, js in (('list', "(x)=>document.querySelector('.sw-m [data-b='+x+']').click()"), ('link', "(x)=>{location.hash=x+'1'}"), ('See the work', "(x)=>{Site.body(x);scrollTo(0,0);Site.go('work')}")):
+                ev("(o)=>{Site.body(o,true);scrollTo(0,innerHeight*4)}", other)
+                pg.wait_for_timeout(120)
+                ev(js, x)
+                pg.wait_for_timeout(200)
+                rest()
+                at[way] = ev('()=>scrollY')
+            check(f'{size} {x} starts where See the work goes', max(at.values()) - min(at.values()) < 2 and min(at.values()) > 100, at)
+        ev("()=>{document.getElementById('above').remove();dispatchEvent(new Event('resize'))}")
 
         # ---- the menu, in every body with both footers
         for x in bodies:
@@ -114,12 +131,18 @@ with sync_playwright() as p:
         pg.wait_for_timeout(300)
         press(f'.sw-m [data-b="{bodies[-1]}"]')
         pg.wait_for_timeout(600)
-        check(f'{size} another body starts at its top', ev("()=>Site.state.b") == bodies[-1] and ev("()=>scrollY<2||Math.abs(document.getElementById('rest').getBoundingClientRect().top)<3"))
+        check(f'{size} the list changes the body', ev("()=>Site.state.b") == bodies[-1], ev("()=>Site.state.b"))
 
         # ---- the story sheet
         ev("(x)=>Site.body(x,true)", bodies[0])
         pg.wait_for_timeout(500)
-        ev("()=>{var e=[...document.querySelectorAll('#bd [data-story]')].find(e=>e.offsetWidth);e.id=e.id||'t0';e.scrollIntoView({block:'center'});window.__t0=e}")
+        # a button that can be pressed. In a list that opens they are all hidden at first, and a hidden button can't take the focus back: open its row then
+        ev("""()=>{var l=[...document.querySelectorAll('#bd [data-story]')].filter(e=>e.offsetWidth), e=l.find(e=>getComputedStyle(e).visibility==='visible');
+            if(!e){ e=l[0]; for(var p=e;p&&!e.__h;p=p.parentElement) if(p.id) e.__h=document.querySelector('[aria-controls="'+p.id+'"]'); if(e.__h) e.__h.click(); }
+            window.__t0=e}""")
+        pg.wait_for_timeout(1100)
+        check(f'{size} there is a button for the story', ev("()=>getComputedStyle(window.__t0).visibility==='visible'"))
+        ev("()=>window.__t0.scrollIntoView({block:'center'})")
         pg.wait_for_timeout(700)
         y = ev('()=>scrollY')
         ev("()=>{window.__t0.focus({preventScroll:true});window.__t0.click()}")
