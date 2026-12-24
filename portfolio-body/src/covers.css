@@ -32,7 +32,7 @@
 }
 
 /* ---- the picture inside */
-.cv{position:absolute;inset:0;font:500 clamp(10.5px,1.85cqw,17px)/1.3 'Inter Tight',system-ui,sans-serif;color:#0B2E63;--u:clamp(8px,2.3cqw,24px)}
+.cv{position:absolute;inset:0;font:500 clamp(10.5px,1.85cqw,17px)/1.3 'Inter Tight',system-ui,sans-serif;color:#0B2E63;--u:clamp(8px,min(2.3cqw,6cqh),24px)}
 .cv h5,.cv h6{margin:0}
 .cv h6{font:600 clamp(10.5px,1.75cqw,16px)/1.2 'Inter Tight',sans-serif;color:#3A5379}
 .cv p{margin:0}

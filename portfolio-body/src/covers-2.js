@@ -95,7 +95,7 @@
       watch(C);
     },
     size:function(C,w,h){
-      var name=C.el.querySelector('.h-xc'), foot=C.el.querySelector('.h-xn').offsetTop, r=rnd(11);
+      var name=C.el.querySelector('.h-xc'), nums=C.el.querySelector('.h-xn'), foot=nums.offsetHeight?nums.offsetTop:h, r=rnd(11);
       var cx=name.offsetLeft, cy=name.offsetTop, nw=name.offsetWidth/2, nh=name.offsetHeight/2;
       var s=Math.sqrt(w*foot/500), c=s*.5642, far=Math.hypot(w,h), dots=[], i, a, q, x, y, k;
       C.pl=[].map.call(C.el.querySelectorAll('.h-xp'),function(e){ return {x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth/2,h:e.offsetHeight/2}; });
