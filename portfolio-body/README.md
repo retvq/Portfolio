@@ -50,6 +50,7 @@ To go live with one pair: keep its body, its footer and the shared files in `bui
     python3 tools/perf.py a 4            scrolling on a phone four times slower than this machine
     python3 tools/tour.py "dev.html#a1" 360 682 2 /tmp/a      the whole body as pictures
     python3 tools/shoot.py "dev.html#a1" 1440 900 1 /tmp/a.jpg "#work, #approach"
+    python3 tools/stills.py              takes the pictures in stills/ again
 
 Every script says in its first lines what it takes. They need `playwright` and `pillow`; set `CHROME` if Chrome is somewhere unusual.
 
