@@ -14,7 +14,7 @@
     plug:{ start:'Start with this one. Pull it.', off:'There goes the headline. It had no backup.', on:'And it’s back. The next five put up more of a fight.',
       only:['You took out one headline, and then you put it back.','You took out the headline and left it off. The other five have backups.'] },
     draw:{ h:['Make it','too big'], ask:['Draw me','a sale','a first week','a refund'], p:'You say it once and it draws three. Pick your favourite, then keep piling on until it slows down.',
-      pile:['A hundred more. Now drag a block.','Still smooth. Drag something.','Only the part on screen stays awake.','You’re enjoying this.','That’s a wall now, and it still drags.'], end:'Fine, you win on size. It still drags.', stop:'Somebody has to read it, you know.', drag:'{n} blocks. You moved one, so it redrew one.', add:'Pile on 100 more' },
+      pile:['A hundred more. Now drag a block.','Still smooth. Drag something.','Only the part on screen stays awake.','You’re enjoying this.','That’s a wall now, and every block still moves.'], end:'Fine, you win on size. You can still move every block.', stop:'Somebody has to read it, you know.', drag:'{n} blocks. You moved one, so it redrew one.', add:'Pile on 100 more' },
     pile:{ w:['block piled on','blocks piled on'], fate:'It only redraws the one you move.', line:['piled on {n} block','piled on {n} blocks'] },
     fact:{ meetingiq:'90+ meetings so far', utilpulse:'About 100 daily users', crm:'Client project', rag:'Open source', utildraw:'Solo build' },
     seen:[['key',['key pressed','keys pressed'],1],['move',TOUCH?['second of rubbing','seconds of rubbing']:['second of mouse','seconds of mouse'],0],['fake',['click by a script','clicks by a script'],0]],

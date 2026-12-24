@@ -6,16 +6,16 @@ One fresh reviewer per round. They get the pages, the pictures and the briefs, n
 
 Rounds in a row with nothing serious. Three means finished.
 
-| Piece | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 |
-| --- | --- | --- | --- | --- | --- | --- |
-| a Painted skies | 0 | 1 | 2 | **3, finished** | 0, open again | 0 |
-| b One Monday | 0 | 1 | 0 | 1 | 0 | 1 |
-| c The Monday Paper | 1 | 2 | **3, finished** | clean again |  |  |
-| d Go on, break it | 1 | 0 | 1 | 0 | 0 | 0 |
-| e The quiet list | 0 | 1 | 2 | **3, finished** |  |  |
-| Footer 1, petals | 1 | 2 | **3, finished** | clean again |  |  |
-| Footer 2, vignette | 1 | 2 | **3, finished** | clean again |  |  |
-| Shared: covers, menu, switcher, stories | 0 | 1 | 2 | **3, finished** | 0, open again | 1 |
+| Piece | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 | Round 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| a Painted skies | 0 | 1 | 2 | **3, finished** | 0, open again | 0 | 1 |
+| b One Monday | 0 | 1 | 0 | 1 | 0 | 1 | 2 |
+| c The Monday Paper | 1 | 2 | **3, finished** | clean again |  |  |  |
+| d Go on, break it | 1 | 0 | 1 | 0 | 0 | 0 | 1 |
+| e The quiet list | 0 | 1 | 2 | **3, finished** |  |  |  |
+| Footer 1, petals | 1 | 2 | **3, finished** | clean again |  |  |  |
+| Footer 2, vignette | 1 | 2 | **3, finished** | clean again |  |  |  |
+| Shared: covers, menu, switcher, stories | 0 | 1 | 2 | **3, finished** | 0, open again | 1 | 2 |
 
 ## Round 1 (24 Dec, 04:14 to 04:51 IST)
 
@@ -118,3 +118,13 @@ Minor, 5 in all: closing a story in a moved the page by up to 260px, turning a p
 At the same time three side checks ran, which do not count as a review: all outside links and both resume PDFs are right (LinkedIn does not let a script look, so only its spelling was checked); in Safari's engine the ends of three handwritten words were cut off; and a dozen sentences in these papers were out of date.
 
 Fixed after this round: all of it, except the two marked as kept. Also fixed: a window of exactly 9 by 10 got the phone and the laptop layout at once.
+
+## Round 7 (24 Dec, 09:51 to 10:02 IST)
+
+a, b, d and the shared parts again. Looked at: every painting of a, every hour of b and every section of d in a low laptop window, on a large laptop and on a phone, every model of d by mouse and by touch, 102 openings and closings of the stories (the page did not move once), a phone turned in the middle of a (same painting, within 1px), menu and switcher, 48 stops with the Tab key, reduced motion, speed on a slowed phone, and all words of a, b and d against both resumes.
+
+Serious: nothing.
+
+Minor, 3: the heading of Smart India Hackathon in b lay under a dark veil and looked dull, one line in the UtilDraw model of d could be read as "it is slow", and on the smallest phones held sideways a figure of MeetingIQ touched the button.
+
+Fixed after this round: all three. Left as it is: on a phone only 320px high, held sideways, the small line with the project's name in a lies under the top bar. The name stands in the sentence below it as well.

@@ -372,6 +372,8 @@
 .rest .a-o{margin-top:16px}.rest .a-num,.rest .a-b,.rest .a-few{margin-top:12px}
 .rest .a-m,.rest .a-meetingiq .a-m,.rest .a-crm .a-m{max-height:calc(var(--mw)*1.24)}
 }
+/* the last figure of MeetingIQ would touch the button */
+@media (min-width:560px) and (max-width:720px) and (max-height:500px){.a-meetingiq .a-few li:last-child{display:none}}
 /* the smallest phones on their side: one fact, the monitor shows the others */
 @media (min-width:560px) and (max-width:620px) and (max-height:500px){
 .body-a{--ph:max(300px,calc(100svh - 82px))}

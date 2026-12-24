@@ -135,7 +135,8 @@
 .mo-w .mo-gt h3>span:first-child{display:inline}
 .mo-gp .mo-p{margin-top:12px}
 .mo-gp .mo-p,.mo-dt .mo-p,.mo-i .mo-p,.mo-zi .mo-p{text-wrap:balance}
-/* fewer stars between the letters, on the darkest sky */
+/* fewer stars between the letters, on the darkest sky. The heading lies above that veil */
+.mo-g-sih h3{z-index:2}
 .mo-g-sih .mo-p,.mo-talk{position:relative}
 .mo-g-sih .mo-p::before,.mo-talk::before{content:'';position:absolute;z-index:-1;inset:-46px calc(var(--pad)*-1);background:radial-gradient(closest-side,rgba(20,32,88,.72),rgba(20,32,88,.62) 45%,rgba(20,32,88,.30) 74%,rgba(20,32,88,0));opacity:0;transition:opacity .4s ease}
 .nt .mo-g-sih .mo-p::before,.nt .mo-talk::before{opacity:1}

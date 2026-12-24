@@ -1437,6 +1437,7 @@ grid-template:"k k m" "t t m" "o o m" minmax(0,1fr) "n b m" "f f m"/minmax(0,1fr
 .rest .a-o{margin-top:16px}.rest .a-num,.rest .a-b,.rest .a-few{margin-top:12px}
 .rest .a-m,.rest .a-meetingiq .a-m,.rest .a-crm .a-m{max-height:calc(var(--mw)*1.24)}
 }
+@media (min-width:560px) and (max-width:720px) and (max-height:500px){.a-meetingiq .a-few li:last-child{display:none}}
 @media (min-width:560px) and (max-width:620px) and (max-height:500px){
 .body-a{--ph:max(300px,calc(100svh - 82px))}
 .a-g{--mw:min(46cqw,126cqh)}.a-few,.a-meetingiq .a-few,.a-utildraw .a-few{display:none}
@@ -1557,6 +1558,7 @@ grid-template:"k k m" "t t m" "o o m" minmax(0,1fr) "n b m" "f f m"/minmax(0,1fr
 .mo-w .mo-gt h3>span:first-child{display:inline}
 .mo-gp .mo-p{margin-top:12px}
 .mo-gp .mo-p,.mo-dt .mo-p,.mo-i .mo-p,.mo-zi .mo-p{text-wrap:balance}
+.mo-g-sih h3{z-index:2}
 .mo-g-sih .mo-p,.mo-talk{position:relative}
 .mo-g-sih .mo-p::before,.mo-talk::before{content:'';position:absolute;z-index:-1;inset:-46px calc(var(--pad)*-1);background:radial-gradient(closest-side,rgba(20,32,88,.72),rgba(20,32,88,.62) 45%,rgba(20,32,88,.30) 74%,rgba(20,32,88,0));opacity:0;transition:opacity .4s ease}
 .nt .mo-g-sih .mo-p::before,.nt .mo-talk::before{opacity:1}
@@ -5334,7 +5336,7 @@ BODIES.c=(function(){
     plug:{ start:'Start with this one. Pull it.', off:'There goes the headline. It had no backup.', on:'And it’s back. The next five put up more of a fight.',
       only:['You took out one headline, and then you put it back.','You took out the headline and left it off. The other five have backups.'] },
     draw:{ h:['Make it','too big'], ask:['Draw me','a sale','a first week','a refund'], p:'You say it once and it draws three. Pick your favourite, then keep piling on until it slows down.',
-      pile:['A hundred more. Now drag a block.','Still smooth. Drag something.','Only the part on screen stays awake.','You’re enjoying this.','That’s a wall now, and it still drags.'], end:'Fine, you win on size. It still drags.', stop:'Somebody has to read it, you know.', drag:'{n} blocks. You moved one, so it redrew one.', add:'Pile on 100 more' },
+      pile:['A hundred more. Now drag a block.','Still smooth. Drag something.','Only the part on screen stays awake.','You’re enjoying this.','That’s a wall now, and every block still moves.'], end:'Fine, you win on size. You can still move every block.', stop:'Somebody has to read it, you know.', drag:'{n} blocks. You moved one, so it redrew one.', add:'Pile on 100 more' },
     pile:{ w:['block piled on','blocks piled on'], fate:'It only redraws the one you move.', line:['piled on {n} block','piled on {n} blocks'] },
     fact:{ meetingiq:'90+ meetings so far', utilpulse:'About 100 daily users', crm:'Client project', rag:'Open source', utildraw:'Solo build' },
     seen:[['key',['key pressed','keys pressed'],1],['move',TOUCH?['second of rubbing','seconds of rubbing']:['second of mouse','seconds of mouse'],0],['fake',['click by a script','clicks by a script'],0]],
