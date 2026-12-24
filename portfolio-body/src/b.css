@@ -80,7 +80,7 @@
 .live .mo-face{display:block;position:sticky;top:0;height:0;z-index:0}
 .live .mo-h{position:relative;z-index:1}
 .mo-fc{position:absolute;left:0;top:0;font-size:var(--big);transform-origin:0 0;will-change:transform;transition:color .16s linear}
-.mo-fc.mo-navy{color:var(--ink)}                                /* standing on the peach end of the sunset */
+.mo-fc.mo-navy{color:var(--ink)}                                /* where the sky behind it is still, or again, pale */
 .live .mo-i .mo-n{visibility:hidden}
 .live .mo-i .mo-n .mo-vh{visibility:visible}
 
