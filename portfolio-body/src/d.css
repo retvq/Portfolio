@@ -326,7 +326,7 @@
 .br .br-s .br-t{display:contents}
 .br .br-s .br-p{margin:22px 42px 0 var(--g);font-size:17px;max-width:34em}
 .br .br-s .br-m,.br .br-d .br-m{order:2;margin:20px 8px 0;border-radius:26px;height:auto;padding:36px 0 32px}.br .br-d .br-m{min-height:0}
-.br .br-s .br-f{order:3;margin:8px 44px 0 var(--g);font-size:15.5px;gap:0 18px;justify-content:space-between;flex-wrap:nowrap;white-space:nowrap;max-width:420px}.br .br-s .br-f button{gap:6px}
+.br .br-s .br-f{order:3;margin:8px 44px 0 var(--g);font-size:15.5px;gap:0 18px;justify-content:space-between;flex-wrap:nowrap;white-space:nowrap;max-width:420px}.br .br-s .br-f button{gap:6px}.br .q-rag.br-s .br-f{margin-right:60px}      /* the wire passes closer here */
 .br .br-m .br-win,.br .br-s .br-m .br-win{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0 10px;height:var(--wh);border-radius:14px}.br .br-d .br-m .br-win{height:auto}
 .br .br-win .bar{height:36px}.br .br-win .scr{inset:36px 0 0 0}.br .br-d .scr{inset:auto;margin-top:36px}
 .br .q-wires{--wh:420px}.br .q-busy{--wh:404px}.br .q-flat{--wh:474px}.br .q-rag{--wh:482px}.br .q-draw{--wh:392px}

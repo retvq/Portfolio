@@ -6,16 +6,16 @@ One fresh reviewer per round. They get the pages, the pictures and the briefs, n
 
 Rounds in a row with nothing serious. Three means finished.
 
-| Piece | Round 1 | Round 2 |
-| --- | --- | --- |
-| a Painted skies | 0 | 1 |
-| b One Monday | 0 | 1 |
-| c The Monday Paper | 1 | 2 |
-| d Go on, break it | 1 | 0 |
-| e The quiet list | 0 | 1 |
-| Footer 1, petals | 1 | 2 |
-| Footer 2, vignette | 1 | 2 |
-| Shared: covers, menu, switcher, stories | 0 | 1 |
+| Piece | Round 1 | Round 2 | Round 3 |
+| --- | --- | --- | --- |
+| a Painted skies | 0 | 1 | 2 |
+| b One Monday | 0 | 1 | 0 |
+| c The Monday Paper | 1 | 2 | **3, finished** |
+| d Go on, break it | 1 | 0 | 1 |
+| e The quiet list | 0 | 1 | 2 |
+| Footer 1, petals | 1 | 2 | **3, finished** |
+| Footer 2, vignette | 1 | 2 | **3, finished** |
+| Shared: covers, menu, switcher, stories | 0 | 1 | 2 |
 
 ## Round 1 (24 Dec, 04:14 to 04:51 IST)
 
@@ -49,3 +49,17 @@ Serious:
 Minor, 5 in all: the clock in b could stand still between two minutes with a doubled digit; the words in b speak of flat 1402 while the monitor often shows 1103; "wiggle the mouse" in d on a phone; two links in d promise a breakage their story does not tell; the switcher can lie on the resume links of footer 2.
 
 Fixed after this round: all six. Found on the way and fixed: in footer 2 on a laptop the switcher's list opened partly above the screen. `tools/check.py` now fails when a monitor has no room for its picture, and `tools/ui.py` checks that the whole list is on the screen.
+
+## Round 3 (24 Dec, 06:45 to 07:24 IST)
+
+Looked at: every cover for one whole loop next to the approved first version, whole bodies in WebKit and Firefox, the keyboard through all five bodies, reduced motion in c and e, thirteen window sizes, 14 states of the damage report, every story button by mouse and touch, the clock in b, the real page with the header, every sentence against its source. No script errors, no false claims.
+
+Serious:
+
+| Piece | Found |
+| --- | --- |
+| b | On common laptop sizes the DevHack button "How it got here" cannot be clicked: the glow around the next monitor lies over it |
+
+Minor, 8 in all: headlines in b dimmed by the shadow of the monitor above; words in b half faded when you stop in between; the UtilPulse monitor in b shows half a day although the clock says 9:00; in d some controls sit behind the top bar when you walk with the tab key, one link stays invisible for a tab step, and the wire touches a small arrow on a phone; "touch one" in e also on a laptop; one pale flash of footer 1 on a slow device; one tight line in the Smart India Hackathon cover in narrow windows.
+
+Fixed after this round: all of them but one. The half day in the UtilPulse monitor stays: it is sample data, and an empty day would show nothing of what the product does. `tools/check.py` now presses every button and link of a body at five sizes and fails when something lies over it.

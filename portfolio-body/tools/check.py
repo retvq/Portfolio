@@ -214,6 +214,18 @@ def clash(list_, where):
         fail('text on text in a monitor: ' + what, '%s, %s' % (where, monitor))
 
 
+# every button and link of a body: somewhere on its way through the screen a press on its middle has to reach it
+PRESS = ((360, 682), (844, 390), (1024, 768), (1440, 900), (1920, 1000))
+DEAD = """async ()=>{ var wait=ms=>new Promise(f=>setTimeout(f,ms)), sw=document.getElementById('sw'); if(sw) sw.style.display='none';
+    var free=e=>{ if(!e.offsetWidth||e.disabled||getComputedStyle(e).visibility==='hidden') return false; for(var p=e;p&&p.id!=='bd';p=p.parentElement) if(p.inert||p.getAttribute('aria-hidden')==='true') return false; return true; };
+    var left=new Map([...document.querySelectorAll('#bd a,#bd button')].filter(free).map(e=>[e,'']));
+    for(var y=0;left.size;y+=innerHeight*.22){ scrollTo(0,y); await wait(110);
+      for(var e of [...left.keys()]){ var r=e.getBoundingClientRect(), x=r.left+r.width/2, m=r.top+r.height/2; if(m<1||m>innerHeight-1) continue;
+        var t=document.elementFromPoint(x,m); if(t&&(t===e||e.contains(t))) left.delete(e); else if(t) left.set(e,'.'+String(t.className||t.tagName).split(' ')[0]); }
+      if(y>document.documentElement.scrollHeight-innerHeight) break; }
+    if(sw) sw.style.display=''; return [...left].filter(l=>free(l[0])).map(l=>'"'+(l[0].getAttribute('aria-label')||l[0].textContent).trim().slice(0,44)+'", under '+l[1]); }"""
+
+
 # a monitor that is on the page but whose picture has no height
 EMPTY = """()=>[...document.querySelectorAll('#bd .win')].filter(e=>e.offsetWidth>60&&e.querySelector('.scr')&&e.querySelector('.scr').offsetHeight<60)
     .map(e=>((e.querySelector('.bar b')||{}).textContent||e.className)+' '+e.offsetWidth+'x'+e.querySelector('.scr').offsetHeight)"""
@@ -270,6 +282,8 @@ def check_body(b, port, x):
             for i in pg.evaluate(EMPTY):
                 fail('monitor with no room for its picture: ' + i, at)
             clash(pg.evaluate(COVERS, None), at)
+            for i in pg.evaluate(DEAD) if (w, h) in PRESS else ():
+                fail('cannot be pressed in its middle: ' + i, at)
             for i in range(20):
                 own = pg.evaluate(OWN, i)
                 if own is None:

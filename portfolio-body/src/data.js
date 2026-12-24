@@ -329,7 +329,7 @@ COPY.d={
 
 // e: the quiet list. Voice: one line at a time, and it doesn't raise it.
 COPY.e={
- open:{h:['I like the room where the work is slow. Someone in it','always knows why.'],p:'Seven things I’ve made, a sentence each. Touch one and it opens.'},
+ open:{h:['I like the room where the work is slow. Someone in it','always knows why.'],p:'Seven things I’ve made, a sentence each. Pick one and it opens.'},
  more:'The long version',
  // s is the line in the list. The thing itself is the subject, so all seven start with a verb. p is for the open row
  projects:{

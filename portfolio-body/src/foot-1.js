@@ -426,12 +426,12 @@ window.Foot1=(function(){
       if(key!==seen){
         // when only the breeze moves, every second frame is enough
         odd^=1; if(hand||moved||odd||Math.abs(q-cur)>.0004){ if(st.draw(cur,wind,Math.max(0,r.top),top,smooth(.05,.45,e),smooth(.10,.80,e))) seen=key; else if(st.no){ st=null; flatten(); return false; } }
-        measure(dt);
+        if(measure(dt)) st.draw(cur,wind,Math.max(0,r.top),top,smooth(.05,.45,e),smooth(.10,.80,e));      // coarser pixels empty the canvas: draw again before anyone sees it
       }
       return cur!==q||speed>0||seen==='';
     };
     // --- slow device: fewer petals, coarser pixels
-    function measure(dt){ if(pinned||!tier||document.hidden) return; slow.push(dt); if(slow.length<28) return; slow.sort(function(a,b){ return a-b; }); if(slow[16]>.027){ tier--; st.size(); seen=''; } slow=[]; }
+    function measure(dt){ if(pinned||!tier||document.hidden) return; slow.push(dt); if(slow.length<28) return; slow.sort(function(a,b){ return a-b; }); var less=slow[16]>.027; if(less){ tier--; st.size(); seen=''; } slow=[]; return less; }
     window.addEventListener('scroll',onscroll_,{passive:true}); function onscroll_(){ awake=performance.now(); }
 
     F.kill=function(){

@@ -235,6 +235,7 @@
   .s-xc .c2 .s-xi{grid-template-columns:repeat(5,1fr);gap:5px}
   .s-xc .c2 i{aspect-ratio:1.1;border-radius:3px}
 }
+@container scr (min-width:396px) and (max-width:520px){.s-xo{display:none}}      /* the letters grow here, the room does not */
 /* narrow and short */
 @container scr (max-height:240px){
   .r-xe,.r-xn{display:none}

@@ -81,7 +81,9 @@
 
 /* ---------- appear once, when first seen ---------- */
 .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.rv.on{opacity:1;transform:none}
+.rv.on,.rv:focus-within{opacity:1;transform:none}
+.rv:not(.on):focus-within{transition-duration:.15s;transition-delay:0s}
+#bd :is(a,button),#ft :is(a,button){scroll-margin:108px 0 28px}                  /* with the tab key nothing ends up behind the top bar */
 
 /* ---------- no motion, for people who asked for none ---------- */
 @media (prefers-reduced-motion:reduce){

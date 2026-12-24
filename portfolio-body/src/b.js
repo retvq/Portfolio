@@ -146,7 +146,7 @@
     var own=all('.mo-n .mo-f').map(function(e){ return Face(e,!!e.closest('.mo-big')); });   // opening, five chapters, two nights, the last one
     var TO=[415].concat(MONDAY.map(function(m){ return m[1]; }),NIGHTS.map(function(n){ return n[1]; }),[AGAIN]);
     var FROM=[360,415,540,690,855,1005,5*DAY+1170,5*DAY+1320,DAWN];
-    var G={}, cur=null, was=0, run=false, op=[], put={}, live=false;
+    var G={}, cur=null, was=0, run=false, op=[], put={}, live=false, tv=[], fading=false, held=false;
 
     // The marker stands in the top bar, in the free room between the last word there and the button, so it never lies on the page.
     // A lot of room and a mouse: with the days to jump to. Less: the day in full, the day in short, only the time.
@@ -220,7 +220,7 @@
       if(r.top>vh||r.bottom<0) return false;
       var t=clock(y); if(quiet){ t=TO.reduce(function(a,b){ return b<=t+2?b:a; },415); if(t<1440) G.st.forEach(function(s,j){ if(y>=s[0]) t=(j+1)*DAY+899; }); }     // nothing runs: every place has its one time
       // once the page stands still the digits finish their turn: nobody should read a clock between two minutes
-      if(put.y!==y){ put.y=y; put.n=n; }
+      if(put.y!==y){ put.y=y; put.n=n; } held=still!=null; put.rest=!held&&!quiet&&n-put.n>150; fading=false; put.dt=Math.min(120,Math.max(4,n-was||16));
       var part=t-Math.floor(t), half=!quiet&&still==null&&part>.55; if(half&&n-put.n>150) t=part<.775?Math.floor(t)+.55:Math.ceil(t);
       if(cur==null||still!=null||quiet||Math.floor(cur/DAY)!==Math.floor(t/DAY)) cur=t; else { cur+=(t-cur)*(1-Math.exp(-(run?Math.min(400,Math.max(4,n-was)):16)/62)); if(Math.abs(t-cur)<.05) cur=t; }   // same speed on slow and fast screens
       was=n; run=cur!==t;
@@ -259,7 +259,7 @@
       var d=Math.min(7,Math.floor(T/DAY));
       if(put.d!==d){ put.d=d; ckD(brief?DAYS[d].slice(0,3):DAYS[d]); ckB.forEach(function(b,j){ b.classList.toggle('on',j===d); b.classList.toggle('was',j<d); }); }
       ckT(y>G.sleep[0]&&y<G.sleep[1]?'asleep':say(T));
-      return still==null&&(cur!==t||half&&n-put.n<=150);
+      return still==null&&(cur!==t||fading||!quiet&&!put.rest&&(live||half));
     }
 
     function face(y,T,dark,vh,w){
@@ -287,7 +287,10 @@
       var io=(1-sm((y-.02*vh)/(.11*vh))).toFixed(3); if(put.i!==io){ put.i=io; intro.style.opacity=io; }
       css('f',fc,at(X,Y,S),o.toFixed(3)); css('s',sun,at(sx,sy),(night?0:o*so).toFixed(3)); css('m',moon,at(sx,sy),(night?o:0).toFixed(3));
       txt.forEach(function(t,k){                                                    // the words of an hour come and go with it
-        var q=G.s[k], D1=k?q-G.s[k-1]:vh, D2=k<4?G.s[k+1]-q:0, v=Math.min(sm((y-(q-.40*D1))/(.26*D1)),D2?1-sm((y-(G.out[k]-.18*D2))/(.18*D2)):1), p=v.toFixed(3);
+        var q=G.s[k], D1=k?q-G.s[k-1]:vh, D2=k<4?G.s[k+1]-q:0, v=Math.min(sm((y-(q-.40*D1))/(.26*D1)),D2?1-sm((y-(G.out[k]-.18*D2))/(.18*D2)):1), s=tv[k], p;
+        // half a fade is for while you scroll. Once the page stands still the words are there, or they are not
+        if(put.rest) v=v>.22?1:0;
+        if(s==null||Math.abs(v-s)<.012||quiet||held) s=v; else { s+=(v-s)*(1-Math.exp(-put.dt/(put.rest?110:26))); fading=true; } tv[k]=s; p=s.toFixed(3);
         if(put['t'+k]!==p){ put['t'+k]=p; t.style.opacity=p; t.style.pointerEvents=v>.4?'':'none'; }
       });
     }
