@@ -55,13 +55,20 @@ window.Site=(function(){
   function watch(margin,f){ return IO?new IO(function(l,me){ l.forEach(function(e){ f(e.target,e.isIntersecting,me); }); },{rootMargin:margin}):null; }
   var near=watch('140% 0px',function(e,is,me){ if(is){ paint(e); me.unobserve(e); } });          // load
   var seen=watch('35% 0px',function(e,is){ e.classList.toggle('off',!is); });                    // move, or rest
+  // a monitor's picture is put away when it is far, and drawn again well before it comes into sight. Chrome and Firefox do that better themselves (see .win .scr in base.css)
+  var skips=/Chrome\/|Chromium\/|Firefox\//.test(navigator.userAgent), far=skips?null:watch('80% 0px',function(e,is){ e.classList.toggle('far',!is); });
+  html.classList.toggle('skips',skips);
   var once=watch('100000px 0px -7% 0px',function(e,is,me){ if(is){ e.classList.add('on'); me.unobserve(e); } });      // also what was jumped over
   function wire(root){
     all(root,'.sky').forEach(function(e){ if(near){ if(!e._p) near.observe(e); seen.observe(e); } else { paint(e); e.classList.remove('off'); } });
     all(root,'.rv,.rvw').forEach(function(e){ if(once) once.observe(e); else e.classList.add('on'); });
-    all(root,'[data-cover]').forEach(function(e){ if(!e._cover||Covers.live().indexOf(e._cover)<0) e._cover=Covers.mount(e,e.getAttribute('data-cover')); });
+    all(root,'[data-cover]').forEach(function(e){
+      if(e._cover&&Covers.live().indexOf(e._cover)>=0) return;
+      e._cover=Covers.mount(e,e.getAttribute('data-cover')); if(far) far.observe(e._cover.win);
+    });
   }
   function unwire(root){
+    if(far) all(root,'.win').forEach(function(e){ far.unobserve(e); });
     Covers.drop(root);
     if(!near) return;
     all(root,'.sky').forEach(function(e){ near.unobserve(e); seen.unobserve(e); });
@@ -91,15 +98,14 @@ window.Site=(function(){
   if(/[?&]lite\b/.test(location.search)||(navigator.connection&&navigator.connection.saveData)) html.classList.add('lite');
 
   // ---------- one body, one footer
-  function top_(){ return Math.round(rest.getBoundingClientRect().top+scrollY); }
   function setBody(id,jump){
     if(!BODIES[id]) id='a';
     if(body){ unwire(bd); if(body.kill) body.kill(); }
     S.b=id; bd.className='bd body-'+id; bd.innerHTML=BODIES[id].html();
     body=BODIES[id].init?BODIES[id].init(bd)||{}:{};
     wire(bd); fonts(id==='c'); switcher.label(); kick();
-    if(jump){
-      cancelAnimationFrame(trip); window.scrollTo(0,top_());
+    if(jump){                                                 // the first thing seen of it is what "See the work" shows
+      cancelAnimationFrame(trip); window.scrollTo(0,stop(place('work')||rest));
       if(!quiet&&bd.animate) bd.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});
     }
   }
@@ -142,9 +148,11 @@ window.Site=(function(){
 
   // ---------- the menu's words and buttons. The place is looked up at the moment of the click, because the body can be another one by then
   function place(id){ return id==='contact'?ft.querySelector('#contact'):bd.querySelector('#'+id)||$(id); }
+  // where the page stands for it: at its top, less what it wants to keep free above it. data-off="0" is a real zero, 90 is for those that say nothing
+  function stop(e){ var off=parseFloat(e.getAttribute('data-off')); return e.getBoundingClientRect().top+scrollY-(isNaN(off)?90:off); }
   function go(id,keys){
     var e=place(id); if(!e) return false;
-    glide(id==='contact'?end:function(){ var r=e.getBoundingClientRect(), off=e.getAttribute('data-off'); return r.top+scrollY-(off==null?90:+off); },id==='contact'?1700:1300);
+    glide(id==='contact'?end:function(){ return stop(e); },id==='contact'?1700:1300);
     if(keys){ if(!e.hasAttribute('tabindex')) e.setAttribute('tabindex','-1'); e.focus({preventScroll:true}); }      // the next Tab goes on from there
     return true;
   }
@@ -286,8 +294,10 @@ window.Site=(function(){
     switcher.label();
   });
   function start(){
-    var h=read(), sw=$('seework'); if(sw) sw.onclick=function(){ go('work'); };
+    var h=read(), id=location.hash.slice(1), sw=$('seework'); if(sw) sw.onclick=function(){ go('work'); };
     setFoot(+h[1]||1); setBody(h[0]||'a'); idle(ahead);
+    // a link to #work, #approach or #contact from outside: the page opens as always and then goes there
+    if(id==='work'||id==='approach'||id==='contact') (function up(){ if(window.Curtain&&!Curtain.done) setTimeout(up,150); else go(id); })();
   }
   return {start:start,sky:sky,ico:ICO,wire:wire,unwire:unwire,body:setBody,foot:setFoot,kick:kick,go:go,glide:glide,state:S,
     // for the tools: one still picture at second t, with the clock stopped

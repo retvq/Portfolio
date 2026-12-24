@@ -71,8 +71,13 @@
 .win .bar s{width:9px;height:9px;border-radius:50%;background:#CFE0F1;flex:none}
 .win .bar b{font-weight:500;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win .bar small{margin-left:auto;font-size:11px;color:#5F7896;white-space:nowrap}
-/* content-visibility: a monitor far from the screen costs nothing until it comes near */
-.win .scr{position:absolute;inset:34px 0 0 0;overflow:hidden;container-type:size;container-name:scr;content-visibility:auto}
+/* What happens inside a monitor is never the page's business (contain), and a monitor far from the screen should cost nothing.
+   Chrome and Firefox see to that themselves (.skips, content-visibility). Safari does too, but brings the picture back only when it is
+   already in sight, and the monitor arrives as an empty white window. So everywhere else main.js puts a far picture away and brings it back early */
+.win .scr{position:absolute;inset:34px 0 0 0;overflow:hidden;container-type:size;container-name:scr;contain:strict}
+.skips .win .scr{content-visibility:auto}
+.win.far .cv{visibility:hidden}
+@media print{.win.far .cv{visibility:visible}.skips .win .scr{content-visibility:visible}}
 
 /* ---------- appear once, when first seen ---------- */
 .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
