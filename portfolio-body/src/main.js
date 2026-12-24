@@ -229,6 +229,7 @@ window.Site=(function(){
           });
           if(!words) return sum;
         }
+        if(link&&(getComputedStyle(e).pointerEvents==='none'||e.checkVisibility&&!e.checkVisibility({opacityProperty:true,visibilityProperty:true}))) return sum;      // not there yet
         return onTop(e,l[1],b)?sum+(link?10:1):sum;
       },0);
     }
