@@ -82,11 +82,11 @@
           '<div class="mo-free"><p class="mo-hr"><span>8:00</span></p><p class="mo-hr"><span>8:30</span></p><p class="mo-hr"><span>9:00</span></p><div class="mo-nw"><i></i></div>'+
             head(e.h,'h2')+'<p class="mo-p">'+e.p+'</p><p class="mo-go"><a class="mo-b" href="mailto:'+ME.mail+'">'+e.mail+Site.ico.arr+'</a>'+
             ME.cv.map(function(c,i){ return '<a class="mo-cv" href="'+c[1]+'" target="_blank" rel="noopener">'+e.cv[i]+Site.ico.up+'</a>'; }).join('')+'</p>'+
-            '<div class="mo-ag"><p>We could talk about</p><ul>'+ME.can.map(function(c){ return '<li>'+c+'</li>'; }).join('')+'</ul></div></div>'+
+            '<div class="mo-ag"><p>'+e.usual[0]+'</p><ul>'+e.usual[1].map(function(c){ return '<li>'+c[0]+'<small>'+c[1]+'</small></li>'; }).join('')+'</ul></div></div>'+
           '<div class="mo-nine">'+head(C.now.h,'h3')+'<p class="mo-p">'+C.now.p+'</p></div></div></div></div></section>'+
 
       '</div><i class="mo-end"></i>'+
-      '<nav class="mo-ck" aria-label="Days of this page">'+DAYS.map(function(d,i){ return '<button data-d="'+i+'" aria-label="'+(i===7?'The next Monday':d)+'">'+d.charAt(0)+'</button>'; }).join('')+'<span aria-hidden="true"><b></b> <u></u></span></nav></div>';
+      '<nav class="mo-ck" aria-label="Days of this page">'+DAYS.map(function(d,i){ return '<button data-d="'+i+'" aria-label="'+(i===7?'The next Monday':d)+'">'+d.charAt(0)+'</button>'; }).join('')+'<span aria-hidden="true"><b></b> <u><i></i></u></span></nav></div>';
   }
 
   // ---------------------------------------------------------------- a clock face whose digits run
@@ -97,17 +97,29 @@
     '0123456789:'.split('').forEach(function(c){ var w=g.measureText(c).width/200; if(w) EM[c]=w; });
   }
 
-  function Face(el,mid){
+  // an element with one short text in it that changes often: writes only when there is something new, and keeps the text node
+  function words(e){
+    var n=e.firstChild||e.appendChild(document.createTextNode('')), was=n.nodeValue;
+    return function(s){ if(s!==was){ was=s; n.nodeValue=s; } };
+  }
+
+  // mid: stands around its own middle. own: every digit gets a layer of its own. Only the travelling clock needs that,
+  // the others are one layer while they run (class mo-run) and none at all while they stand
+  function Face(el,mid,own){
     el.innerHTML='<i><b></b><b></b></i><i><b></b><b></b></i><i class="mo-co"><b>:</b></i><i><b></b><b></b></i><i><b></b><b></b></i><u></u>';
-    var q=[].slice.call(el.querySelectorAll('i')), ap=el.lastChild, last=[], self={el:el,w:0,t:null};
+    var q=[].slice.call(el.querySelectorAll('i')), ap=words(el.lastChild), last=[], self={el:el,w:0,t:null}, go=false;
+    var dig=q.map(function(c){ return [].map.call(c.children,words); });
+    function put(e,x,y){ e.style.transform=own?'translate3d('+x+','+y+',0)':'translate('+x+','+y+')'; }
     function cell(n,x,a,b,f){
-      var k=a+'|'+b+'|'+f.toFixed(3)+'|'+x.toFixed(4); if(last[n]===k) return; last[n]=k;
-      var c=q[n], A=c.firstChild, B=c.lastChild;
-      c.style.transform='translate3d('+x.toFixed(4)+'em,0,0)';
-      if(A.textContent!==a) A.textContent=a; if(B.textContent!==b) B.textContent=b;
-      A.style.transform='translate3d(0,'+(-f*.24).toFixed(3)+'em,0)'; A.style.opacity=(1-f).toFixed(3);
-      B.style.transform='translate3d(0,'+((1-f)*.24).toFixed(3)+'em,0)'; B.style.opacity=f.toFixed(3);
+      var A=q[n].firstChild, B=q[n].lastChild, l=last[n]||(last[n]=[]), k=x.toFixed(4), o=f.toFixed(3);
+      if(l[0]!==k){ l[0]=k; put(q[n],k+'em','0'); }
+      dig[n][0](a); if(B!==A) dig[n][1](b);
+      if(l[1]===o||A===B) return; l[1]=o;
+      put(A,'0',(-f*.24).toFixed(3)+'em'); A.style.opacity=(1-f).toFixed(3);
+      put(B,'0',((1-f)*.24).toFixed(3)+'em'); B.style.opacity=o;
     }
+    // running or standing
+    self.go=function(on){ if(go!==on){ go=on; el.classList.toggle('mo-run',on); } };
     self.set=function(t,force){
       if(!force&&self.t===t) return; self.t=t; if(force) last=[];
       var m=((t%DAY)+DAY)%DAY, h=Math.floor(m/60), mi=m-h*60, one=Math.floor(mi%10), f=sm((mi%1-.55)/.45), ten=Math.floor(mi/10);
@@ -115,8 +127,8 @@
       var v=[[a>9?'1':'',b>9?'1':'',fH],[String(a%10),String(b%10),fH],null,[String(ten),String((ten+1)%6),fT],[String(one),String((one+1)%10),f]], x=0, w=[0,0,0,0,0], i;
       for(i=0;i<5;i++) w[i]=v[i]?lerp(EM[v[i][0]],EM[v[i][1]],v[i][2]):EM[':'];
       self.w=w[0]+w[1]+w[2]+w[3]+w[4]; if(mid) x=-(self.w+.37)/2;
-      for(i=0;i<5;i++){ if(v[i]) cell(i,x,v[i][0],v[i][1],v[i][2]); else q[2].style.transform='translate3d('+x.toFixed(4)+'em,0,0)'; x+=w[i]; }
-      ap.style.transform='translate3d('+((x+.06)/.32).toFixed(3)+'em,0,0)'; var s=h<12?'am':'pm'; if(ap.textContent!==s) ap.textContent=s;
+      for(i=0;i<5;i++){ if(v[i]) cell(i,x,v[i][0],v[i][1],v[i][2]); else cell(2,x,':','',0); x+=w[i]; }
+      var end=((x+.06)/.32).toFixed(3); if(last.ap!==end){ last.ap=end; put(el.lastChild,end+'em','0'); } ap(h<12?'am':'pm');
     };
     faces.push(self); return self;
   }
@@ -127,17 +139,31 @@
     var $=function(s){ return R.querySelector(s); }, all=function(s){ return [].slice.call(R.querySelectorAll(s)); };
     var quiet=Covers.quiet, W=$('.mo-w'), day=$('.mo-day'), fc=$('.mo-fc'), sun=$('.mo-sun'), moon=$('.mo-moon'), ck=$('.mo-ck'), nowL=$('.mo-nw'), intro=$('.mo-i .mo-p');
     var skies=all('.mo-s'), chs=all('.mo-h'), txt=all('.mo-h .mo-t'), strips=all('.mo-dy'), nights=all('.mo-g'), last=$('.mo-z');
-    var ckB=all('.mo-ck button'), ckD=ck.querySelector('b'), ckT=ck.querySelector('u');
+    var ckB=all('.mo-ck button'), ckD=words(ck.querySelector('b')), ckT=words(ck.querySelector('u i')), ckOn=false, brief=true, later=0, mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var sunT=strips.map(function(s){ return words(s.querySelector('.mo-lt s')); });
     faces=[]; measure();
-    var big=Face(fc.querySelector('.mo-f')), lab=fc.querySelector('em');
+    var big=Face(fc.querySelector('.mo-f'),false,true), lab=fc.querySelector('em');
     var own=all('.mo-n .mo-f').map(function(e){ return Face(e,!!e.closest('.mo-big')); });   // opening, five chapters, two nights, the last one
     var TO=[415].concat(MONDAY.map(function(m){ return m[1]; }),NIGHTS.map(function(n){ return n[1]; }),[AGAIN]);
     var FROM=[360,415,540,690,855,1005,5*DAY+1170,5*DAY+1320,DAWN];
     var G={}, cur=null, was=0, run=false, op=[], put={}, live=false;
 
+    // The marker stands in the top bar, in the free room between the last word there and the button, so it never lies on the page.
+    // A lot of room and a mouse: with the days to jump to. Less: the day in full, the day in short, only the time.
+    // A phone on its side has the menu and no room at all: there it hangs under the right end of the bar.
+    function park(){
+      function box(s){ return [].map.call(document.querySelectorAll('#top '+s),function(e){ return e.getBoundingClientRect(); }).filter(function(r){ return r.width; })[0]; }
+      var go=box('.cta'), menu=box('.links span:last-child'), name=box('.brand'); if(!go||!name) return;
+      var from=menu?menu.right-12:name.right, room=go.left-from, hang=menu&&room<130, tiny=!menu&&room<108, days=room>375&&mouse, cy=(go.top+go.bottom)/2;       // 12: the word's own margin
+      ck.className='mo-ck'+(ckOn?' on':'')+(hang?' mo-hang':(menu?' mo-line':'')+(days?' mo-days':''))+(tiny?' mo-tiny':'');
+      brief=hang||room<205||days;
+      ck.style.left=(hang?go.right:(from+go.left)/2+(menu||tiny?0:3)).toFixed(1)+'px'; ck.style.top=(hang?cy+36:cy).toFixed(1)+'px';
+      put.d=null;
+    }
+
     // where everything is, in pixels from the top of this body. Read once, not while scrolling
     function size(){
-      var vh=innerHeight, w=innerWidth, y0=W.getBoundingClientRect().top; live=!quiet&&w/vh>.9&&w>860;
+      var vh=innerHeight, w=innerWidth, y0=W.getBoundingClientRect().top; live=!quiet&&w/vh>.9&&w>860&&vh>=560;      // on a low screen (a large phone on its side) the words would not fit under a clock that stays
       W.classList.toggle('live',live); W.classList.toggle('flow',!live);
       function top(e){ return e.getBoundingClientRect().top-y0; }
       function h(e){ return e.getBoundingClientRect().height; }
@@ -173,7 +199,7 @@
       nights.forEach(function(n,i){ var y=live?top(n):G.own[6+i]+.10*vh; K.push([y-.85*vh,FROM[6+i]],[y-(live?.30:.62)*vh,TO[6+i]]); });
       var z=top(last), end=G.h-vh; G.z=z; K.push([z-.80*vh,TO[7]],[z-.80*vh,DAWN],[z-.04*vh,AGAIN],[z+.45*vh,AGAIN],[Math.max(z+.5*vh,end+.35*vh),LAST]);
       G.sleep=[top(nights[1])+h(nights[1])-.62*vh,z-.80*vh];
-      G.K=K; op=[]; put={};
+      G.K=K; op=[]; put={}; if(ckOn) park();
     }
 
     function clock(y){                                                              // the time at this place on the page
@@ -183,12 +209,15 @@
       var u=(y-a[0])/(b[0]-a[0]||1); return lerp(a[1],b[1],b[1]-a[1]>1000?u:sm(u));
     }
     function light(t){ var i=0; while(i<LIGHT.length-2&&t>=LIGHT[i+1][0]) i++; var a=LIGHT[i], b=LIGHT[i+1]; return [a[1],b[1],a[1]===b[1]?0:sm((t-a[0])/(b[0]-a[0]))]; }
+    // the time in words. In the week, where a day passes in half a screen, it goes in steps of ten minutes: the marker and the sun say the same
+    function say(T){ var d=Math.floor(T/DAY), m=Math.floor(((T%DAY)+DAY)%DAY+.22); if(d>0&&d<5) m-=m%10; var h=Math.floor(m/60); return (h%12||12)+':'+two(m%60)+(h<12?' am':' pm'); }
     function css(k,el,tr,o){ if(put[k]!==tr+o){ put[k]=tr+o; el.style.transform=tr; el.style.opacity=o; el.style.visibility=+o>.004?'visible':'hidden'; } }
     function at(x,y,s){ return 'translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'+(s!=null?' scale('+s.toFixed(4)+')':''); }
 
     function frame(n,still){
       var r=W.getBoundingClientRect(), vh=G.vh, w=G.w, y=-r.top, i;
-      if(r.top>vh||r.bottom<0){ ck.classList.remove('on'); return false; }
+      var on=y>-vh*.4&&r.bottom>vh*.62; if(on!==ckOn){ ckOn=on; clearTimeout(later); if(on){ park(); later=setTimeout(function(){ park(); Site.kick(); },900); } ck.classList.toggle('on',on); }      // again when the bar has come to rest
+      if(r.top>vh||r.bottom<0) return false;
       var t=clock(y); if(quiet){ t=TO.reduce(function(a,b){ return b<=t+2?b:a; },415); if(t<1440) G.st.forEach(function(s,j){ if(y>=s[0]) t=(j+1)*DAY+899; }); }     // nothing runs: every place has its one time
       if(cur==null||still!=null||quiet||Math.floor(cur/DAY)!==Math.floor(t/DAY)) cur=t; else { cur+=(t-cur)*(1-Math.exp(-(run?Math.min(400,Math.max(4,n-was)):16)/62)); if(Math.abs(t-cur)<.05) cur=t; }   // same speed on slow and fast screens
       was=n; run=cur!==t;
@@ -204,18 +233,18 @@
       if(live&&y<G.day+vh*.1) face(y,T,dark,vh,w); else if(live){ css('f',fc,at(0,-900,1),'0'); }
       if(live&&y>=G.day-vh*.4){ css('s',sun,at(0,0),'0'); css('m',moon,at(w*.76,vh*.17),T<7*DAY?'0.85':'0'); }
       own.forEach(function(f,j){ if((!live||j>5||j===0)&&G.own[j]>y-vh*.6&&G.own[j]<y+vh*1.2) {
-        var v=quiet?TO[j]:Math.max(FROM[j],Math.min(TO[j],T)); f.set(v);
+        var v=quiet?TO[j]:Math.max(FROM[j],Math.min(TO[j],T)); f.go(still==null&&f.t!==v); f.set(v);
         if(j===6||j===7){ var nm=DAYS[Math.floor(v/DAY)], e=f.el.parentNode.firstChild; if(e.textContent!==nm) e.textContent=nm; }   // it is still Saturday until midnight
-      } });
+      } else f.go(false); });
 
-      // the week: the light crosses each strip as you read it
-      G.st.forEach(function(s,j){
+      // the week: the light crosses each strip as you read it. It goes by the same time as the marker. A phone has no strips, only the painting
+      if(!G.small) G.st.forEach(function(s,j){
         if(y<s[0]-vh||y>s[0]+s[1]+vh) return;
-        var u=quiet?.5:Math.max(0,Math.min(1,(y-s[0])/s[1])), el=strips[j].querySelector('.mo-lt'); if(put['w'+j]===u) return; put['w'+j]=u;
-        var up=u<.70, v=up?u/.66:(u-.74)/.5, m=360+u*1079, hh=Math.floor(m/60);
+        var m=quiet?899:Math.max(360,Math.min(1439,T-(j+1)*DAY)), u=(m-360)/1079, el=strips[j].querySelector('.mo-lt'); if(put['w'+j]===u) return; put['w'+j]=u;
+        var up=u<.70, v=up?u/.66:(u-.74)/.5;
         el.style.transform=at((.02+u*.96)*(w-24),(up?.27-.16*Math.sin(Math.PI*Math.min(1,v)):.25-.13*sm(v))*s[1]);
         el.className='mo-lt'+(up?'':' ni'); el.style.opacity=(u<.012||u>.996?0:u>.67&&u<.74?Math.min(1,Math.abs(u-.705)/.035):1).toFixed(2);
-        el.lastChild.textContent=(hh%12||12)+':'+two(Math.floor(m%60/10)*10)+(hh<12?' am':' pm');
+        sunT[j](say((j+1)*DAY+m));
       });
 
       if(put.z!==dark){ put.z=dark; W.classList.toggle('nt',dark); }                    // cream words at night, navy words by day
@@ -224,10 +253,9 @@
       if(y>G.h-vh*2.6&&!quiet) nowL.style.transform='translate3d(0,'+(Math.max(0,Math.min(1,(T-AGAIN-60)/59))*100).toFixed(2)+'%,0)';
 
       // the small marker
-      var d=Math.min(7,Math.floor(T/DAY)), zz=y>G.sleep[0]&&y<G.sleep[1], mm=Math.floor(((T%DAY)+DAY)%DAY+.22), H=Math.floor(mm/60);
-      ck.classList.toggle('on',y>-vh*.4&&r.bottom>vh*.62);
-      if(put.d!==d){ put.d=d; ckD.textContent=G.small?DAYS[d].slice(0,3):DAYS[d]; ckB.forEach(function(b,j){ b.classList.toggle('on',j===d); b.classList.toggle('was',j<d); }); }
-      ckT.textContent=zz?'asleep':(H%12||12)+':'+two(mm%60)+(H<12?' am':' pm');
+      var d=Math.min(7,Math.floor(T/DAY));
+      if(put.d!==d){ put.d=d; ckD(brief?DAYS[d].slice(0,3):DAYS[d]); ckB.forEach(function(b,j){ b.classList.toggle('on',j===d); b.classList.toggle('was',j<d); }); }
+      ckT(y>G.sleep[0]&&y<G.sleep[1]?'asleep':say(T));
       return still==null&&cur!==t;
     }
 
@@ -273,7 +301,7 @@
     var ro=window.ResizeObserver&&new ResizeObserver(function(){ if(W.offsetHeight!==Math.round(G.h)){ size(); Site.kick(); } });
     size(); if(ro) ro.observe(W);
     if(document.fonts&&document.fonts.load) document.fonts.load('200px "Instrument Serif"').then(function(){ measure(); size(); Site.kick(); });
-    return {size:function(){ if(!live) txt.forEach(function(t){ t.style.opacity=''; t.style.pointerEvents=''; }); size(); if(!live) txt.forEach(function(t){ t.style.opacity=''; }); },frame:frame,kill:function(){ R.removeEventListener('focusin',tab); if(ro) ro.disconnect(); faces=[]; }};
+    return {size:function(){ if(!live) txt.forEach(function(t){ t.style.opacity=''; t.style.pointerEvents=''; }); size(); if(!live) txt.forEach(function(t){ t.style.opacity=''; }); },frame:frame,kill:function(){ clearTimeout(later); R.removeEventListener('focusin',tab); if(ro) ro.disconnect(); faces=[]; }};
   }
 
   BODIES.b={n:'One Monday',d:'The page is a working day, then its week. Scroll and the clock runs.',html:html,init:init};
