@@ -321,7 +321,7 @@ window.Site=(function(){
   });
   function start(){
     var h=read(), id=location.hash.slice(1), sw=$('seework'); if(sw) sw.onclick=function(){ go('work'); };
-    setFoot(+h[1]||1); setBody(h[0]||'a'); idle(ahead);
+    setFoot(+h[1]||2); setBody(h[0]||'d'); idle(ahead);
     // a link to #work, #approach or #contact from outside: the page opens as always and then goes there
     if(id==='work'||id==='approach'||id==='contact') (function up(){ if(window.Curtain&&!Curtain.done) setTimeout(up,150); else go(id); })();
   }

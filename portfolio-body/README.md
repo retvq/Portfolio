@@ -16,7 +16,7 @@ Open this link. It is a free page that shows a file straight from the public bra
 
 https://htmlpreview.github.io/?https://github.com/retvq/Portfolio/blob/body-variants/portfolio-body/site/index.html
 
-Add `#a1` to `#e2` at the end to land on one pair, for example `...site/index.html#b2`. New pushes show up after about five minutes.
+It opens on body `d` with footer 2. Add `#a1` to `#e2` at the end to land on one pair, for example `...site/index.html#b2`. New pushes show up after about five minutes.
 
 ## Change it
 
