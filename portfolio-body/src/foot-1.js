@@ -159,7 +159,7 @@ window.Foot1=(function(){
   ].join('\n');
 
   // ================================================================ the word: its shape, its blur, and the places for petals
-  // box: where the letters go, in css pixels, relative to the footer's screen. Returns null for the ending without letters.
+  // box: where the letters go, in css pixels, relative to the footer's screen: round x, or from left on if there is one. Returns null for the ending without letters.
   function blur(A,w,h,r){                                                       // three quick box blurs, close to a real one
     var B=new Float32Array(A.length), n, x, y, s, i;
     r=Math.max(1,Math.round(r));
@@ -191,7 +191,7 @@ window.Foot1=(function(){
     var I=x.getImageData(0,0,w,h).data, S=new Float32Array(w*h), N, F; for(i=0;i<S.length;i++) S[i]=I[i*4+3];
     var dots=lift(S,w,h,f*k).map(function(o){ return {x:o.x/k,y:o.y/k,r:o.r/k}; });
     N=blur(S.slice(),w,h,f*k*.018); F=blur(S.slice(),w,h,f*k*.085);
-    return {l:box.x-tw/2-pad,t:box.y-ch/2,w:cw,h:ch,k:k,iw:w,ih:h,S:S,N:N,F:F,f:f,dots:dots};
+    return {l:(box.left!=null?box.left:box.x-tw/2)-pad,t:box.y-ch/2,w:cw,h:ch,k:k,iw:w,ih:h,S:S,N:N,F:F,f:f,dots:dots};
   }
   // petals [x, y, when, size, r, r, r, how far melted, colour, light]: dark ones first, so that the light ones lie on top
   function places(W,box){
@@ -207,7 +207,7 @@ window.Foot1=(function(){
       W.dots.forEach(function(o,n){ P.push([o.x,o.y,.74+.06*n,o.r*1.42,.62,.5,.5,0,n?.97:.03,.99,1]); });
     } else {
       // no letters: a loose trail of petals, thin at both ends, resting on the curve of the breeze.
-      // On an upright screen it keeps to the free space between the line above and the button below
+      // On an upright screen it keeps to the free space between the email above and the links below
       var free=box.w<box.h*.9?Math.max(60,box.y-box.words):1e9, wave=Math.min(.135*box.h,free*.52), loose=Math.min(.17*box.h,free*.44);
       for(i=0;i<74;i++){ u=r(); a=(r()+r()+r())/1.5-1; q=Math.pow(r(),2.2); k=r();
         P.push([box.w*(-.04+1.08*u),box.y+wave*Math.sin(6.2832*(.8*u-.30))+a*loose*(1.1-.7*Math.abs(u-.5)),.50+.30*u+.08*r(),box.u*(.010+.030*q),r(),r(),r(),r(),k<.62?clamp(u*.95+(r()-.5)*.3,0,1):k<.81?.96:.04,k>.5&&k<.75?.62+.25*r():.10+.40*r()]); }
@@ -368,8 +368,11 @@ window.Foot1=(function(){
     // --- where things are
     function layout(){
       el.style.setProperty('--h',v.offsetHeight+'px');
-      var a=wd.getBoundingClientRect(), b=v.getBoundingClientRect(), f=parseFloat(getComputedStyle(wd).fontSize), W=v.clientWidth;
-      return {words:v.querySelector(innerWidth>innerHeight*.9?'.fa-t':'.fa-s').getBoundingClientRect().bottom-b.top,w:W,h:Math.max(cv.clientHeight,b.height),u:Math.min(W,b.height)*.8+Math.max(W,b.height)*.2,f:f,x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2};
+      var a=wd.getBoundingClientRect(), b=v.getBoundingClientRect(), g=getComputedStyle(wd), W=v.clientWidth, up=parseFloat(g.paddingTop), down=parseFloat(g.paddingBottom);
+      // as large as the style sheet would like it, and never larger than the room between the air above and below (a line is .80 high, the word a little over 2 wide)
+      var f=Math.min(parseFloat(g.fontSize),(a.height-up-down)/.80,a.width/2.04);
+      function foot(q){ return v.querySelector(q).getBoundingClientRect().bottom-b.top; }
+      return {words:innerWidth>innerHeight*.9?Math.max(foot('.fa-t'),foot('.fa-s')):foot('.fa-m'),w:W,h:Math.max(cv.clientHeight,b.height),u:Math.min(W,b.height)*.8+Math.max(W,b.height)*.2,f:f,x:a.left-b.left+a.width/2,left:g.textAlign==='left'?a.left-b.left:null,y:a.top-b.top+up+(a.height-up-down)/2};
     }
     // --- the finished picture, for when there is nothing to move it. held: only for now, so the page keeps its length
     function flatten(hold){
@@ -406,7 +409,7 @@ window.Foot1=(function(){
       if(dead) return false;
       var r=el.getBoundingClientRect(), vh=innerHeight, hand=man!=null; if(r.top<vh*2.8&&r.bottom>-vh) begin();
       var e=(vh-r.top)/vh;                                                              // screens of footer that have come in; 1: the body has just left
-      el.classList.toggle('fa-on',e>.14); if(!st){ el.classList.toggle('fa-go',e>.30); el.classList.toggle('fa-lit',e>.30); return false; }
+      el.classList.toggle('fa-on',e>.14); if(!st){ el.classList.toggle('fa-lit',e>.30); return false; }
       if(e<=0||r.bottom<0){ if(cv.style.visibility!=='hidden') cv.style.visibility='hidden'; if(held) flat.style.opacity=0; cur=null; seen=''; last=0; return false; }
       cv.style.visibility=held?'hidden':'visible';
 
@@ -415,7 +418,7 @@ window.Foot1=(function(){
       if(cur==null||hand) cur=q; else cur+=(q-cur)*(1-Math.exp(-dt/.26));
       if(Math.abs(q-cur)<.0004) cur=q; moved=cur!==q||seen==='';
       var calm=clamp(1-((now-awake)/1000-7)/5,0,1); speed+=((e>.2?calm:0)-speed)*(1-Math.exp(-dt/.8)); if(speed<.004) speed=0; if(hand) wind=man; else wind+=dt*speed;
-      el.classList.toggle('fa-go',cur>.10); el.classList.toggle('fa-lit',cur>.50);
+      el.classList.toggle('fa-lit',cur>.42);
 
       if(held){ flat.style.opacity=smooth(.05,.60,cur).toFixed(3); return cur!==q; }
 
