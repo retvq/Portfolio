@@ -277,7 +277,13 @@
         }
         if(i===3){                                                                  // it sets on the right behind the next monitor, and comes up on the left as the moon
           var u=r?Math.max(0,Math.min(1,(y-r[0])/(r[1]-r[0]))):0;
-          if(u<.42){ Y=G.seat+vh*.62*sm((u-.07)*2.2); o=1-sm(u*3.4-.5); } else { X=G.x[4]; Y=Math.max(G.seat,G.top4-y); o=sm((u-.44)*4); night=1; }
+          // while you scroll it fades out and in. If you stop in between, it is one or the other, never half of it
+          var up=put.rest?u>.15:u>=.42, to=put.rest?1:up?sm((u-.44)*4):1-sm(u*3.4-.5);
+          if(held||put.up==null) put.up=up;
+          if(put.up!==up){ to=0; if((put.fo||0)<.03) put.up=up; }
+          if(held||put.fo==null||Math.abs(to-put.fo)<.012) put.fo=to; else put.fo+=(to-put.fo)*(1-Math.exp(-put.dt/(put.rest?110:26)));
+          if(put.fo!==to||put.up!==up) fading=true;
+          o=put.fo; if(put.up){ X=G.x[4]; Y=Math.max(G.seat,G.top4-y); night=1; } else Y=G.seat+vh*.62*sm((u-.07)*2.2);
         }
         if(i===4){ night=1; Y=G.seat-Math.max(0,y-G.off); }
         // the sun sits where it doesn't get in the way of the digits

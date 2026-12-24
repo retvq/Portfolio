@@ -6,16 +6,16 @@ One fresh reviewer per round. They get the pages, the pictures and the briefs, n
 
 Rounds in a row with nothing serious. Three means finished.
 
-| Piece | Round 1 | Round 2 | Round 3 |
-| --- | --- | --- | --- |
-| a Painted skies | 0 | 1 | 2 |
-| b One Monday | 0 | 1 | 0 |
-| c The Monday Paper | 1 | 2 | **3, finished** |
-| d Go on, break it | 1 | 0 | 1 |
-| e The quiet list | 0 | 1 | 2 |
-| Footer 1, petals | 1 | 2 | **3, finished** |
-| Footer 2, vignette | 1 | 2 | **3, finished** |
-| Shared: covers, menu, switcher, stories | 0 | 1 | 2 |
+| Piece | Round 1 | Round 2 | Round 3 | Round 4 |
+| --- | --- | --- | --- | --- |
+| a Painted skies | 0 | 1 | 2 | **3, finished** |
+| b One Monday | 0 | 1 | 0 | 1 |
+| c The Monday Paper | 1 | 2 | **3, finished** | clean again |
+| d Go on, break it | 1 | 0 | 1 | 0 |
+| e The quiet list | 0 | 1 | 2 | **3, finished** |
+| Footer 1, petals | 1 | 2 | **3, finished** | clean again |
+| Footer 2, vignette | 1 | 2 | **3, finished** | clean again |
+| Shared: covers, menu, switcher, stories | 0 | 1 | 2 | **3, finished** |
 
 ## Round 1 (24 Dec, 04:14 to 04:51 IST)
 
@@ -63,3 +63,18 @@ Serious:
 Minor, 8 in all: headlines in b dimmed by the shadow of the monitor above; words in b half faded when you stop in between; the UtilPulse monitor in b shows half a day although the clock says 9:00; in d some controls sit behind the top bar when you walk with the tab key, one link stays invisible for a tab step, and the wire touches a small arrow on a phone; "touch one" in e also on a laptop; one pale flash of footer 1 on a slow device; one tight line in the Smart India Hackathon cover in narrow windows.
 
 Fixed after this round: all of them but one. The half day in the UtilPulse monitor stays: it is sample data, and an empty day would show nothing of what the product does. `tools/check.py` now presses every button and link of a body at five sizes and fails when something lies over it.
+
+## Round 4 (24 Dec, 07:40 to 08:06 IST)
+
+Looked at: b by wheel, keyboard and finger at six sizes with stops in odd places; every model of d played by mouse and by touch, on the test page and on the real page with the header; all seven stories opened and closed; menu and switcher in both footers; a phone turned on its side and back in the middle of all five bodies; a laptop window made smaller and larger; reduced motion; a slowed-down phone; all text against both resumes. No script errors, no false claims.
+
+Serious:
+
+| Piece | Found |
+| --- | --- |
+| d | On the real page the models had no voice: the messages, the answers of the document and the highlights were invisible. The header has style rules for two class names that d also used. The test page has no header, so nothing showed it |
+| d | In laptop windows less than about 800px high the UtilPulse model was too tall: its label slid under the title bar, "seconds" ran into the keys |
+
+Minor, 4 in all: between 4:45 and 8:30 pm in b the clock could stay half faded; turning a phone and back lost the place by up to 3,000px; the chart in d was flat in low windows; one line in a hinted at a story and did not tell it.
+
+Fixed after this round: all six. To be sure about the first one, all elements of the five bodies and both footers were compared on the real page and on the test page, on phone and laptop, with the models of d in use: the header changes nothing in them any more. `tools/check.py` now fails when a class name is also used by the header.

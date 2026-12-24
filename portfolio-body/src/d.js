@@ -35,8 +35,8 @@
   // the plug and its socket; class "out" on any parent pulls them apart
   function plug(){
     return '<svg class="br-pl" viewBox="0 0 120 48" aria-hidden="true">'+
-      '<g class="pa"><path class="cb" d="M0 24H20"/><path class="pin" d="M44 17.500H64M44 30.500H64"/><path class="bd" d="M24 11H41a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8H24a11 11 0 0 1-11-11v-4a11 11 0 0 1 11-11z"/><path class="hl" d="M24 16.500H39"/></g>'+
-      '<g class="pb"><path class="cb" d="M100 24H120"/><path class="bd" d="M54 6H88a14 14 0 0 1 14 14v8a14 14 0 0 1-14 14H54a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><path class="hl" d="M58 12H87"/></g></svg>';
+      '<g class="pa"><path class="cb" d="M0 24H20"/><path class="pin" d="M44 17.500H64M44 30.500H64"/><path class="bd" d="M24 11H41a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8H24a11 11 0 0 1-11-11v-4a11 11 0 0 1 11-11z"/><path class="br-hl" d="M24 16.500H39"/></g>'+
+      '<g class="pb"><path class="cb" d="M100 24H120"/><path class="bd" d="M54 6H88a14 14 0 0 1 14 14v8a14 14 0 0 1-14 14H54a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><path class="br-hl" d="M58 12H87"/></g></svg>';
   }
   var hand='<svg class="br-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.200-6.300 1.600-3.200 5.900z"/></svg>';
 
@@ -143,7 +143,7 @@
 
     function later(f,ms){ var h=setTimeout(function(){ if(!dead) f(); },ms); timers.push(h); return h; }
     function pause(ms){ return new Promise(function(ok){ later(ok,ms); }); }
-    function say(t,x){ var s=$('[data-toy='+t+'] .br-say span'); if(s.textContent===x) return; s.textContent=x; if(!quiet){ s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); } }
+    function say(t,x){ var s=$('[data-toy='+t+'] .br-say span'); if(s.textContent===x) return; s.textContent=x; if(!quiet){ s.classList.remove('br-go'); void s.offsetWidth; s.classList.add('br-go'); } }
     function lamp(t,on){ $('[data-toy='+t+'] .br-say').classList.toggle('dead',!on); }
     function used(t){ $('[data-toy='+t+']').classList.add('used'); touched=true; report(); }
 
@@ -267,7 +267,7 @@
       var pad=$('.q-busy .br-m'), cv=$('.br-bu-t'), g=cv.getContext('2d'), out=$('.br-bu-c b'), unit=$('.br-bu-c span'), log=$('.br-bu-l'), hint=$('.br-bu-h'), sec=0, tr=[], raf=0, last=0, said=0, fake=null, F=$('.br-bu-f'), run=0, wigs=0;
       var M=SAY.utilpulse, moves=0, sm=0, stop=0; hint.textContent=TOUCH?'Rub the sky':'Wiggle in here';
       function word(k,n){ return X.seen.filter(function(r){ return r[0]===k; })[0][1][n===1?0:1]; }
-      function tick(k,n,hit){ var l=$('.'+k,log); $('b',l).textContent=num(n); $('span',l).textContent=word(k,n); l.classList.add('on'); if(hit&&!quiet){ l.classList.remove('go'); void l.offsetWidth; l.classList.add('go'); } }
+      function tick(k,n,hit){ var l=$('.'+k,log); $('b',l).textContent=num(n); $('span',l).textContent=word(k,n); l.classList.add('on'); if(hit&&!quiet){ l.classList.remove('br-go'); void l.offsetWidth; l.classList.add('br-go'); } }
       // the feed next to the big number: the last four things that happened. The same thing twice in a row stays one line
       var feed=$('.br-bu-e'), G=M.log, lastk='';
       function note(k,t){
@@ -291,7 +291,7 @@
       function onkey(e){ if(!vis.busy||e.repeat||e.metaKey||e.ctrlKey||e.altKey||!/^[a-z0-9]$/i.test(e.key)||/input|textarea/i.test((e.target||{}).tagName)||$('.s-box.in',document)) return; key(e.key.toUpperCase()); }
       document.addEventListener('keydown',onkey); kills.push(function(){ document.removeEventListener('keydown',onkey); clearInterval(fake); cancelAnimationFrame(raf); });
       var ghost=document.createElement('div'); ghost.className='br-bu-g'; ghost.innerHTML=hand+'<i></i>'; pad.insertBefore(ghost,$('.br-win',pad));
-      function click(){ if(dead||!vis.busy) return; run++; T.fake++; tick('fake',T.fake); note('fake',form(G.fake,run)); if(!quiet){ ghost.style.transform='translate('+(6+Math.random()*86)*pad.clientWidth/100+'px,'+(6+Math.random()*70)*pad.clientHeight/100+'px)'; ghost.classList.remove('go'); void ghost.offsetWidth; ghost.classList.add('go'); } if(run===48) say('busy',M.fakeLong); if(run%10===0) report(); }
+      function click(){ if(dead||!vis.busy) return; run++; T.fake++; tick('fake',T.fake); note('fake',form(G.fake,run)); if(!quiet){ ghost.style.transform='translate('+(6+Math.random()*86)*pad.clientWidth/100+'px,'+(6+Math.random()*70)*pad.clientHeight/100+'px)'; ghost.classList.remove('br-go'); void ghost.offsetWidth; ghost.classList.add('br-go'); } if(run===48) say('busy',M.fakeLong); if(run%10===0) report(); }
       function flip(){
         if(fake){ clearInterval(fake); fake=null; clicking=false; F.setAttribute('aria-checked','false'); pad.classList.remove('faking'); say('busy',form(M.fakeOff,run)); run=0; used('busy'); return; }
         clicking=true; F.setAttribute('aria-checked','true'); pad.classList.add('faking'); say('busy',M.fakeOn); used('busy'); click(); fake=setInterval(click,240); }
@@ -322,9 +322,9 @@
     var rag=(function(){
       var q=0, a=$('.br-do-r'), sw=$('.br-do-s'), sec=$('.q-rag'), P=C.projects.rag, M=SAY.rag;
       function show(){
-        a.innerHTML='<b>'+P.by[brain?0:1]+'</b><p>'+P.qa[q][brain?1:2]+'</p>'; if(!quiet){ a.classList.remove('go'); void a.offsetWidth; a.classList.add('go'); }
+        a.innerHTML='<b>'+P.by[brain?0:1]+'</b><p>'+P.qa[q][brain?1:2]+'</p>'; if(!quiet){ a.classList.remove('br-go'); void a.offsetWidth; a.classList.add('br-go'); }
         A('.br-do-q button').forEach(function(b,i){ b.classList.toggle('on',i===q); b.setAttribute('aria-pressed',i===q?'true':'false'); });
-        A('.br-do-d tr[data-r]').forEach(function(r){ r.classList.toggle('hl',P.qa[q][3].indexOf(r.dataset.r)>=0); }); $('.br-do-c').classList.toggle('hl',P.qa[q][3].indexOf('1')>=0); }
+        A('.br-do-d tr[data-r]').forEach(function(r){ r.classList.toggle('br-hl',P.qa[q][3].indexOf(r.dataset.r)>=0); }); $('.br-do-c').classList.toggle('br-hl',P.qa[q][3].indexOf('1')>=0); }
       function flip(){ brain=!brain; sw.setAttribute('aria-checked',brain?'true':'false'); sec.classList.toggle('lights',!brain); cab.power(); if(!brain) T.off++; show(); say('rag',brain?M.back:T.off>1?M.offAgain:M.off); used('rag'); }
       sw.onclick=flip;
       $('.br-do-q').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; q=+b.dataset.q; show(); say('rag',brain?M.ask:M.askOff); used('rag'); };

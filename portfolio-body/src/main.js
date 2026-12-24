@@ -283,12 +283,31 @@ window.Site=(function(){
 
   // ---------- beginnings
   function read(){ return (location.hash.match(/^#([a-z])([12])?$/)||[]).slice(1); }      // #b2: body b, footer 2
-  window.addEventListener('scroll',kick,{passive:true});
-  var rz=0, wide=innerWidth;
+  window.addEventListener('scroll',function(){ kick(); if(!turning){ clearTimeout(kt); kt=setTimeout(mark,140); } },{passive:true});
+  // Turning a phone or pulling a window wider keeps the place: whenever the page stands still it notes which block is in the
+  // middle of the screen and how far into it you are. Only the width counts, a phone's address bar changes the height all the time
+  var rz=0, wide=innerWidth, kt=0, turning=0, here=null;
+  function mark(){
+    if(turning) return;
+    var m=innerHeight/2, best=null, near=null; if(rest.getBoundingClientRect().top>m){ here=null; return; }
+    all(rest,'#bd section,#bd article,#bd li,#ft').forEach(function(e){
+      if(e.closest('.win')) return;
+      var r=e.getBoundingClientRect(), off=r.top>m?m-r.top:r.bottom<m?m-r.bottom:0; if(r.height<60||(off?best||(near&&Math.abs(off)>=Math.abs(near.d)):best&&r.height>=best.h)) return;
+      if(/sticky|fixed|absolute/.test(getComputedStyle(e).position)) return;
+      if(off){ near={e:e,k:off<0?0:1,d:off}; return; }                      // between two blocks: next to the nearer one
+      best={e:e,h:r.height,k:(m-r.top)/r.height};
+    });
+    here=best||near;
+  }
+  function back(){
+    if(!here||!here.e.isConnected) return;
+    var r=here.e.getBoundingClientRect(); if(r.height) window.scrollTo(0,scrollY+r.top+here.k*r.height+(here.d||0)-innerHeight/2);
+  }
   window.addEventListener('resize',function(){
+    var turned=innerWidth!==wide; if(turned){ clearTimeout(kt); clearTimeout(turning); turning=setTimeout(function(){ turning=0; mark(); },700); }
     clearTimeout(rz); rz=setTimeout(function(){
-      wide=innerWidth;
-      if(body&&body.size) body.size(); if(foot&&foot.size) foot.size(); switcher.settle(); kick();
+      var moved=innerWidth!==wide; wide=innerWidth;
+      if(body&&body.size) body.size(); if(foot&&foot.size) foot.size(); if(moved) back(); switcher.settle(); kick();
     },120);
   });
   window.addEventListener('hashchange',function(){

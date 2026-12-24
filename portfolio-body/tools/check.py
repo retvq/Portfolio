@@ -5,7 +5,8 @@
 #   links and #anchors that lead nowhere, ids used twice         #work, #approach or #contact missing
 #   a project that is not in a body, or a monitor id that does not exist
 #   words that must not be on the page, em dashes, " - " as a dash, anything private
-#   text that lies on other text in a monitor, at any of those sizes
+#   text that lies on other text in a monitor, at any of those sizes, and a monitor without room for its picture
+#   a button or link that something else lies on              a class name that the header uses for itself
 #   letters under 12px outside the monitors                       anything that still moves, or stays hidden, when the visitor asked for no motion
 # NOTES, which do not fail: small touch targets, long phone text under 16px, letters under 10.5px in a monitor, text beyond the edge
 import sys, os, re, time, collections
@@ -363,8 +364,29 @@ def check_stories(b, port):
         pg.context.close()
 
 
+def check_names():
+    """The header has style rules of its own for the whole page. A class name of ours that it also uses would be dressed by both."""
+    head = re.sub(r'/\*.*?\*/', '', '\n'.join(re.findall(r'<style[^>]*>(.*?)</style>', open(os.path.join(HERE, 'header', 'index.html'), encoding='utf-8').read(), re.S)), flags=re.S)
+    theirs = set()
+    for m in re.finditer(r'([^{}]+)\{', head):
+        for s in m.group(1).split(','):
+            *above, last = re.split(r'[\s>~+]+', s.strip())
+            if not set(re.findall(r'[.#]([\w-]+)', ' '.join(above))) <= {'tall', 'nogl', 'ready', 'moving', 'playing', 'k-paper', 'k-garden', 'rest', 'in', 'done', 'open'}:
+                continue                                                    # it needs a parent that only the header has
+            if re.fullmatch(r'\.[\w-]+(::?[\w-]+(\([^)]*\))?)*', last) and '#' not in s:
+                theirs.add(re.match(r'\.([\w-]+)', last).group(1))
+    for f in sorted(glob.glob(os.path.join(HERE, 'src', '*.js'))):
+        t = open(f, encoding='utf-8').read()
+        ours = set(re.findall(r"classList\.\w+\(['\"]([\w-]+)", t))
+        for m in re.finditer(r'''class=\\?["']([^"'<>]*)''', t):
+            ours.update(re.findall(r'[A-Za-z_][\w-]*', m.group(1)))
+        for c in sorted(ours & theirs - {'win', 'cv', 'rest', 'foot', 'st', 'gl'}):      # these are settled in base.css, or never meet
+            fail('class name that the header uses too: .' + c, os.path.basename(f))
+
+
 def check_sources():
     """Comments and hidden words count too: the source is public."""
+    check_names()
     for f in sorted(glob.glob(os.path.join(HERE, 'src', '*'))):
         for n, line in enumerate(open(f, encoding='utf-8'), 1):
             m = NEVER.search(line) or PHONE.search(line)

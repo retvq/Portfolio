@@ -159,7 +159,7 @@ COPY.a={
  how:{h:['Four lines on','a big wall'],p:'I learned each of them the slow way.',items:[
   ['Listen, then build.','Two sessions with a sales team gave that CRM its whole shape.'],
   ['Show it before you promise it.','That client never had to take Frappe on my word. They saw both screens first.'],
-  ['Keep a spare.','MeetingIQ can send its emails two ways. The second way has a history.'],
+  ['Keep a spare.','Minutes kept going missing, so MeetingIQ now has four ways to write them down.'],
   ['Hang the small one first.','You get something to click within days. Slides can wait.']]},
  end:{h:['That was the','last painting'],p:'If one of them looked like your kind of problem, tell me which one.',mail:'Write to me',cv:['Resume, forward deployed','Resume, AI engineer']}
 };
