@@ -2,23 +2,28 @@
 
 Kept current while the work goes on. Times are IST.
 
-## Now (24 Dec, 04:15)
+## Now (24 Dec, 08:40)
 
-First complete version of everything is on the branch and in the preview:
+Everything is on the branch and in the preview, and works on phone and laptop. The reviews are what is left.
 
-- all seven moving covers redone, full from the first frame, with their own phone layouts
-- all five bodies rebuilt, each with its own words, all seven projects, who I am, work now, hackathons and community, how I work, contact and both resumes
-- both footers rebuilt
-- page shell: smaller preview switcher that steps out of the way, new story sheet, lighter skies for phones
-- checking tools rewritten, `tools/check.py` is the one command to run before showing a body
+| Piece | Clean reviews in a row (three are needed) |
+| --- | --- |
+| a Painted skies | 3, finished |
+| b One Monday | 1 |
+| c The Monday Paper | 4, finished |
+| d Go on, break it | 0: round 4 found that its models had lost their messages on the real page. Fixed |
+| e The quiet list | 3, finished |
+| Footer 1, petals | 4, finished |
+| Footer 2, vignette | 4, finished |
+| Covers, menu, switcher, stories | 3, finished |
 
-Review round 1 is starting.
-
-## Preview
-
-The whole page opens on a phone from the branch through htmlpreview.github.io (link in `README.md`). Tested: header, body and deep links load with no errors. It shows whatever is pushed, so it changes while the work goes on.
+Round 5 is running, for b, d and the shared parts. What each round found is in `QA_LOG.md`.
 
 ## Next
 
-- Review rounds with fixes until each piece is clean three times in a row.
-- New pictures in `stills/` and a build from a fresh clone.
+- More rounds with fixes for b and d. If time runs out before three clean ones, this file will say so.
+- New pictures in `stills/` from the final code, and a build from a fresh clone.
+
+## Preview
+
+The whole page opens on a phone from the branch through htmlpreview.github.io (link in `README.md`). It shows whatever is pushed, so it changes while the work goes on.
