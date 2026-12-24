@@ -36,7 +36,7 @@ BODIES.c=(function(){
       '[Two of its three winners came from other colleges, and so did nearly everybody they beat.]'],
     who:[
       'Ritvik Vasundh, a 2026 computer science graduate of Dayananda Sagar University, has an unusual first request. He wants to be {shown the version that doesn’t work.}',
-      'He joined Utilitarian Labs as an intern in February 2026 and {was full-time by April.}[ UtilPulse and MeetingIQ, both in this edition, were built there from scratch by him and one other core developer.]'],
+      'He joined Utilitarian Labs as an intern in February 2026 and {was full-time by April.}[ Two products in this edition were built there from scratch: MeetingIQ by him alone, UtilPulse by him and one other core developer.]'],
     now:[
       'He currently works on-site at L&amp;T Finance, where the team is teaching software to check loan applications. His part {compares each field across about five documents} and attaches a confidence score. The work is at an early stage.'],
     opinion:[

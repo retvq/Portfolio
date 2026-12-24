@@ -94,7 +94,7 @@ window.LESSONS=[
 window.ME={n:'Ritvik Vasundh',mail:'ritvik2403@gmail.com',li:'https://linkedin.com/in/ritvikvasundh',gh:'https://github.com/retvq',
  base:'Bengaluru',open:'Open to forward deployed and applied AI roles, and to freelance work',
  study:'B.Tech in Computer Science (AI and ML), Dayananda Sagar University, 2026',
- about:['I like starting where the problem is messy: sit with the people who’ll use the thing, find what’s actually slow or broken, then build the working version end to end.','At Utilitarian Labs I built UtilPulse and MeetingIQ from scratch as one of two core developers, and right now I’m working on-site at L&T Finance. I’ve won two national-level hackathons, including Smart India Hackathon 2024.'],
+ about:['I like starting where the problem is messy: sit with the people who’ll use the thing, find what’s actually slow or broken, then build the working version end to end.','At Utilitarian Labs I built MeetingIQ on my own and UtilPulse as one of two core developers, and right now I’m working on-site at L&T Finance. I’ve won two national-level hackathons, including Smart India Hackathon 2024.'],
  can:['RAG and retrieval','Speech pipelines','Full-stack platforms','Fallback-first design','Client discovery','AI agents and tool calling'],
  cv:[['FDE version','https://retvq.github.io/Portfolio/resume/Ritvik_Vasundh_FDE.pdf'],['AI engineer version','https://retvq.github.io/Portfolio/resume/Ritvik_Vasundh_AI_Engineer.pdf']]};
 
@@ -228,7 +228,7 @@ COPY.c={
   {at:'UtilDraw',pre:'The author ',wrong:'had planned',right:'had not planned',post:' for very large diagrams. Only the blocks being moved are redrawn now.'},
   {at:'Health desk',pre:'The medical model suggested by a judge was trained for ',wrong:'this',right:'research',post:'. The team checked, and brought back the costs as well.'}]},
  who:{sec:'Profile',h:['Developer asks to','see the mess first'],by:'By our own correspondent, who is also the subject',
-  p:['Ritvik Vasundh, a 2026 computer science graduate of Dayananda Sagar University, has an unusual first request. He wants to be shown the version that doesn’t work.','He joined Utilitarian Labs as an intern in February 2026 and was full-time by April. UtilPulse and MeetingIQ, both in this edition, were built there from scratch by him and one other core developer.']},
+  p:['Ritvik Vasundh, a 2026 computer science graduate of Dayananda Sagar University, has an unusual first request. He wants to be shown the version that doesn’t work.','He joined Utilitarian Labs as an intern in February 2026 and was full-time by April. Two products in this edition were built there from scratch: MeetingIQ by him alone, UtilPulse by him and one other core developer.']},
  now:{h:['Five developers,','one pile of loan papers'],p:'He currently works on-site at L&T Finance, where the team is teaching software to check loan applications. His part compares each field across about five documents and attaches a confidence score. The work is at an early stage.'},
  hacks:{h:['In','brief'],items:[
   ['Agriculture.','This paper’s author also won Smart Agro Hackathon 2023, which makes two national titles.'],
