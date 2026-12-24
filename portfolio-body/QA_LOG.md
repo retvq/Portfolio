@@ -6,16 +6,16 @@ One fresh reviewer per round. They get the pages, the pictures and the briefs, n
 
 Rounds in a row with nothing serious. Three means finished.
 
-| Piece | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 | Round 7 | Round 8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| a Painted skies | 0 | 1 | 2 | **3, finished** | 0, open again | 0 | 1 | 2 |
-| b One Monday | 0 | 1 | 0 | 1 | 0 | 1 | 2 | **3, finished** |
-| c The Monday Paper | 1 | 2 | **3, finished** | clean again |  |  |  |  |
-| d Go on, break it | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 2 |
-| e The quiet list | 0 | 1 | 2 | **3, finished** |  |  |  |  |
-| Footer 1, petals | 1 | 2 | **3, finished** | clean again |  |  |  |  |
-| Footer 2, vignette | 1 | 2 | **3, finished** | clean again |  |  |  |  |
-| Shared: covers, menu, switcher, stories | 0 | 1 | 2 | **3, finished** | 0, open again | 1 | 2 | **3, finished** |
+| Piece | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 | Round 7 | Round 8 | Round 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a Painted skies | 0 | 1 | 2 | **3, finished** | 0, open again | 0 | 1 | 2 | **3, finished** |
+| b One Monday | 0 | 1 | 0 | 1 | 0 | 1 | 2 | **3, finished** | clean again |
+| c The Monday Paper | 1 | 2 | **3, finished** | clean again |  |  |  |  |  |
+| d Go on, break it | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 2 | **3, finished** |
+| e The quiet list | 0 | 1 | 2 | **3, finished** |  |  |  |  |  |
+| Footer 1, petals | 1 | 2 | **3, finished** | clean again |  |  |  |  |  |
+| Footer 2, vignette | 1 | 2 | **3, finished** | clean again |  |  |  |  |  |
+| Shared: covers, menu, switcher, stories | 0 | 1 | 2 | **3, finished** | 0, open again | 1 | 2 | **3, finished** |  |
 
 ## Round 1 (24 Dec, 04:14 to 04:51 IST)
 
@@ -138,3 +138,15 @@ Serious: nothing.
 Minor, 5: in b the small time under the sun touched the word "Tuesday" in a low laptop window; with reduced motion the second Monday morning of b arrived too late, still under a night sky; "Two other days went to Microsoft Season of AI" said more than the resume does; in d, pressing "Try anyway" took away the facts about the hackathon; and "3,500+ people registered" is now "3,500+ registrations", as in the resume.
 
 Fixed after this round: all five.
+
+## Round 9 (24 Dec, 10:15 to 10:25 IST)
+
+a and d, and a shorter look at b. Looked at: all seven paintings of a at rest on a phone and on two laptop sizes, and half way between two; a story opened from each painting and closed with Escape (the page did not move); every model of d untouched, half used and at its end, by mouse at 1280x720 and by touch at 412x915, with the pointer held still on a pulled plug, double presses, scrolling away and back; the Tab key through all of a and the first models of d; a phone turned in d; a and d by finger on a device slowed 4 times; reduced motion; and all words of a, b and d against both resumes.
+
+Serious: nothing.
+
+Minor, 4: "I was the one writing to companies" said more than the resume does, the words "Meeting ends" were tight in their box on a laptop, the word "winner" stands twice in one corner of Smart India Hackathon on a small phone, and each of the 32 flats in d is a stop of its own for the Tab key.
+
+Fixed after this round: the first two. The other two are left as they are.
+
+With this round every body, both footers and the shared parts have had three clean reviews in a row. The two small changes after it were looked at on five sizes and went through all automatic checks, but not through another review.

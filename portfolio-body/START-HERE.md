@@ -1,5 +1,7 @@
 # Start here: finish the portfolio page
 
+> **Update, 24 Dec 2026.** The work described here is done: five bodies and two footers stand under the locked header, and the faults listed below were worked through. What is there, how many clean reviews each piece has, what is still weak and which body to look at first is in `PROGRESS.md`, choices in `DECISIONS.md`, reviews in `QA_LOG.md`, how to run and build in `README.md`. The rules and "For Ritvik to decide" still hold, and so does the idea of the display. The suggestion there to build on `b` is from the first review, the present one is in `PROGRESS.md`. The scene table, the timings, the "To fix" and "Wording to correct" lists, the "Shared" paragraph and the footer notes describe the state before this work.
+
 This file is the whole brief. `README.md` next to it says how to run, build and check.
 
 - Repository: `retvq/portfolio`, branch `body-variants`, folder `portfolio-body/`

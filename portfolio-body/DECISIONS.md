@@ -27,7 +27,7 @@ Choices made while finishing the bodies and footers, so that none of them is a s
 - The 11 flower pictures that body d had taken from the header are deleted, because nothing uses them any more. The header keeps its own.
 - The petals spell "Ritvik". `WORD` at the top of `src/foot-1.js` turns it off, and `?word=off` in the address shows the ending without letters.
 - The Monday Paper is 8.9 screens on a 360x682 phone before the footer begins, down from about 13. Seven readable monitors take about three of them; shorter would mean dropping stories.
-- Lengths on that phone from the end of the header to the end of the page, footer 2 included: a 14, b 16.2, c 11.2, d 15.6, e 8.8 screens. Footer 2 is 2.3 screens tall and its first screen slides over the end of the body. Footer 1 is 2.1 screens and comes after it.
+- Lengths on that phone from the end of the header to the end of the page, footer 2 included: a 14, b 16.2, c 11.2, d 15.6, e about 8.7 screens. Footer 2 is 2.3 screens tall and its first screen slides over the end of the body. Footer 1 is 2.1 screens and comes after it.
 
 ## Left open for Ritvik
 

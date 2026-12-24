@@ -147,7 +147,7 @@ COPY.a={
    hero:['1,500+','of our own old charts to work from'],small:[['3','versions, every time'],['1','developer, me']]},
   rag:{h:['A PDF that','answers back'],p:'Most document chat walks straight past the tables and figures. This one stops to read them, and every answer comes with the passage it was taken from. The code is open.',
    hero:['3','kinds of content: text, tables, figures'],small:[['Sources','shown each time'],['No model?','Rules step in']]},
-  devhack:{h:['A hackathon,','from a blank page'],p:'Our college had never held one that ran for 36 hours. Three of us changed that, and I was the one writing to companies.',
+  devhack:{h:['A hackathon,','from a blank page'],p:'Our college had never held one that ran for 36 hours. Three of us changed that, and I wrote to most of the companies.',
    hero:['60+','partners signed, most of them by me'],small:[['500+','companies asked'],['3,500+','registrations in 2025']]},
   sih:{h:['Thirty-six hours','in Coimbatore'],p:'I only joined because a teammate fell ill. Two months later I’d led the AI side and we’d won the Grand Finale of Smart India Hackathon 2024.',
    hero:['500+','proposals nationwide'],small:[['5','teams in the final for our problem'],['1','winner, us']]}
