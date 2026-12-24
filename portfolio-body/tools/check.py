@@ -1,7 +1,7 @@
 # One command that says whether the page is fit to show.   python3 tools/check.py [bodies, abcde]
 #
 # FAILS (exit code 1) on
-#   script and console errors, files that are missing            sideways scrolling at 9 sizes from 320 to 1920 wide
+#   script and console errors, files that are missing            sideways scrolling at 10 sizes from 320 to 1920 wide
 #   links and #anchors that lead nowhere, ids used twice         #work, #approach or #contact missing
 #   a project that is not in a body, or a monitor id that does not exist
 #   words that must not be on the page, em dashes, " - " as a dash, anything private
@@ -14,7 +14,7 @@ from urllib.parse import urlparse, unquote
 from shot import *
 
 bodies = sys.argv[1] if len(sys.argv) > 1 else 'abcde'
-SIZES = [(320, 568), (360, 682), (390, 844), (667, 375), (844, 390), (768, 1024), (1024, 768), (1440, 900), (1920, 1000)]      # two are phones on their side
+SIZES = [(320, 568), (360, 682), (390, 844), (667, 375), (844, 390), (768, 1024), (1024, 768), (1366, 650), (1440, 900), (1920, 1000)]      # two are phones on their side, 1366x650 is what a small laptop leaves
 
 # whole words, in any case. "word*" also catches its endings.
 NEVER = ['kubernetes', 'electron', '4x', '4×']
