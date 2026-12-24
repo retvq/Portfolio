@@ -285,7 +285,7 @@
         if(!quiet){ tr.push([e.clientX-r.left,e.clientY-r.top,n]); if(!raf) raf=requestAnimationFrame(paint); }
         if(wigs>.7&&sm&&n-said>2600){ said=n; wigs=0; wiggled=true; say('busy',M.move[Math.min(moves++,2)]); hint.classList.add('gone'); used('busy'); }
       },{passive:true});
-      function key(k){ sec++; T.key++; out.textContent=sec; unit.textContent=C.projects.utilpulse.sec[sec===1?0:1]; if(!quiet&&out.animate) out.animate([{transform:'translateY(6px)',opacity:.4},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'}); tick('key',sec,1); note('key',fill(G.key,{k:k})); say('busy',M.key[sec===1?0:1]); used('busy'); clearTimeout(stop); stop=later(function(){ if(!fake) say('busy',M.idle); },5200); }
+      function key(k){ sec++; T.key++; out.textContent=sec; out.classList.toggle('lots',sec>99); unit.textContent=C.projects.utilpulse.sec[sec===1?0:1]; if(!quiet&&out.animate) out.animate([{transform:'translateY(6px)',opacity:.4},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'}); tick('key',sec,1); note('key',fill(G.key,{k:k})); say('busy',M.key[sec===1?0:1]); used('busy'); clearTimeout(stop); stop=later(function(){ if(!fake) say('busy',M.idle); },5200); }
       A('[data-k]').forEach(function(b){ b.onclick=function(e){ if(e.isTrusted===false&&!window.__test) return; key(b.dataset.k); }; });
       function onkey(e){ if(!vis.busy||e.repeat||e.metaKey||e.ctrlKey||e.altKey||!/^[a-z0-9]$/i.test(e.key)||/input|textarea/i.test((e.target||{}).tagName)||$('.s-box.in',document)) return; key(e.key.toUpperCase()); }
       document.addEventListener('keydown',onkey); kills.push(function(){ document.removeEventListener('keydown',onkey); clearInterval(fake); cancelAnimationFrame(raf); });
@@ -294,7 +294,7 @@
       function flip(){
         if(fake){ clearInterval(fake); fake=null; clicking=false; F.setAttribute('aria-checked','false'); pad.classList.remove('faking'); say('busy',form(M.fakeOff,run)); run=0; used('busy'); return; }
         clicking=true; F.setAttribute('aria-checked','true'); pad.classList.add('faking'); say('busy',M.fakeOn); used('busy'); click(); fake=setInterval(click,240); }
-      F.onclick=flip; reset.push(function(){ if(fake) flip(); sec=0; out.textContent=0; unit.textContent=C.projects.utilpulse.sec[1]; sm=moves=said=wigs=0; hint.classList.remove('gone'); X.seen.forEach(function(r){ tick(r[0],0); $('.'+r[0],log).classList.remove('on'); }); clearTimeout(stop); calm(); say('busy',M.start); });
+      F.onclick=flip; reset.push(function(){ if(fake) flip(); sec=0; out.textContent=0; out.classList.remove('lots'); unit.textContent=C.projects.utilpulse.sec[1]; sm=moves=said=wigs=0; hint.classList.remove('gone'); X.seen.forEach(function(r){ tick(r[0],0); $('.'+r[0],log).classList.remove('on'); }); clearTimeout(stop); calm(); say('busy',M.start); });
       calm(); say('busy',M.start);
       return {key:key};
     })();
@@ -344,8 +344,34 @@
         o+='<path d="M'+x0+' '+y0+(k===2?' C'+x0+' '+m+' '+x1+' '+m+' '+x1+' '+y1:'L'+x1+' '+y1)+'"/>'; }); L.forEach(function(q,i){ o+='<rect class="k'+i+'" x="'+(fx(q[0])-rw/2)+'" y="'+(q[1]*f-rh/2)+'" width="'+rw+'" height="'+rh+'" rx="6"/>'; }); return '<svg viewBox="0 0 100 '+100*f+'" aria-hidden="true">'+o+'</svg>'; }
       function set(p){ cur=p; big=-1; slender=narrow(); b.hidden=c.hidden=true; v.hidden=false; o.classList.remove('big'); A('.br-ch-q button').forEach(function(x,i){ x.classList.toggle('on',i===p); x.setAttribute('aria-pressed',i===p?'true':'false'); }); v.innerHTML=[0,1,2].map(function(k){ return '<button data-v="'+k+'" style="--d:'+(k*.07)+'s" aria-label="Version '+(k+1)+', '+SURE[p][k]+'% sure">'+mini(k)+'<span><b>'+SURE[p][k]+'%</b> '+C.projects.utildraw.sure+'</span></button>'; }).join(''); }
       function edges(only){ LINK[big].forEach(function(l,i){ if(only!=null&&l[0]!==only&&l[1]!==only) return; var a=N[l[0]], z=N[l[1]], m; a={x:a.x,y:a.y}; m=(a.y+z.y)/2; e.children[i].setAttribute('d',Math.abs(z.x-a.x)>Math.abs(z.y-a.y)*1.2?'M'+a.x+' '+a.y+' C'+(a.x+z.x)/2+' '+a.y+' '+(a.x+z.x)/2+' '+z.y+' '+z.x+' '+z.y:'M'+a.x+' '+a.y+' C'+a.x+' '+m+' '+z.x+' '+m+' '+z.x+' '+z.y); }); }
-      function place(){ if(big<0) return; var w=b.clientWidth, h=b.clientHeight, L=(w<420?SLIM:WIDE)[big]; if(!w) return; N=L.map(function(q,i){ return {x:q[0]/100*w,y:q[1]/100*h,e:nd.children[i]}; }); N.forEach(function(n){ n.e.style.transform='translate('+n.x+'px,'+n.y+'px) translate(-50%,-50%)'; }); edges(); map(); }
-      function open_(k){ big=k; extra=0; redrawn=0; v.hidden=true; b.hidden=c.hidden=false; o.classList.add('big'); b.classList.remove('full'); e.innerHTML=LINK[k].map(function(){ return '<path/>'; }).join(''); nd.innerHTML=NAME[cur].map(function(n,i){ return '<button class="k'+i+'" data-n="'+i+'">'+n+'</button>'; }).join('')+'<i></i><i></i><i></i><i></i>'; place(); stat(); if(!quiet&&b.animate) b.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}); }
+      // ---- where things sit on the chart. The small map takes a corner once there is something to map, and never lies on a block
+      var mp=$('.br-ch-m'), W=0, H=0, mw=0, mh=0, rim=12, corner=0;
+      function show(n){ n.e.style.transform='translate('+n.x+'px,'+n.y+'px) translate(-50%,-50%)'; }
+      function inside(x,half,all){ return Math.max(half+4,Math.min(all-half-4,x)); }
+      // corners: 0 lower right, 1 lower left, 2 upper right, 3 upper left
+      function clear(k,L,air){ var l=k%2?rim:W-mw-rim, t=k>1?rim:H-mh-rim; return L.every(function(q){ return q.x+q.hw+air<=l||q.x-q.hw-air>=l+mw||q.y+q.hh+air<=t||q.y-q.hh-air>=t+mh; }); }
+      function seat(k){ corner=k; mp.style.transform=k?'translate('+(k%2?-(W-mw-2*rim):0)+'px,'+(k>1?-(H-mh-2*rim):0)+'px)':''; }
+      // the room between the two blocks that are closest to each other
+      function room(L){ var m=1e4; L.forEach(function(a,i){ L.slice(i+1).forEach(function(z){ m=Math.min(m,Math.max(Math.abs(a.x-z.x)-a.hw-z.hw,Math.abs(a.y-z.y)-a.hh-z.hh)); }); }); return m; }
+      // the four blocks of this chart, spread over the whole board or, stretched to fit, over a w by h part of it
+      function spread(P,w,h){ var B=N.map(function(n){ return {e:n.e,hw:n.hw,hh:n.hh}; });
+        if(!w) return B.map(function(q,i){ q.x=inside(P[i][0]/100*W,q.hw,W); q.y=inside(P[i][1]/100*H,q.hh,H); return q; });
+        function along(c,all,half){ var v=P.map(function(p){ return p[c]; }), a=Math.min.apply(0,v), z=Math.max.apply(0,v), pad=Math.max(4,Math.min(18,(all-2*half)*.12)); return function(x,own){ return z===a?all/2:pad+own+(x-a)/(z-a)*(all-2*own-2*pad); }; }
+        var hw=Math.max.apply(0,B.map(function(q){ return q.hw; })), hh=B[0].hh, X_=along(0,w,hw), Y_=along(1,h,hh);
+        return B.map(function(q,i){ q.x=X_(P[i][0],q.hw); q.y=Y_(P[i][1],q.hh); return q; }); }
+      // the first arrangement in which map and blocks all have room: as drawn, left of the map, above the map, the map in another corner
+      function plan(){
+        var P=(W<420?SLIM:WIDE)[big], L=spread(P), try_, best=null, i, r; if(!b.classList.contains('full')||clear(0,L,6)) return [L,0];
+        try_=[[spread(P,W-mw-rim,H),0],[spread(P,W,H-mh-rim),0],[L,1],[L,2],[L,3],[spread(SLIM[0],W,H-mh-rim),0]];
+        for(i=0;i<try_.length;i++){ r=clear(try_[i][1],try_[i][0],2)?room(try_[i][0]):-1; if(r>=10) return try_[i]; if(!best||r>best[2]) best=[try_[i][0],try_[i][1],r]; }
+        return best; }
+      function place(){ if(big<0) return; W=b.clientWidth; H=b.clientHeight; if(!W) return; mw=mp.offsetWidth; mh=mp.offsetHeight; rim=W-mp.offsetLeft-mw;
+        N=[0,1,2,3].map(function(i){ var q=nd.children[i]; return {e:q,hw:q.offsetWidth/2,hh:q.offsetHeight/2}; }); var to=plan(); N=to[0]; seat(to[1]); N.forEach(show); edges(); map(); }
+      // one block goes where the visitor takes it. The map steps aside, and if there is no corner left the block stops in front of it
+      function put(i,x,y){ var n=N[i], ox=n.x, oy=n.y, k=0; n.x=inside(x,n.hw,W); n.y=inside(y,n.hh,H);
+        if(b.classList.contains('full')&&!clear(corner,N,0)){ while(k<4&&!clear(k,N,6)) k++; if(k<4) seat(k); else { n.x=ox; n.y=oy; } }
+        show(n); edges(i); }
+      function open_(k){ big=k; extra=0; redrawn=0; v.hidden=true; b.hidden=c.hidden=false; o.classList.add('big'); b.classList.remove('full'); seat(0); e.innerHTML=LINK[k].map(function(){ return '<path/>'; }).join(''); nd.innerHTML=NAME[cur].map(function(n,i){ return '<button class="k'+i+'" data-n="'+i+'">'+n+'</button>'; }).join('')+'<i></i><i></i><i></i><i></i>'; place(); stat(); if(!quiet&&b.animate) b.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}); }
       function stat(){ st.innerHTML='<b>'+(extra+4).toLocaleString('en-IN')+'</b> blocks, <b>4</b> on screen, <b>'+redrawn+'</b> redrawn'; }
       // the whole chart, very small: only what's on screen is awake
       function map(upto){ var w=cv.clientWidth, h=cv.clientHeight, k=Math.min(2,devicePixelRatio||1), g=cv.getContext('2d'), n=upto==null?extra:upto, i; if(!w) return; cv.width=w*k; cv.height=h*k; g.setTransform(k,0,0,k,0,0);
@@ -354,18 +380,23 @@
         g.fillStyle='#BCD3E8'; for(i=4;i<Math.min(cells.length,n+4);i++) g.fillRect((cells[i]%cols)*cw+cw*.14,Math.floor(cells[i]/cols)*ch+ch*.22,cw*.72,ch*.52);
         g.fillStyle='#1F7FC0'; for(i=0;i<4;i++) g.fillRect((cells[i]%cols)*cw+cw*.08,Math.floor(cells[i]/cols)*ch+ch*.14,cw*.84,ch*.7);
         g.strokeStyle='#0B2E63'; g.lineWidth=1.5; g.strokeRect((mx-.6)*cw,(my-.6)*ch,cw*3.200,ch*3.200); }
-      function pile(){ if(extra>=1000){ say('draw',Y.stop); return; } var from=extra, t0=0; extra+=100; T.pile+=100; b.classList.add('full'); stat();
-        if(quiet) map(); else requestAnimationFrame(function f(n){ if(dead) return; t0=t0||n; var k=Math.min(1,(n-t0)/420); map(Math.round(from+(extra-from)*k)); if(k<1) requestAnimationFrame(f); });
+      function pile(){ if(extra>=1000){ say('draw',Y.stop); return; } var from=extra, t0=0, first=!b.classList.contains('full'), was=N, to=null; extra+=100; T.pile+=100; b.classList.add('full'); stat();
+        // the map comes in: if it would lie on a block, the chart moves over
+        if(first&&!clear(0,N,6)){ to=plan(); seat(to[1]); to=to[0]; if(quiet){ N=to; N.forEach(show); edges(); } }
+        if(quiet) map(); else requestAnimationFrame(function f(n){ if(dead||big<0) return; t0=t0||n; var k=Math.min(1,(n-t0)/420), s=1-Math.pow(1-k,3); map(Math.round(from+(extra-from)*k));
+          if(to&&!hold&&N===was){ N.forEach(function(q,i){ if(q.x0==null){ q.x0=q.x; q.y0=q.y; } q.x=q.x0+(to[i].x-q.x0)*s; q.y=q.y0+(to[i].y-q.y0)*s; show(q); }); edges(); }
+          if(k<1) requestAnimationFrame(f); });
         say('draw',extra>=1000?Y.end:Y.pile[Math.min(extra/100-1,4)]); used('draw'); }
-      v.onclick=function(x){ var q=x.target.closest('button'); if(!q) return; var k=+q.dataset.v; open_(k); T.pick++; var more=seen.indexOf(k)<0; if(more) seen.push(k); say('draw',more&&seen.length===3?M.all:fill(SURE[cur][k]>85?M.high:M.low,{n:SURE[cur][k]})); used('draw'); };
+      // the button that was pressed is gone after this: someone on a keyboard goes on with the first block, and back again with the chart they had
+      v.onclick=function(x){ var q=x.target.closest('button'); if(!q) return; var k=+q.dataset.v; open_(k); if(!x.detail) nd.firstChild.focus({preventScroll:true}); T.pick++; var more=seen.indexOf(k)<0; if(more) seen.push(k); say('draw',more&&seen.length===3?M.all:fill(SURE[cur][k]>85?M.high:M.low,{n:SURE[cur][k]})); used('draw'); };
       $('.br-ch-q').onclick=function(x){ var q=x.target.closest('button'); if(!q) return; if(+q.dataset.p!==cur) seen=[]; set(+q.dataset.p); say('draw',M.prompt); used('draw'); };
-      $('.br-ch-add').onclick=pile; $('.br-ch-bk').onclick=function(){ set(cur); say('draw',M.back); };
+      $('.br-ch-add').onclick=pile; $('.br-ch-bk').onclick=function(x){ var k=big; set(cur); say('draw',M.back); if(!x.detail) v.children[k].focus({preventScroll:true}); };
       var hold=null;
       nd.addEventListener('pointerdown',function(x){ var q=x.target.closest('button'); if(!q) return; var i=+q.dataset.n; hold={i:i,dx:N[i].x-x.clientX,dy:N[i].y-x.clientY,m:0}; q.setPointerCapture(x.pointerId); q.classList.add('up'); });
-      nd.addEventListener('pointermove',function(x){ if(!hold) return; var n=N[hold.i]; n.x=Math.max(20,Math.min(b.clientWidth-20,x.clientX+hold.dx)); n.y=Math.max(16,Math.min(b.clientHeight-16,x.clientY+hold.dy)); n.e.style.transform='translate('+n.x+'px,'+n.y+'px) translate(-50%,-50%)'; edges(hold.i); if(!hold.m){ hold.m=1; redrawn=1; stat(); } });
+      nd.addEventListener('pointermove',function(x){ if(!hold) return; put(hold.i,x.clientX+hold.dx,x.clientY+hold.dy); if(!hold.m){ hold.m=1; redrawn=1; stat(); } });
       function drop(){ if(!hold) return; if(hold.m){ say('draw',fill(Y.drag,{n:num(extra+4)})); used('draw'); } N[hold.i].e.classList.remove('up'); hold=null; }
       nd.addEventListener('pointerup',drop); nd.addEventListener('pointercancel',drop);
-      nd.addEventListener('keydown',function(x){ var q=x.target.closest('button'), m={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[x.key]; if(!q||!m) return; x.preventDefault(); var i=+q.dataset.n; N[i].x+=m[0]; N[i].y+=m[1]; N[i].e.style.transform='translate('+N[i].x+'px,'+N[i].y+'px) translate(-50%,-50%)'; edges(i); redrawn=1; stat(); });
+      nd.addEventListener('keydown',function(x){ var q=x.target.closest('button'), m={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[x.key]; if(!q||!m) return; x.preventDefault(); var i=+q.dataset.n; put(i,N[i].x+m[0],N[i].y+m[1]); redrawn=1; stat(); });
       if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ if(big<0&&narrow()!==slender) set(cur); place(); }); ro.observe(b); ro.observe(o); kills.push(function(){ ro.disconnect(); }); }
       set(0); say('draw',M.start); reset.push(function(){ set(0); seen=[]; say('draw',M.start); });
       return {pile:function(){ if(big<0) open_(0); pile(); }};
