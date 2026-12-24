@@ -7,7 +7,8 @@
 .mo-tr{position:absolute;inset:0;z-index:0}
 .mo-bg{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .mo-bg .sky{z-index:1}
-.mo-bg .mo-z0>*{animation-play-state:paused!important}
+/* a sky that is not on now rests completely: no movement, no layer. It starts again while it is still invisible */
+.mo-bg .mo-z0>i,.mo-bg .mo-z0>u{animation:none;will-change:auto;visibility:hidden}
 .mo-s[data-sky=b-dawn]{background:#e9cfd6}.mo-s[data-sky=b-late]{background:#51488a}.mo-s[data-sky=b-deep]{background:#0e1c50}
 .mo-s::after{content:'';position:absolute;inset:0;pointer-events:none}
 .mo-top,.mo-end{position:absolute;left:0;right:0;z-index:1;pointer-events:none}
@@ -21,8 +22,10 @@
 .mo-moon::before{left:-24vmax;top:-24vmax;width:48vmax;height:48vmax;background:radial-gradient(closest-side,rgba(240,244,255,.62) 0,rgba(216,226,255,.36) 8%,rgba(184,202,250,.15) 26%,rgba(160,184,244,.04) 60%,transparent)}
 
 /* the clock */
-.mo-f{display:block;position:relative;height:.74em;font:400 1em/.74 var(--se);letter-spacing:0;font-variant-numeric:lining-nums;white-space:nowrap}
-.mo-f i,.mo-f u{position:absolute;left:0;top:0;font-style:normal;text-decoration:none;will-change:transform}
+/* contain: its digits change all the time, and that is nobody else's business */
+.mo-f{display:block;position:relative;contain:size layout;height:.74em;font:400 1em/.74 var(--se);letter-spacing:0;font-variant-numeric:lining-nums;white-space:nowrap}
+.mo-f i,.mo-f u{position:absolute;left:0;top:0;font-style:normal;text-decoration:none}
+.mo-f.mo-run,.mo-fc .mo-f i,.mo-fc .mo-f u{will-change:transform}
 .mo-f b{position:absolute;left:0;top:0;font-weight:400}
 .mo-f u{font:400 .32em/1 var(--sc);top:1.42em}
 .mo-n{display:block;font-size:var(--n)}
@@ -39,7 +42,10 @@
 .mo-w.nt em.sc{color:var(--cream)}
 .mo-w .mo-m,.mo-w .mo-last{color:var(--ink)}
 .mo-w .mo-last em.sc{color:var(--blue)}
-.mo-w h2,.mo-w h3,.mo-w .mo-p,.mo-w em.sc,.mo-t .mo-n,.mo-gt .mo-n,.mo-talk{transition:color .16s linear}
+/* on a laptop the words fade from navy to cream. A phone changes them in one go: a colour that fades is painted again in every frame */
+.live h2,.live h3,.live .mo-p,.live em.sc,.live .mo-t .mo-n,.live .mo-gt .mo-n,.live .mo-talk{transition:color .16s linear}
+.live .mo-dt .rv,.live .mo-gt h3.rv,.live .mo-talk{transition:color .16s linear,opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.lite .live h2,.lite .live h3,.lite .live .mo-p,.lite .live em.sc,.lite .live .mo-n,.lite .live .mo-talk{transition:none}
 .mo-p{font-size:clamp(16.5px,1.24vw,20px);line-height:1.52;text-wrap:pretty}
 .mo-b{display:inline-flex!important;align-items:center;gap:12px;min-height:48px;padding:0 22px!important;border-radius:999px;font-weight:600!important;font-size:15.5px!important;background:var(--ink)!important;color:#fff!important}
 .nt .mo-c :not(.mo-go)>.mo-b{background:var(--cream)!important;color:var(--ink)!important}
@@ -164,6 +170,7 @@
 .mo-free>.mo-p{max-width:min(29em,60%);margin-top:24px;font-size:18px;color:#1F426F}
 .mo-ag{position:absolute;right:40px;top:36px;width:34%;max-width:300px;color:#1F426F}
 .mo-ag p{font-size:14px;color:#4A648A}
+.mo-ag small{display:block;font:500 14px/1.4 var(--sa);color:#3F5B80}
 .mo-w .mo-ag ul{margin-top:6px}
 .mo-ag li{padding:5px 0;font:400 21px/1.2 var(--se);color:var(--ink);border-top:1px solid rgba(11,46,99,.12)}
 .mo-ag li:first-child{border-top:0}
@@ -176,14 +183,24 @@
 .mo-cv{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;font-weight:500!important;font-size:15.5px!important;text-decoration:underline!important;text-decoration-color:rgba(11,46,99,.32)!important;text-underline-offset:5px}
 .mo-cv:hover svg{transform:translate(2px,-2px)}
 
-/* the small marker: which day, what time */
-.mo-ck{position:fixed;left:clamp(16px,1.7vw,30px);bottom:20px;z-index:20;display:flex;align-items:center;height:44px;padding:0 18px 0 10px;border-radius:99px;background:rgba(251,253,255,.88);box-shadow:0 8px 26px rgba(8,26,58,.20);color:var(--ink);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
-.mo-ck.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.mo-ck button{width:24px;height:44px;font-size:12.5px!important;font-weight:500!important;color:#6C84A2!important;border-radius:8px}
+/* the small marker: which day, what time. It stands in the free part of the top bar, b.js looks for the place (park) */
+.mo-ck{position:fixed;left:0;top:0;z-index:42;display:flex;align-items:center;height:44px;color:var(--ink);opacity:0;visibility:hidden;transform:translate(-50%,-50%);transition:opacity .4s ease,visibility 0s .4s;pointer-events:none}
+.mo-ck.on{opacity:1;visibility:visible;transition-delay:0s}
+.mo-ck button{display:none;width:24px;height:44px;font-size:12.5px!important;font-weight:500!important;color:#456083!important;border-radius:8px}
+.mo-ck.mo-days{pointer-events:auto}
+.mo-ck.mo-days button{display:block}
+.mo-ck button:hover{color:var(--ink)!important}
 .mo-ck button.on{color:var(--ink)!important;font-weight:600!important;position:relative}
 .mo-ck button.on::after{content:'';position:absolute;left:7px;right:7px;bottom:10px;height:2px;border-radius:2px;background:var(--blue)}
-.mo-ck span{margin-left:10px;padding-left:14px;border-left:1px solid rgba(11,46,99,.16);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mo-ck b{font-weight:600}.mo-ck u{text-decoration:none;display:inline-block;min-width:4.3em}
+.mo-ck span{display:flex;align-items:center;gap:.28em;font-size:13.5px;line-height:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mo-ck.mo-line span{padding-left:14px;border-left:1px solid rgba(11,46,99,.20)}       /* so it doesn't read as one more word of the menu */
+.mo-ck.mo-days span{margin-left:10px}
+.mo-ck b{font-weight:600}
+.mo-ck.mo-tiny b{display:none}
+/* the time has a fixed size: the minutes change, nothing around them has to be laid out again (not true for a flex item, so it has a box of its own) */
+.mo-ck u{width:4.2em;height:20px;text-decoration:none}
+.mo-ck u i{display:block;contain:size layout;height:20px;font-style:normal}
+.mo-ck.mo-hang{height:28px;padding:0 10px 0 13px;border-radius:99px;background:rgba(251,253,255,.92);box-shadow:0 5px 16px rgba(8,26,58,.16);transform:translate(-100%,0)}
 
 /* ---------------------------------------------------------------- without the travelling clock */
 .flow .mo-sun,.flow .mo-moon{display:none}
@@ -271,15 +288,9 @@
 .mo-ag{position:static;width:auto;max-width:none;margin-top:18px;padding-top:16px;border-top:1px solid rgba(11,46,99,.14)}
 .mo-w .mo-ag ul{margin-top:4px}
 .mo-ag li{font-size:20px;padding:4px 0}
+.mo-ag p{text-wrap:balance}
+@media (min-width:600px){.mo-ag li{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0}}
 .mo-nine{display:block;padding:20px 18px 22px;margin-top:8px}
 .mo-nine h3{font-size:clamp(32px,9vw,50px)}
 .mo-nine .mo-p{margin-top:12px;font-size:16.5px}
-
-/* the marker sits in the top bar, between the name and the button */
-.mo-ck{left:55.6%;right:auto;top:8px;bottom:auto;z-index:42;height:44px;padding:0;background:none;box-shadow:none;transform:translate(-50%,0);pointer-events:none}
-.mo-ck.on{transform:translate(-50%,0)}
-.mo-ck button{display:none}
-.mo-ck span{margin:0;padding:0;border:0;font-size:13.5px}
-.mo-ck u{min-width:0}
 }
-@media (max-width:345px){.mo-ck b{display:none}}

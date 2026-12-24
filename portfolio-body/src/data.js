@@ -187,7 +187,11 @@ COPY.b={
  again:{day:'Monday',t:'7:00',ap:'am',h:['Monday again.','Still works.'],p:'The laptops open and the minutes go out. Nobody writes in to say so, which is how you know.'},
  who:{h:['Good morning,','I’m Ritvik'],p:'Most of my work starts with a chair. I sit down next to someone who’s doing a job the slow way, and I ask a lot of questions. The code comes later, and I write that too.'},
  now:{h:['Where I’ll be','by nine'],p:'On-site at L&T Finance, sent by Utilitarian Labs. There are five of us on loan papers. The same detail turns up in about five documents per application, and my code compares them and scores each one. It’s early, for the project as well.'},
- end:{h:['Before your','next meeting'],p:'Tell me what your Mondays keep tripping over. A few lines is plenty.',mail:'Send me an email',cv:['My resume, forward deployed','My resume, AI engineer']}
+ end:{h:['Before your','next meeting'],p:'Tell me what your Mondays keep tripping over. A few lines is plenty.',mail:'Send me an email',cv:['My resume, forward deployed','My resume, AI engineer'],
+  // four of the six things in ME.can, each beside the trouble it is for
+  usual:['The usual trouble, and what I’d bring',[
+   ['A folder full of PDFs','RAG and retrieval'],['Calls with no minutes','Speech pipelines'],
+   ['A service that goes quiet','Fallback-first design'],['The same form, again','AI agents and tool calling']]]}
 };
 
 // c: the newspaper. Voice: a small paper that takes itself seriously. "He" in the news, "I" only in the opinion column.
