@@ -40,7 +40,7 @@ Edit files in `src/`, then run `python3 build.py` (plain Python, nothing to inst
 | `tools/` | Screenshot and checking scripts (playwright, pillow) |
 | `stills/` | Pictures of every body and footer |
 
-To go live with one pair: keep its body, its footer and the shared files in `build.py`, and take out the preview switcher in `src/main.js`.
+To go live with one pair, change four places. In `build.py` leave only its letter in `for b in 'abcde'`, take the other footer out of the two file lists, and set the page title. In `src/foot.js` take out the other footer. In `start()` in `src/main.js` make the kept body and footer the default. Then take out the preview switcher in `src/main.js`, and run `tools/check.py`.
 
 ## Check it
 
@@ -50,7 +50,10 @@ To go live with one pair: keep its body, its footer and the shared files in `bui
     python3 tools/perf.py a 4            scrolling on a phone four times slower than this machine
     python3 tools/tour.py "dev.html#a1" 360 682 2 /tmp/a      the whole body as pictures
     python3 tools/shoot.py "dev.html#a1" 1440 900 1 /tmp/a.jpg "#work, #approach"
-    python3 tools/stills.py              takes the pictures in stills/ again
+    python3 tools/models.py 1366x650     opens every model of body d in every state and reports what is covered or cut off
+    python3 tools/stills.py              takes the pictures of the bodies and footers in stills/ again
+    python3 tools/flow.py 1440 900 1 /tmp/flow.jpg            the header running into each body
+    python3 tools/film.py b1 phone /tmp/b.mp4                 films a body at reading pace, needs ffmpeg
 
 Every script says in its first lines what it takes. They need `playwright` and `pillow`; set `CHROME` if Chrome is somewhere unusual.
 

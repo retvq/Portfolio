@@ -73,7 +73,8 @@
 .a-bank{pointer-events:none}
 
 /* ================= laptops: seven compositions ================= */
-@media (min-width:861px) and (min-aspect-ratio:9/10) and (min-height:501px){
+/* 90001/100000 is a hair above 9/10, so that a window of exactly 9 by 10 does not get this layout and the phone's at once */
+@media (min-width:861px) and (min-aspect-ratio:90001/100000) and (min-height:501px){
 .a-g{position:absolute;inset:0;--pad:clamp(26px,4.4cqw,88px)}
 .a-txt,.a-nums{position:absolute;display:flex;flex-direction:column;align-items:flex-start}
 .a-m,.a-bank{position:absolute}
@@ -117,7 +118,7 @@
 .a-utildraw .a-nums{left:var(--pad);bottom:7cqh;width:25cqw}
 .a-utildraw .a-num b{font-size:min(10.6cqw,19cqh)}
 .rest .a-utildraw .a-num>span{margin-top:1.15em}.rest .a-utildraw .a-few{margin-top:1.4cqh}
-@media (min-width:861px) and (min-aspect-ratio:9/10) and (min-height:501px) and (max-height:800px){      /* a low laptop window: the words use the room beside the monitor, so the number stays clear of the button */
+@media (min-width:861px) and (min-aspect-ratio:90001/100000) and (min-height:501px) and (max-height:800px){      /* a low laptop window: the words use the room beside the monitor, so the number stays clear of the button */
   .a-utildraw .a-txt,.a-utildraw .a-nums{width:max(25cqw,min(34cqw,96cqw - min(66cqw,132cqh) - var(--pad)))}
   .a-utildraw .a-num b{font-size:min(9cqw,15cqh)}.rest .a-utildraw .a-num>span{margin-top:.8em}
   .rest .a-utildraw .a-few{display:flex;flex-wrap:wrap;gap:0 1.4em;margin-top:.5cqh}.rest .a-utildraw .a-few li+li{margin:0}
@@ -131,6 +132,7 @@
 .a-rag .a-k{left:var(--pad);top:8cqh}
 .a-rag .a-o{left:var(--pad);top:15.5cqh;width:31cqw}
 .a-rag .a-b{left:var(--pad);top:36cqh}
+@media (max-width:1000px){.a-rag .a-b{top:39cqh}}
 .a-rag .a-nums{left:var(--pad);top:52cqh;flex-direction:row;align-items:flex-end;gap:2cqw}
 .a-rag .a-num{display:flex;align-items:flex-end;gap:1cqw}.a-rag .a-num>span{width:10cqw;margin:0}
 .a-rag .a-few{width:14cqw}
@@ -149,6 +151,10 @@
 .a-devhack .a-t{font-size:min(4.5cqw,8.8cqh)}
 .a-devhack .a-o{width:31cqw}
 .rest .a-devhack .a-b{background:var(--ink);color:#fff}
+@media (min-width:861px) and (min-aspect-ratio:90001/100000) and (min-height:501px) and (max-height:800px){      /* low windows: the facts beside the number stay above the cloud */
+  .rest .a-devhack .a-num>span{margin-top:1.2cqh}.rest .a-devhack .a-few{margin-top:.4cqh}.a-devhack .a-few li+li{margin-top:0}
+  .a-devhack .a-bank{width:min(46cqw,86cqh);top:34cqh}
+}
 .a-devhack{--l:62%;--tp:0%}
 
 /* 7. Smart India Hackathon: a line in the stars, and one winner as tall as the monitor */
@@ -307,11 +313,11 @@
 }
 @media (max-width:440px){.a-long{display:none}.a-short{display:inline}}
 @media (max-width:345px){.body-a{--ph:max(638px,calc(100svh - 80px))}.a-links{column-gap:16px}.a-g{column-gap:8px}.rest .a-b{padding:0 13px;font-size:14.5px}.a-rag .a-few{display:none}.a-num b{font-size:42px}.a-devhack .a-num b{font-size:36cqw}}
-@media (max-width:379px),(max-width:760px) and (min-aspect-ratio:9/10){.rest .a-p .a-b svg{display:none}}
+@media (max-width:379px),(max-width:760px) and (min-aspect-ratio:90001/100000){.rest .a-p .a-b svg{display:none}}
 
 /* ================= a phone on its side: the words in one column, the monitor in the other, left and right in turn =================
    --mw is the width of the monitor. With the full height of the painting for itself it is about 1.2 to 1, the shape the phone scenes are made for */
-@media (min-width:560px) and (max-width:860px) and (min-aspect-ratio:9/10),(min-width:560px) and (max-height:500px) and (min-aspect-ratio:9/10){
+@media (min-width:560px) and (max-width:860px) and (min-aspect-ratio:90001/100000),(min-width:560px) and (max-height:500px) and (min-aspect-ratio:90001/100000){
 .body-a{--st:74px;--ph:max(292px,calc(100svh - 82px));--gap:18svh}
 .a-room{padding:80px 8px 0}
 .a-open{top:80px;padding:0 16px;margin-bottom:calc(16px - var(--gap))}
@@ -360,7 +366,7 @@
 .rest .a-cat{width:min(20vw,46svh);padding:14px}.a-cat b{font-size:clamp(22px,3.3vw,34px)}.a-cat span{font-size:13.5px}
 }
 /* a small window or an open foldable is higher: larger words, a higher monitor */
-@media (min-width:560px) and (max-width:860px) and (min-height:501px) and (min-aspect-ratio:9/10){
+@media (min-width:560px) and (max-width:860px) and (min-height:501px) and (min-aspect-ratio:90001/100000){
 .a-t{font-size:6.2cqw}.a-o{font-size:clamp(16px,2.3cqw,19px);line-height:1.45}.a-rag .a-t{font-size:9.6cqw}
 .a-num b,.a-utildraw .a-num b{font-size:11cqw}.a-utilpulse .a-num b{font-size:8.6cqw}.a-devhack .a-num b{font-size:17cqw}
 .rest .a-o{margin-top:16px}.rest .a-num,.rest .a-b,.rest .a-few{margin-top:12px}

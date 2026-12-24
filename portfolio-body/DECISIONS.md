@@ -6,7 +6,7 @@ Choices made while finishing the bodies and footers, so that none of them is a s
 
 - Work happens on `body-variants` only. `main`, the live site and `header/` are not touched.
 - The covers, the footers and the story sheet each got their own source file (`covers-1`, `covers-2`, `foot-1`, `foot-2`, `story.css`), so that each has one owner. Nothing on the page changed with this step.
-- Commits are not signed: the only signing key on the machine used for this work is not Ritvik's, and commits carry his name only.
+- Commits are not signed: the only signing key on the machine used for this work is not Ritvik's. Commits made during this work carry his name only. The first two commits on the branch are older and carry another name; taking that out would mean rewriting a pushed branch, so it is left for him to decide.
 - Each review round is done by one fresh reviewer who built nothing and looks at design and quality together. Ritvik asked for one reviewer instead of two. A piece still needs three clean rounds in a row.
 
 - Preview: htmlpreview.github.io, because it needs no account, no deployment and no change to the repository settings. raw.githack.com also works but shows a notice with adverts first. No Vercel project was created.
@@ -24,10 +24,10 @@ Choices made while finishing the bodies and footers, so that none of them is a s
 
 - The covers no longer play from an empty window. They open full, and the motion changes what is there.
 - DevHack's cover says DevHack in the middle. Major League Hacking is one of the names around it.
-- The header's flowers (11 pictures) are deleted, because nothing uses them any more.
+- The 11 flower pictures that body d had taken from the header are deleted, because nothing uses them any more. The header keeps its own.
 - The petals spell "Ritvik". `WORD` at the top of `src/foot-1.js` turns it off, and `?word=off` in the address shows the ending without letters.
 - The Monday Paper is 8.9 screens on a 360x682 phone before the footer begins, down from about 13. Seven readable monitors take about three of them; shorter would mean dropping stories.
-- Lengths on that phone from the end of the header to the end of the page, footer 2 included: a 14, b 16.2, c 11.2, d 15.6, e 8.6 screens. The footer is 2.3 screens tall and its first screen slides over the end of the body.
+- Lengths on that phone from the end of the header to the end of the page, footer 2 included: a 14, b 16.2, c 11.2, d 15.6, e 8.8 screens. Footer 2 is 2.3 screens tall and its first screen slides over the end of the body. Footer 1 is 2.1 screens and comes after it.
 
 ## Left open for Ritvik
 

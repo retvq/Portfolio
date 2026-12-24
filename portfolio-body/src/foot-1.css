@@ -48,7 +48,7 @@
 .f1.fa-sw .fa-b{padding-right:max(0px,calc(74px - var(--gap)))}
 
 /* narrower laptops and tablets on their side: the name gets a line of its own, and the row stays above the switcher */
-@media (max-width:1240px) and (min-aspect-ratio:9/10){
+@media (max-width:1240px) and (min-aspect-ratio:90001/100000){
   .f1 .fa-v{grid-template:"t s" auto "t m" auto "w w" 1fr "b b" auto "n n" auto / minmax(0,1fr) minmax(0,auto)}
   .f1 .fa-b,.f1.fa-sw .fa-b{padding:10px 0 0;flex-wrap:wrap}.f1 .fa-n{grid-area:n;width:auto;font-size:15px;padding-top:12px}
   .f1.fa-sw .fa-n{padding-bottom:46px}
@@ -80,7 +80,7 @@
   .f1 .fa-m{margin-top:12px;min-height:48px}
 }
 /* low and wide: a phone on its side. The name stands under the question, the paragraph and the email next to both */
-@media (max-height:560px) and (min-aspect-ratio:9/10){
+@media (max-height:560px) and (min-aspect-ratio:90001/100000){
   .f1 .fa-v{--air:16px;column-gap:28px;grid-template:"t s" auto "t m" auto "w m" 1fr "b b" auto "n n" auto / minmax(0,1fr) minmax(0,auto)}
   .f1 .fa-t,.f1 .fa-s{padding-top:76px}.f1 .fa-t{font-size:clamp(30px,5.2vw,42px)}.f1 .fa-s{align-self:start;font-size:16px;line-height:1.36;max-width:18.4em}
   .f1 .fa-m{align-self:start;min-height:46px;font-size:16px;padding:0 22px;margin-top:14px}
@@ -89,7 +89,7 @@
   .f1 .fa-a{min-height:44px;padding:0 14px;font-size:15px}
   .f1.fa-sw .fa-n{padding-bottom:38px}
 }
-@media (max-width:640px) and (min-aspect-ratio:9/10){
+@media (max-width:640px) and (min-aspect-ratio:90001/100000){
   .f1 .fa-s{max-width:14.6em}.f1 .fa-b{gap:6px}
   .f1 .fa-a,.f1 .fa-a:nth-child(3){margin-left:0;padding:0 11px;font-size:14px}
 }

@@ -6,16 +6,16 @@ One fresh reviewer per round. They get the pages, the pictures and the briefs, n
 
 Rounds in a row with nothing serious. Three means finished.
 
-| Piece | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
-| --- | --- | --- | --- | --- | --- |
-| a Painted skies | 0 | 1 | 2 | **3, finished** | 0, open again |
-| b One Monday | 0 | 1 | 0 | 1 | 0 |
-| c The Monday Paper | 1 | 2 | **3, finished** | clean again |  |
-| d Go on, break it | 1 | 0 | 1 | 0 | 0 |
-| e The quiet list | 0 | 1 | 2 | **3, finished** |  |
-| Footer 1, petals | 1 | 2 | **3, finished** | clean again |  |
-| Footer 2, vignette | 1 | 2 | **3, finished** | clean again |  |
-| Shared: covers, menu, switcher, stories | 0 | 1 | 2 | **3, finished** | 0, open again |
+| Piece | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| a Painted skies | 0 | 1 | 2 | **3, finished** | 0, open again | 0 |
+| b One Monday | 0 | 1 | 0 | 1 | 0 | 1 |
+| c The Monday Paper | 1 | 2 | **3, finished** | clean again |  |  |
+| d Go on, break it | 1 | 0 | 1 | 0 | 0 | 0 |
+| e The quiet list | 0 | 1 | 2 | **3, finished** |  |  |
+| Footer 1, petals | 1 | 2 | **3, finished** | clean again |  |  |
+| Footer 2, vignette | 1 | 2 | **3, finished** | clean again |  |  |
+| Shared: covers, menu, switcher, stories | 0 | 1 | 2 | **3, finished** | 0, open again | 1 |
 
 ## Round 1 (24 Dec, 04:14 to 04:51 IST)
 
@@ -101,3 +101,20 @@ Fixed after this round: everything above, except that the small "am" beside the 
 
 - d: monitors no longer get smaller than 470px, and everything inside follows their height too. New tool `tools/models.py` opens every model in each of its 118 states at 61 window sizes: 0 of 7,198 states have anything covered or cut off, and none at three sizes on the real page.
 - `tools/check.py` now also opens a low laptop window (1366x650). `tools/ui.py` now checks that a story opens at its beginning and that Escape leaves the page where it was.
+
+## Round 6 (24 Dec, 09:34 to 09:47 IST)
+
+Only a, b, d and the shared parts, on the real page with the header. Looked at: a, b and d from top to end in a low laptop window, all seven paintings of a at rest at six sizes, every model of d by mouse and by touch, all seven stories one after another, b with odd stops, menu, switcher, the keyboard in the top bar, turning a phone, reduced motion, and all words of a, b and d against both resumes.
+
+Serious:
+
+| Piece | Found |
+| --- | --- |
+| a | In low laptop windows (1366x650, 1536x730) "3,500+ registrations" was white on a white cloud |
+| d | A plug that was pulled did not come apart while the mouse, or the finger that had just tapped it, was still on it |
+
+Minor, 5 in all: closing a story in a moved the page by up to 260px, turning a phone in a could show the painting before, an empty moment between two hours in b (kept, it reads as time passing), and the sample prices of one flat differ between the model in d and the cover (kept, both are marked as sample data).
+
+At the same time three side checks ran, which do not count as a review: all outside links and both resume PDFs are right (LinkedIn does not let a script look, so only its spelling was checked); in Safari's engine the ends of three handwritten words were cut off; and a dozen sentences in these papers were out of date.
+
+Fixed after this round: all of it, except the two marked as kept. Also fixed: a window of exactly 9 by 10 got the phone and the laptop layout at once.

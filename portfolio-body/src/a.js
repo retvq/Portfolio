@@ -158,14 +158,26 @@ BODIES.a={
 
     // with the keyboard: a browser thinks a stuck painting is in view even when the next one lies on it.
     // So the painting that gets the focus is brought to its resting place
+    // (only after the Tab key: a story that closes gives the focus back as well, and then the page has to stay)
+    var tabAt=-1e9;
+    function key(e){ tabAt=e.key==='Tab'?performance.now():-1e9; }
+    document.addEventListener('keydown',key,true);
     function focus(e){
       var el=e.target.closest&&e.target.closest('.a-p');
-      if(quiet||!el||!e.target.matches(':focus-visible')) return;
+      if(quiet||!el||performance.now()-tabAt>150||!e.target.matches(':focus-visible')) return;
       rooms.forEach(function(r){ r.list.forEach(function(p){
         if(p.el===el) requestAnimationFrame(function(){ window.scrollTo(0,Math.round(r.el.getBoundingClientRect().top+scrollY+p.y-p.st)); });
       }); });
     }
     R.addEventListener('focusin',focus);
-    return { frame:frame, size:size, kill:function(){ window.removeEventListener('pointermove',move); R.removeEventListener('focusin',focus); if(ro) ro.disconnect(); } };
+    // where you are, for a phone that is turned: at which painting, and how far on the way to the next one
+    function stops(r){ var t=r.el.getBoundingClientRect().top+scrollY; return r.list.map(function(p){ return t+p.y-p.st; }); }
+    function mark(){
+      for(var i=0;i<rooms.length;i++){ var s=stops(rooms[i]), y=scrollY, n=s.length-1; if(y<s[0]||y>s[n]) continue;
+        for(var k=0;k<n-1&&y>=s[k+1];k++); return {i:i,k:k,f:(y-s[k])/(s[k+1]-s[k])}; }
+      return null;
+    }
+    function back(m){ var s=stops(rooms[m.i]); window.scrollTo(0,Math.round(s[m.k]+m.f*(s[m.k+1]-s[m.k]))); }
+    return { frame:frame, size:size, mark:quiet?null:mark, back:back, kill:function(){ window.removeEventListener('pointermove',move); document.removeEventListener('keydown',key,true); R.removeEventListener('focusin',focus); if(ro) ro.disconnect(); } };
   }
 };

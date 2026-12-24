@@ -1,6 +1,6 @@
 # Seven skies for body a, each composed for the place its words and its monitor take, plus: one tall sky without a frame, one unfinished
 # painting, two strips of sky to fill big letters with, and two loose cloud banks that stand in front of a number.
-# Same brushes and the same clouds as skies.py.   python3 skies_a.py [names]   writes ../site/sc/a-*.webp   (needs numpy, opencv-python-headless and pillow)   bodya-venv/bin/python paint.py [names]
+# Same brushes and the same clouds as skies.py.   python3 skies_a.py [names]   writes ../site/sc/a-*.webp   (needs numpy, opencv-python-headless and pillow)
 import sys; sys.dont_write_bytecode=True
 from kit import *
 T=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','site','sc','')

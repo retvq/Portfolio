@@ -4,7 +4,7 @@
 #   models.py [--page index.html|dev.html] [--motion] [--engine chromium|webkit|firefox] [--show] [1366x650 360x682 ...]
 # Without sizes: all laptop and phone sizes. Prints one line per hit and ends with the number of hits.
 import functools, http.server, os, sys, threading, time
-from playwright.sync_api import sync_playwright
+from shot import CHROME, fresh, sync_playwright
 
 SITE = os.environ.get('SITE') or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')
 args = sys.argv[1:]
@@ -85,11 +85,12 @@ window.tour=async function(ms){
 };
 '''
 
+fresh()
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), type('H', (http.server.SimpleHTTPRequestHandler,), {'log_message': lambda *a: None, '__init__': functools.partialmethod(http.server.SimpleHTTPRequestHandler.__init__, directory=SITE)}))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 total = states = 0
 with sync_playwright() as p:
-    kw = {'executable_path': '/opt/pw-browsers/chromium'} if ENGINE == 'chromium' and os.path.isfile('/opt/pw-browsers/chromium') else {}
+    kw = {'executable_path': CHROME} if ENGINE == 'chromium' and CHROME else {}
     b = getattr(p, ENGINE).launch(**kw)
     pg = b.new_context(viewport=dict(width=sizes[0][0], height=sizes[0][1]), reduced_motion='no-preference' if MOTION else 'reduce').new_page()
     pg.on('pageerror', lambda e: print('PAGE ERROR', e, flush=True))

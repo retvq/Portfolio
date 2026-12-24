@@ -48,7 +48,7 @@
 .br .br-i .br-ip{margin-top:clamp(26px,5vh,56px)}
 .br .br-ig{position:relative;margin-top:clamp(22px,4.500vh,52px)}
 .br .br-gp{display:block;padding:14px 0}.br .br-gp .br-pl{width:clamp(210px,17vw,270px)}
-.br .br-gp:hover .pa{transform:translateX(-4px)}.br .br-gp:hover .pb{transform:translateX(4px)}
+@media (hover:hover){.br .br-i:not(.out) .br-gp:hover .pa{transform:translateX(-1.5px)}.br .br-i:not(.out) .br-gp:hover .pb{transform:translateX(1.5px)}}
 .br .br-is{min-height:2.6em;margin-top:4px;font:400 clamp(23px,1.900vw,30px)/1.2 var(--se);color:var(--ink);max-width:22em;text-wrap:balance}
 /* pull it and the headline goes out */
 .br .br-i h2 span,.br .br-i h2 em.sc{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),color .25s}
@@ -108,7 +108,7 @@
 .br .br-wi-l small{font:inherit}.br .br-wi-l>span{font-weight:600;color:#4A6489;transition:color .3s;background:#FBFDFF;padding:0 8px;border-radius:6px}
 .br .br-wi-l.on>span{color:var(--ink)}.br .br-wi-l.out>span{color:#5F7693;text-decoration:line-through}.br .br-wi-l.no>span{color:#A3465F}
 .br .br-wi-l button{padding:6px 0;min-height:44px}.br .br-wi-l .br-pl{width:clamp(96px,min(20cqw,60cqh - 131px),160px)}
-.br .br-wi-l button:hover .pa{transform:translateX(-3px)}.br .br-wi-l button:hover .pb{transform:translateX(3px)}
+@media (hover:hover){.br .br-wi-l:not(.out) button:hover .pa{transform:translateX(-3px)}.br .br-wi-l:not(.out) button:hover .pb{transform:translateX(3px)}}
 .br .br-wi-l:not(.on) .pa .bd{fill:#6FAAD8}.br .br-wi-l:not(.on) .pb .bd{fill:#3F5F8E}.br .br-wi-l .br-pl .cb{stroke:transparent}
 .br .br-wi-l.out .pa .bd{fill:#A9BFD6}.br .br-wi-l.out .pb .bd{fill:#8FA5BF}
 .br .br-wi-d{position:absolute;z-index:3;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(233,206,76,.32),0 3px 8px rgba(11,46,99,.25);opacity:0;transition:opacity .15s}.br .br-wi-d.on{opacity:1}
@@ -117,7 +117,7 @@
 .br .q-busy .br-m,.br .q-rag .br-m{height:clamp(530px,calc(100vh - 262px),760px)}
 .br .br-bu-t{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .br .q-busy .br-m{cursor:crosshair;touch-action:pan-y}
-.br .br-bu-h{position:absolute;left:5.500%;top:63%;z-index:1;font:400 clamp(44px,4.800vw,88px)/.8 var(--sc);color:var(--ink);pointer-events:none;transition:opacity .6s}
+.br .br-bu-h{position:absolute;left:5.500%;top:63%;z-index:1;padding:0 .2em;margin-left:-.2em;font:400 clamp(44px,4.800vw,88px)/.8 var(--sc);color:var(--ink);pointer-events:none;transition:opacity .6s}
 .br .br-bu-h.gone{opacity:0}
 .br .br-bu-o{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;font:500 15.5px/1.35 var(--sa)}
 .br .br-bu-c{padding:clamp(18px,3cqw,34px);display:flex;flex-direction:column;justify-content:center}
@@ -342,7 +342,7 @@
 .br .br-m .br-win,.br .br-s .br-m .br-win{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0 10px;height:var(--wh);border-radius:14px}.br .br-d .br-m .br-win{height:auto}
 .br .br-win .bar{height:36px}.br .br-win .scr{inset:36px 0 0 0}.br .br-d .scr{inset:auto;margin-top:36px}
 .br .q-wires{--wh:420px}.br .q-busy{--wh:404px}.br .q-flat{--wh:474px}.br .q-rag{--wh:482px}.br .q-draw{--wh:392px}
-.br .q-busy .br-m{padding-top:124px}.br .br-bu-h{left:0;right:0;top:38px;text-align:center;font-size:58px;color:#fff;text-shadow:0 2px 18px rgba(10,52,108,.55)}
+.br .q-busy .br-m{padding-top:124px}.br .br-bu-h{left:0;right:0;top:38px;margin:0;text-align:center;font-size:58px;color:#fff;text-shadow:0 2px 18px rgba(10,52,108,.55)}
 .br .q-rag .br-m{padding:116px 0 26px}
 .br .br-do-w{right:auto;left:50%;top:12px;margin:0 0 0 -124px;width:248px;flex-direction:row;justify-content:space-between;padding:9px 11px 9px 20px;border-radius:20px;gap:10px}.br .br-do-w p{order:-1;text-align:left;font-size:17px;max-width:none}
 .br .br-do-s{width:66px;height:72px;padding:6px;border-radius:15px}.br .br-do-s i{border-radius:10px;transform:translateY(-3px);box-shadow:0 5px 0 #B9CADC,0 7px 10px rgba(11,46,99,.22)}.br .br-do-s[aria-checked=false] i{transform:translateY(3px);box-shadow:0 -5px 0 #C9D7E5}.br .br-do-s i::before{top:9px;width:20px;margin-left:-10px;height:6px}.br .br-do-s i::after{bottom:10px;width:20px;margin-left:-10px;height:6px}

@@ -69,7 +69,7 @@ footer.f2.still{height:auto;margin-top:0}
   .f2 .f2-l p{order:9;flex:0 0 100%;margin-top:6px}
 }
 /* very low windows, a phone on its side */
-@media (max-height:480px) and (min-aspect-ratio:9/10){
+@media (max-height:480px) and (min-aspect-ratio:90001/100000){
   .f2 .f2-v{padding-top:72px}
   .f2 h2{font-size:clamp(32px,10.6vh,46px)}
   .f2 .f2-p{margin-top:13px;font-size:16px}

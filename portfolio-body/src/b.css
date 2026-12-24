@@ -27,7 +27,7 @@
 .mo-f i,.mo-f u{position:absolute;left:0;top:0;font-style:normal;text-decoration:none}
 .mo-f.mo-run,.mo-fc .mo-f i,.mo-fc .mo-f u{will-change:transform}
 .mo-f b{position:absolute;left:0;top:0;font-weight:400}
-.mo-f u{font:400 .32em/1 var(--sc);top:1.42em}
+.mo-f u{font:400 .32em/1 var(--sc);top:1.42em;padding:.2em .35em .6em .3em;margin:-.2em 0 0 -.3em}      /* the padding is room for the ends of the script, Safari cuts a moving layer off at its box */
 .mo-n{display:block;font-size:var(--n)}
 .mo-n{position:relative}
 .mo-n>em,.mo-fc>em{position:absolute;left:.02em;bottom:100%;font:400 30px/1 var(--se);font-style:normal;margin-bottom:12px;white-space:nowrap}
