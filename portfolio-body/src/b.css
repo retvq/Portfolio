@@ -80,6 +80,7 @@
 .live .mo-face{display:block;position:sticky;top:0;height:0;z-index:0}
 .live .mo-h{position:relative;z-index:1}
 .mo-fc{position:absolute;left:0;top:0;font-size:var(--big);transform-origin:0 0;will-change:transform;transition:color .16s linear}
+.mo-fc.mo-navy{color:var(--ink)}                                /* standing on the peach end of the sunset */
 .live .mo-i .mo-n{visibility:hidden}
 .live .mo-i .mo-n .mo-vh{visibility:visible}
 
@@ -201,6 +202,10 @@
 /* the time has a fixed size: the minutes change, nothing around them has to be laid out again (not true for a flex item, so it has a box of its own) */
 .mo-ck u{width:4.2em;height:20px;text-decoration:none}
 .mo-ck u i{display:block;contain:size layout;height:20px;font-style:normal}
+.mo-ck.mo-two span{flex-direction:column;gap:0;font-size:12px;line-height:15px;text-align:center}
+.mo-ck.mo-two u,.mo-ck.mo-two u i{height:15px}
+.mo-ck.mo-short u{width:3.1em}
+.mo-ck.mo-aside{opacity:0;visibility:hidden;transition-delay:0s,.4s}
 .mo-ck.mo-hang{height:28px;padding:0 10px 0 13px;border-radius:99px;background:rgba(251,253,255,.92);box-shadow:0 5px 16px rgba(8,26,58,.16);transform:translate(-100%,0)}
 
 /* ---------------------------------------------------------------- without the travelling clock */
