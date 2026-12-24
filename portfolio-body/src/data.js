@@ -183,7 +183,7 @@ COPY.b={
   ['Wednesday, the scary part','UtilPulse needed live screens and we weren’t sure we could do them. So we sent one laptop’s screen to another through a local tunnel, and said yes after that.'],
   ['Thursday, something breaks','Some weeks it’s a transcript, some weeks it’s a model that has run out of quota. Whatever it was gets a stand-in, so the next time it goes, nobody notices.'],
   ['Friday, it goes out','Yes, on a Friday. It’s small and it works, and it has only taken days. Next week’s complaints will make the next one better.']]},
- hacks:{h:['The weekend is for','staying up'],p:'Smart Agro Hackathon in 2023 was the first national one I won. The second is a few hours further down.',talk:'Two other days went to Microsoft Season of AI, where I was a speaker.'},
+ hacks:{h:['The weekend is for','staying up'],p:'Smart Agro Hackathon in 2023 was the first national one I won. The second is a few hours further down.',talk:'I’ve spoken at Microsoft Season of AI twice.'},
  again:{day:'Monday',t:'7:00',ap:'am',h:['Monday again.','Still works.'],p:'The laptops open and the minutes go out. Nobody writes in to say so, which is how you know.'},
  who:{h:['Good morning,','I’m Ritvik'],p:'Most of my work starts with a chair. I sit down next to someone who’s doing a job the slow way, and I ask a lot of questions. The code comes later, and I write that too.'},
  now:{h:['Where I’ll be','by nine'],p:'On-site at L&T Finance, sent by Utilitarian Labs. There are five of us on loan papers. The same detail turns up in about five documents per application, and my code compares them and scores each one. It’s early, for the project as well.'},
@@ -267,7 +267,7 @@ COPY.d={
        ['Is it getting better?','Yes. Leads and closed deals both went up every quarter, and Q3 was the biggest jump.','Leads: 41, 52, 78. Closed: 9, 12, 21. Both rows go up.','12']]},
   utildraw:{h:['Change','your mind'],p:'You say it once and it draws three. Pick your favourite, go off it, pick another.',win:'UtilDraw',
    prompts:['Lead to opportunity, with an approval','A new hire’s first week','A refund, but only under 30 days'],back:'See the other two',sure:'sure'},
-  devhack:{h:['Too late','for this one'],p:'Three of us built DevHack without a template or a contact to our names. 60+ companies still backed it, and 3,500+ people registered in 2025. You’d need a time machine.'},
+  devhack:{h:['Too late','for this one'],p:'Three of us built DevHack without a template or a contact to our names. 60+ companies still backed it, and 2025 brought 3,500+ registrations. You’d need a time machine.'},
   sih:{h:['The judges','had a go'],p:'Someone was ill, so I stood in, led the AI work, and we won Smart India Hackathon 2024. There’s no undo for that.'}
  },
  fixed:{h:['Two you','can’t break'],p:'They’ve already happened, for 36 hours each.'},

@@ -6,16 +6,16 @@ One fresh reviewer per round. They get the pages, the pictures and the briefs, n
 
 Rounds in a row with nothing serious. Three means finished.
 
-| Piece | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 | Round 7 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| a Painted skies | 0 | 1 | 2 | **3, finished** | 0, open again | 0 | 1 |
-| b One Monday | 0 | 1 | 0 | 1 | 0 | 1 | 2 |
-| c The Monday Paper | 1 | 2 | **3, finished** | clean again |  |  |  |
-| d Go on, break it | 1 | 0 | 1 | 0 | 0 | 0 | 1 |
-| e The quiet list | 0 | 1 | 2 | **3, finished** |  |  |  |
-| Footer 1, petals | 1 | 2 | **3, finished** | clean again |  |  |  |
-| Footer 2, vignette | 1 | 2 | **3, finished** | clean again |  |  |  |
-| Shared: covers, menu, switcher, stories | 0 | 1 | 2 | **3, finished** | 0, open again | 1 | 2 |
+| Piece | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 | Round 7 | Round 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a Painted skies | 0 | 1 | 2 | **3, finished** | 0, open again | 0 | 1 | 2 |
+| b One Monday | 0 | 1 | 0 | 1 | 0 | 1 | 2 | **3, finished** |
+| c The Monday Paper | 1 | 2 | **3, finished** | clean again |  |  |  |  |
+| d Go on, break it | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 2 |
+| e The quiet list | 0 | 1 | 2 | **3, finished** |  |  |  |  |
+| Footer 1, petals | 1 | 2 | **3, finished** | clean again |  |  |  |  |
+| Footer 2, vignette | 1 | 2 | **3, finished** | clean again |  |  |  |  |
+| Shared: covers, menu, switcher, stories | 0 | 1 | 2 | **3, finished** | 0, open again | 1 | 2 | **3, finished** |
 
 ## Round 1 (24 Dec, 04:14 to 04:51 IST)
 
@@ -128,3 +128,13 @@ Serious: nothing.
 Minor, 3: the heading of Smart India Hackathon in b lay under a dark veil and looked dull, one line in the UtilDraw model of d could be read as "it is slow", and on the smallest phones held sideways a figure of MeetingIQ touched the button.
 
 Fixed after this round: all three. Left as it is: on a phone only 320px high, held sideways, the small line with the project's name in a lies under the top bar. The name stands in the sentence below it as well.
+
+## Round 8 (24 Dec, 10:03 to 10:13 IST)
+
+a, b, d and the shared parts, this time with footer 2 under b and d. Looked at: every painting of a, every hour of b and every section of d at 1536x730, 1920x1000, 768x1024, 390x844 and 320x568, the models of d in an odd order by mouse and by touch, all seven stories in random order from the middle of the page, the menu, switching bodies half way down, reduced motion, and every sentence of a, b and d read as a stranger who is hiring.
+
+Serious: nothing.
+
+Minor, 5: in b the small time under the sun touched the word "Tuesday" in a low laptop window; with reduced motion the second Monday morning of b arrived too late, still under a night sky; "Two other days went to Microsoft Season of AI" said more than the resume does; in d, pressing "Try anyway" took away the facts about the hackathon; and "3,500+ people registered" is now "3,500+ registrations", as in the resume.
+
+Fixed after this round: all five.

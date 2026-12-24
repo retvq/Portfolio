@@ -405,7 +405,8 @@
 
     // ======================================================== the two that already happened
     A('.br-ha-x').forEach(function(b){ var was=b.closest('article').querySelector('.br-ha-t').innerHTML; reset.push(function(){ b.disabled=false; b.textContent='Try anyway'; b.closest('article').querySelector('.br-ha-t').innerHTML=was; });
-      b.onclick=function(){ var a=b.closest('article'), id=a.dataset.id, w=$('.win',a); $('.br-ha-t',a).textContent=SAY[id].touch; b.disabled=true; b.textContent='Told you'; touched=true; report(); if(!quiet&&w&&w.animate) w.animate([{transform:'none'},{transform:'rotate(-1.200deg)'},{transform:'rotate(.8deg)'},{transform:'none'}],{duration:420,easing:'ease-out'}); }; });
+      b.onclick=function(){ var a=b.closest('article'), id=a.dataset.id, w=$('.win',a); $('.br-ha-t',a).innerHTML=was.replace(/ [^.]+\.$/,' '+SAY[id].touch);      // the facts stay, only the last sentence answers
+        b.disabled=true; b.textContent='Told you'; touched=true; report(); if(!quiet&&w&&w.animate) w.animate([{transform:'none'},{transform:'rotate(-1.200deg)'},{transform:'rotate(.8deg)'},{transform:'none'}],{duration:420,easing:'ease-out'}); }; });
 
     // ======================================================== the one that isn't ready to be broken
     (function(){ var b=$('.br-wh-x'), t=$('.br-wh-s'), n=0; reset.push(function(){ n=0; t.textContent=''; }); b.onclick=function(){ t.textContent=X.tape.no[Math.min(n++,2)]; touched=true; report(); if(!quiet&&b.animate) $('.br-pl',b).animate([0,-6,6,-4,3,0].map(function(x){ return {transform:'translateX('+x+'px)'}; }),{duration:360}); }; })();

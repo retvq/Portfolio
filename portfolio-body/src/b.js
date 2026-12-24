@@ -238,7 +238,7 @@
       var r=W.getBoundingClientRect(), vh=G.vh, w=G.w, y=-r.top, i;
       var on=y>-vh*.4&&r.bottom>vh*.62; if(on!==ckOn){ ckOn=on; clearTimeout(later); if(on){ park(); later=setTimeout(function(){ park(); Site.kick(); },900); } ck.classList.toggle('on',on); }      // again when the bar has come to rest
       if(r.top>vh||r.bottom<0) return false;
-      var t=clock(y); if(quiet){ t=TO.reduce(function(a,b){ return b<=t+2?b:a; },415); if(t<1440) G.st.forEach(function(s,j){ if(y>=s[0]) t=(j+1)*DAY+899; }); }     // nothing runs: every place has its one time
+      var t=clock(y); if(quiet){ t=TO.reduce(function(a,b){ return b<=t+2?b:a; },415); if(t<1440) G.st.forEach(function(s,j){ if(y>=s[0]) t=(j+1)*DAY+899; }); if(y>=G.z-.5*vh) t=AGAIN; }     // nothing runs: every place has its one time
       // once the page stands still the digits finish their turn: nobody should read a clock between two minutes
       if(put.y!==y){ put.y=y; put.n=n; } held=still!=null; put.rest=!held&&!quiet&&n-put.n>150; fading=false; put.dt=Math.min(120,Math.max(4,n-was||16));
       var part=t-Math.floor(t), half=!quiet&&still==null&&part>.55; if(half&&n-put.n>150) t=part<.775?Math.floor(t)+.55:Math.ceil(t);
@@ -267,7 +267,7 @@
         var o=(edge?0:fade('w'+j,Math.min(1,Math.abs(u-.705)/.035),1)).toFixed(2); if(put['o'+j]!==o){ put['o'+j]=o; el.style.opacity=o; }      // the sun goes, the moon comes
         if(put['w'+j]===u) return; put['w'+j]=u;
         var up=u<.705, v=up?u/.66:(u-.74)/.5;
-        el.style.transform=at((.02+u*.96)*(w-24),(up?.27-.16*Math.sin(Math.PI*Math.min(1,v)):.25-.13*sm(v))*s[1]);
+        el.style.transform=at((.02+u*.96)*(w-24),(up?.22-.11*Math.sin(Math.PI*Math.min(1,v)):.25-.13*sm(v))*s[1]);
         el.className='mo-lt'+(up?'':' ni');
         sunT[j](say((j+1)*DAY+m));
       });

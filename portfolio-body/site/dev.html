@@ -2806,7 +2806,7 @@ COPY.b={
   ['Wednesday, the scary part','UtilPulse needed live screens and we weren’t sure we could do them. So we sent one laptop’s screen to another through a local tunnel, and said yes after that.'],
   ['Thursday, something breaks','Some weeks it’s a transcript, some weeks it’s a model that has run out of quota. Whatever it was gets a stand-in, so the next time it goes, nobody notices.'],
   ['Friday, it goes out','Yes, on a Friday. It’s small and it works, and it has only taken days. Next week’s complaints will make the next one better.']]},
- hacks:{h:['The weekend is for','staying up'],p:'Smart Agro Hackathon in 2023 was the first national one I won. The second is a few hours further down.',talk:'Two other days went to Microsoft Season of AI, where I was a speaker.'},
+ hacks:{h:['The weekend is for','staying up'],p:'Smart Agro Hackathon in 2023 was the first national one I won. The second is a few hours further down.',talk:'I’ve spoken at Microsoft Season of AI twice.'},
  again:{day:'Monday',t:'7:00',ap:'am',h:['Monday again.','Still works.'],p:'The laptops open and the minutes go out. Nobody writes in to say so, which is how you know.'},
  who:{h:['Good morning,','I’m Ritvik'],p:'Most of my work starts with a chair. I sit down next to someone who’s doing a job the slow way, and I ask a lot of questions. The code comes later, and I write that too.'},
  now:{h:['Where I’ll be','by nine'],p:'On-site at L&T Finance, sent by Utilitarian Labs. There are five of us on loan papers. The same detail turns up in about five documents per application, and my code compares them and scores each one. It’s early, for the project as well.'},
@@ -2883,7 +2883,7 @@ COPY.d={
        ['Is it getting better?','Yes. Leads and closed deals both went up every quarter, and Q3 was the biggest jump.','Leads: 41, 52, 78. Closed: 9, 12, 21. Both rows go up.','12']]},
   utildraw:{h:['Change','your mind'],p:'You say it once and it draws three. Pick your favourite, go off it, pick another.',win:'UtilDraw',
    prompts:['Lead to opportunity, with an approval','A new hire’s first week','A refund, but only under 30 days'],back:'See the other two',sure:'sure'},
-  devhack:{h:['Too late','for this one'],p:'Three of us built DevHack without a template or a contact to our names. 60+ companies still backed it, and 3,500+ people registered in 2025. You’d need a time machine.'},
+  devhack:{h:['Too late','for this one'],p:'Three of us built DevHack without a template or a contact to our names. 60+ companies still backed it, and 2025 brought 3,500+ registrations. You’d need a time machine.'},
   sih:{h:['The judges','had a go'],p:'Someone was ill, so I stood in, led the AI work, and we won Smart India Hackathon 2024. There’s no undo for that.'}
  },
  fixed:{h:['Two you','can’t break'],p:'They’ve already happened, for 36 hours each.'},
@@ -5016,7 +5016,7 @@ BODIES.a={
       var r=W.getBoundingClientRect(), vh=G.vh, w=G.w, y=-r.top, i;
       var on=y>-vh*.4&&r.bottom>vh*.62; if(on!==ckOn){ ckOn=on; clearTimeout(later); if(on){ park(); later=setTimeout(function(){ park(); Site.kick(); },900); } ck.classList.toggle('on',on); }      // again when the bar has come to rest
       if(r.top>vh||r.bottom<0) return false;
-      var t=clock(y); if(quiet){ t=TO.reduce(function(a,b){ return b<=t+2?b:a; },415); if(t<1440) G.st.forEach(function(s,j){ if(y>=s[0]) t=(j+1)*DAY+899; }); }     // nothing runs: every place has its one time
+      var t=clock(y); if(quiet){ t=TO.reduce(function(a,b){ return b<=t+2?b:a; },415); if(t<1440) G.st.forEach(function(s,j){ if(y>=s[0]) t=(j+1)*DAY+899; }); if(y>=G.z-.5*vh) t=AGAIN; }     // nothing runs: every place has its one time
       if(put.y!==y){ put.y=y; put.n=n; } held=still!=null; put.rest=!held&&!quiet&&n-put.n>150; fading=false; put.dt=Math.min(120,Math.max(4,n-was||16));
       var part=t-Math.floor(t), half=!quiet&&still==null&&part>.55; if(half&&n-put.n>150) t=part<.775?Math.floor(t)+.55:Math.ceil(t);
       if(cur==null||still!=null||quiet||Math.floor(cur/DAY)!==Math.floor(t/DAY)) cur=t; else { cur+=(t-cur)*(1-Math.exp(-(run?Math.min(400,Math.max(4,n-was)):16)/62)); if(Math.abs(t-cur)<.05) cur=t; }   // same speed on slow and fast screens
@@ -5038,7 +5038,7 @@ BODIES.a={
         var o=(edge?0:fade('w'+j,Math.min(1,Math.abs(u-.705)/.035),1)).toFixed(2); if(put['o'+j]!==o){ put['o'+j]=o; el.style.opacity=o; }      // the sun goes, the moon comes
         if(put['w'+j]===u) return; put['w'+j]=u;
         var up=u<.705, v=up?u/.66:(u-.74)/.5;
-        el.style.transform=at((.02+u*.96)*(w-24),(up?.27-.16*Math.sin(Math.PI*Math.min(1,v)):.25-.13*sm(v))*s[1]);
+        el.style.transform=at((.02+u*.96)*(w-24),(up?.22-.11*Math.sin(Math.PI*Math.min(1,v)):.25-.13*sm(v))*s[1]);
         el.className='mo-lt'+(up?'':' ni');
         sunT[j](say((j+1)*DAY+m));
       });
@@ -5661,7 +5661,8 @@ BODIES.c=(function(){
       return {pile:function(){ if(big<0) open_(0); pile(); }};
     })();
     A('.br-ha-x').forEach(function(b){ var was=b.closest('article').querySelector('.br-ha-t').innerHTML; reset.push(function(){ b.disabled=false; b.textContent='Try anyway'; b.closest('article').querySelector('.br-ha-t').innerHTML=was; });
-      b.onclick=function(){ var a=b.closest('article'), id=a.dataset.id, w=$('.win',a); $('.br-ha-t',a).textContent=SAY[id].touch; b.disabled=true; b.textContent='Told you'; touched=true; report(); if(!quiet&&w&&w.animate) w.animate([{transform:'none'},{transform:'rotate(-1.200deg)'},{transform:'rotate(.8deg)'},{transform:'none'}],{duration:420,easing:'ease-out'}); }; });
+      b.onclick=function(){ var a=b.closest('article'), id=a.dataset.id, w=$('.win',a); $('.br-ha-t',a).innerHTML=was.replace(/ [^.]+\.$/,' '+SAY[id].touch);      // the facts stay, only the last sentence answers
+        b.disabled=true; b.textContent='Told you'; touched=true; report(); if(!quiet&&w&&w.animate) w.animate([{transform:'none'},{transform:'rotate(-1.200deg)'},{transform:'rotate(.8deg)'},{transform:'none'}],{duration:420,easing:'ease-out'}); }; });
     (function(){ var b=$('.br-wh-x'), t=$('.br-wh-s'), n=0; reset.push(function(){ n=0; t.textContent=''; }); b.onclick=function(){ t.textContent=X.tape.no[Math.min(n++,2)]; touched=true; report(); if(!quiet&&b.animate) $('.br-pl',b).animate([0,-6,6,-4,3,0].map(function(x){ return {transform:'translateX('+x+'px)'}; }),{duration:360}); }; })();
     reset.push(function(){ $('.br-ho-b').classList.remove('full'); });
     A('[data-bit]').forEach(function(b){ b.onclick=function(){ var k=b.dataset.bit;
