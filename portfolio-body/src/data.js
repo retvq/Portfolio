@@ -213,15 +213,15 @@ COPY.c={
    p:['UtilDraw accepts speech, typing or a picture. It works from 1,500+ of the team’s old charts, which somebody had to clean up first. That somebody was also the entire development team.']},
   rag:{sec:'Books',h:['Software reads','the tables as well'],deck:'And shows its sources, unlike some.',cap:'The table row and the chart bar it answered from. Sample data.',link:'Get the code',
    p:['Multi-modal RAG answers from a document’s text, its tables and its figures. When the language model runs out of quota, a set of rules takes over the desk. Free to a good home on GitHub.']},
-  devhack:{sec:'Home news',h:['College without a hackathon','starts one'],deck:'500 companies receive a polite email.',cap:'500+ asked, 60+ said yes.',
+  devhack:{sec:'Home news',h:['College without a hackathon','starts one'],deck:'500+ companies receive a polite email.',cap:'500+ asked, 60+ said yes.',
    p:['Three students set up DevHack, their college’s first 36-hour hackathon. Every email was written for the one company it went to, and this paper’s author signed most of the partners.','Registrations went from 2,000+ in 2024 to 3,500+ a year later, when it became an official Major League Hacking partner. Prizes and credits passed INR 50 lakh over the two editions. About 95% of teams came from other colleges, as did two of the three winners.']},
-  sih:{sec:'Sport',h:['Late substitute','helps win national final'],deck:'Smart India Hackathon 2024, Grand Finale, Coimbatore.',cap:'How 500 becomes one.',
+  sih:{sec:'Sport',h:['Late substitute','helps win national final'],deck:'Smart India Hackathon 2024, Grand Finale, Coimbatore.',cap:'How 500+ proposals become one.',
    p:['He was called up when a teammate was taken ill, and ended up in charge of the AI. After two months of late nights in the college labs, the side was one of five picked for its problem.','Their entry read paper hospital registers in one scan and proposed 10 new health policies. With judging still under way, one judge joked that they could relax.'],
    table:{cap:'Final table',rows:[['Proposals, nationwide','500+'],['Finalists for the problem','5'],['Hours played','36'],['Winner','1']]}}
  },
  // each one reads: pre + wrong (struck out) + right + post
  corrections:{h:['Corrections','and clarifications'],p:'The paper regrets the following. All of it has been fixed.',items:[
-  {at:'UtilPulse',pre:'The hours in early versions were ',wrong:'correct',right:'wrong',post:', as employees and managers both wrote in to say. Idle now means that a real person stopped.'},
+  {at:'UtilPulse',pre:'The hours in early versions were ',wrong:'correct',right:'wrong',post:', as employees and managers both said. Idle now means that a real person stopped.'},
   {at:'Overtime',pre:'A script that clicks all night is ',wrong:'a very hard worker',right:'a script',post:'. Its clicks are no longer counted.'},
   {at:'YouTube',pre:'Watching YouTube is ',wrong:'time off',right:'time off, unless the video is about Salesforce',post:'. The most specific rule wins.'},
   {at:'MeetingIQ',pre:'There ',wrong:'is one way',right:'are four ways',post:' to transcribe a meeting. The others were added as minutes failed to turn up.'},

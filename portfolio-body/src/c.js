@@ -25,12 +25,12 @@ BODIES.c=(function(){
       'A real estate company[, which this paper has agreed not to name,] was paying heavily for Salesforce and asked whether Frappe would do.[ It got a trial, with both systems on the table.]',
       'The developer {met the sales team twice before building it.}[ The cost sheet reached pre-production, and a teammate has since taken the project on.]'],
     utildraw:[
-      'UtilDraw accepts speech, typing or a picture. It works from {1,500+ of the team’s old charts,} which somebody had to clean up[ first]. [That somebody was also the entire development team.]'],
+      'UtilDraw accepts speech, typing or a picture. It works from {1,500+ of the team’s old charts,} which somebody had to clean up[ first]. [That somebody was also the entire development team. It was his first project at the company, where charts had been drawn by hand for 4+ years.]'],
     sih:[
       'He was called up when a teammate was taken ill, and {ended up in charge of the AI.}[ After two months of late nights in the college labs, the side was one of five picked for its problem.]',
       '[Their entry read paper hospital registers in one scan and proposed 10 new health policies. With judging still under way, one judge joked that they could relax.]'],
     devhackL:[
-      'Three students set up DevHack[, their college’s first 36-hour hackathon. Every email was written for the one company it went to]. 60+ companies said yes, and {this paper’s author signed most of them.}'],
+      'Three students set up DevHack[, their college’s first 36-hour hackathon. They had no templates, no contacts and no idea what a sponsor deck looked like. Every email was written for the one company it went to]. 60+ companies said yes, and {this paper’s author signed most of them.}'],
     devhackR:[
       '[Registrations went from 2,000+ in 2024 to 3,500+ a year later, when it became an official Major League Hacking partner.]',
       '[Two of its three winners came from other colleges, and so did nearly everybody they beat.]'],
@@ -148,7 +148,7 @@ BODIES.c=(function(){
     // The deck's sixth, about the model a judge recommended, is told in the opinion column
     var SHORT={
       Overtime:{post:'. [Its clicks are no longer counted.]'},
-      UtilPulse:{post:'. [Employees and managers both wrote in to say so.] Idle now means a real person stopped.'},
+      UtilPulse:{post:'. [Employees and managers both said so.] Idle now means a real person stopped.'},
       MeetingIQ:{post:' to transcribe a meeting. [The others were added as minutes failed to turn up.]'},
       YouTube:{right:'sometimes work',post:'. A video about Salesforce counts.[ The most specific rule wins.]'}
     };
@@ -179,9 +179,9 @@ BODIES.c=(function(){
         '<h3>'+title(s.h)+'</h3>'+
         photo('sih')+
         '<div class="pp-st">'+p(s.deck.replace(/(, Grand Finale.*)/,'[$1]'),'pp-deck')+text(T.sih)+more('sih')+
-          '<h4 class="pp-w">Match facts</h4><ul class="pp-table pp-w">'+T.match.map(function(r,i){
+          '<div class="pp-facts pp-w"><h4>Match facts</h4><ul class="pp-table">'+T.match.map(function(r,i){
             return '<li'+(i===last?' class="w" data-pen':'')+'><span>'+r[0]+'</span><b>'+r[1]+'</b></li>';
-          }).join('')+'</ul>'+
+          }).join('')+'</ul></div>'+
         '</div>'+
       '</div>'+
     '</div></section>';
