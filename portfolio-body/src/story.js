@@ -78,7 +78,7 @@ window.Story=(function(){
     if(!box) build();
     clearTimeout(wait);
     if(!isOpen) from=button||document.activeElement;
-    fill(w); box.hidden=false; void box.offsetWidth;
+    fill(w); box.hidden=false; void box.offsetWidth; page.scrollTop=0;      // again, because a hidden sheet cannot be scrolled and comes back where the last story was left
     if(!isOpen){ isOpen=true; still(true); if(!back) try{ history.pushState({story:id},''); }catch(e){} }
     requestAnimationFrame(function(){ if(isOpen) box.classList.add('in'); });
     page.focus({preventScroll:true});

@@ -16,7 +16,7 @@ Choices made while finishing the bodies and footers, so that none of them is a s
 - "Three international IEEE conferences, about 900 people" stays in The Monday Paper. It is not in `src/data.js`, on the live site or in the resumes, so it was going to be removed, but Ritvik confirmed it on 24 Dec. `src/data.js` gets it too, so that it has a source.
 - The second national win is named from the resumes: Smart Agro Hackathon 2023, next to Smart India Hackathon 2024.
 
-- "Open to full-time and freelance work" stood in both footers and in two bodies. Freelance is not on the live site or in the resumes, so the page now says what the live site says: forward deployed and applied AI roles.
+- Open to: forward deployed and applied AI roles (live site) and freelance work (the approved header says "open for freelance"). For a few hours on 24 Dec the footers left freelance out, because it is not on the live site or in the resumes. That was a mistake, the header had been overlooked as a source.
 - The share of sponsors is worded as in the resumes, "most of them", not "about 50".
 - The conferences line is in all five bodies, worded differently in each, so that it stays whichever body is chosen.
 

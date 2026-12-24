@@ -4,6 +4,7 @@
 #top .cta::after{content:'';position:absolute;inset:-6px -8px}
 .links [role=link]:focus-visible,.links .here{outline:2px solid #1F7FC0;outline-offset:-2px;border-radius:12px}
 .cta[role=link]:focus-visible,.cta.here{outline:2px solid #1F7FC0;outline-offset:3px}
+.nav:not(#top .nav) [role=link]:focus-visible{outline-color:#FFF8E6}      /* over the blue of the opening */
 
 /* ---------- the preview switcher ----------
    #sw.on     shown       #sw.full   opened to a bar       #sw.open   the list is up
@@ -59,3 +60,6 @@
 @media (max-width:350px){#swn small span{display:none}}
 @media print{#sw{display:none}}
 @media (prefers-reduced-motion:reduce){#sw,.sw-c,.sw-f,.sw-m{transition:none}}
+
+/* the header's own tool for trying transitions is out of sight, so the keyboard must not stop at it either */
+#pk:not(.on){visibility:hidden}

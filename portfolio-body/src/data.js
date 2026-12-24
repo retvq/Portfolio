@@ -18,10 +18,10 @@
 //   L&T Finance  five developers, about five documents per application, a score per field, early stage: fde, ai
 //   BRD pipeline about 60% built by me: fde, ai. Lead tool: ai
 //   Study        B.Tech Computer Science (AI and ML), Dayananda Sagar University, 2026: fde, ai
-//   Open to      forward deployed and applied AI roles: site
+//   Open to      forward deployed and applied AI roles: site. Freelance: Ritvik's own header, 'open for freelance'
 //   Conferences  organising host of three international IEEE conferences, about 900 people in all: said by Ritvik himself, 24 Dec 2026.
 //                It is not on the live site or in the PDFs yet
-//   NOT in any source, so never used here: freelance, languages spoken, "about 50 closed by me".
+//   NOT in any source, so never used here: languages spoken, "about 50 closed by me".
 //
 // All text can go in with innerHTML or textContent as it is. There is no markup in it.
 
@@ -92,7 +92,7 @@ window.LESSONS=[
 ];
 
 window.ME={n:'Ritvik Vasundh',mail:'ritvik2403@gmail.com',li:'https://linkedin.com/in/ritvikvasundh',gh:'https://github.com/retvq',
- base:'Bengaluru',open:'Open to forward deployed and applied AI roles',
+ base:'Bengaluru',open:'Open to forward deployed and applied AI roles, and to freelance work',
  study:'B.Tech in Computer Science (AI and ML), Dayananda Sagar University, 2026',
  about:['I like starting where the problem is messy: sit with the people who’ll use the thing, find what’s actually slow or broken, then build the working version end to end.','At Utilitarian Labs I built UtilPulse and MeetingIQ from scratch as one of two core developers, and right now I’m working on-site at L&T Finance. I’ve won two national-level hackathons, including Smart India Hackathon 2024.'],
  can:['RAG and retrieval','Speech pipelines','Full-stack platforms','Fallback-first design','Client discovery','AI agents and tool calling'],
@@ -358,7 +358,7 @@ COPY.e={
   ['Won','Smart India Hackathon 2024 and Smart Agro Hackathon 2023, both national'],
   ['Started','DevHack, with two others. By its second year it had 3,500+ registrations'],
   ['Has spoken at','Microsoft Season of AI, twice'],
-  ['Open to','Forward deployed and applied AI roles']],
+  ['Open to','Forward deployed and applied AI roles, and freelance work']],
  now:{h:['At the','moment'],p:'Loan documents, at L&T Finance.'},
  hacks:{h:['Two wins,','one of our own'],p:'Smart India Hackathon 2024, Smart Agro Hackathon 2023, and DevHack.'},
  // three more rows of the same list, about me this time. Each is [line, small text on the right]

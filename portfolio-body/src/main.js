@@ -167,10 +167,11 @@ window.Site=(function(){
   // the words in the header are plain text; for the keyboard and for screen readers they become links
   // (the bar shows a second, navy copy of the menu over the first, so the mark of the keyboard goes on both)
   var words=all(document,MENU).filter(function(m){ return !m.closest('[aria-hidden=true]'); }), twins=all(document,'[aria-hidden=true] .links span,[aria-hidden=true] .cta');
-  words.forEach(function(m,i){
-    m.tabIndex=0; m.setAttribute('role','link');
-    m.addEventListener('focus',function(){ if(twins[i]&&m.matches(':focus-visible')) twins[i].classList.add('here'); });
-    m.addEventListener('blur',function(){ if(twins[i]) twins[i].classList.remove('here'); });
+  words.forEach(function(m){
+    var twin=m.closest('#top')&&twins.filter(function(t){ return t.closest('#top')&&t.textContent.trim()===m.textContent.trim(); })[0];
+    m.tabIndex=0; m.setAttribute('role','link'); if(!twin) return;
+    m.addEventListener('focus',function(){ if(m.matches(':focus-visible')) twin.classList.add('here'); });
+    m.addEventListener('blur',function(){ twin.classList.remove('here'); });
   });
   document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&word(e)){ e.preventDefault(); go(word(e),true); } });
 

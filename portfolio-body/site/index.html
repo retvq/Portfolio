@@ -1245,6 +1245,7 @@ background:radial-gradient(70% 62% at 50% 40%,#FFFFFF 22%,#E8F2FB 100%);
 #top .cta::after{content:'';position:absolute;inset:-6px -8px}
 .links [role=link]:focus-visible,.links .here{outline:2px solid #1F7FC0;outline-offset:-2px;border-radius:12px}
 .cta[role=link]:focus-visible,.cta.here{outline:2px solid #1F7FC0;outline-offset:3px}
+.nav:not(#top .nav) [role=link]:focus-visible{outline-color:#FFF8E6}
 #sw{position:fixed;z-index:70;right:18px;bottom:18px;padding-bottom:env(safe-area-inset-bottom);
 font-family:'Inter Tight','Sans Fit',system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;
 transform:translate3d(var(--x,0),var(--y,0),0);transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
@@ -1289,6 +1290,7 @@ opacity:0;visibility:hidden;transform:translate3d(0,12px,0) scale(.98);transform
 @media (max-width:350px){#swn small span{display:none}}
 @media print{#sw{display:none}}
 @media (prefers-reduced-motion:reduce){#sw,.sw-c,.sw-f,.sw-m{transition:none}}
+#pk:not(.on){visibility:hidden}
 .st-box{position:fixed;inset:0;z-index:80;contain:layout style}
 .st-box[hidden]{display:none}
 .st-ov{position:absolute;inset:0;background:rgba(9,28,62,.46);opacity:0;transition:opacity .45s ease;touch-action:none}
@@ -3975,7 +3977,7 @@ window.LESSONS=[
  ['Ship small, ship often.','You see working software within days, not a slide deck after weeks.']
 ];
 window.ME={n:'Ritvik Vasundh',mail:'ritvik2403@gmail.com',li:'https://linkedin.com/in/ritvikvasundh',gh:'https://github.com/retvq',
- base:'Bengaluru',open:'Open to forward deployed and applied AI roles',
+ base:'Bengaluru',open:'Open to forward deployed and applied AI roles, and to freelance work',
  study:'B.Tech in Computer Science (AI and ML), Dayananda Sagar University, 2026',
  about:['I like starting where the problem is messy: sit with the people who’ll use the thing, find what’s actually slow or broken, then build the working version end to end.','At Utilitarian Labs I built UtilPulse and MeetingIQ from scratch as one of two core developers, and right now I’m working on-site at L&T Finance. I’ve won two national-level hackathons, including Smart India Hackathon 2024.'],
  can:['RAG and retrieval','Speech pipelines','Full-stack platforms','Fallback-first design','Client discovery','AI agents and tool calling'],
@@ -4202,7 +4204,7 @@ COPY.e={
   ['Won','Smart India Hackathon 2024 and Smart Agro Hackathon 2023, both national'],
   ['Started','DevHack, with two others. By its second year it had 3,500+ registrations'],
   ['Has spoken at','Microsoft Season of AI, twice'],
-  ['Open to','Forward deployed and applied AI roles']],
+  ['Open to','Forward deployed and applied AI roles, and freelance work']],
  now:{h:['At the','moment'],p:'Loan documents, at L&T Finance.'},
  hacks:{h:['Two wins,','one of our own'],p:'Smart India Hackathon 2024, Smart Agro Hackathon 2023, and DevHack.'},
  end:{h:['And','me'],p:'The last three open too.',rows:[['Answers email.','ritvik2403@gmail.com'],['Has a resume for forward deployed roles.','PDF'],['Has another one for AI engineering.','PDF']],mail:'Answers email.',cv:['Has a resume for forward deployed roles.','Has another one for AI engineering.']}
@@ -5208,7 +5210,7 @@ window.Foot1=(function(){
   function html(){
     return '<footer class="foot f1'+(WORD?'':' fa-plain')+'" id="contact"><div class="fa-v"><canvas class="fa-c" aria-hidden="true"></canvas>'+
       '<h2 class="fa-t">Got something that has to <em class="sc">work on Monday?</em></h2>'+
-      '<p class="fa-s">One honest paragraph about the problem is enough to start. I’m open to forward deployed and applied AI roles.</p>'+
+      '<p class="fa-s">One honest paragraph about the problem is enough to start. I’m open to forward deployed and applied AI roles, and to freelance work.</p>'+
       '<a class="fa-m" href="mailto:'+ME.mail+'" aria-label="Email '+ME.mail+'"><span>'+ME.mail+'</span>'+ARROW+'</a>'+
       '<div class="fa-w" aria-hidden="true"></div>'+
       '<nav class="fa-b" aria-label="Profiles and resumes">'+out(ME.li,'fa-a','','LinkedIn')+out(ME.gh,'fa-a','','GitHub')+
@@ -5425,7 +5427,7 @@ window.Foot2=(function(){
   function html(){
     return '<footer class="f2" id="contact"><div class="f2-v">'+
       '<div class="f2-t"><h2><span>From the first call</span> <span>to the <em class="sc">Monday after.</em></span></h2>'+
-      '<p class="f2-p">Write to me while it’s still messy. Forward deployed and applied AI roles are welcome too.</p>'+
+      '<p class="f2-p">Write to me while it’s still messy. Forward deployed and applied AI roles are welcome too, and so is freelance work.</p>'+
       '<div class="f2-b"><a class="f2-m" href="mailto:'+ME.mail+'">'+ME.mail+ARW+'</a></div></div>'+
       '<div class="f2-l"><p>Ritvik Vasundh, Bengaluru</p><nav aria-label="Profiles">'+link(ME.li,'LinkedIn')+link(ME.gh,'GitHub')+'</nav>'+
       '<nav aria-label="Resumes">'+ME.cv.slice().reverse().map(function(c){ return link(c[1],resume(c[0])); }).join('')+'</nav></div>'+
@@ -5696,10 +5698,11 @@ window.Site=(function(){
     e.preventDefault(); e.stopImmediatePropagation(); go(id,e.detail===0);
   },true);
   var words=all(document,MENU).filter(function(m){ return !m.closest('[aria-hidden=true]'); }), twins=all(document,'[aria-hidden=true] .links span,[aria-hidden=true] .cta');
-  words.forEach(function(m,i){
-    m.tabIndex=0; m.setAttribute('role','link');
-    m.addEventListener('focus',function(){ if(twins[i]&&m.matches(':focus-visible')) twins[i].classList.add('here'); });
-    m.addEventListener('blur',function(){ if(twins[i]) twins[i].classList.remove('here'); });
+  words.forEach(function(m){
+    var twin=m.closest('#top')&&twins.filter(function(t){ return t.closest('#top')&&t.textContent.trim()===m.textContent.trim(); })[0];
+    m.tabIndex=0; m.setAttribute('role','link'); if(!twin) return;
+    m.addEventListener('focus',function(){ if(m.matches(':focus-visible')) twin.classList.add('here'); });
+    m.addEventListener('blur',function(){ twin.classList.remove('here'); });
   });
   document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&word(e)){ e.preventDefault(); go(word(e),true); } });
   var switcher=(function(){
@@ -5908,7 +5911,7 @@ window.Story=(function(){
     if(!box) build();
     clearTimeout(wait);
     if(!isOpen) from=button||document.activeElement;
-    fill(w); box.hidden=false; void box.offsetWidth;
+    fill(w); box.hidden=false; void box.offsetWidth; page.scrollTop=0;      // again, because a hidden sheet cannot be scrolled and comes back where the last story was left
     if(!isOpen){ isOpen=true; still(true); if(!back) try{ history.pushState({story:id},''); }catch(e){} }
     requestAnimationFrame(function(){ if(isOpen) box.classList.add('in'); });
     page.focus({preventScroll:true});
