@@ -1,9 +1,9 @@
-# Every body at eleven sizes: sideways overflow, text cut off inside the monitors, words wider than their box.
+# Every body at thirteen sizes: sideways overflow, text cut off inside the monitors, words wider than their box.
 #   python3 tools/sizes.py [widths, 320,360,...] [bodies, abcde]
 import sys
 from shot import *
 
-SIZES = [(320, 568, 2), (360, 682, 3), (390, 844, 3), (412, 915, 2.6), (768, 1024, 2), (1024, 768, 1),
+SIZES = [(320, 568, 2), (360, 682, 3), (390, 844, 3), (412, 915, 2.6), (667, 375, 2), (844, 390, 3), (768, 1024, 2), (1024, 768, 1),
          (1280, 720, 1), (1366, 768, 1), (1536, 730, 1.25), (1920, 1000, 1), (2560, 1300, 1)]
 if len(sys.argv) > 1:
     SIZES = [z for z in SIZES if str(z[0]) in sys.argv[1].split(',')]

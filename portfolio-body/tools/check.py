@@ -63,7 +63,7 @@ WIDE = """(W)=>{ var h=document.documentElement, over=Math.max(h.scrollWidth,inn
   document.querySelectorAll('#bd *,#ft *,#sw *').forEach(function(e){
     var r=e.getBoundingClientRect(); if(r.width<2||r.right<=W+1.5&&r.left>=-1.5) return;
     for(var p=e.parentElement;p&&p!==h;p=p.parentElement){ var s=getComputedStyle(p); if(s.overflowX!=='visible'&&(over<=0||p.getBoundingClientRect().right<=W+1.5)) return; }
-    if(getComputedStyle(e).position==='fixed') return;
+    var me=getComputedStyle(e); if(me.position==='fixed'||me.visibility==='hidden') return;
     var own=[...e.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());
     if(over>0||own) who.push((typeof e.className==='string'&&e.className||e.tagName).split(' ')[0]+(own?' "'+e.textContent.trim().slice(0,24)+'"':'')+' '+Math.round(r.left)+'..'+Math.round(r.right)); });
   return [over,who.slice(0,4)]; }"""
