@@ -114,7 +114,7 @@ window.Site=(function(){
   function setFoot(k,jump){
     var r=ft.getBoundingClientRect(), into=r.top<0&&r.height>innerHeight?Math.min(1,-r.top/(r.height-innerHeight)):null;
     if(foot) foot.kill();
-    S.f=k; foot=Foot.mount(ft,k); switcher.label();
+    S.f=k; foot=Foot.mount(ft,k); switcher.label(); switcher.look();
     if(jump) glide(end,2600);
     else if(into!=null){ r=ft.getBoundingClientRect(); window.scrollTo(0,scrollY+r.top+into*(r.height-innerHeight)); }
     kick();
@@ -206,7 +206,7 @@ window.Site=(function(){
     }
     function later(ms){ clearTimeout(timer); timer=setTimeout(function(){ if(isOpen()||el.matches(':hover')||(document.activeElement&&el.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))) later(1500); else fold(); },ms); }
     function fold(){ if(!full) return; clearTimeout(timer); full=false; news=''; el.classList.remove('full'); $('swc').setAttribute('aria-expanded','false'); label(); settle(); }
-    function unfold(ms){ if(!full){ full=true; el.classList.add('full'); $('swc').setAttribute('aria-expanded','true'); settle(); } if(ms) later(ms); else clearTimeout(timer); }
+    function unfold(ms){ if(!full){ full=true; el.classList.add('full'); $('swc').setAttribute('aria-expanded','true'); settle(true); } if(ms) later(ms); else clearTimeout(timer); }
 
     // Where it can stand. The open bar is there because you asked for it, so it only makes way for the footer's links.
     // The small tag stays for long: it looks for a place that lies on no link and on no word, and stays there as long as that is true
@@ -233,8 +233,10 @@ window.Site=(function(){
         return onTop(e,l[1],b)?sum+(link?10:1):sum;
       },0);
     }
-    function settle(){
-      if(!shown||!foot) return;
+    // a footer's links come in one after the other, so in the footer it looks again a little later. It never slips away from under the mouse
+    function look(){ clearTimeout(look.t); clearTimeout(look.u); look.t=setTimeout(settle,1300,0); look.u=setTimeout(settle,3200,0); }
+    function settle(now){
+      if(!shown||!foot||(now!==true&&full&&el.matches(':hover')&&matchMedia('(hover:hover)').matches)) return;
       var w=innerWidth, h=innerHeight, m=w<760?10:18, box=el.querySelector(full?'.sw-p':'.sw-c'), bw=box.offsetWidth, bh=box.offsetHeight, bar=w<760?64:84;
       var low=h-m-(parseFloat(getComputedStyle(el).paddingBottom)||0)-bh, right=w-m-bw;
       var P={br:[right,low],bl:[m,low],mr:[right,(h-bh)/2],tr:[right,bar],tl:[m,bar]};
@@ -251,7 +253,7 @@ window.Site=(function(){
       if(is!==shown){ shown=is; el.classList.toggle('on',is); up=0; if(is) unfold(4200); else { menu(false); fold(); } }
       if(!shown) return;
       if(d>0){ up=0; if(d>2&&full&&!isOpen()&&!news&&rested<performance.now()-900) fold(); } else if(d<0&&d>-innerHeight){ up-=d; if(up>innerHeight*.45&&!isOpen()){ up=0; unfold(3200); } }
-      if(d||is!==frame.is){ frame.is=is; clearTimeout(frame.t); frame.t=setTimeout(settle,170); }      // once the page stands still
+      if(d||is!==frame.is){ frame.is=is; clearTimeout(frame.t); frame.t=setTimeout(function(){ settle(); if(ft.getBoundingClientRect().top<innerHeight*.5) look(); },170); }      // once the page stands still
     }
     el.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b) return;
@@ -268,9 +270,10 @@ window.Site=(function(){
       if(k!==S.f) setFoot(k);
       menu(false); news=away?'Footer '+k+', '+Foot.list[k].n:''; label(); unfold(away?6500:3200);
     }
+    el.addEventListener('mouseleave',function(){ if(shown){ setTimeout(settle,120,0); } });
     document.addEventListener('pointerdown',function(e){ if(!el.contains(e.target)) menu(false); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&isOpen()) menu(false); });
-    return {label:label,frame:frame,settle:settle};
+    return {label:label,frame:frame,settle:settle,look:look};
   })();
 
   // ---------- letters and pictures for what comes next, once the page has nothing better to do

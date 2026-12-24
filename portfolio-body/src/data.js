@@ -257,10 +257,10 @@ COPY.d={
  projects:{
   meetingiq:{h:['Cut a wire.','Cut three.'],p:'Every meeting should end with minutes in your inbox. Behind that are four ways to write it down, tried in order. Tap a plug to pull it out.',win:'An hour-long call, on repeat',
    start:'Meeting ends',lanes:['Teams transcript','Parakeet, on the laptop','Deepgram','Whisper'],sent:['set of minutes sent','sets of minutes sent']},
-  utilpulse:{h:['Try to','look busy'],p:'Wiggle the mouse, switch on a fake clicker, do your worst. Only a real person gets counted.',win:'What counts as work',
+  utilpulse:{h:['Try to','look busy'],p:'Wiggle the mouse, switch on a fake clicker, do your worst. Only a real person gets counted.',tp:'Rub the sky, switch on a fake clicker, do your worst. Only a real person gets counted.',win:'What counts as work',
    pad:['Move your mouse around in here','Drag a finger around in here'],fake:'Fake clicker',total:'Counted as work',sec:['second','seconds']},
-  crm:{h:['Buy a flat','that’s been sold'],p:'Pick a floor, then a flat. This is the screen I rebuilt in Frappe, next to the client’s Salesforce. They went with Frappe.',win:'Inventory, one tower'},
-  rag:{h:['Take away','its AI'],p:'Ask it something. Then switch the language model off and ask again. It isn’t as stuck as you’d hope.',win:'Ask the document',sw:'Language model',by:['Answered by the model','Answered by rules'],
+  crm:{h:['Buy a flat','that’s been sold'],p:'Pick a floor, then a flat. This is the screen I rebuilt in Frappe, next to the client’s Salesforce. They went with Frappe.',more:'What really happened',win:'Inventory, one tower'},
+  rag:{h:['Take away','its AI'],p:'Ask it something. Then switch the language model off and ask again. It isn’t as stuck as you’d hope.',more:'What really happens',win:'Ask the document',sw:'Language model',by:['Answered by the model','Answered by rules'],
    // question, answer with the model, answer by rules, table rows used
    qa:[['Which quarter brought the most leads?','Q3 did, with 78 leads. The table and the chart agree.','Leads: Q1 41, Q2 52, Q3 78. Highest: Q3.','1'],
        ['How many did we close in Q2?','You closed 12, three more than the quarter before.','Closed, Q2: 12.','2'],

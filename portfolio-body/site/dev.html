@@ -2254,7 +2254,7 @@ background:var(--ink);color:#C9DAF0;
 .br .br-d{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(28px,3.400vw,60px);align-items:center;padding-left:var(--g);margin-top:clamp(96px,14vh,150px)}
 .br .br-d .br-m{display:grid;align-content:center;height:auto;min-height:clamp(380px,56vh,560px);padding:clamp(48px,8vh,84px) 0;border-radius:38px 0 0 38px}
 .br .br-d .br-win{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0 7% 0 8.500%;height:auto}
-.br .br-d .scr{position:relative;inset:auto;margin-top:38px;container-type:inline-size;content-visibility:visible}
+.br .br-d .scr{position:relative;inset:auto;margin-top:38px;container-type:inline-size;contain:layout paint;content-visibility:visible}
 .br .br-re-s{margin-top:42px;font:400 clamp(24px,2vw,32px)/1.22 var(--se);color:#17406F;max-width:17em;text-wrap:pretty}
 .br .br-re-b{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:18px}
 .br .br-re-b .br-re-g{min-height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none}
@@ -2841,10 +2841,10 @@ COPY.d={
  projects:{
   meetingiq:{h:['Cut a wire.','Cut three.'],p:'Every meeting should end with minutes in your inbox. Behind that are four ways to write it down, tried in order. Tap a plug to pull it out.',win:'An hour-long call, on repeat',
    start:'Meeting ends',lanes:['Teams transcript','Parakeet, on the laptop','Deepgram','Whisper'],sent:['set of minutes sent','sets of minutes sent']},
-  utilpulse:{h:['Try to','look busy'],p:'Wiggle the mouse, switch on a fake clicker, do your worst. Only a real person gets counted.',win:'What counts as work',
+  utilpulse:{h:['Try to','look busy'],p:'Wiggle the mouse, switch on a fake clicker, do your worst. Only a real person gets counted.',tp:'Rub the sky, switch on a fake clicker, do your worst. Only a real person gets counted.',win:'What counts as work',
    pad:['Move your mouse around in here','Drag a finger around in here'],fake:'Fake clicker',total:'Counted as work',sec:['second','seconds']},
-  crm:{h:['Buy a flat','that’s been sold'],p:'Pick a floor, then a flat. This is the screen I rebuilt in Frappe, next to the client’s Salesforce. They went with Frappe.',win:'Inventory, one tower'},
-  rag:{h:['Take away','its AI'],p:'Ask it something. Then switch the language model off and ask again. It isn’t as stuck as you’d hope.',win:'Ask the document',sw:'Language model',by:['Answered by the model','Answered by rules'],
+  crm:{h:['Buy a flat','that’s been sold'],p:'Pick a floor, then a flat. This is the screen I rebuilt in Frappe, next to the client’s Salesforce. They went with Frappe.',more:'What really happened',win:'Inventory, one tower'},
+  rag:{h:['Take away','its AI'],p:'Ask it something. Then switch the language model off and ask again. It isn’t as stuck as you’d hope.',more:'What really happens',win:'Ask the document',sw:'Language model',by:['Answered by the model','Answered by rules'],
    qa:[['Which quarter brought the most leads?','Q3 did, with 78 leads. The table and the chart agree.','Leads: Q1 41, Q2 52, Q3 78. Highest: Q3.','1'],
        ['How many did we close in Q2?','You closed 12, three more than the quarter before.','Closed, Q2: 12.','2'],
        ['Is it getting better?','Yes. Leads and closed deals both went up every quarter, and Q3 was the biggest jump.','Leads: 41, 52, 78. Closed: 9, 12, 21. Both rows go up.','12']]},
@@ -3292,7 +3292,7 @@ window.Covers=(function(){
   function homes(f){
     return '<div>'+each(HOMES[f],function(h,i){ var s=STATE[f].charAt(i); return '<div class="b-f '+s+'"><b>'+f+'0'+(i+1)+'</b><span>'+h[0]+'</span><strong>'+h[1]+'</strong><em>'+SAY[s]+'</em></div>'; })+'</div>';
   }
-  D.crm={T:15,ttl:'Inventory, one tower',smp:1,fit:1,at:.1,fin:7,
+  D.crm={T:17,ttl:'Inventory, one tower',smp:1,fit:1,at:.1,fin:7,
     html:function(){
       return '<div class="b-t"><i class="b-n1"></i><i class="b-n2"></i><div class="b-w"><i class="b-r"></i><div class="b-fl"><i class="b-on"></i>'+each(FLOORS,function(f){
           return '<p class="f'+f+'"><b>'+f+'</b>'+each(STATE[f].split(''),function(s){ return '<i class="'+s+'"></i>'; })+'</p>';
@@ -3309,16 +3309,16 @@ window.Covers=(function(){
       function ring(e,o){ var p=spot(C,e,0,0), b=spot(C,u,0,0); return {opacity:o,transform:'translate('+(p[0]-b[0])+'px,'+(p[1]-b[1])+'px)'}; }
       var r=q('.b-ring'); r.style.width=h11.offsetWidth+'px'; r.style.height=h11.offsetHeight+'px';
       q('.b-on').style.top=q('.f11').offsetTop+'px'; q('.b-on').style.height=q('.f11').offsetHeight+'px';
-      hand(C,spot(C,h11,.80,.62),[[1.5,spot(C,'.f14',.66,.6),1],[4,spot(C,h14,.80,.62),1],[8.9,spot(C,'.f11',.66,.6),1],[11.4,spot(C,h11,.80,.62),1]]);
-      act(C,'.b-on',{transform:'translateY(0)'},[[1.65,.6,{transform:'translateY('+(y14-y11)+'px)'},IO],[9.05,.6,{transform:'translateY(0)'},IO]]);
-      turns(C,'.k1',[[1.9,1],[9.3,0]]);
-      act(C,'.k2>span:nth-child(2)',{opacity:0},[[1.95,.35,{opacity:1}],[9.35,.35,{opacity:0}]]);
-      act(C,'.b-ring',ring(h11,1),[[1.7,.25,{opacity:0}],[4,0,ring(h14,0)],[4.15,.25,{opacity:1}],[9.1,.25,{opacity:0}],[11.4,0,ring(h11,0)],[11.55,.25,{opacity:1}]]);
-      turns(C,'.k3',[[4.3,1],[11.7,0]]);
-      turns(C,'.k4',[[4.45,1],[11.85,0]],.14);
-      turns(C,'.k5',[[5.3,1],[12.7,0]]);
-      act(C,'.b-st:nth-child(1)',{opacity:1},[[4.5,.6,{opacity:0}],[11.9,.6,{opacity:1}]]);
-      act(C,'.b-st:nth-child(2)',{opacity:0},[[4.5,.6,{opacity:1}],[11.9,.6,{opacity:0}]]);
+      hand(C,spot(C,h11,.80,.62),[[1.5,spot(C,'.f14',.66,.6),1],[4,spot(C,h14,.80,.62),1],[10.9,spot(C,'.f11',.66,.6),1],[13.4,spot(C,h11,.80,.62),1]]);
+      act(C,'.b-on',{transform:'translateY(0)'},[[1.65,.6,{transform:'translateY('+(y14-y11)+'px)'},IO],[11.05,.6,{transform:'translateY(0)'},IO]]);
+      turns(C,'.k1',[[1.9,1],[11.3,0]]);
+      act(C,'.k2>span:nth-child(2)',{opacity:0},[[1.95,.35,{opacity:1}],[11.35,.35,{opacity:0}]]);
+      act(C,'.b-ring',ring(h11,1),[[1.7,.25,{opacity:0}],[4,0,ring(h14,0)],[4.15,.25,{opacity:1}],[11.1,.25,{opacity:0}],[13.4,0,ring(h11,0)],[13.55,.25,{opacity:1}]]);
+      turns(C,'.k3',[[4.3,1],[13.7,0]]);
+      turns(C,'.k4',[[4.45,1],[13.85,0]],.14);
+      turns(C,'.k5',[[5.3,1],[14.7,0]]);
+      act(C,'.b-st:nth-child(1)',{opacity:1},[[4.5,.6,{opacity:0}],[13.9,.6,{opacity:1}]]);
+      act(C,'.b-st:nth-child(2)',{opacity:0},[[4.5,.6,{opacity:1}],[13.9,.6,{opacity:0}]]);
     }};
   var CHARTS=[
     {b:[[12,27,'New lead',''],[37.300,27,'Qualify',''],[62.700,27,'Approve?','q'],[88,27,'Won','w'],[62.700,75,'Follow up',''],[88,75,'Hand over','']],
@@ -4374,7 +4374,7 @@ window.Site=(function(){
   function setFoot(k,jump){
     var r=ft.getBoundingClientRect(), into=r.top<0&&r.height>innerHeight?Math.min(1,-r.top/(r.height-innerHeight)):null;
     if(foot) foot.kill();
-    S.f=k; foot=Foot.mount(ft,k); switcher.label();
+    S.f=k; foot=Foot.mount(ft,k); switcher.label(); switcher.look();
     if(jump) glide(end,2600);
     else if(into!=null){ r=ft.getBoundingClientRect(); window.scrollTo(0,scrollY+r.top+into*(r.height-innerHeight)); }
     kick();
@@ -4456,7 +4456,7 @@ window.Site=(function(){
     }
     function later(ms){ clearTimeout(timer); timer=setTimeout(function(){ if(isOpen()||el.matches(':hover')||(document.activeElement&&el.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))) later(1500); else fold(); },ms); }
     function fold(){ if(!full) return; clearTimeout(timer); full=false; news=''; el.classList.remove('full'); $('swc').setAttribute('aria-expanded','false'); label(); settle(); }
-    function unfold(ms){ if(!full){ full=true; el.classList.add('full'); $('swc').setAttribute('aria-expanded','true'); settle(); } if(ms) later(ms); else clearTimeout(timer); }
+    function unfold(ms){ if(!full){ full=true; el.classList.add('full'); $('swc').setAttribute('aria-expanded','true'); settle(true); } if(ms) later(ms); else clearTimeout(timer); }
     function overlap(r,b){ return r.width&&r.right>b[0]-6&&r.left<b[2]+6&&r.bottom>b[1]-6&&r.top<b[3]+6; }
     function onTop(e,r,b){
       var x=(Math.max(r.left,b[0])+Math.min(r.right,b[2]))/2, y=(Math.max(r.top,b[1])+Math.min(r.bottom,b[3]))/2;
@@ -4480,8 +4480,9 @@ window.Site=(function(){
         return onTop(e,l[1],b)?sum+(link?10:1):sum;
       },0);
     }
-    function settle(){
-      if(!shown||!foot) return;
+    function look(){ clearTimeout(look.t); clearTimeout(look.u); look.t=setTimeout(settle,1300,0); look.u=setTimeout(settle,3200,0); }
+    function settle(now){
+      if(!shown||!foot||(now!==true&&full&&el.matches(':hover')&&matchMedia('(hover:hover)').matches)) return;
       var w=innerWidth, h=innerHeight, m=w<760?10:18, box=el.querySelector(full?'.sw-p':'.sw-c'), bw=box.offsetWidth, bh=box.offsetHeight, bar=w<760?64:84;
       var low=h-m-(parseFloat(getComputedStyle(el).paddingBottom)||0)-bh, right=w-m-bw;
       var P={br:[right,low],bl:[m,low],mr:[right,(h-bh)/2],tr:[right,bar],tl:[m,bar]};
@@ -4498,7 +4499,7 @@ window.Site=(function(){
       if(is!==shown){ shown=is; el.classList.toggle('on',is); up=0; if(is) unfold(4200); else { menu(false); fold(); } }
       if(!shown) return;
       if(d>0){ up=0; if(d>2&&full&&!isOpen()&&!news&&rested<performance.now()-900) fold(); } else if(d<0&&d>-innerHeight){ up-=d; if(up>innerHeight*.45&&!isOpen()){ up=0; unfold(3200); } }
-      if(d||is!==frame.is){ frame.is=is; clearTimeout(frame.t); frame.t=setTimeout(settle,170); }      // once the page stands still
+      if(d||is!==frame.is){ frame.is=is; clearTimeout(frame.t); frame.t=setTimeout(function(){ settle(); if(ft.getBoundingClientRect().top<innerHeight*.5) look(); },170); }      // once the page stands still
     }
     el.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b) return;
@@ -4514,9 +4515,10 @@ window.Site=(function(){
       if(k!==S.f) setFoot(k);
       menu(false); news=away?'Footer '+k+', '+Foot.list[k].n:''; label(); unfold(away?6500:3200);
     }
+    el.addEventListener('mouseleave',function(){ if(shown){ setTimeout(settle,120,0); } });
     document.addEventListener('pointerdown',function(e){ if(!el.contains(e.target)) menu(false); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&isOpen()) menu(false); });
-    return {label:label,frame:frame,settle:settle};
+    return {label:label,frame:frame,settle:settle,look:look};
   })();
   function fonts(now){ if(document.fonts&&document.fonts.load) (now?function(f){ f(); }:idle)(function(){ ['400 18px Newsreader','italic 400 18px Newsreader','600 18px Newsreader'].slice(0,now?3:1).forEach(function(f){ document.fonts.load(f); }); }); }
   function idle(f){ var go=function(){ if(window.Curtain&&!Curtain.done){ setTimeout(go,700); return; } (window.requestIdleCallback||function(g){ setTimeout(g,900); })(f,{timeout:4000}); }; setTimeout(go,1200); }
@@ -4793,7 +4795,7 @@ BODIES.a={
     var p=P[m[0]];
     return '<section class="mo-h mo-'+m[3]+'" data-t="'+m[1]+'">'+
       '<div class="mo-tc"><div class="mo-t">'+time(p.day,p.t,p.ap)+head(p.h,'h3','rv')+'<p class="mo-p rv">'+p.p+'</p>'+more(m[0])+'</div></div>'+
-      '<div class="mo-m rv" data-cover="'+m[0]+'"></div></section>';
+      '<div class="mo-m rv" data-cover="'+m[0]+'"'+(m[0]==='crm'?' data-at="1.2"':'')+'></div></section>';
   }
   function strip(l,i){                              // one day, morning on the left, midnight on the right
     var k=l[0].split(/, /), id=STRIPS[i];
@@ -4936,6 +4938,8 @@ BODIES.a={
       var on=y>-vh*.4&&r.bottom>vh*.62; if(on!==ckOn){ ckOn=on; clearTimeout(later); if(on){ park(); later=setTimeout(function(){ park(); Site.kick(); },900); } ck.classList.toggle('on',on); }      // again when the bar has come to rest
       if(r.top>vh||r.bottom<0) return false;
       var t=clock(y); if(quiet){ t=TO.reduce(function(a,b){ return b<=t+2?b:a; },415); if(t<1440) G.st.forEach(function(s,j){ if(y>=s[0]) t=(j+1)*DAY+899; }); }     // nothing runs: every place has its one time
+      if(put.y!==y){ put.y=y; put.n=n; }
+      var part=t-Math.floor(t), half=!quiet&&still==null&&part>.55; if(half&&n-put.n>150) t=part<.775?Math.floor(t)+.55:Math.ceil(t);
       if(cur==null||still!=null||quiet||Math.floor(cur/DAY)!==Math.floor(t/DAY)) cur=t; else { cur+=(t-cur)*(1-Math.exp(-(run?Math.min(400,Math.max(4,n-was)):16)/62)); if(Math.abs(t-cur)<.05) cur=t; }   // same speed on slow and fast screens
       was=n; run=cur!==t;
       var T=cur, L=light(T), dark=!!DARK[L[2]>.5?L[1]:L[0]];
@@ -4962,7 +4966,7 @@ BODIES.a={
       var d=Math.min(7,Math.floor(T/DAY));
       if(put.d!==d){ put.d=d; ckD(brief?DAYS[d].slice(0,3):DAYS[d]); ckB.forEach(function(b,j){ b.classList.toggle('on',j===d); b.classList.toggle('was',j<d); }); }
       ckT(y>G.sleep[0]&&y<G.sleep[1]?'asleep':say(T));
-      return still==null&&cur!==t;
+      return still==null&&(cur!==t||half&&n-put.n<=150);
     }
     function face(y,T,dark,vh,w){
       big.set(T);
@@ -5237,6 +5241,7 @@ BODIES.c=(function(){
 })();
 (function(){
   var OK=Covers.OK, NO=Covers.NO, quiet=Covers.quiet;
+  var TOUCH=matchMedia('(hover:none)').matches;                                 // no mouse: other words for the same model
   var C=COPY.d, X={
     plug:{ start:'Start with this one. Pull it.', off:'There goes the headline. It had no backup.', on:'And it’s back. The next five put up more of a fight.',
       only:['You took out one headline, and then you put it back.','You took out the headline and left it off. The other five have backups.'] },
@@ -5244,7 +5249,7 @@ BODIES.c=(function(){
       pile:['A hundred more. Now drag a block.','Still smooth. Drag something.','Only the part on screen stays awake.','You’re enjoying this.','That’s a wall now, and it still drags.'], end:'Fine, you win on size. It still drags.', stop:'Somebody has to read it, you know.', drag:'{n} blocks. You moved one, so it redrew one.', add:'Pile on 100 more' },
     pile:{ w:['block piled on','blocks piled on'], fate:'It only redraws the one you move.', line:['piled on {n} block','piled on {n} blocks'] },
     fact:{ meetingiq:'90+ meetings so far', utilpulse:'About 100 daily users', crm:'Client project', rag:'Open source', utildraw:'Solo build' },
-    seen:[['key',['key pressed','keys pressed'],1],['move',['second of mouse','seconds of mouse'],0],['fake',['click by a script','clicks by a script'],0]],
+    seen:[['key',['key pressed','keys pressed'],1],['move',TOUCH?['second of rubbing','seconds of rubbing']:['second of mouse','seconds of mouse'],0],['fake',['click by a script','clicks by a script'],0]],
     lane1:'No Teams? The laptop does it, and the audio stays there.',
     ragStart:'Ask it something. Then flip the switch.',
     tape:{ b:'Not yet', no:['It’s taped down. It’s early days.','Still taped.','You really don’t listen, do you?'] },
@@ -5270,8 +5275,8 @@ BODIES.c=(function(){
     var id=MODEL[k], c=k==='draw'?X.draw:C.projects[id], p=work(id);
     return '<section class="br-s br-k'+kind+' q-'+k+'" data-toy="'+k+'">'+
       '<h3 class="br-h rv">'+H(c.h,kind!=='w')+'</h3>'+
-      '<div class="br-t"><p class="br-p rv" style="--d:.08s"><b>'+p.n+'.</b> '+c.p+'</p>'+
-      '<p class="br-f rv" style="--d:.14s"><span>'+X.fact[id]+'</span><button data-story="'+p.id+'">'+C.more+Site.ico.arr+'</button></p></div>'+
+      '<div class="br-t"><p class="br-p rv" style="--d:.08s"><b>'+p.n+'.</b> '+(TOUCH&&c.tp||c.p)+'</p>'+
+      '<p class="br-f rv" style="--d:.14s"><span>'+X.fact[id]+'</span><button data-story="'+p.id+'">'+(c.more||C.more)+Site.ico.arr+'</button></p></div>'+
       '<div class="br-m">'+Site.sky(sky,n)+(extra||'')+win+'</div></section>';
   }
   function stWires(){
@@ -5446,7 +5451,7 @@ BODIES.c=(function(){
     })();
     var busy=(function(){
       var pad=$('.q-busy .br-m'), cv=$('.br-bu-t'), g=cv.getContext('2d'), out=$('.br-bu-c b'), unit=$('.br-bu-c span'), log=$('.br-bu-l'), hint=$('.br-bu-h'), sec=0, tr=[], raf=0, last=0, said=0, fake=null, F=$('.br-bu-f'), run=0, wigs=0;
-      var M=SAY.utilpulse, moves=0, sm=0, stop=0; hint.textContent=matchMedia('(hover:none)').matches?'Rub the sky':'Wiggle in here';
+      var M=SAY.utilpulse, moves=0, sm=0, stop=0; hint.textContent=TOUCH?'Rub the sky':'Wiggle in here';
       function word(k,n){ return X.seen.filter(function(r){ return r[0]===k; })[0][1][n===1?0:1]; }
       function tick(k,n,hit){ var l=$('.'+k,log); $('b',l).textContent=num(n); $('span',l).textContent=word(k,n); l.classList.add('on'); if(hit&&!quiet){ l.classList.remove('go'); void l.offsetWidth; l.classList.add('go'); } }
       var feed=$('.br-bu-e'), G=M.log, lastk='';

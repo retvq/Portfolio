@@ -114,6 +114,8 @@ with sync_playwright() as p:
         check(f'{size} changing the footer inside the footer keeps the place', abs(k - k2) < .03, [k, k2])
         for f in (1, 2):
             ev("(f)=>{Site.foot(f);scrollTo(0,1e6)}", f)
+            if not ph:
+                pg.mouse.move(W / 2, H / 3)                             # as long as the mouse is on the bar it stays where it is
             pg.wait_for_timeout(5200)
             over = ev("""()=>{var s=document.querySelector('#sw.full .sw-p')||document.querySelector('.sw-c'), a=s.getBoundingClientRect();
                 return [...document.querySelectorAll('#ft a,#ft button')].filter(e=>{var r=e.getBoundingClientRect();return r.right>a.left&&r.left<a.right&&r.bottom>a.top&&r.top<a.bottom}).map(e=>e.textContent)}""")
@@ -125,6 +127,8 @@ with sync_playwright() as p:
         pg.wait_for_timeout(500)
         snap('list')
         check(f'{size} the list opens', 'open' in full(), full())
+        r = ev("()=>{var r=document.querySelector('.sw-m').getBoundingClientRect();return [r.left,r.top,innerWidth-r.right,innerHeight-r.bottom].map(Math.round)}")
+        check(f'{size} the whole list is on the screen', min(r) >= 0, r)
         pg.keyboard.press('Escape')
         check(f'{size} Escape closes the list', 'open' not in full(), full())
         press('#swn')

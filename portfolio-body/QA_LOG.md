@@ -6,16 +6,16 @@ One fresh reviewer per round. They get the pages, the pictures and the briefs, n
 
 Rounds in a row with nothing serious. Three means finished.
 
-| Piece | Round 1 |
-| --- | --- |
-| a Painted skies | 0 |
-| b One Monday | 0 |
-| c The Monday Paper | 1 |
-| d Go on, break it | 1 |
-| e The quiet list | 0 |
-| Footer 1, petals | 1 |
-| Footer 2, vignette | 1 |
-| Shared: covers, menu, switcher, stories | 0 |
+| Piece | Round 1 | Round 2 |
+| --- | --- | --- |
+| a Painted skies | 0 | 1 |
+| b One Monday | 0 | 1 |
+| c The Monday Paper | 1 | 2 |
+| d Go on, break it | 1 | 0 |
+| e The quiet list | 0 | 1 |
+| Footer 1, petals | 1 | 2 |
+| Footer 2, vignette | 1 | 2 |
+| Shared: covers, menu, switcher, stories | 0 | 1 |
 
 ## Round 1 (24 Dec, 04:14 to 04:51 IST)
 
@@ -33,3 +33,19 @@ Serious:
 | Shared | In WebKit a monitor can arrive as an empty white window for a moment |
 
 Minor, 23 in all. The main ones: the week marker in b can cover the email button, b is the heaviest body on a weak phone, small holes in the outer columns of c, the damage report in d says two opposite things when all four wires are out, the petals leave the name little air on a small phone, the words in footer 2 come into focus from left to right.
+
+Fixed after this round: all of the serious ones and all the minor ones we agreed with. `tools/check.py` now also looks at phones on their side and at text lying on text inside the monitors.
+
+## Round 2 (24 Dec, 05:51 to 06:21 IST)
+
+Looked at: every body filmed at reading pace on a phone, real finger swipes, the real page with the header, every model in d by touch and by mouse, all seven rows of e, all seven stories upright and sideways, small and large screens, reduced motion for a, b and d, a slowed-down phone, every sentence and number again. No script errors, no false claims, no text repeated between bodies.
+
+Serious:
+
+| Piece | Found |
+| --- | --- |
+| d | The damage report at the end is an empty window. The fix for the white windows in WebKit did this: it gave every monitor a fixed frame, and this one takes its height from what is in it |
+
+Minor, 5 in all: the clock in b could stand still between two minutes with a doubled digit; the words in b speak of flat 1402 while the monitor often shows 1103; "wiggle the mouse" in d on a phone; two links in d promise a breakage their story does not tell; the switcher can lie on the resume links of footer 2.
+
+Fixed after this round: all six. Found on the way and fixed: in footer 2 on a laptop the switcher's list opened partly above the screen. `tools/check.py` now fails when a monitor has no room for its picture, and `tools/ui.py` checks that the whole list is on the screen.

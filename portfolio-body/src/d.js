@@ -9,6 +9,7 @@
   // ---------------------------------------------------------------- the words
   // Most of them come from COPY.d in data.js. The few below belong to things only this page has:
   // the big plug on the first screen, the pile of flowchart blocks and the switch on the wall.
+  var TOUCH=matchMedia('(hover:none)').matches;                                 // no mouse: other words for the same model
   var C=COPY.d, X={
     plug:{ start:'Start with this one. Pull it.', off:'There goes the headline. It had no backup.', on:'And it’s back. The next five put up more of a fight.',
       only:['You took out one headline, and then you put it back.','You took out the headline and left it off. The other five have backups.'] },
@@ -16,7 +17,7 @@
       pile:['A hundred more. Now drag a block.','Still smooth. Drag something.','Only the part on screen stays awake.','You’re enjoying this.','That’s a wall now, and it still drags.'], end:'Fine, you win on size. It still drags.', stop:'Somebody has to read it, you know.', drag:'{n} blocks. You moved one, so it redrew one.', add:'Pile on 100 more' },
     pile:{ w:['block piled on','blocks piled on'], fate:'It only redraws the one you move.', line:['piled on {n} block','piled on {n} blocks'] },
     fact:{ meetingiq:'90+ meetings so far', utilpulse:'About 100 daily users', crm:'Client project', rag:'Open source', utildraw:'Solo build' },
-    seen:[['key',['key pressed','keys pressed'],1],['move',['second of mouse','seconds of mouse'],0],['fake',['click by a script','clicks by a script'],0]],
+    seen:[['key',['key pressed','keys pressed'],1],['move',TOUCH?['second of rubbing','seconds of rubbing']:['second of mouse','seconds of mouse'],0],['fake',['click by a script','clicks by a script'],0]],
     lane1:'No Teams? The laptop does it, and the audio stays there.',
     ragStart:'Ask it something. Then flip the switch.',
     tape:{ b:'Not yet', no:['It’s taped down. It’s early days.','Still taped.','You really don’t listen, do you?'] },
@@ -49,8 +50,8 @@
     var id=MODEL[k], c=k==='draw'?X.draw:C.projects[id], p=work(id);
     return '<section class="br-s br-k'+kind+' q-'+k+'" data-toy="'+k+'">'+
       '<h3 class="br-h rv">'+H(c.h,kind!=='w')+'</h3>'+
-      '<div class="br-t"><p class="br-p rv" style="--d:.08s"><b>'+p.n+'.</b> '+c.p+'</p>'+
-      '<p class="br-f rv" style="--d:.14s"><span>'+X.fact[id]+'</span><button data-story="'+p.id+'">'+C.more+Site.ico.arr+'</button></p></div>'+
+      '<div class="br-t"><p class="br-p rv" style="--d:.08s"><b>'+p.n+'.</b> '+(TOUCH&&c.tp||c.p)+'</p>'+
+      '<p class="br-f rv" style="--d:.14s"><span>'+X.fact[id]+'</span><button data-story="'+p.id+'">'+(c.more||C.more)+Site.ico.arr+'</button></p></div>'+
       '<div class="br-m">'+Site.sky(sky,n)+(extra||'')+win+'</div></section>';
   }
 
@@ -264,7 +265,7 @@
     // ======================================================== 2. looking busy
     var busy=(function(){
       var pad=$('.q-busy .br-m'), cv=$('.br-bu-t'), g=cv.getContext('2d'), out=$('.br-bu-c b'), unit=$('.br-bu-c span'), log=$('.br-bu-l'), hint=$('.br-bu-h'), sec=0, tr=[], raf=0, last=0, said=0, fake=null, F=$('.br-bu-f'), run=0, wigs=0;
-      var M=SAY.utilpulse, moves=0, sm=0, stop=0; hint.textContent=matchMedia('(hover:none)').matches?'Rub the sky':'Wiggle in here';
+      var M=SAY.utilpulse, moves=0, sm=0, stop=0; hint.textContent=TOUCH?'Rub the sky':'Wiggle in here';
       function word(k,n){ return X.seen.filter(function(r){ return r[0]===k; })[0][1][n===1?0:1]; }
       function tick(k,n,hit){ var l=$('.'+k,log); $('b',l).textContent=num(n); $('span',l).textContent=word(k,n); l.classList.add('on'); if(hit&&!quiet){ l.classList.remove('go'); void l.offsetWidth; l.classList.add('go'); } }
       // the feed next to the big number: the last four things that happened. The same thing twice in a row stays one line

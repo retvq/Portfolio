@@ -173,7 +173,7 @@
   function homes(f){
     return '<div>'+each(HOMES[f],function(h,i){ var s=STATE[f].charAt(i); return '<div class="b-f '+s+'"><b>'+f+'0'+(i+1)+'</b><span>'+h[0]+'</span><strong>'+h[1]+'</strong><em>'+SAY[s]+'</em></div>'; })+'</div>';
   }
-  D.crm={T:15,ttl:'Inventory, one tower',smp:1,fit:1,at:.1,fin:7,
+  D.crm={T:17,ttl:'Inventory, one tower',smp:1,fit:1,at:.1,fin:7,
     html:function(){
       return '<div class="b-t"><i class="b-n1"></i><i class="b-n2"></i><div class="b-w"><i class="b-r"></i><div class="b-fl"><i class="b-on"></i>'+each(FLOORS,function(f){
           return '<p class="f'+f+'"><b>'+f+'</b>'+each(STATE[f].split(''),function(s){ return '<i class="'+s+'"></i>'; })+'</p>';
@@ -190,19 +190,19 @@
       function ring(e,o){ var p=spot(C,e,0,0), b=spot(C,u,0,0); return {opacity:o,transform:'translate('+(p[0]-b[0])+'px,'+(p[1]-b[1])+'px)'}; }
       var r=q('.b-ring'); r.style.width=h11.offsetWidth+'px'; r.style.height=h11.offsetHeight+'px';
       q('.b-on').style.top=q('.f11').offsetTop+'px'; q('.b-on').style.height=q('.f11').offsetHeight+'px';
-      hand(C,spot(C,h11,.80,.62),[[1.5,spot(C,'.f14',.66,.6),1],[4,spot(C,h14,.80,.62),1],[8.9,spot(C,'.f11',.66,.6),1],[11.4,spot(C,h11,.80,.62),1]]);
+      hand(C,spot(C,h11,.80,.62),[[1.5,spot(C,'.f14',.66,.6),1],[4,spot(C,h14,.80,.62),1],[10.9,spot(C,'.f11',.66,.6),1],[13.4,spot(C,h11,.80,.62),1]]);
       // the lit floor
-      act(C,'.b-on',{transform:'translateY(0)'},[[1.65,.6,{transform:'translateY('+(y14-y11)+'px)'},IO],[9.05,.6,{transform:'translateY(0)'},IO]]);
-      turns(C,'.k1',[[1.9,1],[9.3,0]]);
+      act(C,'.b-on',{transform:'translateY(0)'},[[1.65,.6,{transform:'translateY('+(y14-y11)+'px)'},IO],[11.05,.6,{transform:'translateY(0)'},IO]]);
+      turns(C,'.k1',[[1.9,1],[11.3,0]]);
       // the other floor's flats fade in over these, so the four cards never leave the window
-      act(C,'.k2>span:nth-child(2)',{opacity:0},[[1.95,.35,{opacity:1}],[9.35,.35,{opacity:0}]]);
-      act(C,'.b-ring',ring(h11,1),[[1.7,.25,{opacity:0}],[4,0,ring(h14,0)],[4.15,.25,{opacity:1}],[9.1,.25,{opacity:0}],[11.4,0,ring(h11,0)],[11.55,.25,{opacity:1}]]);
+      act(C,'.k2>span:nth-child(2)',{opacity:0},[[1.95,.35,{opacity:1}],[11.35,.35,{opacity:0}]]);
+      act(C,'.b-ring',ring(h11,1),[[1.7,.25,{opacity:0}],[4,0,ring(h14,0)],[4.15,.25,{opacity:1}],[11.1,.25,{opacity:0}],[13.4,0,ring(h11,0)],[13.55,.25,{opacity:1}]]);
       // the cost sheet follows line by line, the total last
-      turns(C,'.k3',[[4.3,1],[11.7,0]]);
-      turns(C,'.k4',[[4.45,1],[11.85,0]],.14);
-      turns(C,'.k5',[[5.3,1],[12.7,0]]);
-      act(C,'.b-st:nth-child(1)',{opacity:1},[[4.5,.6,{opacity:0}],[11.9,.6,{opacity:1}]]);
-      act(C,'.b-st:nth-child(2)',{opacity:0},[[4.5,.6,{opacity:1}],[11.9,.6,{opacity:0}]]);
+      turns(C,'.k3',[[4.3,1],[13.7,0]]);
+      turns(C,'.k4',[[4.45,1],[13.85,0]],.14);
+      turns(C,'.k5',[[5.3,1],[14.7,0]]);
+      act(C,'.b-st:nth-child(1)',{opacity:1},[[4.5,.6,{opacity:0}],[13.9,.6,{opacity:1}]]);
+      act(C,'.b-st:nth-child(2)',{opacity:0},[[4.5,.6,{opacity:1}],[13.9,.6,{opacity:0}]]);
     }};
 
   // ------------------------------------------------------------------ UtilDraw

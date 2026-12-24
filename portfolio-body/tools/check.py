@@ -214,6 +214,11 @@ def clash(list_, where):
         fail('text on text in a monitor: ' + what, '%s, %s' % (where, monitor))
 
 
+# a monitor that is on the page but whose picture has no height
+EMPTY = """()=>[...document.querySelectorAll('#bd .win')].filter(e=>e.offsetWidth>60&&e.querySelector('.scr')&&e.querySelector('.scr').offsetHeight<60)
+    .map(e=>((e.querySelector('.bar b')||{}).textContent||e.className)+' '+e.offsetWidth+'x'+e.querySelector('.scr').offsetHeight)"""
+
+
 def check_body(b, port, x):
     for W, H in ((360, 682), (1440, 900)):
         size = 'phone' if is_phone(W, H) else 'laptop'
@@ -262,6 +267,8 @@ def check_body(b, port, x):
                 fail('scrolls sideways by %dpx' % over, '%s: %s' % (at, '; '.join(who)))
             elif who:
                 note('text beyond the edge: ' + who[0], at)
+            for i in pg.evaluate(EMPTY):
+                fail('monitor with no room for its picture: ' + i, at)
             clash(pg.evaluate(COVERS, None), at)
             for i in range(20):
                 own = pg.evaluate(OWN, i)

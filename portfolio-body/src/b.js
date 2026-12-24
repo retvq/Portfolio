@@ -44,7 +44,7 @@
     var p=P[m[0]];
     return '<section class="mo-h mo-'+m[3]+'" data-t="'+m[1]+'">'+
       '<div class="mo-tc"><div class="mo-t">'+time(p.day,p.t,p.ap)+head(p.h,'h3','rv')+'<p class="mo-p rv">'+p.p+'</p>'+more(m[0])+'</div></div>'+
-      '<div class="mo-m rv" data-cover="'+m[0]+'"></div></section>';
+      '<div class="mo-m rv" data-cover="'+m[0]+'"'+(m[0]==='crm'?' data-at="1.2"':'')+'></div></section>';
   }
 
   function strip(l,i){                              // one day, morning on the left, midnight on the right
@@ -219,6 +219,9 @@
       var on=y>-vh*.4&&r.bottom>vh*.62; if(on!==ckOn){ ckOn=on; clearTimeout(later); if(on){ park(); later=setTimeout(function(){ park(); Site.kick(); },900); } ck.classList.toggle('on',on); }      // again when the bar has come to rest
       if(r.top>vh||r.bottom<0) return false;
       var t=clock(y); if(quiet){ t=TO.reduce(function(a,b){ return b<=t+2?b:a; },415); if(t<1440) G.st.forEach(function(s,j){ if(y>=s[0]) t=(j+1)*DAY+899; }); }     // nothing runs: every place has its one time
+      // once the page stands still the digits finish their turn: nobody should read a clock between two minutes
+      if(put.y!==y){ put.y=y; put.n=n; }
+      var part=t-Math.floor(t), half=!quiet&&still==null&&part>.55; if(half&&n-put.n>150) t=part<.775?Math.floor(t)+.55:Math.ceil(t);
       if(cur==null||still!=null||quiet||Math.floor(cur/DAY)!==Math.floor(t/DAY)) cur=t; else { cur+=(t-cur)*(1-Math.exp(-(run?Math.min(400,Math.max(4,n-was)):16)/62)); if(Math.abs(t-cur)<.05) cur=t; }   // same speed on slow and fast screens
       was=n; run=cur!==t;
       var T=cur, L=light(T), dark=!!DARK[L[2]>.5?L[1]:L[0]];
@@ -256,7 +259,7 @@
       var d=Math.min(7,Math.floor(T/DAY));
       if(put.d!==d){ put.d=d; ckD(brief?DAYS[d].slice(0,3):DAYS[d]); ckB.forEach(function(b,j){ b.classList.toggle('on',j===d); b.classList.toggle('was',j<d); }); }
       ckT(y>G.sleep[0]&&y<G.sleep[1]?'asleep':say(T));
-      return still==null&&cur!==t;
+      return still==null&&(cur!==t||half&&n-put.n<=150);
     }
 
     function face(y,T,dark,vh,w){
