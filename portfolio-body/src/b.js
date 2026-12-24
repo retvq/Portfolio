@@ -290,7 +290,7 @@
       var s=G.Fs/G.F0, so=1, X, Y=G.seat, S=s, o=1, i=0, e, a, b, sx, sy, night=0, name=1;
       if(y<G.run[0][1]){                                                            // rising, then on its way to its place on the left
         e=sm((y-G.run[0][0])/(G.run[0][1]-G.run[0][0])); X=lerp(G.x0,G.x[0],e); Y=lerp(G.y0,G.seat,e); S=lerp(1,s,e);
-        sx=lerp(w/2,G.x[0]+G.Fs*2.2,e); sy=lerp(G.y0+G.F0*.4,G.seat-G.Fs*.05,e); o=1; so=sm(e*2.2-.5); name=sm(e*3-2);
+        sx=X+S*G.F0*2.2; sy=lerp(G.y0+G.F0*.4,G.seat-G.Fs*.05,e); o=1; so=sm(e*2.2-.5); name=sm(e*3-2);
       } else {
         while(i<4&&y>=G.run[i+1][1]) i++; var r=G.run[i+1];                         // i is the last hour it reached, r the journey to the next one
          e=r?sm((y-r[0])/(r[1]-r[0])):0; X=G.x[i]; b=i<4?i+1:4;
@@ -313,8 +313,9 @@
         var O=[[2.2,-.05],[1.1,.36],[1.2,.10],[2.0,.0],[2.15,.05]]; a=O[i]; b=O[b];
         sx=X+G.Fs*lerp(a[0],b[0],e); sy=Y+G.Fs*lerp(a[1],b[1],e);
       }
-      // over the last peach light of the evening the clock is navy, as in the morning. It turns cream when the night sky has taken over (about 6:28)
-      var navy=i===3&&put.up&&T<1108; if(put.navy!==navy){ put.navy=navy; fc.classList.toggle('mo-navy',navy); }
+      // The clock turns cream a little after the words do: the sky where it stands is still pale until about 8:02 in the morning,
+      // and again over the last peach light of the evening, until about 6:28
+      var navy=T<482||i===3&&put.up&&T<1108; if(put.navy!==navy){ put.navy=navy; fc.classList.toggle('mo-navy',navy); }
       name=fade('name',name,name>.22?1:0).toFixed(2); if(put.name!==name){ put.name=name; lab.style.opacity=name; }
       var io=1-sm((y/G.gap-.15)/.75); io=fade('intro',io,io>.22?1:0).toFixed(3); if(put.i!==io){ put.i=io; intro.style.opacity=io; }      // gone before the digits touch it
       css('f',fc,at(X,Y,S),o.toFixed(3)); css('s',sun,at(sx,sy),(night?0:o*so).toFixed(3)); css('m',moon,at(sx,sy),(night?o:0).toFixed(3));
