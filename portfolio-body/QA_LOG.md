@@ -6,16 +6,16 @@ One fresh reviewer per round. They get the pages, the pictures and the briefs, n
 
 Rounds in a row with nothing serious. Three means finished.
 
-| Piece | Round 1 | Round 2 | Round 3 | Round 4 |
-| --- | --- | --- | --- | --- |
-| a Painted skies | 0 | 1 | 2 | **3, finished** |
-| b One Monday | 0 | 1 | 0 | 1 |
-| c The Monday Paper | 1 | 2 | **3, finished** | clean again |
-| d Go on, break it | 1 | 0 | 1 | 0 |
-| e The quiet list | 0 | 1 | 2 | **3, finished** |
-| Footer 1, petals | 1 | 2 | **3, finished** | clean again |
-| Footer 2, vignette | 1 | 2 | **3, finished** | clean again |
-| Shared: covers, menu, switcher, stories | 0 | 1 | 2 | **3, finished** |
+| Piece | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
+| --- | --- | --- | --- | --- | --- |
+| a Painted skies | 0 | 1 | 2 | **3, finished** | 0, open again |
+| b One Monday | 0 | 1 | 0 | 1 | 0 |
+| c The Monday Paper | 1 | 2 | **3, finished** | clean again |  |
+| d Go on, break it | 1 | 0 | 1 | 0 | 0 |
+| e The quiet list | 0 | 1 | 2 | **3, finished** |  |
+| Footer 1, petals | 1 | 2 | **3, finished** | clean again |  |
+| Footer 2, vignette | 1 | 2 | **3, finished** | clean again |  |
+| Shared: covers, menu, switcher, stories | 0 | 1 | 2 | **3, finished** | 0, open again |
 
 ## Round 1 (24 Dec, 04:14 to 04:51 IST)
 
@@ -78,3 +78,26 @@ Serious:
 Minor, 4 in all: between 4:45 and 8:30 pm in b the clock could stay half faded; turning a phone and back lost the place by up to 3,000px; the chart in d was flat in low windows; one line in a hinted at a story and did not tell it.
 
 Fixed after this round: all six. To be sure about the first one, all elements of the five bodies and both footers were compared on the real page and on the test page, on phone and laptop, with the models of d in use: the header changes nothing in them any more. `tools/check.py` now fails when a class name is also used by the header.
+
+## Round 5 (24 Dec, 08:35 to 09:07 IST)
+
+Only b, d and the shared parts, all on the real page with the header. Looked at: every model of d by mouse and touch at six sizes and more window heights; b at 24 random stops at three sizes and every 40px on its first part; every button of b; all seven stories from b and d; menu, switcher, both footers; turning a phone in all five bodies; reduced motion; a slowed-down phone; the words of b, d, the shell and the stories against the sources. No false claims, no script errors.
+
+Serious:
+
+| Piece | Found |
+| --- | --- |
+| Shared | A story opened at the place where the last one was closed, often near its end |
+| b | Closing a story with Escape moved the page by 50 to 700px |
+| d | In low laptop windows (650 to 730px) the last plug of MeetingIQ lay on the message line |
+| d | In the same windows the total in the CRM price list was cut off |
+| d | After "Pile on 100 more" the small map covered the last block in laptop windows up to 768px high |
+
+Minor, 8 in all: a pale clock in b around 5:30 pm, small words half faded in three places, the time pill of b on text on a small phone held sideways, the CRM words and picture of b name two flats, keyboard focus in UtilDraw, no mark for the keyboard in the top bar, four invisible stops for the Tab key.
+
+Found while fixing, not by a review: in body a the button lay on "1,500+" in low laptop windows (1280x650 to 1366x720). So a is open again as well. And "freelance" was missing in the footers although the approved header says it.
+
+Fixed after this round: everything above, except that the small "am" beside the clock in b stays pale for a moment at 8:10 am.
+
+- d: monitors no longer get smaller than 470px, and everything inside follows their height too. New tool `tools/models.py` opens every model in each of its 118 states at 61 window sizes: 0 of 7,198 states have anything covered or cut off, and none at three sizes on the real page.
+- `tools/check.py` now also opens a low laptop window (1366x650). `tools/ui.py` now checks that a story opens at its beginning and that Escape leaves the page where it was.
