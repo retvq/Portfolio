@@ -1,5 +1,5 @@
 /* Body o, "Up close" (o.js). Three sizes of letters: --big, --mid, --txt */
-.body-o{--big:46px;--mid:30px;--txt:17px;--bar:60px;text-align:center}
+.body-o{--big:46px;--mid:clamp(24px,7.700vw,30px);--txt:17px;--bar:60px;text-align:center}
 .body-o h2,.body-o .o-near{font-weight:400;letter-spacing:-.012em;text-wrap:balance}
 .body-o h2{font:400 var(--big)/1.04 var(--se)}
 .body-o em.sc{color:var(--blue)}
@@ -7,7 +7,9 @@
 
 /* ---------- a pull back: a stage that stands still while its section goes by */
 .o-p{position:relative;--way:68svh;height:168vh;height:calc(100lvh + var(--way))}
-.o-utilpulse{--way:76svh}
+.o-utilpulse{--way:74svh}
+.o-devhack{--way:80svh}                                  /* the deepest zoom of the four */
+.o-now{--way:76svh}
 .o-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--pale)}
 .o-air,.o-cam{position:absolute;inset:0}
 .o-air{visibility:hidden}
@@ -27,7 +29,7 @@
 .o-bar s{width:9px;height:9px;border-radius:50%;background:#CADDF0}
 .o-bar small{margin-left:auto;font:500 12px/1 var(--sa);color:#5F7896}
 .o-win svg{display:block;width:100%;height:calc(100% - 34px)}
-.o-is-far .o-win[data-story]{pointer-events:auto;cursor:pointer}
+.o-is-far .o-win[data-tap]{pointer-events:auto;cursor:pointer}
 
 /* ---------- the words: one line when near, the name when far, nothing in between */
 .o-near,.o-far{position:absolute;left:24px;right:24px;opacity:0;pointer-events:none;transition:opacity .45s ease}
@@ -44,11 +46,12 @@
 /* ---------- the one thing that moves in each picture */
 .o-floor{opacity:0;transform:translateY(-54px);transition:opacity .3s,transform 0s .3s}
 .o-is-far .o-floor{opacity:1;transform:none;transition:opacity .8s .4s,transform 3.200s cubic-bezier(.5,0,.2,1) .8s}
-.o-bulb{animation:o-sway 7s ease-in-out infinite alternate}
+.o-bulb{animation:o-sway 7s ease-in-out infinite alternate paused}
 @keyframes o-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .o-day{transition:transform 0s .6s}
-.o-is-far .o-day{transform:translateX(40px);transition:transform 12s linear .3s}
-.o-steam{animation:o-steam 5s ease-in-out infinite alternate}
+.o-is-far .o-day{transform:translateX(28px);transition:transform 12s linear .3s}
+.o-steam{animation:o-steam 5s ease-in-out infinite alternate paused}
+.o-live.o-is-near :is(.o-bulb,.o-steam){animation-play-state:running}
 @keyframes o-steam{from{transform:translateY(.5px)}to{transform:translateY(-.7px)}}
 .o-lit circle{opacity:0;transition:opacity 0s .6s}
 .o-is-far .o-lit circle{opacity:1;transition:opacity .9s ease calc(var(--i)*50ms + .5s)}
@@ -60,28 +63,40 @@
 .o-is-far .o-tick{opacity:1;transition:opacity .8s ease calc(var(--i)*500ms + .6s)}
 
 /* ---------- the quiet screens in between */
-.o-q{padding:0 24px;min-height:62svh;display:grid;align-content:center;justify-items:center}
-.o-q#approach,.o-won{min-height:57svh}
-.o-rows{min-height:92svh}
+.o-q{padding:0 24px;display:grid;align-content:center;justify-items:center}
+.o-q#approach{min-height:70svh}
+.o-won{min-height:74svh}
+.o-rows{min-height:100svh}
 .o-rows h2{margin-top:68px!important}
 .o-q p{max-width:17.500em;margin-top:18px!important}
-.body-o .o-q p button{text-decoration:underline;text-decoration-color:rgba(31,127,192,.5);text-decoration-thickness:1px;text-underline-offset:4px;color:var(--ink)}
+.body-o .o-q p button{display:inline-block;padding:10px 0;margin:-10px 0;text-decoration:underline;text-decoration-color:rgba(31,127,192,.5);text-decoration-thickness:1px;text-underline-offset:4px;color:var(--ink)}
 .o-rows ul{display:grid;gap:10px}
 .body-o .o-rows button{min-height:52px;font:400 var(--mid)/1.15 var(--se);letter-spacing:-.01em;color:#4F7098}
 .o-rows b{font-weight:400;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(31,127,192,.5);text-decoration-thickness:1px;text-underline-offset:6px}
 
+/* ---------- a tablet held upright: the phone's picture, larger */
+@media (min-width:700px) and (max-aspect-ratio:1/1){
+  .body-o{--big:68px;--mid:42px;--txt:20px}
+  .o-stage{--w:min(58vw,480px);--e:min(42vw,30svh)}
+  .o-stage[data-k=now]{--e:min(34vw,24svh)}
+  .o-q p{max-width:22em}
+}
+
 /* ---------- a wide screen */
-@media (min-width:700px){
-  .body-o{--big:76px;--mid:42px;--txt:20px;--bar:78px}
-  .o-stage{--w:min(35vw,60svh,540px);--top:calc(var(--bar) + (100svh - var(--bar) - var(--h))*.46);--e:min(24vw,34svh)}
+@media (min-width:560px) and (min-aspect-ratio:1/1){
+  .body-o{--big:clamp(38px,8.4svh,76px);--mid:clamp(26px,4.700svh,42px);--txt:clamp(16px,2.200svh,20px);--bar:78px}
+  .o-stage{--w:min(35vw,60svh,600px);--top:calc(var(--bar) + (100svh - var(--bar) - var(--h))*.46);--e:min(24vw,34svh)}
   .o-stage[data-k=now]{--e:min(19vw,26svh)}
+  .body-o .o-near{top:calc(var(--bar) + (100svh - var(--bar))*.4 + var(--e)*var(--eh,.5) + 6svh)}
   /* the window stands on one side, the name on the other with its feet on the same line. They change sides from picture to picture */
   .o-seat{left:53vw}
-  .o-far{left:13vw;right:auto;width:31vw;text-align:left;top:auto;bottom:calc(100% - var(--top) - var(--h) - 6px)}
+  .o-far{left:13vw;right:auto;width:33vw;text-align:left;top:auto;bottom:calc(100lvh - var(--top) - var(--h) - 6px)}
   .o-utilpulse .o-seat,.o-now .o-seat{left:12vw}
   .o-utilpulse .o-far,.o-now .o-far{left:56vw}
   .o-far p{margin-left:0!important}
-  .o-q p{max-width:none}
+  .o-q p{max-width:none;margin-top:28px!important}
   .body-o .o-more{margin-left:-10px}
 }
-@media (prefers-reduced-motion:reduce){.o-p{height:auto}.o-stage{position:relative}}
+/* without motion: the detail, and under it the whole picture */
+@media (prefers-reduced-motion:reduce){.o-p{height:auto}.o-stage{position:relative}.o-stage:first-child{height:88svh}
+  .o-air::before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:30%;background:linear-gradient(#EAF1F8 12%,rgba(234,241,248,0))}}
