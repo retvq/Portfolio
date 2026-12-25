@@ -16,8 +16,8 @@
 .l-tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .l-cut{position:relative;overflow:hidden}
 .l-hole{position:absolute;inset:1px;overflow:hidden;background:#CFDEED}
-.l-far{position:absolute;left:0;right:0;top:-17vh;bottom:-17vh;transition:opacity 1.1s ease-in-out}
-.l-wait .l-far{opacity:0}      /* not its turn yet: pale paper */
+.l-far{position:absolute;left:0;right:0;top:-17vh;bottom:-17vh;transition:opacity 1.1s ease-in-out,visibility 1.1s}
+.l-wait .l-far{opacity:0;visibility:hidden}      /* not its turn yet: pale paper, and nothing for the phone to draw */
 .l-far::after{content:'';position:absolute;inset:0;background:var(--tint,none)}      /* the paintings end almost white: a little more colour keeps the edge */
 .l-paper{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .l-sheet{fill:#EAF1F8}
