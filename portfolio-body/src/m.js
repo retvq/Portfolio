@@ -8,15 +8,25 @@
 (function(){
   var V=window.innerHeight, runs=[], T=1000;
 
-  // How tall each part is, in screens. The colours below are placed on the same scale, so a part and its light belong together
-  var TALL={open:1.2,utilpulse:.95,meetingiq:.8,crm:.95,approach:.85,utildraw:.75,sih:1,far:.8,stage:.65,ground:1};
-  var ALL=Object.keys(TALL).reduce(function(s,k){ return s+TALL[k]; },0);
+  // How tall each part is, in screens
+  var TALL={open:1.15,utilpulse:.95,meetingiq:.88,crm:.95,approach:1.1,utildraw:.8,sih:.8,devhack:.72,rag:.74,stage:.54,ground:.84};
+  var FROM={}, ALL=0;
+  Object.keys(TALL).forEach(function(k){ FROM[k]=ALL; ALL+=TALL[k]; });
 
-  // The light: at how many screens down, which colour. It starts and ends in the colour of the page.
-  // White letters need the deep blue and the dusk, navy letters the pale and the gold. In between hangs a window, or nothing
-  var LIGHT=[[0,'#EAF1F8'],[.1,'#DDEAF6'],[.34,'#6FAEDD'],[.56,'#1F74B9'],[.85,'#0F5CA3'],[1.5,'#1160A6'],[1.92,'#1D72B8'],[2.2,'#5FA6DA'],[2.52,'#A4CFEC'],
-    [3.1,'#D3E7F4'],[3.65,'#EFF0E8'],[4.1,'#FAEDCB'],[4.6,'#FAE2B0'],[4.95,'#F7D3BC'],[5.23,'#E2AEC0'],[5.48,'#AC85BA'],[5.7,'#7462AD'],[6,'#554E9D'],[6.5,'#3C4188'],
-    [7.1,'#253373'],[7.6,'#17255F'],[8.2,'#0F1B4B'],[8.45,'#13265F'],[8.6,'#2A5D9F'],[8.73,'#8DBCE2'],[8.83,'#D3E4F3'],[8.95,'#EAF1F8']];
+  // The light: in which part, how many screens below its top, which colour. A part that grows takes its light along.
+  // The sky starts and ends in the colour of the page. White letters need the deep blue and the dusk, navy letters the pale and the gold
+  var LIGHT=[
+    ['open',0,'#EAF1F8'],['open',.1,'#DDEAF6'],['open',.34,'#6FAEDD'],['open',.56,'#1F74B9'],['open',.85,'#0F5CA3'],
+    ['utilpulse',.35,'#1160A6'],['utilpulse',.76,'#1D72B8'],
+    ['meetingiq',.05,'#5FA6DA'],['meetingiq',.38,'#A4CFEC'],
+    ['crm',.15,'#D3E7F4'],['crm',.68,'#EFF0E8'],
+    ['approach',.2,'#FAEBC4'],['approach',.6,'#F6D793'],['approach',1,'#F8DBAA'],
+    ['utildraw',.2,'#F5CDB9'],['utildraw',.5,'#E2AEC0'],
+    ['sih',0,'#AC85BA'],['sih',.2,'#7462AD'],['sih',.5,'#554E9D'],
+    ['devhack',.2,'#3C4188'],['rag',.1,'#253373'],['rag',.55,'#17255F'],['stage',.25,'#0F1B4B'],
+    // the last light stands over the ground
+    ['ground',.05,'#122559'],['ground',.35,'#1D437F'],['ground',.58,'#2C63A6'],['ground',.68,'#8DBCE2'],['ground',.76,'#D3E4F3'],['ground',.84,'#EAF1F8']
+  ].map(function(l){ return [FROM[l[0]]+l[1],l[2]]; });
 
   function rgb(h){ return [1,3,5].map(function(i){ return Math.pow(parseInt(h.substr(i,2),16)/255,2.2); }); }
   function hex(c){ return '#'+c.map(function(v){ return ('0'+Math.round(255*Math.pow(v,1/2.2)).toString(16)).slice(-2); }).join(''); }
@@ -37,10 +47,10 @@
     for(i=0;i<=n;i++) s.push(hex(soft(ALL*i/n)));
     return 'linear-gradient('+s.join(',')+')';
   }
-  // a few small stars: across in per cent, down in screens, size
-  var STARS=[[12,6.88,1.1],[84,7.02,.9],[40,7.27,1],[6,7.54,.9],[91,7.58,1.1],[30,7.89,.9],[78,7.84,1.1],[93,8.4,.9],[58,8.5,1]];
+  // three stars, in the darkest part: across in per cent, in which part, how many screens below its top
+  var STARS=[[17,'rag',.14],[46,'rag',.54],[86,'stage',.42]];
   function stars(){
-    return STARS.map(function(s){ return 'radial-gradient(circle,rgba(255,250,236,.9) '+s[2]*.6+'px,rgba(255,250,236,0) '+s[2]*1.7+'px) '+s[0]+'% '+(100*s[1]/ALL).toFixed(2)+'%/6px 6px no-repeat'; }).join(',');
+    return STARS.map(function(s){ return 'radial-gradient(circle,#FFFDF2 1.4px,rgba(255,246,214,.3) 2.3px,rgba(255,246,214,.09) 5.5px,rgba(255,246,214,0) 11px) '+s[0]+'% '+(100*(FROM[s[1]]+s[2])/ALL).toFixed(2)+'%/24px 24px no-repeat'; }).join(',');
   }
 
   function part(id,cls,inside,attr){ return '<section class="m-s m-'+cls+'" style="--k:'+TALL[id]+'"'+(attr||'')+'>'+inside+'</section>'; }
@@ -81,16 +91,17 @@
   BODIES.m={n:'The tall sky',d:'One sky from high blue down to night, with a few small windows in it',
     html:function(){
       return '<div class="m-sky" aria-hidden="true" style="background:'+stars()+',url(sc/m-dust.webp),url(sc/m-brush.webp),'+sky()+'"></div>'+
-        part('open','open',cloud('cl2-white','m-cl1',7)+'<h2 class="m-big">From up here<br>it all looks <em class="sc">easy</em></h2><p class="m-small">Open a window for the bumpy version.</p>',' id="work"')+
+        part('open','open',cloud('cl3-white','m-cl1',7)+'<h2 class="m-big">From up here<br>it all looks <em class="sc">easy</em></h2><p class="m-small">Open a window for the bumpy version.</p>',' id="work"')+
         part('utilpulse','near m-up',hang('utilpulse',-26,'<b>UtilPulse</b> shows where the workday went. About 100 people use it daily.'))+
-        part('meetingiq','far m-miq',cloud('cl3-white','m-cl2',-9)+hang('meetingiq',30,'<b>MeetingIQ</b> sends everyone their own tasks, about two minutes after the call.'))+
+        part('meetingiq','far m-miq',cloud('cl3-white','m-cl2',8)+hang('meetingiq',26,'<b>MeetingIQ</b> sends everyone their own tasks, about two minutes after the call.'))+
         part('crm','near m-crm',hang('crm',-26,'A client asked if Frappe could replace Salesforce. <b>This CRM</b> was my answer.'))+
-        part('approach','app','<h2 class="m-big">My approach:<br>the bumpy part <em class="sc">first</em></h2>'+trail()+'<p class="m-small">Before I promise anything, I test the one thing that could bring it down.</p>',' id="approach"')+
-        part('utildraw','mid m-ud',hang('utildraw',14,'Tell <b>UtilDraw</b> what you need. It draws three and you keep one.'))+
-        part('sih','near m-sih m-dark',cloud('cl1-dusk','m-cl3',8)+hang('sih',-26,'Two national wins: Smart Agro in 2023, then <b>Smart India Hackathon</b>, where I was the substitute.'))+
-        part('far','pair m-dark',hang('devhack',24,'<b>DevHack</b>, where 60+ companies said yes')+hang('rag',44,'<b>Multi-modal RAG</b>, which shows its sources'))+
-        part('stage','stage m-dark','<i class="m-five" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i><p class="m-small">Two talks at Microsoft Season of AI. Three international IEEE conferences as organising host, for about 900 people.</p>')+
-        part('ground','ground m-dark','<h2 class="m-big">Meanwhile,<br><em class="sc">on the ground</em></h2><p class="m-small">Loan documents, on-site at L&amp;T Finance for Utilitarian Labs. Too early to look easy.</p>');
+        part('approach','app','<h2 class="m-big">My approach:<br>the bumpy part <em class="sc">first</em></h2><p class="m-small">Before I promise anything, I test the one thing that could bring it down.</p>'+trail(),' id="approach"')+
+        part('utildraw','mid m-ud',hang('utildraw',14,'Tell <b>UtilDraw</b> about a process. It draws three flowcharts and you keep one.'))+
+        part('sih','near m-sih m-dark',hang('sih',-26,'Two national wins: Smart&nbsp;Agro in 2023 and <b>Smart India Hackathon</b> in 2024, which I joined as a last-minute substitute.'))+
+        part('devhack','far m-dev m-dark',hang('devhack',20,'Three of us started <b>DevHack</b>, a 36-hour hackathon. 60+ companies said yes.'))+
+        part('rag','far m-rag m-dark',hang('rag',30,'<b>Multi-modal RAG</b> answers questions about a PDF, tables included, and shows where it looked.'))+
+        part('stage','stage m-dark','<p class="m-say">Two talks at Microsoft Season of AI. Three international IEEE conferences hosted, for about 900 people.</p>')+
+        part('ground','ground m-dark','<h2 class="m-big">Meanwhile,<br><em class="sc">on the ground</em></h2><p class="m-small">These days I’m on-site at L&amp;T&nbsp;Finance for Utilitarian Labs, building AI that helps check loan documents.</p>');
     },
     init:function(root){
       var work=root.querySelector('#work'), appr=root.querySelector('#approach'), quiet=Covers.quiet;
