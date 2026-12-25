@@ -1,25 +1,44 @@
 /* Body i, "One window". One screen that stays, one monitor in the middle of it, one line under that. */
 
-.body-i{--sv:1vh;--lv:1vh;--w:min(100vw - 48px,620px);--h:calc(var(--w)*.8);--cy:calc(var(--sv)*46);--gap:34px}
+.body-i{--sv:1vh;--lv:1vh;--w:min(100vw - 48px,620px);--h:calc(var(--w)*.8);--cy:calc(var(--sv)*46);--gap:34px;--script:#10588F}
 @supports (height:1svh){.body-i{--sv:1svh;--lv:1lvh}}
 @media (min-aspect-ratio:1/1){.body-i{--h:min(var(--sv)*52,50vw*.625);--w:calc(var(--h)*1.6);--cy:calc(var(--sv)*47)}}
 
-/* the way down: ten steps of .62 screens, the screen itself, and a short rest at the end */
-.i-track{position:relative;height:calc(var(--sv)*(62*10 + 16) + var(--lv)*100)}
-.i-stage{position:sticky;top:0;height:calc(var(--lv)*100);overflow:hidden;background:var(--pale)}
+/* the way down: ten steps of .75 screens, the screen itself, and a short rest at the end */
+.i-track{position:relative;height:calc(var(--sv)*(75*10 + 16) + var(--lv)*100)}
+.i-stage{position:sticky;top:0;height:calc(var(--lv)*100);overflow:hidden;background:#0B1A44}
 .i-room{position:absolute;left:0;right:0;top:0;height:calc(var(--sv)*100)}
-.i-at{position:absolute;top:calc(var(--sv)*62*5);left:0;width:1px;height:1px}
+.i-at{position:absolute;top:calc(var(--sv)*75*5);left:0;width:1px;height:1px}
 
-/* ---------- the sky ---------- */
-.i-skies{position:absolute;inset:0 0 -14% 0;isolation:isolate}
+/* ---------- the skies ----------
+   Each is taller than the screen, because it moves a little with the page. --y puts the clouds of two neighbours on one height,
+   so that only the light changes between them. The tall paintings and the wide ones need different numbers */
+.i-skies{position:absolute;inset:-13% 0}
 .i-sky{position:absolute;inset:0}
+.i-sky .sky{transform:translate3d(0,var(--y,0),0)}
+.i-turn .sky{transform:scaleX(-1)}
+.i-sky[data-n=gold]{--y:4%}
+.i-sky[data-n=dawn]{--y:-5%}
+.i-sky[data-n=day]{--y:2%}
+.i-sky[data-n=dusk]{--y:-2%}
+@media (max-aspect-ratio:9/10){
+  .i-sky[data-n=white]{--y:-3.5%}
+  .i-sky[data-n=gold]{--y:3.5%}
+  .i-sky[data-n=dawn]{--y:0%}
+  .i-sky[data-n=day]{--y:3.75%}
+  .i-sky[data-n=dusk]{--y:-3.75%}
+  .i-sky[data-n=night]{--y:-3%}
+  .i-sky[data-n=b-dawn]{--y:3%}
+}
+.body-i .sky[data-sky=b-dawn]{background:linear-gradient(#83A9E4,#F3C9BC 58%,#FCE3BF)}
 .i-mist{position:absolute;left:0;right:0;pointer-events:none}
 .i-top{top:0;height:46%;background:linear-gradient(var(--pale),rgba(234,241,248,.82) 34%,rgba(234,241,248,0))}
 .i-end{bottom:0;height:52%;background:linear-gradient(rgba(234,241,248,0),rgba(234,241,248,.8) 70%,var(--pale));opacity:0}
 
 /* ---------- the window ---------- */
-.i-hold{position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--cy) - var(--h)/2);width:var(--w);height:var(--h);will-change:transform}
-.i-win{position:absolute;inset:0;transform-origin:50% 100%}
+.i-box{position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--cy) - var(--h)/2);width:var(--w);height:var(--h)}
+.i-hold{will-change:transform}
+.i-win{position:absolute;inset:0}
 .i-names{flex:1;display:grid;margin-left:2px;min-width:0}
 .i-names>span{grid-area:1/1;display:flex;align-items:center}
 .i-pane{position:absolute;inset:34px 0 0 0;overflow:hidden}
@@ -29,43 +48,50 @@
 .body-i .i-pic .win::after,.body-i .i-pic .win .bar{display:none}
 .body-i .i-pic .win .scr{inset:0;content-visibility:visible}
 .body-i .i-pic .win.far .cv{visibility:inherit}
+.body-i .i-pic .win small{transition:opacity .5s}
+.body-i .i-small .i-pic .win small{opacity:0}                 /* too small to be read from so far away */
 .i-tap{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
-/* closed: nothing but its upper edge, down on the sill */
-.i-shut{position:absolute;left:0;right:0;top:0;height:34px;border-radius:15px;display:flex;align-items:center;gap:6px;padding:0 14px;
-  background:linear-gradient(#FEFFFF,#F5FAFD);box-shadow:0 10px 26px -8px rgba(8,38,86,.34),inset 0 1.5px 0 rgba(255,255,255,.95);visibility:hidden}
-.i-shut s,.i-dots s{width:9px;height:9px;border-radius:50%;background:#CADDF0;flex:none}
-.i-shut b{font:500 13px/1 var(--sa);color:#3F5B80;margin-left:auto;opacity:0}
-
-/* so close that only its glass is left, and three large dots */
-.i-glass{position:absolute;left:0;right:0;top:0;height:calc(var(--lv)*100);background:#FBFDFF;visibility:hidden}
-.i-dots{position:absolute;left:0;top:0;height:34px;display:flex;align-items:center;gap:6px;padding:0 14px;transform-origin:0 0}
+/* the same window with nothing in it: shade, pane, lower edge, bar. It grows, and at the end it closes down to its bar */
+.i-big{visibility:hidden;pointer-events:none}
+.i-big i{position:absolute;left:0;right:0;background:#FBFDFF}
+.i-big i:nth-child(1){inset:0 12px;border-radius:15px;box-shadow:0 30px 70px -2px rgba(48,44,92,.42),0 8px 22px 12px rgba(48,44,92,.14)}
+.i-big i:nth-child(2){top:33px;bottom:15px}
+.i-big i:nth-child(3){bottom:0;height:16px;border-radius:0 0 15px 15px}
+.i-big i:nth-child(4){top:0;height:34px;border-radius:15px 15px 0 0;display:flex;align-items:center;gap:6px;padding:0 13px;background:#F6FAFD;border-bottom:1px solid rgba(11,46,99,.08)}
+.i-big.i-shut i:nth-child(4){border-radius:15px;border-color:transparent;background:#FBFDFF}
+.i-big i:nth-child(4)::before{content:'';position:absolute;z-index:-1;inset:0;border-radius:15px;box-shadow:0 12px 26px -8px rgba(48,44,92,.4);opacity:0;transition:opacity .4s}
+.i-big.i-shut i:nth-child(4)::before{opacity:1}
+.i-big s{width:9px;height:9px;border-radius:50%;background:#CADDF0;flex:none}
+.i-big b{font:500 13px/1 var(--sa);color:#3F5B80;margin-left:9px;opacity:0}
 
 /* ---------- the words: big, middle, small ---------- */
 .i-say{position:absolute;left:24px;right:24px;top:calc(var(--cy) + var(--h)/2 + var(--gap));text-align:center;color:var(--ink);opacity:0;pointer-events:none}
 .i-say.i-now{pointer-events:auto}
 .i-h{font:400 54px/.98 var(--se);letter-spacing:-.014em;text-wrap:balance}
-.i-h em.sc{color:#1A72B4}
+.i-h em.sc{color:var(--script)}
 .i-l{display:block;width:100%;max-width:32em;margin:0 auto;text-align:center;text-wrap:balance}
 .rest .i-l{font:400 27px/1.18 var(--se)}
 .i-l b{font-weight:400;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:rgba(11,46,99,.45);transition:text-decoration-color .3s}
 @media (hover:hover){.i-l:hover b,.i-tap:hover~.i-now .i-l b{text-decoration-color:currentColor}}
 .rest .i-s{display:block;font:400 17px/1.45 var(--sa);text-wrap:balance;max-width:26em;margin:16px auto 0}
-.rest .i-h+.i-s{margin-top:22px}
-.i-on-night{color:var(--cream)}
-.i-on-night .i-l b{text-decoration-color:var(--sun)}
-.i-on-night .i-h em.sc{color:var(--sun)}
+.rest .i-h+.i-s{margin-top:24px}
+.i-light{color:var(--cream)}
+.i-light .i-l b{text-decoration-color:var(--sun)}
+.i-light .i-h em.sc{color:var(--sun)}
+.rest .i-light .i-h+.i-s{margin-top:32px}                       /* the g of the stage hangs low */
+.i-far{top:max(var(--sv)*14,84px)}
 .i-low{top:calc(var(--cy) + var(--h)*.2 + var(--gap))}
-.i-near{top:0;height:100%;display:flex;flex-direction:column;justify-content:center;color:var(--ink)}
-
-/* the opening scrolls away like any words do */
-.i-open{position:absolute;left:24px;right:24px;top:max(var(--sv)*14,84px);text-align:center;color:var(--ink)}
+/* in the middle of what the top bar leaves free */
+.i-mid{top:60px;height:calc(100% - 60px);display:flex;flex-direction:column;justify-content:center}
 
 @media (min-aspect-ratio:1/1){
   .i-h{font-size:clamp(40px,min(7vw,12vh),104px)}
   .rest .i-l{font-size:clamp(23px,min(2.6vw,4.4vh),40px)}
   .rest .i-s{font-size:clamp(16px,1.3vw,19px);max-width:50em}
   .rest .i-h+.i-s{margin-top:clamp(14px,3.8vh,36px)}
+  .rest .i-light .i-h+.i-s{margin-top:clamp(20px,5vh,46px)}
+  .i-mid{top:78px;height:calc(100% - 78px)}
 }
 /* a phone on its side */
 @media (min-aspect-ratio:1/1) and (max-height:480px){.body-i{--gap:18px;--cy:calc(var(--sv)*50)}.rest .i-l .i-s{margin-top:10px}}
