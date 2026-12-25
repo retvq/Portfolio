@@ -1,0 +1,87 @@
+/* Body o, "Up close" (o.js). Three sizes of letters: --big, --mid, --txt */
+.body-o{--big:46px;--mid:30px;--txt:17px;--bar:60px;text-align:center}
+.body-o h2,.body-o .o-near{font-weight:400;letter-spacing:-.012em;text-wrap:balance}
+.body-o h2{font:400 var(--big)/1.04 var(--se)}
+.body-o em.sc{color:var(--blue)}
+.body-o p{font-size:var(--txt);line-height:1.5;text-wrap:balance;color:#24406B}
+
+/* ---------- a pull back: a stage that stands still while its section goes by */
+.o-p{position:relative;--way:68svh;height:168vh;height:calc(100lvh + var(--way))}
+.o-utilpulse{--way:76svh}
+.o-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--pale)}
+.o-air,.o-cam{position:absolute;inset:0}
+.o-air{visibility:hidden}
+.o-air::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(rgba(234,241,248,0),rgba(234,241,248,.72) 62%,#EAF1F8)}
+/* the layer that is painted again at every step. Nothing inside it may get a layer of its own, or it would be enlarged as a picture */
+.o-cam{overflow:hidden;pointer-events:none}
+.o-live .o-cam{will-change:transform}
+
+/* where the window stands in the end, and where the detail begins */
+.o-stage{--w:min(296px,100vw - 84px);--h:calc(var(--w)*.7667 + 34px);--top:calc(var(--bar) + (100svh - var(--bar) - var(--h) - 214px)*.42);--e:min(54vw,33svh)}
+.o-seat{position:absolute;left:calc(50% - var(--w)/2);top:var(--top);width:var(--w);height:var(--h);border-radius:15px}
+.o-eye{position:absolute;left:calc(50% - var(--e)/2);top:calc(var(--bar) + (100svh - var(--bar))*.4 - var(--e)/2);width:var(--e);height:var(--e);visibility:hidden}
+.body-o .o-win{position:absolute;background:#EAF1F8;overflow:hidden;box-shadow:none;container:none}
+.body-o .o-win::after{content:none}
+.o-shade{box-shadow:0 0 0 1px rgba(8,38,86,.07),0 2px 6px rgba(8,38,86,.1),0 10px 24px -6px rgba(8,38,86,.18),0 30px 48px -14px rgba(8,38,86,.38)}
+.o-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#F8FBFE}
+.o-bar s{width:9px;height:9px;border-radius:50%;background:#CADDF0}
+.o-bar small{margin-left:auto;font:500 12px/1 var(--sa);color:#5F7896}
+.o-win svg{display:block;width:100%;height:calc(100% - 34px)}
+.o-is-far .o-win[data-story]{pointer-events:auto;cursor:pointer}
+
+/* ---------- the words: one line when near, the name when far, nothing in between */
+.o-near,.o-far{position:absolute;left:24px;right:24px;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.body-o .o-near{top:calc(var(--bar) + (100svh - var(--bar))*.4 + var(--e)*var(--eh,.5) + 56px);font:400 var(--mid)/1.15 var(--se);color:var(--ink)}
+.o-far{top:calc(var(--top) + var(--h) + 38px)}
+.o-is-near .o-near,.o-is-far .o-far{opacity:1;transition-duration:.8s}
+.o-is-far .o-far{pointer-events:auto}
+.o-far p{max-width:18.500em;margin:12px auto 0!important;color:var(--ink)!important}
+.body-o .o-more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:0 10px;font:600 var(--txt)/1 var(--sa);color:var(--ink)}
+
+.o-stage[data-k=utilpulse]{--eh:.4}                    /* --eh: how far the detail reaches down from its middle, in widths of itself */
+.o-stage[data-k=now]{--e:min(44vw,26svh);--eh:.64}
+
+/* ---------- the one thing that moves in each picture */
+.o-floor{opacity:0;transform:translateY(-54px);transition:opacity .3s,transform 0s .3s}
+.o-is-far .o-floor{opacity:1;transform:none;transition:opacity .8s .4s,transform 3.200s cubic-bezier(.5,0,.2,1) .8s}
+.o-bulb{animation:o-sway 7s ease-in-out infinite alternate}
+@keyframes o-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.o-day{transition:transform 0s .6s}
+.o-is-far .o-day{transform:translateX(40px);transition:transform 12s linear .3s}
+.o-steam{animation:o-steam 5s ease-in-out infinite alternate}
+@keyframes o-steam{from{transform:translateY(.5px)}to{transform:translateY(-.7px)}}
+.o-lit circle{opacity:0;transition:opacity 0s .6s}
+.o-is-far .o-lit circle{opacity:1;transition:opacity .9s ease calc(var(--i)*50ms + .5s)}
+.o-yes text{font:400 128px/1 var(--sc);fill:#0B2E63}
+.o-names text{font:400 30px/1 var(--se);fill:#4F7098}
+.o-names .o-x{fill:#1F7FC0}
+.o-names .o-odd{fill:#0B2E63}
+.o-tick{fill:none;stroke:#1F7FC0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity 0s .6s}
+.o-is-far .o-tick{opacity:1;transition:opacity .8s ease calc(var(--i)*500ms + .6s)}
+
+/* ---------- the quiet screens in between */
+.o-q{padding:0 24px;min-height:62svh;display:grid;align-content:center;justify-items:center}
+.o-q#approach,.o-won{min-height:57svh}
+.o-rows{min-height:92svh}
+.o-rows h2{margin-top:68px!important}
+.o-q p{max-width:17.500em;margin-top:18px!important}
+.body-o .o-q p button{text-decoration:underline;text-decoration-color:rgba(31,127,192,.5);text-decoration-thickness:1px;text-underline-offset:4px;color:var(--ink)}
+.o-rows ul{display:grid;gap:10px}
+.body-o .o-rows button{min-height:52px;font:400 var(--mid)/1.15 var(--se);letter-spacing:-.01em;color:#4F7098}
+.o-rows b{font-weight:400;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(31,127,192,.5);text-decoration-thickness:1px;text-underline-offset:6px}
+
+/* ---------- a wide screen */
+@media (min-width:700px){
+  .body-o{--big:76px;--mid:42px;--txt:20px;--bar:78px}
+  .o-stage{--w:min(35vw,60svh,540px);--top:calc(var(--bar) + (100svh - var(--bar) - var(--h))*.46);--e:min(24vw,34svh)}
+  .o-stage[data-k=now]{--e:min(19vw,26svh)}
+  /* the window stands on one side, the name on the other with its feet on the same line. They change sides from picture to picture */
+  .o-seat{left:53vw}
+  .o-far{left:13vw;right:auto;width:31vw;text-align:left;top:auto;bottom:calc(100% - var(--top) - var(--h) - 6px)}
+  .o-utilpulse .o-seat,.o-now .o-seat{left:12vw}
+  .o-utilpulse .o-far,.o-now .o-far{left:56vw}
+  .o-far p{margin-left:0!important}
+  .o-q p{max-width:none}
+  .body-o .o-more{margin-left:-10px}
+}
+@media (prefers-reduced-motion:reduce){.o-p{height:auto}.o-stage{position:relative}}
