@@ -21,7 +21,7 @@
 /* ---------- the light: what a lamp on the ceiling throws on a wall. It hangs on the thing it is for */
 .body-h .hh-p .hh-f::before,.body-h .hh-s:not(.hh-p)>.hh-w::before{content:'';position:absolute;z-index:0;pointer-events:none;left:var(--lx,50%);width:var(--lw,170%);height:var(--lh,185%);top:var(--lt,-25%);margin-left:calc(var(--lw,170%)/-2);
   background:url(sc/h-light.webp) center/100% 100% no-repeat;opacity:0;transition:opacity 1.7s cubic-bezier(.4,0,.3,1)}
-.body-h .hh-p.on .hh-f::before,.body-h .on:not(.hh-p)>.hh-w::before{opacity:1;transition-duration:1.2s}
+.body-h .hh-p.on .hh-f::before,.body-h .on:not(.hh-p)>.hh-w::before{opacity:1;transition-duration:.95s}
 
 /* out of the light, words and labels step back too */
 .body-h .hh-d,.body-h .hh-w>.hh-t{opacity:.7;transition:opacity 1.5s ease}
@@ -40,7 +40,7 @@
 .body-h .hh-crm .hh-r{background:linear-gradient(#F3E9C6,#D9C791)}
 /* dusk on the canvas, and the shade the frame throws on it */
 .body-h .hh-c::after{content:'';position:absolute;inset:0;z-index:3;background:#24447C;opacity:.44;transition:opacity 1.7s cubic-bezier(.4,0,.3,1)}
-.body-h .on .hh-c::after{opacity:0;transition-duration:1.2s}
+.body-h .on .hh-c::after{opacity:0;transition-duration:.95s}
 .body-h .hh-c::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 5px 6px -3px rgba(16,34,74,.42);background:radial-gradient(85% 55% at 50% -6%,rgba(255,252,238,.28),rgba(255,252,238,0))}
 .body-h .hh-sih .hh-c::before{background:none}
 .body-h .hh-m{position:absolute;z-index:1}
@@ -80,6 +80,8 @@
 .body-h .hh-sih .hh-m{left:9%;right:9%;top:50%;bottom:11%}
 
 .body-h .hh-q .hh-t{margin-top:22px;max-width:19em}
+/* the footer closes in over the last screen, so the last words get some wall below them and can be read first */
+.body-h .hh-end{padding-bottom:36svh}
 .body-h .hh-end .hh-t{margin:0 0 26px}
 
 /* the place where a picture is missing: the wall behind it never saw the sun */
@@ -164,6 +166,7 @@
   .body-h .hh-st .hh-utildraw .hh-f{height:calc(var(--u)*.74)}
   .body-h .hh-st .hh-devhack .hh-f{width:calc(var(--u)*.84);height:calc(var(--u)*1.18);margin:0}
 
+  .body-h .hh-end{padding-bottom:40svh}
   .body-h .hh-end .hh-w{padding-left:44%;--lx:58%}
   .body-h .hh-end .hh-t{margin:0 0 36px;max-width:24em}
 }
