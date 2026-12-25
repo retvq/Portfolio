@@ -177,6 +177,7 @@
   .body-g .g-o{padding-top:clamp(86px,12.4vh,140px);padding-bottom:clamp(40px,8vh,84px)}
   .body-g .g-o h2 em{display:inline;margin:0}
   .body-g .g-e{margin-block:var(--air)}
+  .body-g .g-su i{opacity:.5}      /* here the words stand on the clouds */
   /* the names side by side under the clear upper part of the night: no clouds behind them */
   .body-g .g-h{width:var(--page);margin-inline:auto;padding-block:clamp(56px,13vh,130px) clamp(40px,10vh,100px)}
   .body-g .g-h .sky>i{background-image:url(sc/night-p.webp)!important;background-size:100% auto;background-position:50% 0}
