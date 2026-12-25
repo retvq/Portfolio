@@ -6,15 +6,15 @@
 //                than its frame, fades the words of the neighbours, and carries the mark along the dots
 //   to(i)        an unhurried trip to photograph i, for the arrows, the keys and a press on the edge of a neighbour
 (function(){
-  // id, its sky, where its window stands (see .j-ph.low, .side, .free), what it is in one breath, what the link says
+  // id, its sky, where its window stands (.low, .side or .free in j.css), what it is in one breath, what the link says
   var SHOTS=[
     ['utilpulse','day','low','It knows where the workday went.','UtilPulse'],
     ['meetingiq','white','free','Writes the minutes, then emails you yours.','MeetingIQ'],
     ['crm','gold','side','Every flat in the tower, and its price.','CRM'],
-    ['rag','white','low','Answers from the PDF, tables and all.','RAG'],
+    ['rag','white','low j-flip','Answers from the PDF, tables and all.','RAG'],
     ['utildraw','dawn','free','Describe a flowchart, choose from three.','UtilDraw'],
-    ['devhack','dusk','side','No hackathon at our college, so we built one.','DevHack'],
-    ['sih','night','low','I came as the substitute. We won.','Smart India']
+    ['devhack','dusk','side','No real hackathon at our college, so we built one.','DevHack'],
+    ['sih','night','low','I came as the substitute.<br> We won.','Smart India']
   ];
   function shot(s){
     return '<article class="j-ph '+s[2]+'"><div class="j-fr">'+Site.sky(s[1],0)+'<div class="j-w" data-cover="'+s[0]+'-calm"></div></div>'+
@@ -26,12 +26,12 @@
       return '<section class="j-work" id="work" data-off="60">'+
           '<h2 class="j-h j-open rv">This bit goes <em class="sc">sideways.</em></h2>'+
           '<div class="j-row">'+
-            '<div class="j-strip rv" tabindex="0" role="group" aria-label="Seven projects, side by side">'+SHOTS.map(shot).join('')+'</div>'+
+            '<div class="j-strip rv" role="group" aria-label="Seven projects, side by side">'+SHOTS.map(shot).join('')+'</div>'+
             '<div class="j-nav"><button class="j-prev">'+Site.ico.arr+'</button><span class="j-dots" aria-hidden="true">'+SHOTS.map(function(){ return '<i></i>'; }).join('')+'<b></b></span><button class="j-next">'+Site.ico.arr+'</button></div>'+
           '</div></section>'+
         '<section class="j-how" id="approach" data-off="60">'+
           '<h2 class="j-h rv">Software goes <em class="sc">sideways</em> too.</h2>'+
-          '<div class="j-hang" aria-hidden="true"><div class="j-fr">'+Site.sky('day',0)+'<div class="j-lv win"><s></s><i></i></div></div></div>'+
+          '<div class="j-hang" aria-hidden="true"><div class="j-fr">'+Site.sky('day',0)+'<div class="j-lv win"><u><s></s><i></i></u></div></div></div>'+
           '<p class="j-m rv">I stay until it hangs straight.</p></section>'+
         '<section class="j-rest" aria-label="Everything else"><ul class="j-l rv">'+
           '<li>Won two national hackathons.</li><li>Spoke at Microsoft Season of AI.</li><li>Hosted three IEEE conferences.</li></ul>'+
@@ -45,7 +45,7 @@
 
       // ---- the row
       function measure(){
-        step=shots[1].offsetLeft-shots[0].offsetLeft; slack=shots[0].offsetWidth*.11;
+        step=shots[1].offsetLeft-shots[0].offsetLeft; slack=-skies[0].offsetLeft*.85;
         var d=all('.j-dots i'); dot=d[1].offsetLeft-d[0].offsetLeft;
       }
       function draw(){
@@ -53,7 +53,7 @@
         for(i=0;!quiet&&i<=last;i++){
           d=i-k; if(d<-1.3||d>1.3) continue;
           skies[i].style.transform='translate3d('+(-d*slack).toFixed(1)+'px,0,0)';
-          caps[i].style.opacity=Math.max(0,1-Math.abs(d)*1.8).toFixed(2);
+          caps[i].style.opacity=Math.max(0,1-Math.abs(d)*2.6).toFixed(2);
         }
         mark.style.transform='translate3d('+(Math.max(0,Math.min(last,k))*dot).toFixed(1)+'px,0,0)';
         settle(Math.max(0,Math.min(last,Math.round(k))));
