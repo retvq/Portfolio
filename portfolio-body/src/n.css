@@ -1,13 +1,14 @@
 /* Body n, "The letter". Three sizes in all: the letter, the hand, and the one small link.
    --z  size of the letter      --h  height of a painting      --m  the margin      --o  how far a painting reaches into the margin
-   --u  how thick the lines are     --air  what lies under a painting      --far  the same under words alone: two paragraphs never stand whole on one screen */
-.body-n{--v:1vh;--z:clamp(29px,8.7vw,38px);--h:min(80vw,42*var(--v));--m:max(26px,7.2vw);--o:12px;--u:2px;--air:calc(37*var(--v));--far:calc(58*var(--v));--pen:cubic-bezier(.3,0,.12,1);overflow:hidden}
+   --u  how thick the lines are     --air  what lies under a painting      --far  the same under words alone: two paragraphs never stand whole on one screen
+   n-room: the paragraph has room for its painting */
+.body-n{--v:1vh;--z:clamp(29px,8.7vw,38px);--h:min(80vw,42*var(--v));--m:max(26px,7.2vw);--o:12px;--u:2px;--air:calc(37*var(--v));--far:calc(54*var(--v));--pen:cubic-bezier(.3,0,.12,1);overflow:hidden}
 @supports (height:1svh){.body-n{--v:1svh}}
 
 .n-l{padding:0 var(--m)}
 .body-n .n-t{font:400 var(--z)/1.21 var(--se);letter-spacing:-.008em;text-wrap:pretty}
-.n-p{position:relative;padding-bottom:var(--air)}
-.n-bare:not(.n-room){padding-bottom:var(--far)}
+.n-p{position:relative;padding-bottom:var(--far)}
+.n-room,.n-end{padding-bottom:var(--air)}
 .n-top{padding-top:max(82px,13.5*var(--v))}
 
 /* ---- by hand. The span is a frame with a soft right edge that comes in from the left, the word inside goes the other way */
@@ -26,15 +27,14 @@
 .body-n .n-w{position:relative;display:inline-block;letter-spacing:inherit;line-height:1.1;isolation:isolate}
 .n-w::before{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:-.1em;height:var(--u);border-radius:9px;background:linear-gradient(90deg,var(--c1),var(--c2));transform-origin:50% 0;transition:transform .6s var(--pen)}
 .n-w::after{content:'';position:absolute;inset:-5px -6px}                       /* room for a finger */
-.n-w[aria-expanded=true]::before{transform:scaleY(2)}
-@media (hover:hover){.n-w:hover::before{transform:scaleY(2)}}
+@media (hover:hover){.n-w:hover::before{transform:scaleY(1.5)}}
 .n-day{--c1:#0F66B0;--c2:#4BA3DC}.n-white{--c1:#3D8FC9;--c2:#86BFE4}.n-dawn{--c1:#8E86C4;--c2:#D59CB4}
 .n-gold{--c1:#B5852B;--c2:#E0B552}.n-dusk{--c1:#5B4B9E;--c2:#C9799A}.n-night{--c1:#14265E;--c2:#4765B5}
 
 /* ---- the air under a paragraph, and the painting that is let down into it
    n-c cuts it off, n-a comes down, n-b goes up by as much, so the sky stands still while it is uncovered. n-m is the monitor */
-.n-air{position:relative;height:calc(var(--h) + 54px);margin:26px calc(-1*var(--o)) 0}
-.n-shut:not(.n-room) .n-air{height:0}
+.n-air{position:relative;height:0;margin:26px calc(-1*var(--o)) 0}
+.n-room>.n-air{height:calc(var(--h) + 54px)}
 .n-v{position:absolute;inset:0;visibility:hidden;transition:visibility 0s .8s}
 .n-v.in{visibility:visible;transition-delay:0s;z-index:1}
 .n-v.under{z-index:0}
@@ -58,11 +58,13 @@
 
 /* ---- a laptop: the painting is a wide one in the middle of the page, the words keep to its left edge */
 @media (min-width:761px){
-  .body-n{--w:min(860px,100vw - 120px);--m:calc((100vw - var(--w))/2);--z:clamp(38px,min(3.7vw,6.4vh),58px);--h:min(400px,41*var(--v));--o:0px;--u:3px;--air:calc(32*var(--v));--far:calc(64*var(--v))}
+  .body-n{--w:min(clamp(860px,48vw,920px),100vw - 120px);--m:calc((100vw - var(--w))/2);--z:clamp(38px,min(3.7vw,6.4vh),58px);--h:min(400px,41*var(--v));--o:0px;--u:3px;--far:calc(64*var(--v))}
   .n-t{max-width:15.6em}
   .n-top{padding-top:max(100px,13.5*var(--v))}
   .n-top .n-h{margin-bottom:.14em}
   .n-air{margin-top:30px}
+  /* the letter ends the way letters do: from the middle of the page */
+  .body-n .n-bye,.body-n .n-end .n-h{margin-left:50%}
   .body-n .n-s{font-size:17px}
   .n-m{left:var(--l,24%);right:var(--r,24%);top:var(--t,18%)}
 }
@@ -70,5 +72,21 @@
 /* each monitor has its own place in its sky */
 #n-meetingiq{--l:6%;--r:17%;--t:26%}#n-crm{--l:24%;--r:9%;--t:16%}#n-sih{--l:14%;--r:14%;--t:25%}#n-devhack{--l:8%;--r:20%;--t:24%}
 @media (min-width:761px){#n-meetingiq{--l:9%;--r:41%;--t:22%}#n-crm{--l:48%;--r:9%;--t:14%}#n-sih{--l:27%;--r:27%;--t:25%}#n-devhack{--l:9%;--r:41%;--t:20%}}
+@media (min-width:1000px){#n-sih{--l:31%;--r:31%}}
+
+
+/* wide enough for a margin: the words keep their narrow column, and a painting may reach out of it, to one side, to the other, and at last to both */
+@media (min-width:1000px){
+  .body-n{--out:clamp(0px,var(--m) - 60px,300px)}
+  #n-meetingiq .n-c,#n-devhack .n-c,#n-sih .n-c{right:calc(-1*var(--out))}
+  #n-crm .n-c,#n-sih .n-c{left:calc(-1*var(--out))}
+}
+
+/* a short screen: the painting is lower, so that the line under it is still in sight */
+@media (max-height:700px){.body-n{--h:min(80vw,36.5*var(--v))}}
+
+/* Smart India: one sheet is enough. It lies still in the middle, and its handwriting becomes a curve */
+.body-n .q-sheet:not(:last-child){display:none}
+.body-n .q-sheet:last-child{transform:none!important}
 
 @media (prefers-reduced-motion:reduce){.n-h>span,.n-h>span>span{transform:none}}
