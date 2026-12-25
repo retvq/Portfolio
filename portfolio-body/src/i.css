@@ -4,11 +4,11 @@
 @supports (height:1svh){.body-i{--sv:1svh;--lv:1lvh}}
 @media (min-aspect-ratio:1/1){.body-i{--h:min(var(--sv)*52,50vw*.625);--w:calc(var(--h)*1.6);--cy:calc(var(--sv)*47)}}
 
-/* the way down: ten steps of .75 screens, the screen itself, and a short rest at the end */
-.i-track{position:relative;height:calc(var(--sv)*(75*10 + 16) + var(--lv)*100)}
+/* the way down: the steps (--step is in per cent of a screen, see i.js), a short rest at the end, and the screen itself */
+.i-track{position:relative;height:calc(var(--sv)*(var(--step)*var(--steps) + 16) + var(--lv)*100)}
 .i-stage{position:sticky;top:0;height:calc(var(--lv)*100);overflow:hidden;background:#0B1A44}
 .i-room{position:absolute;left:0;right:0;top:0;height:calc(var(--sv)*100)}
-.i-at{position:absolute;top:calc(var(--sv)*75*5);left:0;width:1px;height:1px}
+.i-at{position:absolute;top:calc(var(--sv)*var(--step)*5);left:0;width:1px;height:1px}
 
 /* ---------- the skies ----------
    Each is taller than the screen, because it moves a little with the page. --y puts the clouds of two neighbours on one height,
@@ -39,8 +39,8 @@
 .i-box{position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--cy) - var(--h)/2);width:var(--w);height:var(--h)}
 .i-hold{will-change:transform}
 .i-win{position:absolute;inset:0}
-.i-names{flex:1;display:grid;margin-left:2px;min-width:0}
-.i-names>span{grid-area:1/1;display:flex;align-items:center}
+.i-note{margin-left:auto;display:grid}
+.body-i .i-note>small{grid-area:1/1;font-size:12px}
 .i-pane{position:absolute;inset:34px 0 0 0;overflow:hidden}
 .i-pic{position:absolute;inset:0;will-change:transform}
 /* the pictures bring a window of their own; here they are only what is seen through this one */
@@ -48,20 +48,20 @@
 .body-i .i-pic .win::after,.body-i .i-pic .win .bar{display:none}
 .body-i .i-pic .win .scr{inset:0;content-visibility:visible}
 .body-i .i-pic .win.far .cv{visibility:inherit}
-.body-i .i-pic .win small{transition:opacity .5s}
-.body-i .i-small .i-pic .win small{opacity:0}                 /* too small to be read from so far away */
+/* the day needs no hours: the word and the mouse say it */
+.body-i .i-pic .q-day small{display:none}
+.body-i .i-pic .c-utilpulse-calm{--h:38}
 .i-tap{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
-/* the same window with nothing in it: shade, pane, lower edge, bar. It grows, and at the end it closes down to its bar */
+/* the same window with nothing in it: its shade, its shade when it is closed, pane, lower edge, bar */
 .i-big{visibility:hidden;pointer-events:none}
 .i-big i{position:absolute;left:0;right:0;background:#FBFDFF}
 .i-big i:nth-child(1){inset:0 12px;border-radius:15px;box-shadow:0 34px 70px -8px rgba(48,44,92,.34),0 8px 22px 12px rgba(48,44,92,.1)}
-.i-big i:nth-child(2){top:33px;bottom:15px}
-.i-big i:nth-child(3){bottom:0;height:16px;border-radius:0 0 15px 15px}
-.i-big i:nth-child(4){top:0;height:34px;border-radius:15px 15px 0 0;display:flex;align-items:center;gap:6px;padding:0 13px;background:#F6FAFD;border-bottom:1px solid rgba(11,46,99,.08)}
-.i-big.i-shut i:nth-child(4){border-radius:15px;border-color:transparent;background:#FBFDFF}
-.i-big i:nth-child(4)::before{content:'';position:absolute;z-index:-1;inset:0;border-radius:15px;box-shadow:0 12px 26px -8px rgba(48,44,92,.4);opacity:0;transition:opacity .4s}
-.i-big.i-shut i:nth-child(4)::before{opacity:1}
+.i-big i:nth-child(2){top:0;height:50px;border-radius:15px;box-shadow:0 14px 30px -8px rgba(48,44,92,.4),0 1px 5px rgba(48,44,92,.1)}
+.i-big i:nth-child(3){top:20px;height:250%;overflow:hidden;background:none}
+.i-big u{position:absolute;inset:0;background:#FBFDFF}
+.i-big i:nth-child(4){bottom:0;height:17px;border-radius:0 0 15px 15px}
+.i-big i:nth-child(5){top:0;height:34px;border-radius:15px 15px 0 0;display:flex;align-items:center;gap:6px;padding:0 13px;background:#F6FAFD;border-bottom:1px solid rgba(11,46,99,.08)}
 .i-big s{width:9px;height:9px;border-radius:50%;background:#CADDF0;flex:none}
 .i-big b{font:500 13px/1 var(--sa);color:#3F5B80;margin-left:9px;opacity:0}
 
@@ -80,7 +80,8 @@
 .i-light .i-l b{text-decoration-color:var(--sun)}
 .i-light .i-h em.sc{color:var(--sun)}
 .rest .i-light .i-h+.i-s,.rest .i-low .i-h+.i-s{margin-top:32px}      /* the g of the stage and the y of yet hang low */
-.i-far{top:max(var(--sv)*14,84px)}
+/* above the small window, in the middle of what is free there */
+.i-far{top:60px;height:calc(var(--cy) + var(--sv)*11 - var(--h)*.18 - 60px);display:flex;flex-direction:column;justify-content:center;align-items:center}
 .i-low{top:calc(var(--cy) + var(--h)*.2 + var(--gap))}
 /* in the middle of what the top bar leaves free: alone, or in the window when it is close */
 .i-mid,.i-in{top:60px;height:calc(100% - 60px);display:flex;flex-direction:column;justify-content:center;align-items:center}
@@ -93,9 +94,11 @@
   .rest .i-h+.i-s{margin-top:clamp(14px,3.8vh,36px)}
   .rest .i-light .i-h+.i-s,.rest .i-low .i-h+.i-s{margin-top:clamp(20px,5vh,46px)}
   .i-mid,.i-in{top:78px;height:calc(100% - 78px)}
+  .i-far{top:78px;height:calc(var(--cy) + var(--sv)*11 - var(--h)*.18 - 78px)}
   .i-in .i-h{max-width:calc(var(--w)*1.2)}
 }
 @media (max-width:374px){.rest .i-l{font-size:26px}}
+@media (max-width:340px){.body-i{--gap:28px}.i-h{font-size:47px}.rest .i-l{font-size:23.5px}}
 @media (min-width:700px) and (max-aspect-ratio:1/1){.i-h{font-size:68px}.rest .i-l{font-size:32px}}
 /* a phone on its side */
 @media (min-aspect-ratio:1/1) and (max-height:480px){.body-i{--gap:18px;--cy:calc(var(--sv)*50)}.rest .i-l .i-s{margin-top:10px}}

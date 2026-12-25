@@ -9,7 +9,7 @@
 // The finger moves the picture through the window. When the page stands still the picture always comes to rest at a
 // stop, so there is no half finished state to stop at. Only the picture moves then, never the page.
 (function(){
-  var STEP=.75;                       // screens of scrolling from one stop to the next (also in i.css)
+  var STEP=Covers.quiet?.9:.66;       // screens of scrolling from one stop to the next. Without motion: as far as the space bar goes, so each press brings one
   // id: a project, l: its line (the name in <b>). A stop without a project has big words, h, and a small line, s.
   // light: light letters, for the night
   var STOPS=[
@@ -19,9 +19,9 @@
     {id:'crm',l:'Could Frappe replace Salesforce? The <b>CRM</b> I built says yes.'},
     {id:'utildraw',l:'Say what you need, and <b>UtilDraw</b> draws it three ways.'},
     {at:'in',h:'I build the scary part <em class="sc">first</em>',s:'If it holds, I say yes.'},
-    {id:'rag',l:'My open source <b>RAG</b> reads the tables too.'},
+    {id:'rag',l:'Most document chats skip tables. My open source <b>RAG</b> reads them.'},
     {id:'devhack',l:'Our college had no real hackathon, so three of us built <b>DevHack</b>.'},
-    {id:'sih',light:1,l:'I was the substitute. We won <b>Smart India Hackathon 2024</b> anyway.',s:'My second national win, after Smart Agro Hackathon 2023.'},
+    {id:'sih',light:1,l:'I was the substitute. We won <b>Smart India Hackathon 2024</b> anyway.',s:'My second national win, after Smart Agro.'},
     {at:'mid',light:1,h:'Some work needs <em class="sc">a stage</em>',s:'I spoke twice at Microsoft Season of AI and hosted three international IEEE conferences.'},
     {at:'low',h:'Not this one <em class="sc">yet</em>',s:'I’m helping to build it on-site at L&amp;T Finance, for Utilitarian Labs.'}
   ];
@@ -31,26 +31,25 @@
   var LAST=STOPS.length-1, NEAR=5, DARK=8, STAGE=9;     // where the window comes close, where the letters turn light, where the lights go down
   var FAR=.36;                        // the size of the window at the start
   var LIFT=.3;                        // how far above its sill it rests when it is closed (also in i.css)
-  var BAR=34;                         // the height of its bar, which is all that is left then
-  var START=.28;                      // so much of a step, and the next picture comes
+  var SHUT=50;                        // how tall it is then: its bar and a slit of the pane
+  var START=.24;                      // so much of a step, and the next picture comes
   var BAND=.2;                        // on a long way: a picture moves this much of a step before and after the middle between two stops
   var DRIFT=4;                        // the sky goes with the page, but slowly: per cent of its height in a step
 
   function html(){
-    var dots='<s></s><s></s><s></s>', bar=function(p,k){
-      if(!p.id) return '';
-      var c=Covers.D[p.id+'-calm']; return '<span data-k="'+k+'"><b>'+c.ttl+'</b>'+(c.smp?'<small>sample data</small>':'')+'</span>';      // what the bar says while a project is in the window
-    };
-    return '<section class="i-track" id="work" data-off="0">'+
+    var dots='<s></s><s></s><s></s>';
+    // the name of a project is in the line under the window, so the bar only says when the data in it is made up
+    function sample(p,k){ return p.id&&Covers.D[p.id+'-calm'].smp?'<small data-k="'+k+'">sample data</small>':''; }
+    return '<section class="i-track" id="work" data-off="0" style="--step:'+STEP*100+';--steps:'+LAST+'">'+
       '<div class="i-stage">'+
         '<div class="i-skies">'+SKIES.map(function(s,k){ return '<div class="i-sky'+(k<2?' i-turn':'')+'" data-n="'+s[0]+'">'+Site.sky(s[0],0)+'</div>'; }).join('')+'</div>'+
         '<i class="i-mist i-top"></i><i class="i-mist i-end"></i>'+
         '<div class="i-room">'+
           '<div class="i-hold i-box">'+
-            '<div class="win i-win"><div class="bar">'+dots+'<div class="i-names" aria-hidden="true">'+STOPS.map(bar).join('')+'</div></div>'+
+            '<div class="win i-win"><div class="bar">'+dots+'<div class="i-note">'+STOPS.map(sample).join('')+'</div></div>'+
               '<div class="i-pane">'+STOPS.map(function(p,k){ return p.id?'<div class="i-pic" data-k="'+k+'" data-cover="'+p.id+'-calm"></div>':''; }).join('')+'</div></div>'+
           '</div>'+
-          '<div class="i-big i-box" aria-hidden="true"><i></i><i></i><i></i><i>'+dots+'<b>Loan documents</b></i></div>'+
+          '<div class="i-big i-box" aria-hidden="true"><i></i><i></i><i><u></u></i><i></i><i>'+dots+'<b>Loan documents</b></i></div>'+
           STOPS.map(function(p,k){
             var small=p.s?'<span class="i-s">'+p.s+'</span>':'';
             return '<div class="i-say'+(p.at?' i-'+p.at:'')+(p.light?' i-light':'')+'" data-k="'+k+'">'+
@@ -71,25 +70,26 @@
     function $(s){ return R.querySelector(s); }
     function all(s){ return [].slice.call(R.querySelectorAll(s)); }
     function at(l){ return l.map(function(e){ return {e:e,k:+e.getAttribute('data-k')}; }); }
-    var track=$('.i-track'), room=$('.i-room'), hold=$('.i-hold'), win=$('.i-win'), big=$('.i-big'), part=big.children, label=$('.i-big b'),
+    var track=$('.i-track'), room=$('.i-room'), hold=$('.i-hold'), win=$('.i-win'), big=$('.i-big'), part=big.children, blind=$('.i-big u'), label=$('.i-big b'),
         top=$('.i-top'), end=$('.i-end'),
-        pics=at(all('.i-pic')), names=at(all('.i-names>span')), says=at(all('.i-say')),
+        pics=at(all('.i-pic')), notes=at(all('.i-note>small')), says=at(all('.i-say')),
         skies=all('.i-sky').map(function(e,k){ var s=SKIES[k]; return {e:e,n:s[0],a:s[1],b:s[2]||s[1]}; });
 
     // ---- sizes
-    var sv=0, step=1, box={}, close={};
+    var sv=0, step=1, box={}, close={}, deep=0;
     function size(){
       var W=room.clientWidth, bar=W<760?60:78;
       sv=room.clientHeight; step=sv*STEP;
-      box={y:hold.offsetTop,w:hold.offsetWidth,h:hold.offsetHeight};
+      box={y:hold.offsetTop,w:hold.offsetWidth,h:hold.offsetHeight}; deep=blind.offsetHeight;
       // close up it is as large as it can be with some sky left on every side. On an upright screen it also grows taller
       var up=W<room.clientHeight, z=up?(W-2*Math.max(14,W*.036))/box.w:Math.min(1.42,(sv-bar)*.85/box.h,(W-160)/box.w);
       close={z:z,h:up?sv*.6:box.h*z,y:bar+(sv-bar)/2};
       last={}; put();
     }
 
-    // ---- where things are.  p: the page, in stops. v: the stop the window is at, w: the same for the sky, which takes its time
-    var p=0, v=0, w=0, moved=0, y0=null, then=0, last={}, now=-1;
+    // ---- where things are.  p: the page, in stops (page: the same, but it may be before the first or after the last one).
+    // v: the stop the window is at, w: the same for the sky, which takes its time
+    var p=0, page=0, v=0, w=0, moved=0, y0=null, then=0, last={}, now=-1;
     // home: the stop where the window last came to rest, from: where the page stood then
     var home=0, from=0;
     function css(e,key,prop,val){ if(last[key]!==val){ last[key]=val; e.style[prop]=val; } }
@@ -109,12 +109,12 @@
         css(s.e,'p'+s.k+'v','visibility',on?'inherit':'hidden');
         if(on) css(s.e,'p'+s.k,'transform','translate3d(0,'+(d*100).toFixed(2)+'%,0)');
       });
-      names.forEach(function(s){ fade(s.e,'n'+s.k,clamp(1-Math.abs(s.k-u)*2.4)*clamp(near*3-2)); });
+      notes.forEach(function(s){ fade(s.e,'n'+s.k,clamp(1-Math.abs(s.k-u)*2.4)); });
       says.forEach(function(s){
         var d=s.k-v, o=clamp(1.25-Math.abs(d)*3.2);
         if(s.k>=DARK-1) o=Math.min(o,clamp(2.3-Math.abs(s.k-w)*4));                       // from dusk on light and dark letters take turns: they wait for their sky
         css(s.e,'s'+s.k+'o','opacity',o.toFixed(3));
-        if(!s.k) css(s.e,'s0d','display',o?'block':'none');                                 // the greeting is gone once you are in. The other words stay for those who listen to the page
+        if(!s.k) css(s.e,'s0d','display',o?'':'none');                                 // the greeting is gone once you are in. The other words stay for those who listen to the page
         if(o>0) css(s.e,'s'+s.k,'transform','translate3d(0,'+(quiet?0:d*34).toFixed(1)+'px,0)');
       });
 
@@ -124,19 +124,21 @@
       css(hold,'holdv','visibility',blank||lit<.004?'hidden':'visible');
       css(hold,'holdo','opacity',lit.toFixed(3));
 
-      // the same window with nothing in it. It is made of four parts (shade, pane, lower edge, bar), so that it can grow taller,
-      // or close down to its bar, without its corners being pulled
+      // the same window with nothing in it. It is made of parts (shade, shade when it is closed, pane, lower edge, bar), so that it
+      // can grow taller, or close down to a slit, without its corners being pulled
       css(big,'bigv','visibility',blank&&lit>.004?'visible':'hidden');
       if(blank){
-        var z=mix(1,close.z,g), h=mix(mix(box.h,close.h,g)/z,BAR,c), more=(h-box.h)/2, y=g*(close.y-box.y-box.h/2)+c*((box.h-BAR)/2-box.h*LIFT);
+        var z=mix(1,close.z,g), h=mix(mix(box.h,close.h,g)/z,SHUT,c), more=(h-box.h)/2, y=g*(close.y-box.y-box.h/2)+c*((box.h-SHUT)/2-box.h*LIFT);
         css(big,'big','transform','translate3d(0,'+y.toFixed(1)+'px,0) scale('+z.toFixed(4)+')');
         css(big,'bigo','opacity',lit.toFixed(3));
         css(part[0],'b0','transform','scaleY('+(h/box.h).toFixed(4)+')');
         css(part[0],'b0o','opacity',(1-c).toFixed(3));
-        css(part[1],'b1','transform','scaleY('+(Math.max(0,h-48)/(box.h-48)).toFixed(4)+')');
-        css(part[2],'b2','transform','translate3d(0,'+more.toFixed(1)+'px,0)');
-        css(part[3],'b3','transform','translate3d(0,'+(-more).toFixed(1)+'px,0)');
-        big.classList.toggle('i-shut',c>.8);
+        css(part[1],'b1','transform','translate3d(0,'+(-more).toFixed(1)+'px,0)');
+        css(part[1],'b1o','opacity',c.toFixed(3));
+        css(part[2],'b2','transform','translate3d(0,'+(-more).toFixed(1)+'px,0)');                // the pane is drawn up behind the bar like a blind
+        css(blind,'blind','transform','translate3d(0,'+(h-35-deep).toFixed(1)+'px,0)');
+        css(part[3],'b3','transform','translate3d(0,'+more.toFixed(1)+'px,0)');
+        css(part[4],'b4','transform','translate3d(0,'+(-more).toFixed(1)+'px,0)');
         fade(label,'label',soft((v-LAST+.45)/.4));
       }
 
@@ -150,7 +152,8 @@
         if(here||comes) css(s.e,'k'+k,'transform','translate3d(0,'+(-d*DRIFT).toFixed(2)+'%,0)');
       });
       css(top,'top','opacity',Math.max(1-soft(w),clamp(1-p*7)).toFixed(3));
-      css(end,'end','opacity',soft(w-LAST+1).toFixed(3));
+      // a quick page leaves before the last sky is there. The mist is there in time all the same, or the sky would end in a hard edge
+      css(end,'end','opacity',Math.max(soft(w-LAST+1),clamp((page-LAST+.1)/.3)).toFixed(3));
 
       // what can be pressed
       var n=Math.round(v); if(n!==now){
@@ -158,7 +161,6 @@
         says.forEach(function(s){ s.e.classList.toggle('i-now',s.k===n); });
         win.setAttribute('data-lit',skies.filter(function(s){ return n>=s.a&&n<=s.b; })[0].n.replace('b-',''));
         hold.classList.toggle('i-tap',n===0||!!STOPS[n].id);
-        hold.classList.toggle('i-small',n===0);
       }
     }
 
@@ -183,8 +185,8 @@
       n=n||performance.now();
       var r=track.getBoundingClientRect(), dt=Math.min(64,n-then||16), to; then=n;
       if(r.bottom<-sv||r.top>sv*1.5) return false;
-      p=Math.max(0,Math.min(LAST,-r.top/step));
-      if(y0===null){ home=v=w=Math.round(p); from=p; }
+      var old=p; page=-r.top/step; p=Math.max(0,Math.min(LAST,page));
+      if(y0===null||Math.abs(p-old)>1.5){ home=v=w=Math.round(p); from=p; }                       // the beginning, or a jump that no finger makes: be there at once
       if(r.top!==y0){ y0=r.top; moved=n; }
       if(quiet){ home=v=w=rest(); from=p; put(); return false; }
       if(n-moved>170){ to=rest(); if(to!==home){ home=to; from=p; } } else to=follow();
