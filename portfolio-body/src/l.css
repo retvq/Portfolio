@@ -1,0 +1,161 @@
+/* Body l, "By numbers": seven numerals cut out of the page, each with its sky behind it, and an eighth that is only drawn.
+   Upright screens count in --v, about a hundredth of the width; lying ones in --u, about a hundredth of the height. */
+.body-l{--v:min(1vw,.55vh);--u:min(1vh,.625vw);--side:max(24px,6vw);--say:27px;--big:clamp(52px,14.4vw,84px);overflow-anchor:none}
+.body-l section{position:relative}
+.body-l h2{font:400 var(--big)/1 var(--se);letter-spacing:-.018em;text-align:center}
+.body-l h2 em.sc{color:var(--blue);line-height:.92}
+.body-l h3{font:400 var(--say)/1.2 var(--se);letter-spacing:-.004em;text-wrap:balance}
+.body-l h3 em.sc{margin-right:.16em;font-size:1.34em;color:var(--blue)}
+.body-l p{font-size:16px;line-height:1.5;color:var(--soft)}
+.l-nb{white-space:nowrap}
+.l-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the stencil: the sky far behind, over it the sheet of paper with the hole in it */
+.l-n{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.l-cut{position:relative;overflow:hidden}
+.l-far{position:absolute;left:1px;right:1px;top:-17vh;bottom:calc(-17vh - var(--deep,0px))}
+.l-far::after{content:'';position:absolute;inset:0;background:var(--tint,none)}      /* the paintings end almost white: a little more colour keeps the edge */
+.l-paper{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 5px rgba(8,38,86,.36))}
+.l-paper path{fill:#EAF1F8}
+.l-mon{position:absolute}
+.l-mon .win{position:absolute;inset:0}
+
+/* what it counts, and the name that opens the story */
+.l-t p{margin-top:12px}
+.l-to{display:inline-flex;align-items:center;gap:.5em;min-height:44px;margin-top:8px;font-weight:600!important;font-size:16px!important}
+.l-to svg{color:var(--blue);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.l-ab{position:absolute;color:var(--blue);font-size:50px!important;transform:rotate(-8deg);transform-origin:0 100%}
+
+/* the seven, one by one: their light first, their place below */
+.l-2{--tint:linear-gradient(rgba(31,127,192,.10) 35%,rgba(46,138,204,.46) 74%)}
+.l-2 .sky{transform:scaleX(-1)}      /* clouds where the stroke is thick */
+.l-1{--tint:linear-gradient(rgba(190,150,70,0) 30%,rgba(226,186,96,.34) 75%)}
+.l-3{--tint:linear-gradient(rgba(108,122,204,.34),rgba(196,128,170,.40))}
+.l-60{--tint:linear-gradient(rgba(96,60,150,0) 40%,rgba(196,96,136,.34) 80%)}
+.l-0,.l-100{--tint:linear-gradient(rgba(31,127,192,0) 40%,rgba(31,127,192,.5) 75%)}
+
+.body-l .l-floors{fill:none;stroke:#EAF1F8;stroke-width:6}
+.l-lit{fill:#F2E77E;opacity:0;animation:l-lit 15s linear infinite}
+.l-lit1{animation-delay:5s}.l-lit2{animation-delay:10s}
+@keyframes l-lit{0%{opacity:0}4%,31%{opacity:1}36%,100%{opacity:0}}
+.off .l-lit{animation-play-state:paused}
+
+.l-pick{position:relative;flex:none;-webkit-tap-highlight-color:transparent}
+.l-pale{position:absolute;inset:0;width:100%;height:100%;fill:#CCDCEC}
+.l-pick .l-cut{transition:opacity .9s ease}
+.l-pick[aria-pressed=false] .l-cut{opacity:0}
+
+.l-stars{position:absolute}
+.l-stars path{fill:none;stroke:#fff;stroke-linecap:round}
+.l-st0{stroke-width:21;opacity:.95}.l-st1{stroke-width:27}.l-st2{stroke-width:18;opacity:.85}
+.l-us{fill:#F2E77E;transform-box:fill-box;transform-origin:50% 50%}
+.l-glow{fill:#F2E77E;opacity:.26;transform-box:fill-box;transform-origin:50% 50%;animation:l-glow 3.4s ease-in-out infinite alternate}
+@keyframes l-glow{from{opacity:.14;transform:scale(.7)}to{opacity:.38;transform:scale(1.1)}}
+.l-500 .l-n{border-radius:22px;overflow:hidden}
+.l-500 .sky::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(11,22,62,.5) 40%,rgba(11,22,62,0))}      /* the painted stars step back behind the counted ones */
+
+.l-line{display:block;width:100%;overflow:visible}
+.l-line path{fill:none;stroke:var(--blue);stroke-width:1.6;vector-effect:non-scaling-stroke}
+
+/* ---------- upright: the numbers take turns, middle, right, left, small, large */
+@media not all and (min-aspect-ratio:1/1){
+  .l-s{padding:0 var(--side)}
+  .l-s+.l-s{margin-top:34vh}
+  .l-open{padding:52px var(--side) 56px}
+  .body-l h2 em.sc{display:block}
+
+  .l-0 .l-n{width:calc(var(--v)*73);margin:0 auto}
+  .l-0 .l-mon{left:8%;right:8%;top:35%;height:29%}
+  .l-0 .l-t{max-width:300px;margin:34px auto 0;text-align:center}
+
+  .l-1 .l-n{width:calc(var(--v)*57);margin:0 -4vw 0 auto}
+  .l-1 .l-t{position:absolute;left:var(--side);bottom:calc(var(--v)*6);width:calc(94vw - var(--side) - var(--v)*40)}
+  .l-1 h3{text-wrap:wrap}
+
+  .l-2 .l-n{width:calc(var(--v)*70);margin-left:-6px}
+  .l-2 .l-ab{left:-2px;top:-14px}
+  .l-2 .l-mon{left:27%;width:100%;top:51%;height:32%}
+  .l-2 .l-t{margin-top:34px;max-width:310px}
+
+  .l-3 .l-n{display:flex;justify-content:center;gap:calc(var(--v)*5)}
+  .l-pick .l-cut{height:calc(var(--v)*36)}
+  .l-3 .l-t{margin-top:30px;text-align:center}
+
+  .l-60 .l-n{width:calc(var(--v)*84)}
+  .l-60 .l-t{margin-top:30px}
+
+  .l-100 .l-n{width:calc(var(--v)*93);margin:0 auto;padding-bottom:calc(var(--v)*31);left:50%;transform:translateX(-50%)}
+  .l-100 .l-ab{left:0;top:-30px}
+  .l-100 .l-mon{left:9%;right:9%;top:34%;bottom:0}
+  .l-100 .l-t{margin-top:34px;text-align:center}
+
+  .l-500{padding:0 10px}
+  .l-500 .l-n{height:52vh}
+  .l-us{transform:scale(1.5)}
+  .l-stars{left:7%;width:86%;top:32%;transform:translateY(-50%)}
+  .l-500 .l-t{padding:0 calc(var(--side) - 10px);margin-top:30px}
+
+  .l-s.l-also{margin:42vh 0}
+  .l-also h3{max-width:310px}
+  .l-also h3+h3{margin-top:26px}
+  .l-how{text-align:center}
+  .l-how p{max-width:270px;margin:26px auto 0}
+
+  .l-5 .l-n{width:calc(var(--v)*48);margin:0 auto;cursor:auto}
+  .l-5 .l-ab{left:-34px;top:-26px}
+  .l-5 .l-t{text-align:center;max-width:300px;margin:30px auto 0}
+  .l-5{padding-bottom:24vh}
+}
+
+/* ---------- lying: each number has a side of its own */
+@media (min-aspect-ratio:1/1){
+  .body-l{--say:calc(var(--u)*4.6);--big:calc(var(--u)*11);--in:11vw}
+  .body-l p{font-size:max(16px,calc(var(--u)*2))}
+  .l-to{font-size:max(16px,calc(var(--u)*2))!important}
+  .l-ab{font-size:calc(var(--u)*9)!important}
+  .l-s{padding:0 var(--in)}
+  .l-s+.l-s{margin-top:27vh}
+  .l-open{padding:calc(var(--u)*7) var(--in) calc(var(--u)*9)}
+
+  .l-0 .l-n{width:calc(var(--u)*51);margin:0 auto}
+  .l-0 .l-mon{left:8%;right:8%;top:31%;height:35%}
+  .l-0 .l-t{max-width:calc(var(--u)*52);margin:calc(var(--u)*5) auto 0;text-align:center}
+
+  .l-1 .l-n{width:calc(var(--u)*38);margin:0 6vw 0 auto}
+  .l-1 .l-t{position:absolute;left:var(--in);bottom:34%;width:calc(var(--u)*50)}
+
+  .l-2 .l-n{width:calc(var(--u)*54)}
+  .l-2 .l-ab{left:-3%;top:-3%}
+  .l-2 .l-mon{left:62%;width:112%;top:22%;height:38%}
+  .l-2 .l-t{position:absolute;left:calc(var(--in) + var(--u)*76);bottom:0;width:calc(var(--u)*46)}
+
+  .l-3 .l-n{display:flex;justify-content:center;gap:calc(var(--u)*8)}
+  .l-pick .l-cut{height:calc(var(--u)*40)}
+  .l-3 .l-t{margin-top:calc(var(--u)*6);text-align:center}
+
+  .l-60 .l-n{width:calc(var(--u)*82);margin-left:auto}
+  .l-60 .l-t{position:absolute;left:var(--in);bottom:0;width:calc(var(--u)*38)}
+
+  .l-100 .l-n{width:calc(var(--u)*106);margin:0 auto;padding-bottom:calc(var(--u)*10)}
+  .l-100 .l-ab{left:0;top:calc(var(--u)*-5)}
+  .l-100 .l-mon{left:29%;right:23%;top:42%;bottom:0}
+  .l-100 .l-t{margin-top:calc(var(--u)*5);text-align:center}
+
+  .l-500 .l-n{height:60vh}
+  .l-500 .sky>i{background-image:url(sc/night-p.webp)!important;background-position:50% 0}      /* its stars stand above the clouds, not between them */
+  .l-stars{left:50%;width:calc(var(--u)*84);top:44%;transform:translate(-50%,-50%)}
+  .l-500 .l-t{margin-top:calc(var(--u)*5);text-align:center}
+
+  .l-s.l-also{width:fit-content;max-width:calc(var(--u)*110 + 22vw);margin:46vh auto}
+  .l-also h3+h3{margin-top:calc(var(--u)*3)}
+  .l-how{text-align:center}
+  .l-how p{max-width:calc(var(--u)*50);margin:calc(var(--u)*3.4) auto 0}
+
+  .l-5{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);padding-bottom:16vh}
+  .l-5 .l-n{width:calc(var(--u)*38);flex:none;cursor:auto}
+  .l-5 .l-ab{left:-14%;top:-6%}
+  .l-5 .l-t{width:calc(var(--u)*46)}
+}
+
+@media (hover:hover){.l-to:hover svg{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.l-lit0{opacity:1}.l-glow{opacity:.3}}
