@@ -3,7 +3,7 @@
 // back (one zoom, tied to the scroll) until the page around the detail turns out to be the inside of a monitor in a painted sky.
 // Near, then far, then quiet. Everything in the pictures is SVG and CSS, so it stays sharp at any size.
 (function(){
-  var PAGE='#EAF1F8', NAVY='#0B2E63', BLUE='#1F7FC0', SOFT='#BDD3E8', MID='#9DBEDD';
+  var PAGE='#EAF1F8', NAVY='#0B2E63', BLUE='#1F7FC0';
   var W=300, N=0;                              // the pictures are drawn on a sheet of 300 by 230. N counts them, for the names of their gradients
 
   function shade(id,x2,y2,stops){ return '<linearGradient id="'+id+'" x1="0" y1="0" x2="'+x2+'" y2="'+y2+'">'+tones(stops)+'</linearGradient>'; }
@@ -23,9 +23,9 @@
 
   // ---------- the four pictures. eye: middle and width of the detail on that sheet. html: the detail, and everything around it (.o-rest)
 
-  // A note at one seat of a long table. In the end there is one at every seat
+  // A note at one seat of a long table. In the end there is one at every seat, and every one of them gets written
   function note(){
-    N++; var r=chance(41), x=210, y=147, seats='', others='';
+    N++; var r=chance(41), t=chance(5), x=210, y=147, seats='', others='', words='', top=[48,60,204,113];
     // handwriting that nobody can read: words of small loops and arches
     function scrawl(x,y,w){
       var d='', end=x+w, k, h, a;
@@ -41,27 +41,33 @@
       }
       return d;
     }
-    function sheet(x,y,turn,steps,inside){
-      return '<g transform="translate('+x+' '+y+') rotate('+turn+')">'+
-        soft(steps,function(k){ return '<path d="M-10-12h20v21l-4 4h-16z" transform="translate(.2 '+n(.3+k*.7)+')" fill="'+NAVY+'" stroke="'+NAVY+'" stroke-width="'+n(k*2.4)+'" stroke-linejoin="round" opacity="'+n(.2/steps)+'"/>'; })+
-        '<path d="M-10-12.5h20v21l-4 4h-16z" fill="url(#o-paper'+N+')"/>'+inside+'<path d="M10 8.5l-4 4c.4-1.5.3-2.9-.3-4.2 1.4.6 2.8.6 4.3.2z" fill="url(#o-fold'+N+')"/></g>';
+    function lie(x,y,turn,inside){ return '<g transform="translate('+x+' '+y+') rotate('+turn+')">'+inside+'</g>'; }
+    // steps: how many shapes the shadow is made of. Black, because a blue as thin as this is rounded to violet
+    function sheet(steps,dark,inside){
+      return soft(steps,function(k){ return '<path d="M-10-12h20v21l-4 4h-16z" transform="translate(.2 '+n(.3+k*.7)+')" stroke="#000" stroke-width="'+n(k*2.4)+'" stroke-linejoin="round" opacity="'+(dark/steps).toFixed(4)+'"/>'; })+
+        '<path d="M-10-12.5h20v21l-4 4h-16z" fill="url(#o-paper'+N+')"/>'+inside+'<path d="M10 8.5l-4 4c.4-1.5.3-2.9-.3-4.2 1.4.6 2.8.6 4.3.2z" fill="url(#o-fold'+N+')"/>';
     }
     [90,150,210].forEach(function(c,i){
       seats+='<rect x="'+(c-16)+'" y="51" width="32" height="20" rx="6"/><rect x="'+(c-16)+'" y="162" width="32" height="20" rx="6"/>';
-      [[86,180],[147,0]].forEach(function(s,k){ if(i===2&&k) return;
-        others+=sheet(c,s[0],s[1]+[-4,3,5,2,-3][i*2+k],2,'<path class="o-written" style="--i:'+[2,0,3,1,4][i*2+k]+'" d="'+scrawl(-7,-5,8)+scrawl(-7,.5,14)+scrawl(-7,5,10)+'"/>'); });
+      [[86,180],[147,0]].forEach(function(s,k){ if(i===2&&k) return; var turn=s[1]+[-4,3,5,2,-3][i*2+k];
+        others+=lie(c,s[0],turn,sheet(7,.3,''));
+        words+=lie(c,s[0],turn,'<path class="o-written" style="--i:'+[2,0,3,1,4][i*2+k]+'" d="'+scrawl(-7,-5,8)+scrawl(-7,.5,14)+scrawl(-7,5,10)+'"/>'); });
     });
-    return {eye:[x,y,20],html:'<defs>'+shade('o-paper'+N,.5,1,[[0,'#FFFFFF'],[.6,'#FBFDFF'],[1,'#EDF4FA']])+shade('o-fold'+N,1,1,[[0,'#C9DAEA'],[.5,'#FFFFFF'],[1,'#E3EDF6']])+shade('o-table'+N,.3,1,[[0,'#D9E7F4'],[1,'#C6DAEC']])+'</defs>'+
-      '<g class="o-rest"><g fill="'+SOFT+'">'+seats+'</g><rect x="48" y="60" width="204" height="113" rx="24" fill="url(#o-table'+N+')"/>'+others+'</g>'+
-      sheet(x,y,-4,9,'<path d="M-7.4-5.6c3.3-.8 8.3-1.1 13-.8l.3 2.2c-4.2-.2-9.2.1-13 .9z" fill="#F2E77E" opacity=".85"/><text class="o-you" x="-6.6" y="-3.9">for you</text><path class="o-pen" d="'+scrawl(-6.8,1.7,14)+scrawl(-6.8,5.5,13.5)+scrawl(-6.8,9.3,10)+'"/>')};
+    return {eye:[x,y,20],html:'<defs>'+shade('o-paper'+N,.5,1,[[0,'#FFFFFF'],[.6,'#FBFDFF'],[1,'#EDF4FA']])+shade('o-fold'+N,1,1,[[0,'#C9DAEA'],[.5,'#FFFFFF'],[1,'#E3EDF6']])+shade('o-table'+N,.35,1,[[0,'#8FB9DC'],[1,'#5F94C6']])+
+      '<clipPath id="o-desk'+N+'"><rect x="'+top[0]+'" y="'+top[1]+'" width="'+top[2]+'" height="'+top[3]+'" rx="24"/></clipPath></defs>'+
+      '<g class="o-rest"><g fill="#A9C6E1">'+seats+'</g><g clip-path="url(#o-desk'+N+')"><rect x="'+top[0]+'" y="'+top[1]+'" width="'+top[2]+'" height="'+top[3]+'" fill="url(#o-table'+N+')"/><g opacity=".4">'+
+        dabs(170,['#B4D3EC','#7FAED6','#4C83B8'],1.3,function(){ var v=t(), k=v+t()*.7-.35; return [top[0]-6+t()*top[2],top[1]+v*top[3],8+t()*20,(t()-.5)*.8,k<.4?0:k<.7?1:2]; })+'</g></g>'+others+'<g class="o-round">'+words+'</g></g>'+
+      lie(x,y,-4,sheet(24,.19,'<path d="M-7.4-5.6c3.3-.8 8.3-1.1 13-.8l.3 2.2c-4.2-.2-9.2.1-13 .9z" fill="#F2E77E" opacity=".85"/><text class="o-you" x="-6.6" y="-3.9">for you</text><path class="o-pen" d="'+scrawl(-6.8,1.7,14)+scrawl(-6.8,5.5,13.5)+scrawl(-6.8,9.3,10)+'"/>'))};
   }
 
   // One lit flat with nothing in it but a bulb, in a tower of flats that are taken
   function flat(){
-    N++; var r=chance(7), PX=26, PY=28.5, w=17, h=20, X=115.5, Y=21, x=X+2*PX, y=Y+3*PY, mx=x+w/2, o='', s='', i, a, c;
+    N++; var r=chance(7), PX=26, PY=28.5, w=17, h=20, X=115.5, Y=21, x=X+2*PX, y=Y+3*PY, mx=x+w/2, o='', s='', tower='M105.5 230V39h26V11h37v28h26v191z', home=[9,16,4,18,14], i, a, c, box;
+    // the taken ones: dark, and now and then somebody is at home
     for(i=0;i<24;i++){
       c=i%3; a=Math.floor(i/3); if((!a&&c!==1)||(a===3&&c===2)) continue;
-      o+='<rect x="'+(X+c*PX)+'" y="'+(Y+a*PY)+'" width="'+w+'" height="'+h+'" rx=".8" fill="'+([4,12,20].indexOf(i)<0?SOFT:MID)+'"/>';
+      box='<rect x="'+(X+c*PX)+'" y="'+(Y+a*PY)+'" width="'+w+'" height="'+h+'" rx=".8"';
+      o+=box+' fill="url(#o-pane'+N+')"/>'+(home.indexOf(i)<0?'':box+' class="o-home" style="--i:'+home.indexOf(i)+'" fill="url(#o-warm'+N+')"/>');
     }
     // the wall is painted like the skies are, lighter near the lamp
     s=dabs(190,['#FFFDF0','#FCF2BE','#F2DC83','#E2C255'],.42,function(){
@@ -69,7 +75,10 @@
       return [bx,by,1+r()*2.2,(r()-.5)*.3,d<4.5?0:d<8.5?1:d<11?2:3];
     });
     return {eye:[mx,y+h/2,w],html:
-      '<g class="o-rest" data-from=".25" data-over=".45"><path d="M105.5 230V39h26V11h37v28h26v191z" fill="#DBE7F3"/>'+o+'</g>'+
+      '<defs>'+shade('o-eve'+N,0,1,[[0,PAGE],[.35,'#F1F2EE'],[1,'#FCEFC9']])+shade('o-wall'+N,.5,1,[[0,'#9DC0DF'],[1,'#6C9BC8']])+shade('o-pane'+N,.3,1,[[0,'#4A7DB3'],[1,'#6E9FCB']])+shade('o-warm'+N,0,1,[[0,'#FFF6D2'],[1,'#F3DC92']])+light('o-spill'+N,.5,.5,.5,[[0,'#FFF3B8',.95],[.4,'#FFEFA8',.5],[1,'#FFEFA8',0]])+'<clipPath id="o-tower'+N+'"><path d="'+tower+'"/></clipPath></defs>'+
+      '<g class="o-rest" data-from=".25" data-over=".45"><rect width="300" height="230" fill="url(#o-eve'+N+')"/><g clip-path="url(#o-tower'+N+')"><path d="'+tower+'" fill="url(#o-wall'+N+')"/><g opacity=".4">'+
+        dabs(230,['#BFD8EC','#86B0D6','#5587BA'],1.2,function(){ var u=r(), k=u+r()*.6-.3; return [103+u*90,10+r()*222,5+r()*11,(r()-.5)*.6,k<.35?0:k<.72?1:2]; })+'</g></g>'+o+
+        '<circle class="o-spill" cx="'+mx+'" cy="'+(y+h/2)+'" r="27" fill="url(#o-spill'+N+')"/></g>'+
       '<defs>'+light('o-glow'+N,.5,.4,.75,[[0,'#FFFBE6'],[.42,'#F9ECA8'],[1,'#EACF70']])+shade('o-floor'+N,0,1,[[0,'#DDBF5A'],[1,'#EFDA86']])+light('o-pool'+N,.5,.5,.5,[[0,'#FFFBE2',.95],[.5,'#FFF7CF',.6],[1,'#FFF3BE',0]])+light('o-halo'+N,.5,.5,.5,[[0,'#FFFFFF',.95],[.35,'#FFFBE0',.55],[1,'#FFF6C4',0]])+
       '<clipPath id="o-room'+N+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/></clipPath></defs>'+
       '<rect x="'+(x-1.9)+'" y="'+(y+h+1.3)+'" width="'+(w+3.8)+'" height="1.9" rx=".3" fill="#C3D6E9"/><rect x="'+(x-1.1)+'" y="'+(y-1.1)+'" width="'+(w+2.2)+'" height="'+(h+2.2)+'" rx=".4" fill="#FBFDFF"/><rect x="'+(x-1.9)+'" y="'+(y+h+.9)+'" width="'+(w+3.8)+'" height="1.3" rx=".3" fill="#FBFDFF"/>'+
@@ -82,14 +91,19 @@
 
   // A gap in somebody's working day, and what is in it
   function tea(){
-    N++; var r=chance(19), body='M155.2 105.2c0 6.3 2.9 9.6 4.4 11 1.5.7 3.3.7 4.8 0 1.5-1.4 4.4-4.7 4.4-11z', rows=[[24,96,104,196,204,276],[24,70,82,276],[24,146,180,276],[24,218,226,276],[24,60,68,160,172,276]], o='', own='', x=162;
+    N++; var r=chance(19), body='M155.2 105.2c0 6.3 2.9 9.6 4.4 11 1.5.7 3.3.7 4.8 0 1.5-1.4 4.4-4.7 4.4-11z', rows=[[24,96,104,196,204,276],[24,70,82,276],[24,146,180,276],[24,218,226,276],[24,60,68,160,172,276]], o='', own='', pale, deep, x=162;
+    // the brush runs along the bars. It is laid over all of them and cut out by their shapes
+    function brushed(bars,colours,from,to,count){
+      N++; return '<defs><clipPath id="o-bars'+N+'">'+bars+'</clipPath></defs>'+bars+'<g clip-path="url(#o-bars'+N+')" opacity=".5">'+dabs(count,colours,1.4,function(){ return [14+r()*266,from+r()*(to-from),6+r()*18,(r()-.5)*.7,Math.floor(r()*colours.length)]; })+'</g>';
+    }
     rows.forEach(function(p,i){
-      var y=29+i*39, s='';
-      for(var k=0;k<p.length;k+=2) s+='<rect x="'+p[k]+'" y="'+y+'" width="'+(p[k+1]-p[k])+'" height="9" rx="2.5"/>';
+      var y=27+i*39, s='';
+      for(var k=0;k<p.length;k+=2) s+='<rect x="'+p[k]+'" y="'+y+'" width="'+(p[k+1]-p[k])+'" height="13" rx="4"/>';
       if(i===2) own=s; else o+=s;
     });
+    pale=brushed(o,['#CFE2F1','#93BADB'],27,197,330); deep=brushed(own,['#56A6D9','#15609F'],105,118,70); N++;
     return {eye:[x,107,27],html:'<defs>'+shade('o-cup'+N,1,.25,[[0,'#6DB2DE'],[.28,'#2F8CCB'],[.7,'#1A6BAA'],[1,'#0F4C8A']])+shade('o-tea'+N,1,.4,[[0,'#F3E08E'],[1,'#CFAC4B']])+shade('o-dish'+N,1,.3,[[0,'#FFFFFF'],[1,'#BFD6EA']])+light('o-under'+N,.5,.5,.5,[[0,NAVY,.3],[.6,NAVY,.12],[1,NAVY,0]])+'<clipPath id="o-round'+N+'"><path d="'+body+'"/></clipPath></defs>'+
-      '<g fill="#D3E2F0">'+own+'</g><g class="o-rest" data-from=".2" data-over=".5" fill="'+SOFT+'">'+o+'</g><g class="o-rest" fill="'+BLUE+'">'+own+'</g>'+
+      '<g fill="#D3E2F0">'+own+'</g><g class="o-rest" data-from=".2" data-over=".5" fill="#B5D0E8">'+pale+'</g><g class="o-rest" fill="'+BLUE+'">'+deep+'</g>'+
       '<g class="o-day"><rect x="250" y="16" width="50" height="190" fill="'+PAGE+'"/><path class="o-rest" d="M250 16v190" stroke="'+NAVY+'" stroke-width="1.2"/></g>'+
       // the cup: its shadow, the dish, the handle, the body with the light on it, the tea, the steam
       '<g><ellipse cx="163" cy="118.3" rx="12.5" ry="2.7" fill="url(#o-under'+N+')"/><ellipse cx="'+x+'" cy="117" rx="9.8" ry="2" fill="#9DBEDC"/><ellipse cx="'+x+'" cy="116.6" rx="9.8" ry="2" fill="url(#o-dish'+N+')"/><ellipse cx="162.6" cy="116.7" rx="5.6" ry="1.2" fill="url(#o-under'+N+')"/>'+
@@ -101,21 +115,21 @@
       '<g class="o-steam" fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity=".9">'+soft(9,function(k){ return '<path d="M160.4 102.6c-2-2 1.9-3.6.3-6.1s1.7-3.5.4-5.7M164 102.9c-1.3-1.5 1.3-2.5.2-4.4s1-2.3.3-3.7" stroke-width="'+n(.3+k*2.8)+'" opacity=".1"/>'; })+'</g></g>'};
   }
 
-  // One name on five papers, spelled in two ways
+  // One name on five papers. One of them has a letter more
   function name(){
-    N++; var o='', i;
-    for(i=0;i<5;i++) if(i!==2) o+='<text x="64" y="'+(50+i*38)+'">Lakshmi</text><path class="o-tick" style="--i:'+(i<2?i:i-1)+'" d="M212 '+(42+i*38)+'l5 5 10-11"/>';
-    // the odd one is set in three pieces, so that its x can stand alone. First it becomes a name, then the others come and stand around it
-    return {eye:null,html:'<defs><linearGradient id="o-ink'+N+'" gradientUnits="userSpaceOnUse" x1="84" y1="110" x2="98" y2="128">'+tones([[0,'#58A9DC'],[.45,BLUE],[1,'#125A98']])+'</linearGradient></defs>'+
-      '<g class="o-names"><g class="o-rest" data-from=".3">'+o+'</g><text x="64" y="126" class="o-odd"><tspan class="o-rest" data-from=".12">La</tspan><tspan class="o-x" fill="url(#o-ink'+N+')">x</tspan><tspan class="o-rest" data-from=".12">mi</tspan></text></g>'};
+    N++; var o='', ticks='', i;
+    for(i=0;i<5;i++) if(i!==2){ o+='<text x="84" y="'+(50+i*38)+'">Vidya</text>'; ticks+='<path class="o-tick" style="--i:'+(i<2?i:i-1)+'" d="M200 '+(42+i*38)+'l5 5 10-11"/>'; }
+    // the odd one is set in three pieces, so that its h can stand alone. First it becomes a name, then the others come and stand around it
+    return {eye:null,html:'<defs><linearGradient id="o-ink'+N+'" gradientUnits="userSpaceOnUse" x1="118" y1="104" x2="132" y2="128">'+tones([[0,'#58A9DC'],[.45,BLUE],[1,'#125A98']])+'</linearGradient></defs>'+
+      '<g class="o-names"><g class="o-rest" data-from=".3">'+o+'<g class="o-round">'+ticks+'</g></g><text x="84" y="126" class="o-odd"><tspan class="o-rest" data-from=".12">Vid</tspan><tspan class="o-x" fill="url(#o-ink'+N+')">h</tspan><tspan class="o-rest" data-from=".12">ya</tspan></text></g>'};
   }
 
   // ---------- the pages of the piece
   var STAGES={
     meetingiq:{sky:'white',pic:note,near:'Somebody took notes',n:'MeetingIQ',p:'I built an AI that writes everyone in the meeting their own minutes.',story:'meetingiq'},
-    utilpulse:{sky:'day',pic:tea,bar:'sample data',near:'It’s only tea',n:'UtilPulse',p:'It shows about 100&nbsp;people where the workday went. Two of us built it.',story:'utilpulse'},
-    crm:{sky:'gold',pic:flat,bar:'sample data',near:'One flat, <em class="sc">still free</em>',n:'Real estate CRM',p:'I rebuilt a client’s Salesforce screens in Frappe. They went with Frappe.',story:'crm'},
-    now:{sky:'dawn',pic:name,bar:'sample data',near:'One letter is off',n:'Right now',p:'I’m on-site at L&amp;T Finance for Utilitarian Labs, building AI that checks loan papers.'}
+    utilpulse:{sky:'day',pic:tea,bar:'sample data',near:'It’s only tea',n:'UtilPulse',p:'It shows about 100&nbsp;people where the workday went.',story:'utilpulse'},
+    crm:{sky:'gold',pic:flat,bar:'sample data',near:'One flat, <em class="sc">still free</em>',n:'Real estate CRM',p:'I rebuilt a client’s Salesforce screens in Frappe. They chose mine.',story:'crm'},
+    now:{sky:'dawn',pic:name,bar:'sample data',near:'One letter too many',n:'Right now',p:'I’m on-site at L&amp;T Finance for Utilitarian Labs, building AI that checks loan papers.'}
   };
 
   // end: 0 only the near words, 1 only the far ones, nothing for both
@@ -144,9 +158,9 @@
       return pull('meetingiq','work')+
         '<section class="o-q"><div id="approach" data-off="300"><h2>I start with one <em class="sc">small thing</em></h2><p>The part that could sink the project.<br>If it floats, I build the rest.</p></div></section>'+
         pull('utilpulse')+
-        '<section class="o-q"><h2>I’ve won two national hackathons</h2><p>'+story('sih','Smart India')+' in&nbsp;2024 and Smart Agro in&nbsp;2023. I&nbsp;also co-founded one, '+story('devhack','DevHack')+'.</p></section>'+
+        '<section class="o-q o-won"><h2>I’ve won <em class="sc">two</em> national hackathons</h2><p>'+story('sih','Smart India')+' in&nbsp;2024 and Smart Agro in&nbsp;2023. '+story('devhack','DevHack')+', I&nbsp;only co-founded.</p></section>'+
         pull('crm')+
-        '<section class="o-q o-more-of"><h2>'+story('utildraw','UtilDraw')+' draws flowcharts, '+story('rag','Multi-modal RAG')+' reads PDFs, and I do the talking.</h2><p>Twice at Microsoft Season of AI.<br>I also helped host three international IEEE conferences.</p></section>'+
+        '<section class="o-q o-more-of"><h2>'+story('utildraw','UtilDraw')+' draws flowcharts,<br>'+story('rag','Multi-modal RAG')+' reads PDFs,<br>and I give talks.</h2><p>Twice at Microsoft Season of AI.<br>I also co-hosted three IEEE conferences.</p></section>'+
         pull('now');
     },
 
@@ -158,9 +172,9 @@
         return {e:e,sec:e.parentNode,win:q(e,'.o-win'),air:q(e,'.o-air'),shade:q(e,'.o-shade'),fill:q(e,'.o-fill'),rest:NS.call(e.querySelectorAll('.o-rest')),eye:q(e,'.o-eye'),far:q(e,'.o-far'),d:STAGES[e.getAttribute('data-k')].pic().eye,fix:quiet?(twin?1:0):null,p:-1};
       });
 
-      // where the x of the odd name stands is only known once the font is there
+      // where the h of the odd name stands is only known once the font is there
       function letters(s){
-        var x=q(s.e,'.o-x'), w=x&&x.getComputedTextLength(); if(x) s.d=[64+x.previousSibling.getComputedTextLength()+w/2,126-6.6,w];
+        var x=q(s.e,'.o-x'), w=x&&x.getComputedTextLength(); if(x) s.d=[84+x.previousSibling.getComputedTextLength()+w/2,126-10.5,w];
       }
 
       // Where the window stands in the end and where the detail begins are both laid out in CSS (.o-seat, .o-eye).
@@ -187,7 +201,7 @@
         s.rest.forEach(function(g){                                  // what stands around the detail comes in with the first bit of the way
           var mist=clamp((p-(g.getAttribute('data-from')||SHEET))/(g.getAttribute('data-over')||.2)); g.setAttribute(g.tagName==='tspan'?'fill-opacity':'opacity',mist.toFixed(3)); g.style.visibility=mist?'':'hidden';
         });
-        s.shade.style.opacity=clamp((p-.45)/.3).toFixed(3);
+        s.shade.style.opacity=clamp((p-.12)/.2).toFixed(3);
         s.e.classList.toggle('o-is-near',p<LONE); s.e.classList.toggle('o-is-open',p>SHEET);
         s.e.classList.toggle('o-is-far',p>THERE); s.win.classList.toggle('win',p>THERE);
       }
