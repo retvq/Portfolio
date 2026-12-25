@@ -1,7 +1,7 @@
 // Body l, "By numbers".
 // One number per project, drawn very large and cut out of the page like a stencil, with that project's painted sky behind it.
 // Nothing is explained here: a number, what it counts, and the name of the project, which opens its story.
-// They go up, 0 to 500+, and the last one, for the work going on now, isn't painted in yet.
+// It is a countdown, 100, 60+, 3, 2, 1, 0, and then it is night and the stars are out. The work going on now is only drawn.
 (function(){
 
   // The numerals, drawn for this page: thick where the stroke goes down, a hair where it goes across.
@@ -44,27 +44,31 @@
     return {w:x-gap,d:d};
   }
   // A sheet of the page's own paper lies over the sky, and the number is the hole in it. That is far cheaper than a mask:
-  // the sky drifts below, the sheet never has to be painted again. It reaches well over the edge, so that only the hole casts a shadow
+  // the sky drifts below, the sheet never has to be painted again. Its shadow is the outline once more, drawn wide and faint
+  // under the sheet, so that only the inner half shows. (A real drop-shadow left hairlines at the edge of the sheet in Safari.)
   function cut(text,sky,o){
-    o=o||{}; var n=outline(text,o.gap||30), h=o.h||1000;
-    var W=n.w+40, H=h+68;                          // a little margin all round, and the sky ends just before the sheet does: no hairline of blue at the edges
-    return '<div class="l-cut" style="aspect-ratio:'+W+'/'+H+'"><div class="l-hole"><div class="l-far">'+Site.sky(sky,0)+'</div></div>'+
-      '<svg class="l-paper" viewBox="-20 -34 '+W+' '+H+'" aria-hidden="true"><path fill-rule="evenodd" d="M-300-300H'+(n.w+300)+'V'+(h+300)+'H-300z'+n.d+'"/>'+(o.on||'')+'</svg></div>';
+    o=o||{}; var n=outline(text,o.gap||30), h=o.h||1000, W=n.w+40, H=h+68;      // a little margin all round
+    var id='l-g-'+text.join('').replace('+','p'), shade='<use href="#'+id+'"/>';
+    var far=Site.sky(sky,0); if(/^l-/.test(sky)) far=far.replace('data-sky','data-wide data-sky');      // the two skies made for this page come in one size
+    return '<div class="l-cut" style="aspect-ratio:'+W+'/'+H+'"><div class="l-hole"><div class="l-far">'+far+'</div></div>'+
+      '<svg class="l-paper" viewBox="-20 -34 '+W+' '+H+'" aria-hidden="true"><defs><path id="'+id+'" d="'+n.d+'"/></defs><g class="l-deep">'+shade+shade+shade+shade+'</g>'+(o.lit||'')+
+      '<path class="l-sheet" fill-rule="evenodd" d="M-300-300H'+(n.w+300)+'V'+(h+300)+'H-300z'+n.d+'"/>'+(o.on||'')+'</svg></div>';
   }
   function mon(id){ return '<div class="l-mon" data-cover="'+id+'-calm"></div>'; }
 
   // The 3 comes in three versions, like everything UtilDraw makes. The one you pick is painted, the others wait
   function pick(k,i){
-    return '<button class="l-pick" aria-pressed="'+(i===0)+'"><span class="l-sr">'+['Upright','Leaning','By hand'][i]+'</span>'+
-      '<svg class="l-pale" viewBox="-20 -34 '+(DRAWN[k][0]+40)+' 1068" aria-hidden="true"><path d="M0 0'+DRAWN[k][1]+'"/></svg>'+cut([k],'dawn')+'</button>';
+    return '<button class="l-pick" aria-pressed="'+(i===0)+'"><span class="l-sr">'+['Upright','Leaning','By hand'][i]+'</span>'+cut([k],'dawn')+'</button>';
   }
 
-  // The 1 is a tower: floors and panes in the colour of the page, and one flat with the light on, now here, now there
-  function panes(){
-    var o='', y, i;
-    for(y=240;y<=1340;y+=100) o+='M140 '+y+'h230';
-    for(i=1;i<3;i++) o+='M'+(150+70*i)+' 240V1340';
-    return '<path class="l-floors" d="'+o+'"/>'+[[220,540],[290,1040],[150,840]].map(function(p,i){ return '<rect class="l-lit l-lit'+i+'" x="'+(p[0]+3)+'" y="'+(p[1]+3)+'" width="64" height="94"/>'; }).join('');
+  // The 1 is a tower, 150 to 360 across: floors and panes in the colour of the page, and one flat with the light on, now here, now there
+  function floors(){
+    var o='M219 240V1340M291 240V1340', y;
+    for(y=240;y<=1340;y+=100) o+='M146 '+y+'h218';
+    return '<path class="l-floors" d="'+o+'"/>';
+  }
+  function lights(){      // [pane, floor]. A little larger than the pane: what is too much lies under the paper
+    return [[1,3],[2,8],[0,6]].map(function(p,i){ return '<rect class="l-lit l-lit'+i+'" x="'+(147+72*p[0])+'" y="'+(240+100*p[1])+'" width="72" height="100"/>'; }).join('');
   }
 
   function stars(){
@@ -89,26 +93,26 @@
     d:'One number per project, with its sky showing through.',
 
     html:function(){
-      return '<section class="l-open" id="work" data-off="0"><h2 class="rv">My work, <em class="sc">by numbers</em></h2></section>'+
-        number('l-0',cut(['0'],'day')+mon('rag'),
-          say('0',['quota left, and it still answers questions about your PDF.'],'rag','Multi-modal RAG'))+
-        number('l-1',cut(['tower'],'gold',{h:1460,on:panes()}),
-          say('1',['test, side by side with Salesforce.','The client went with&nbsp;Frappe.'],'crm','Real estate CRM'))+
-        number('l-2',cut(['2'],'white')+ABOUT+mon('meetingiq'),
-          say('About 2',['minutes after an <span class="l-nb">hour-long</span> call, everyone has their own summary.'],'meetingiq','MeetingIQ'))+
-        '<section class="l-s l-3"><div class="l-n" role="group" aria-label="Three ways to draw a 3">'+['3','lean','hand'].map(pick).join('')+'</div>'+
-          say('3',['versions of every flowchart.','You pick one.'],'utildraw','UtilDraw')+'</section>'+
-        number('l-60',cut(['6','0','+'],'dusk'),
-          say('60+',['companies backed our college hackathon.','I signed most of them.'],'devhack','DevHack'))+
+      return '<section class="l-open" id="work" data-off="0"><h2 class="rv">My work, <span class="l-nb">by numbers</span></h2></section>'+
         number('l-100',cut(['1','0','0'],'day')+ABOUT+mon('utilpulse'),
           say('About 100',['people use it every day.','Two of us built it.'],'utilpulse','UtilPulse'))+
+        number('l-60',cut(['6','0','+'],'dusk')+mon('devhack'),
+          say('60+',['companies backed our college hackathon.','I signed most of them.'],'devhack','DevHack'))+
+        '<section class="l-s l-3"><div class="l-n" role="group" aria-label="Three ways to draw a 3">'+['3','lean','hand'].map(pick).join('')+'</div>'+
+          say('3',['versions of every flowchart.','You pick one.'],'utildraw','UtilDraw')+'</section>'+
+        number('l-2',cut(['2'],'l-2')+ABOUT+mon('meetingiq'),
+          say('About 2',['minutes after an <span class="l-nb">hour-long</span> call, everyone has their own summary.'],'meetingiq','MeetingIQ'))+
+        number('l-1',cut(['tower'],'l-1',{h:1460,lit:lights(),on:floors()}),
+          say('1',['test, side by&nbsp;side with&nbsp;Salesforce.','The client took&nbsp;mine.'],'crm','Real estate CRM'))+
+        number('l-0',cut(['0'],'day'),
+          say('0',['AI quota left.','Your PDF still answers questions.'],'rag','Multi-modal RAG'))+
         '<section class="l-s l-500"><div class="l-n l-tap">'+Site.sky('night',0)+stars()+'</div>'+
           say('500+',['proposals nationwide.','Ours, the yellow one, won.'],'sih','Smart India Hackathon')+'</section>'+
-        '<section class="l-s l-also">'+[['Once','more a national winner, at Smart Agro Hackathon 2023.'],['Twice','a speaker at Microsoft Season of AI.'],['Three times','organising host of an international IEEE conference, about 900 people in all.']].map(function(a){
-            return '<h3 class="rv"><em class="sc">'+a[0]+'</em> '+a[1]+'</h3>'; }).join('')+'</section>'+
-        '<section class="l-s l-how" id="approach" data-off="170"><h2 class="rv">I ask first, <em class="sc">then build</em></h2><p class="rv">Before I built the CRM, I sat down with their team twice.</p></section>'+
+        '<section class="l-s l-also">'+[['Once','more a national winner, at Smart Agro Hackathon.'],['Twice','a speaker at Microsoft Season of AI.'],['Three times','organising host of an international IEEE conference.']].map(function(a){
+            return '<h3 class="rv"><b>'+a[0]+'</b> '+a[1]+'</h3>'; }).join('')+'</section>'+
+        '<section class="l-s l-how" id="approach" data-off="170"><h2 class="rv">I ask first, <em class="sc">then build</em></h2><p class="rv">Before I built the real estate CRM, I sat with the client’s team twice.</p></section>'+
         '<section class="l-s l-5"><div class="l-n"><svg class="l-line" viewBox="-6 -20 572 1040" aria-hidden="true"><path d="M0 0'+DRAWN['5'][1]+'"/></svg>'+ABOUT+'</div>'+
-          say('About 5',['documents per loan application, checked against each other.'],'','','My work now, on-site at L&amp;T Finance for Utilitarian Labs. Not painted in yet.')+'</section>';
+          say('About 5',['documents per loan application, checked against each other.'],'','','My work now, <span class="l-nb">on-site</span> at L&amp;T&nbsp;Finance for Utilitarian Labs.')+'</section>';
     },
 
     init:function(R){
@@ -123,12 +127,16 @@
       // the picture opens the story too. It presses the button below it, so that afterwards the focus comes back to something with a name
       all('.l-tap').forEach(function(e){ on(e,'click',function(){ e.parentNode.querySelector('.l-to').click(); }); });
 
+      // One number is painted at a time: the one nearest to the middle of the screen. The others are pale paper until you get there.
       // Behind the stencil the sky stays back a little while the page goes by, so a number reads as a window and not as a print
-      var cuts=all('.l-cut').map(function(e){ return {e:e,far:e.querySelector('.l-far'),sky:e.querySelector('.sky')}; });
+      var parts=all('.l-s'), now=null, cuts=all('.l-cut').map(function(e){ return {e:e,far:e.querySelector('.l-far'),sky:e.querySelector('.sky')}; });
+      if(!quiet) parts.forEach(function(s){ s.classList.add('l-wait'); });
       function frame(){
         if(quiet) return false;
-        var H=innerHeight, l=cuts.filter(function(c){ return !c.sky.classList.contains('off'); });
+        var H=innerHeight, m=H*.52, best=null, near=1e9, l=cuts.filter(function(c){ return !c.sky.classList.contains('off'); });
+        parts.forEach(function(s){ var r=s.getBoundingClientRect(), d=Math.max(r.top-m,m-r.bottom,0); if(d<near){ near=d; best=s; } });
         l.forEach(function(c){ var r=c.e.getBoundingClientRect(); c.y=(r.top+r.height/2-H/2)*-.15; });
+        if(best!==now){ if(now) now.classList.add('l-wait'); best.classList.remove('l-wait'); now=best; }
         l.forEach(function(c){ c.far.style.transform='translate3d(0,'+c.y.toFixed(1)+'px,0)'; });
         return false;
       }
