@@ -9,14 +9,14 @@
   var V=window.innerHeight, runs=[], T=1000;
 
   // How tall each part is, in screens
-  var TALL={open:1.15,utilpulse:.95,meetingiq:.88,crm:.95,approach:1.1,utildraw:.8,sih:.8,devhack:.72,rag:.74,stage:.54,ground:.84};
+  var TALL={open:1.15,utilpulse:.95,meetingiq:.88,crm:.95,approach:1.1,utildraw:.8,sih:.92,devhack:.74,rag:.74,stage:.54,ground:.84};
   var FROM={}, ALL=0;
   Object.keys(TALL).forEach(function(k){ FROM[k]=ALL; ALL+=TALL[k]; });
 
   // The light: in which part, how many screens below its top, which colour. A part that grows takes its light along.
   // The sky starts and ends in the colour of the page. White letters need the deep blue and the dusk, navy letters the pale and the gold
   var LIGHT=[
-    ['open',0,'#EAF1F8'],['open',.1,'#DDEAF6'],['open',.34,'#6FAEDD'],['open',.56,'#1F74B9'],['open',.85,'#0F5CA3'],
+    ['open',0,'#EAF1F8'],['open',.1,'#DDEAF6'],['open',.32,'#6BABDB'],['open',.52,'#1F74B9'],['open',.8,'#0F5CA3'],
     ['utilpulse',.35,'#1160A6'],['utilpulse',.76,'#1D72B8'],
     ['meetingiq',.05,'#5FA6DA'],['meetingiq',.38,'#A4CFEC'],
     ['crm',.15,'#D3E7F4'],['crm',.68,'#EFF0E8'],
@@ -25,7 +25,7 @@
     ['sih',0,'#AC85BA'],['sih',.2,'#7462AD'],['sih',.5,'#554E9D'],
     ['devhack',.2,'#3C4188'],['rag',.1,'#253373'],['rag',.55,'#17255F'],['stage',.25,'#0F1B4B'],
     // the last light stands over the ground
-    ['ground',.05,'#122559'],['ground',.35,'#1D437F'],['ground',.58,'#2C63A6'],['ground',.68,'#8DBCE2'],['ground',.76,'#D3E4F3'],['ground',.84,'#EAF1F8']
+    ['ground',.05,'#122559'],['ground',.35,'#1D437F'],['ground',.6,'#2A60A3'],['ground',.7,'#8DBCE2'],['ground',.77,'#D3E4F3'],['ground',.84,'#EAF1F8']
   ].map(function(l){ return [FROM[l[0]]+l[1],l[2]]; });
 
   function rgb(h){ return [1,3,5].map(function(i){ return Math.pow(parseInt(h.substr(i,2),16)/255,2.2); }); }
