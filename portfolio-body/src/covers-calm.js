@@ -158,14 +158,15 @@
     function word(x,y){ return y===CY&&x>=CX&&x<CX+4||y===CY+1&&x===CX+1; }
     scene('devhack',{T:12.5,ttl:'DevHack',at:2.6,fin:9,
       html:function(){
-        var base='', ring=[], r=rnd(23), x, y, d, e, a, k, c, i;
+        var base='', ring=[], r=rnd(23), x, y, d, e, a, k, c, i, t;
         function dot(size,more){ return '<circle cx="'+(x*P+5)+'" cy="'+(y*P+5)+'" r="'+size.toFixed(2)+'"'+(more||'')+'/>'; }
         for(i=0;i<RINGS;i++) ring.push('');
         for(y=0;y<ROWS;y++) for(x=0;x<COLS;x++){
           a=r(); c=r(); if(word(x,y)) continue;
           e=Math.hypot((x-11.500)/9.500,(y-CY)/7.500);                          // the field thins out towards the edge of the window
           if(e<1.080) base+=dot(1.750*Math.sqrt(1.120-e*e*.92));
-          d=Math.hypot((x-CX-.8)/1.150,y-CY)+a*.9;
+          t=Math.atan2(y-CY,x-CX-1.200);                                       // yeses do not spread in a circle: further to one side, less to another
+          d=Math.hypot((x-CX-1.200)/1.150,y-CY)*(1-.2*Math.sin(2*t+.6)-.16*Math.sin(3*t+2))+a*.8;
           k=Math.max(0,Math.floor(d*1.050-1.150));
           if(k<RINGS&&c>[0,0,.2,.52,.8][k]) ring[k]+=dot(3.050-k*.27,' fill="'+['#0B2E63','#1F7FC0','#6BAADA'][Math.min(2,Math.floor(c*1.300+k*.45))]+'"');
         }
@@ -203,11 +204,11 @@
         }).join('')+'</div>';
       },
       run:function(C){
-        act(C,'.q-sheet',function(e,i){ return {transform:lie(AT[i]),opacity:1}; },function(e,i){
-          var m=[[1.2+i*.75,1.9,{transform:'translate(0%,0%) rotate(0deg) scale(1)'},SOFT],[10.2,2.1,{transform:lie(AT[i])},SOFT]];
-          if(i<AT.length-1) m.splice(1,0,[3.9+i*.75,.2,{opacity:0},'linear'],[10,.1,{opacity:1},'linear']);      // covered by the next one: its shadow goes
-          return m;
+        act(C,'.q-sheet',function(e,i){ return {transform:lie(AT[i])}; },function(e,i){
+          return [[1.2+i*.75,1.9,{transform:'translate(0%,0%) rotate(0deg) scale(1)'},SOFT],[10.2,2.1,{transform:lie(AT[i])},SOFT]];
         });
+        // a sheet that is covered by the next one goes out of sight, or five shadows would lie on each other
+        act(C,'.q-sheet:not(:last-child)',{opacity:1},function(e,i){ return [[3.9+i*.75,.2,{opacity:0},'linear'],[10.2,.8,{opacity:1},'ease-in-out']]; });
         act(C,'.q-clear',{opacity:0},on(5.7,1.1,9.5,.9));
       }});
   })();
