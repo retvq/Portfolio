@@ -47,15 +47,16 @@
   // the sky drifts below, the sheet never has to be painted again. It reaches well over the edge, so that only the hole casts a shadow
   function cut(text,sky,o){
     o=o||{}; var n=outline(text,o.gap||30), h=o.h||1000;
-    return '<div class="l-cut" style="aspect-ratio:'+n.w+'/'+(h+28)+'"><div class="l-far">'+Site.sky(sky,o.clouds||0)+'</div>'+
-      '<svg class="l-paper" viewBox="0 -14 '+n.w+' '+(h+28)+'" aria-hidden="true"><path fill-rule="evenodd" d="M-300-300H'+(n.w+300)+'V'+(h+300)+'H-300z'+n.d+'"/>'+(o.on||'')+'</svg></div>';
+    var W=n.w+40, H=h+68;                          // a little margin all round, and the sky ends just before the sheet does: no hairline of blue at the edges
+    return '<div class="l-cut" style="aspect-ratio:'+W+'/'+H+'"><div class="l-hole"><div class="l-far">'+Site.sky(sky,0)+'</div></div>'+
+      '<svg class="l-paper" viewBox="-20 -34 '+W+' '+H+'" aria-hidden="true"><path fill-rule="evenodd" d="M-300-300H'+(n.w+300)+'V'+(h+300)+'H-300z'+n.d+'"/>'+(o.on||'')+'</svg></div>';
   }
   function mon(id){ return '<div class="l-mon" data-cover="'+id+'-calm"></div>'; }
 
   // The 3 comes in three versions, like everything UtilDraw makes. The one you pick is painted, the others wait
   function pick(k,i){
     return '<button class="l-pick" aria-pressed="'+(i===0)+'"><span class="l-sr">'+['Upright','Leaning','By hand'][i]+'</span>'+
-      '<svg class="l-pale" viewBox="0 -14 '+DRAWN[k][0]+' 1028" aria-hidden="true"><path d="M0 0'+DRAWN[k][1]+'"/></svg>'+cut([k],'dawn')+'</button>';
+      '<svg class="l-pale" viewBox="-20 -34 '+(DRAWN[k][0]+40)+' 1068" aria-hidden="true"><path d="M0 0'+DRAWN[k][1]+'"/></svg>'+cut([k],'dawn')+'</button>';
   }
 
   // The 1 is a tower: floors and panes in the colour of the page, and one flat with the light on, now here, now there
@@ -80,7 +81,7 @@
   function say(n,line,id,name,more){
     return '<div class="l-t rv"><h3><span class="l-sr">'+n+' </span>'+line.join(' <br>')+'</h3>'+(more?'<p>'+more+'</p>':'')+(id?'<button class="l-to" data-story="'+id+'">'+name+Site.ico.arr+'</button>':'')+'</div>';
   }
-  function number(cls,id,inner,text){ return '<section class="l-s '+cls+'"><div class="l-n" data-story="'+id+'">'+inner+'</div>'+text+'</section>'; }
+  function number(cls,inner,text){ return '<section class="l-s '+cls+'"><div class="l-n l-tap">'+inner+'</div>'+text+'</section>'; }
   var ABOUT='<em class="sc l-ab" aria-hidden="true">about</em>';
 
   BODIES.l={
@@ -88,21 +89,21 @@
     d:'One number per project, with its sky showing through.',
 
     html:function(){
-      return '<section class="l-open" id="work"><h2 class="rv">My work, <em class="sc">by numbers</em></h2></section>'+
-        number('l-0','rag',cut(['0'],'day')+mon('rag'),
+      return '<section class="l-open" id="work" data-off="0"><h2 class="rv">My work, <em class="sc">by numbers</em></h2></section>'+
+        number('l-0',cut(['0'],'day')+mon('rag'),
           say('0',['quota left, and it still answers questions about your PDF.'],'rag','Multi-modal RAG'))+
-        number('l-1','crm',cut(['tower'],'gold',{h:1460,on:panes()}),
+        number('l-1',cut(['tower'],'gold',{h:1460,on:panes()}),
           say('1',['test, side by side with Salesforce.','The client went with&nbsp;Frappe.'],'crm','Real estate CRM'))+
-        number('l-2','meetingiq',cut(['2'],'white')+ABOUT+mon('meetingiq'),
+        number('l-2',cut(['2'],'white')+ABOUT+mon('meetingiq'),
           say('About 2',['minutes after an <span class="l-nb">hour-long</span> call, everyone has their own summary.'],'meetingiq','MeetingIQ'))+
         '<section class="l-s l-3"><div class="l-n" role="group" aria-label="Three ways to draw a 3">'+['3','lean','hand'].map(pick).join('')+'</div>'+
           say('3',['versions of every flowchart.','You pick one.'],'utildraw','UtilDraw')+'</section>'+
-        number('l-60','devhack',cut(['6','0','+'],'dusk'),
+        number('l-60',cut(['6','0','+'],'dusk'),
           say('60+',['companies backed our college hackathon.','I signed most of them.'],'devhack','DevHack'))+
-        number('l-100','utilpulse',cut(['1','0','0'],'day')+ABOUT+mon('utilpulse'),
+        number('l-100',cut(['1','0','0'],'day')+ABOUT+mon('utilpulse'),
           say('About 100',['people use it every day.','Two of us built it.'],'utilpulse','UtilPulse'))+
-        '<section class="l-s l-500"><div class="l-n" data-story="sih">'+Site.sky('night',0)+stars()+'</div>'+
-          say('500+',['proposals, one winner.','We’re the yellow one.'],'sih','Smart India Hackathon')+'</section>'+
+        '<section class="l-s l-500"><div class="l-n l-tap">'+Site.sky('night',0)+stars()+'</div>'+
+          say('500+',['proposals nationwide.','Ours, the yellow one, won.'],'sih','Smart India Hackathon')+'</section>'+
         '<section class="l-s l-also">'+[['Once','more a national winner, at Smart Agro Hackathon 2023.'],['Twice','a speaker at Microsoft Season of AI.'],['Three times','organising host of an international IEEE conference, about 900 people in all.']].map(function(a){
             return '<h3 class="rv"><em class="sc">'+a[0]+'</em> '+a[1]+'</h3>'; }).join('')+'</section>'+
         '<section class="l-s l-how" id="approach" data-off="170"><h2 class="rv">I ask first, <em class="sc">then build</em></h2><p class="rv">Before I built the CRM, I sat down with their team twice.</p></section>'+
@@ -119,8 +120,11 @@
       var picks=all('.l-pick');
       picks.forEach(function(b){ on(b,'click',function(){ picks.forEach(function(p){ p.setAttribute('aria-pressed',p===b); }); }); });
 
+      // the picture opens the story too. It presses the button below it, so that afterwards the focus comes back to something with a name
+      all('.l-tap').forEach(function(e){ on(e,'click',function(){ e.parentNode.querySelector('.l-to').click(); }); });
+
       // Behind the stencil the sky stays back a little while the page goes by, so a number reads as a window and not as a print
-      var cuts=all('.l-cut').map(function(e){ return {e:e,far:e.firstChild,sky:e.querySelector('.sky')}; });
+      var cuts=all('.l-cut').map(function(e){ return {e:e,far:e.querySelector('.l-far'),sky:e.querySelector('.sky')}; });
       function frame(){
         if(quiet) return false;
         var H=innerHeight, l=cuts.filter(function(c){ return !c.sky.classList.contains('off'); });

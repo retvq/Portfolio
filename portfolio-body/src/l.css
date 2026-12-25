@@ -6,14 +6,16 @@
 .body-l h2 em.sc{color:var(--blue);line-height:.92}
 .body-l h3{font:400 var(--say)/1.2 var(--se);letter-spacing:-.004em;text-wrap:balance}
 .body-l h3 em.sc{margin-right:.16em;font-size:1.34em;color:var(--blue)}
-.body-l p{font-size:16px;line-height:1.5;color:var(--soft)}
+.body-l p{font-size:16px;line-height:1.5;color:var(--soft);text-wrap:balance}
 .l-nb{white-space:nowrap}
 .l-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* the stencil: the sky far behind, over it the sheet of paper with the hole in it */
-.l-n{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.l-n{position:relative}
+.l-tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .l-cut{position:relative;overflow:hidden}
-.l-far{position:absolute;left:1px;right:1px;top:-17vh;bottom:calc(-17vh - var(--deep,0px))}
+.l-hole{position:absolute;inset:2px;overflow:hidden}
+.l-far{position:absolute;left:0;right:0;top:-17vh;bottom:-17vh}
 .l-far::after{content:'';position:absolute;inset:0;background:var(--tint,none)}      /* the paintings end almost white: a little more colour keeps the edge */
 .l-paper{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 5px rgba(8,38,86,.36))}
 .l-paper path{fill:#EAF1F8}
@@ -27,10 +29,10 @@
 .l-ab{position:absolute;color:var(--blue);font-size:50px!important;transform:rotate(-8deg);transform-origin:0 100%}
 
 /* the seven, one by one: their light first, their place below */
-.l-2{--tint:linear-gradient(rgba(31,127,192,.10) 35%,rgba(46,138,204,.46) 74%)}
+.l-2{--tint:linear-gradient(rgba(140,204,250,.36) 40%,rgba(46,138,204,.46) 76%)}
 .l-2 .sky{transform:scaleX(-1)}      /* clouds where the stroke is thick */
 .l-1{--tint:linear-gradient(rgba(190,150,70,0) 30%,rgba(226,186,96,.34) 75%)}
-.l-3{--tint:linear-gradient(rgba(108,122,204,.34),rgba(196,128,170,.40))}
+.l-3{--tint:linear-gradient(rgba(112,120,214,.46) 30%,rgba(220,134,178,.50) 75%)}
 .l-60{--tint:linear-gradient(rgba(96,60,150,0) 40%,rgba(196,96,136,.34) 80%)}
 .l-0,.l-100{--tint:linear-gradient(rgba(31,127,192,0) 40%,rgba(31,127,192,.5) 75%)}
 
@@ -51,7 +53,7 @@
 .l-us{fill:#F2E77E;transform-box:fill-box;transform-origin:50% 50%}
 .l-glow{fill:#F2E77E;opacity:.26;transform-box:fill-box;transform-origin:50% 50%;animation:l-glow 3.4s ease-in-out infinite alternate}
 @keyframes l-glow{from{opacity:.14;transform:scale(.7)}to{opacity:.38;transform:scale(1.1)}}
-.l-500 .l-n{border-radius:22px;overflow:hidden}
+.l-500 .l-n{overflow:hidden;clip-path:inset(1px round 22px);will-change:transform}
 .l-500 .sky::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(11,22,62,.5) 40%,rgba(11,22,62,0))}      /* the painted stars step back behind the counted ones */
 
 .l-line{display:block;width:100%;overflow:visible}
@@ -61,14 +63,14 @@
 @media not all and (min-aspect-ratio:1/1){
   .l-s{padding:0 var(--side)}
   .l-s+.l-s{margin-top:34vh}
-  .l-open{padding:52px var(--side) 56px}
+  .l-open{padding:92px var(--side) 52px}
   .body-l h2 em.sc{display:block}
 
   .l-0 .l-n{width:calc(var(--v)*73);margin:0 auto}
   .l-0 .l-mon{left:8%;right:8%;top:35%;height:29%}
   .l-0 .l-t{max-width:300px;margin:34px auto 0;text-align:center}
 
-  .l-1 .l-n{width:calc(var(--v)*57);margin:0 -4vw 0 auto}
+  .l-1 .l-n{width:calc(var(--v)*57);margin:0 -10px 0 auto}
   .l-1 .l-t{position:absolute;left:var(--side);bottom:calc(var(--v)*6);width:calc(94vw - var(--side) - var(--v)*40)}
   .l-1 h3{text-wrap:wrap}
 
@@ -84,15 +86,15 @@
   .l-60 .l-n{width:calc(var(--v)*84)}
   .l-60 .l-t{margin-top:30px}
 
-  .l-100 .l-n{width:calc(var(--v)*93);margin:0 auto;padding-bottom:calc(var(--v)*31);left:50%;transform:translateX(-50%)}
+  .l-100 .l-n{width:calc(var(--v)*93);margin:0 auto;padding-bottom:calc(var(--v)*36);left:50%;transform:translateX(-50%)}
   .l-100 .l-ab{left:0;top:-30px}
-  .l-100 .l-mon{left:9%;right:9%;top:34%;bottom:0}
+  .l-100 .l-mon{left:9%;right:9%;top:41%;bottom:0}
   .l-100 .l-t{margin-top:34px;text-align:center}
 
   .l-500{padding:0 10px}
   .l-500 .l-n{height:52vh}
   .l-us{transform:scale(1.5)}
-  .l-stars{left:7%;width:86%;top:32%;transform:translateY(-50%)}
+  .l-stars{left:7%;width:86%;top:30%;transform:translateY(-50%)}
   .l-500 .l-t{padding:0 calc(var(--side) - 10px);margin-top:30px}
 
   .l-s.l-also{margin:42vh 0}
@@ -101,7 +103,7 @@
   .l-how{text-align:center}
   .l-how p{max-width:270px;margin:26px auto 0}
 
-  .l-5 .l-n{width:calc(var(--v)*48);margin:0 auto;cursor:auto}
+  .l-5 .l-n{width:calc(var(--v)*48);margin:0 auto}
   .l-5 .l-ab{left:-34px;top:-26px}
   .l-5 .l-t{text-align:center;max-width:300px;margin:30px auto 0}
   .l-5{padding-bottom:24vh}
@@ -115,7 +117,7 @@
   .l-ab{font-size:calc(var(--u)*9)!important}
   .l-s{padding:0 var(--in)}
   .l-s+.l-s{margin-top:27vh}
-  .l-open{padding:calc(var(--u)*7) var(--in) calc(var(--u)*9)}
+  .l-open{padding:calc(var(--u)*7 + 46px) var(--in) calc(var(--u)*8)}
 
   .l-0 .l-n{width:calc(var(--u)*51);margin:0 auto}
   .l-0 .l-mon{left:8%;right:8%;top:31%;height:35%}
@@ -125,6 +127,7 @@
   .l-1 .l-t{position:absolute;left:var(--in);bottom:34%;width:calc(var(--u)*50)}
 
   .l-2 .l-n{width:calc(var(--u)*54)}
+  .l-2 .sky>i{background-position:24% 50%}
   .l-2 .l-ab{left:-3%;top:-3%}
   .l-2 .l-mon{left:62%;width:112%;top:22%;height:38%}
   .l-2 .l-t{position:absolute;left:calc(var(--in) + var(--u)*76);bottom:0;width:calc(var(--u)*46)}
@@ -136,7 +139,7 @@
   .l-60 .l-n{width:calc(var(--u)*82);margin-left:auto}
   .l-60 .l-t{position:absolute;left:var(--in);bottom:0;width:calc(var(--u)*38)}
 
-  .l-100 .l-n{width:calc(var(--u)*106);margin:0 auto;padding-bottom:calc(var(--u)*10)}
+  .l-100 .l-n{width:calc(var(--u)*98);margin:0 auto;padding-bottom:calc(var(--u)*10)}
   .l-100 .l-ab{left:0;top:calc(var(--u)*-5)}
   .l-100 .l-mon{left:29%;right:23%;top:42%;bottom:0}
   .l-100 .l-t{margin-top:calc(var(--u)*5);text-align:center}
@@ -152,10 +155,10 @@
   .l-how p{max-width:calc(var(--u)*50);margin:calc(var(--u)*3.4) auto 0}
 
   .l-5{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);padding-bottom:16vh}
-  .l-5 .l-n{width:calc(var(--u)*38);flex:none;cursor:auto}
+  .l-5 .l-n{width:calc(var(--u)*38);flex:none}
   .l-5 .l-ab{left:-14%;top:-6%}
   .l-5 .l-t{width:calc(var(--u)*46)}
 }
 
-@media (hover:hover){.l-to:hover svg{transform:translateX(5px)}}
+@media (hover:hover){.l-to:hover svg,.l-tap:hover+.l-t .l-to svg{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.l-lit0{opacity:1}.l-glow{opacity:.3}}
