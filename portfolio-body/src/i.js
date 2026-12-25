@@ -18,7 +18,7 @@
     {id:'meetingiq',l:'<b>MeetingIQ</b> sends your tasks about two minutes after the call.'},
     {id:'crm',l:'Could Frappe replace Salesforce? The <b>CRM</b> I built says yes.'},
     {id:'utildraw',l:'Say what you need, and <b>UtilDraw</b> draws it three ways.'},
-    {at:'mid',h:'I build the scary part <em class="sc">first</em>',s:'If it holds, I say yes.'},
+    {at:'in',h:'I build the scary part <em class="sc">first</em>',s:'If it holds, I say yes.'},
     {id:'rag',l:'My open source <b>RAG</b> reads the tables too.'},
     {id:'devhack',l:'Our college had no real hackathon, so three of us built <b>DevHack</b>.'},
     {id:'sih',light:1,l:'I was the substitute. We won <b>Smart India Hackathon 2024</b> anyway.',s:'My second national win, after Smart Agro Hackathon 2023.'},
@@ -79,12 +79,12 @@
     // ---- sizes
     var sv=0, step=1, box={}, close={};
     function size(){
-      var W=room.clientWidth, bar=W<760?60:78, z;
+      var W=room.clientWidth, bar=W<760?60:78;
       sv=room.clientHeight; step=sv*STEP;
       box={y:hold.offsetTop,w:hold.offsetWidth,h:hold.offsetHeight};
-      // close up it is as large as it can be with some sky left on every side. On a phone it also grows taller
-      z=W<760?(W-28)/box.w:Math.min(1.42,(sv-bar-124)/box.h,(W-200)/box.w);
-      close={z:z,h:W<760?Math.min(sv*.6,560):box.h*z,y:bar+(sv-bar)/2};
+      // close up it is as large as it can be with some sky left on every side. On an upright screen it also grows taller
+      var up=W<room.clientHeight, z=up?(W-2*Math.max(14,W*.036))/box.w:Math.min(1.42,(sv-bar)*.85/box.h,(W-160)/box.w);
+      close={z:z,h:up?sv*.6:box.h*z,y:bar+(sv-bar)/2};
       last={}; put();
     }
 
@@ -114,6 +114,7 @@
         var d=s.k-v, o=clamp(1.25-Math.abs(d)*3.2);
         if(s.k>=DARK-1) o=Math.min(o,clamp(2.3-Math.abs(s.k-w)*4));                       // from dusk on light and dark letters take turns: they wait for their sky
         css(s.e,'s'+s.k+'o','opacity',o.toFixed(3));
+        if(!s.k) css(s.e,'s0d','display',o?'block':'none');                                 // the greeting is gone once you are in. The other words stay for those who listen to the page
         if(o>0) css(s.e,'s'+s.k,'transform','translate3d(0,'+(quiet?0:d*34).toFixed(1)+'px,0)');
       });
 
@@ -170,7 +171,7 @@
     }
     function rest(){
       var q=seen(), d=q-home, a=Math.abs(d);
-      return quiet?Math.round(p):a<START?home:a<1.5?home+(d<0?-1:1):Math.round(q);
+      return quiet?Math.floor(p+.35):a<START?home:a<1.5?home+(d<0?-1:1):Math.round(q);
     }
     function follow(){
       var q=seen(), d=q-home, a=Math.abs(d), i=Math.min(LAST-1,Math.floor(q));
