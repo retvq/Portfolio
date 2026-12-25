@@ -83,7 +83,7 @@
       return '<div class="m-sky" aria-hidden="true" style="background:'+stars()+',url(sc/m-dust.webp),url(sc/m-brush.webp),'+sky()+'"></div>'+
         part('open','open',cloud('cl2-white','m-cl1',7)+'<h2 class="m-big">From up here<br>it all looks <em class="sc">easy</em></h2><p class="m-small">Open a window for the bumpy version.</p>',' id="work"')+
         part('utilpulse','near m-up',hang('utilpulse',-26,'<b>UtilPulse</b> shows where the workday went. About 100 people use it daily.'))+
-        part('meetingiq','far m-miq',cloud('cl3-day','m-cl2',-9)+hang('meetingiq',30,'<b>MeetingIQ</b> sends everyone their own tasks, about two minutes after the call.'))+
+        part('meetingiq','far m-miq',cloud('cl3-white','m-cl2',-9)+hang('meetingiq',30,'<b>MeetingIQ</b> sends everyone their own tasks, about two minutes after the call.'))+
         part('crm','near m-crm',hang('crm',-26,'A client asked if Frappe could replace Salesforce. <b>This CRM</b> was my answer.'))+
         part('approach','app','<h2 class="m-big">My approach:<br>the bumpy part <em class="sc">first</em></h2>'+trail()+'<p class="m-small">Before I promise anything, I test the one thing that could bring it down.</p>',' id="approach"')+
         part('utildraw','mid m-ud',hang('utildraw',14,'Tell <b>UtilDraw</b> what you need. It draws three and you keep one.'))+
