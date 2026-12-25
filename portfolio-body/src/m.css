@@ -1,0 +1,108 @@
+/* Body m, "The tall sky". Everything starts with .body-m.
+   --u is one screen. Every part is so many screens tall (--k, from m.js), and the colours of the sky are placed on the same scale. */
+.body-m{--u:max(100vh,620px);position:relative;color:var(--ink);
+  --big:clamp(50px,15.2vw,84px);--say:clamp(25px,7.1vw,38px);--small:clamp(17px,2.2vw,20px);--side:clamp(24px,7vw,64px)}
+@supports (height:100svh){.body-m{--u:max(100svh,620px)}}
+.body-m .m-sky{position:absolute;inset:0;pointer-events:none}
+.body-m .m-s{position:relative;height:calc(var(--u)*var(--k))}
+.body-m .m-dark{color:#fff}
+.body-m .m-open,.body-m .m-up{color:#fff}
+
+/* three sizes of type: the big lines, what near windows say, and what far ones say */
+.body-m .m-big{font:400 var(--big)/.96 var(--se);letter-spacing:-.016em}
+.body-m .m-small{font:400 var(--small)/1.42 var(--sa);text-wrap:balance}
+
+/* ---------- a window and its line, one button. Between the two there is only sky, and the sky can't be pressed */
+.body-m .m-go{position:absolute;display:block;text-align:left;pointer-events:none}
+.body-m .m-go>*{display:block;pointer-events:auto}
+.body-m .m-win{position:relative;aspect-ratio:4/3}
+.body-m .m-win .win{position:absolute;inset:0;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 40px 80px -24px rgba(8,34,84,.42);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.body-m .m-say{padding-top:26px;font:400 var(--say)/1.14 var(--se);letter-spacing:-.006em;text-wrap:balance}
+.body-m .m-say b{font-weight:400;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.17em;text-decoration-color:rgba(31,127,192,.55);transition:text-decoration-color .3s}
+.body-m .m-up .m-say b,.body-m .m-dark .m-say b{text-decoration-color:var(--sun)}
+.body-m .m-go:focus-visible{outline:none}
+.body-m .m-go:focus-visible .m-say{outline:2px solid currentColor;outline-offset:6px;border-radius:6px}
+
+/* near: as wide as the screen lets it */
+.body-m .m-near .m-go{left:18px;right:18px;top:0;max-width:calc(var(--u)*.6);margin:0 auto}
+.body-m .m-near .m-say{padding-left:calc(var(--side) - 18px);padding-right:calc(var(--side) - 18px)}
+.body-m .m-crm .m-win{aspect-ratio:1}
+/* far: small, a little of the sky's colour in it, and it speaks more softly */
+.body-m :is(.m-far,.m-pair) .m-say{padding-top:16px;font:400 var(--small)/1.36 var(--sa);letter-spacing:0}
+.body-m :is(.m-far,.m-pair) .win{--bar:20px;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 18px 34px -14px rgba(8,34,84,.32)}
+.body-m :is(.m-far,.m-pair) .win .bar{gap:3px;padding:0 8px}
+.body-m :is(.m-far,.m-pair) .win .bar s{width:5px;height:5px}
+.body-m :is(.m-far,.m-pair) .win .bar b{display:none}
+
+/* ---------- the parts, on a phone */
+.body-m .m-open .m-big{position:absolute;left:var(--side);right:0;top:calc(var(--u)*.78)}
+.body-m .m-open .m-small{position:absolute;left:var(--side);right:var(--side);top:calc(var(--u)*.78 + var(--big)*2.3)}
+.body-m .m-miq .m-go{right:var(--side);width:min(48vw,260px);top:calc(var(--u)*.12)}
+.body-m .m-miq .m-win{width:88%}
+.body-m .m-app{padding-top:calc(var(--u)*.12)}
+.body-m .m-app .m-big,.body-m .m-app .m-small{padding:0 0 0 var(--side)}
+.body-m .m-app .m-small{padding-right:var(--side)}
+.body-m .m-ud .m-go{left:var(--side);width:min(66vw,380px);top:calc(var(--u)*.02)}
+.body-m .m-pair .m-go:first-child{left:var(--side);width:min(44vw,240px);top:calc(var(--u)*.06)}
+.body-m .m-pair .m-go:last-child{right:var(--side);width:clamp(144px,39vw,230px);top:calc(var(--u)*.44)}
+.body-m .m-pair .m-go:last-child .m-win{width:88%}
+.body-m .m-stage .m-small{position:absolute;left:var(--side);right:var(--side);top:50%}
+.body-m .m-ground .m-big{position:absolute;left:var(--side);right:0;top:calc(var(--u)*.1)}
+.body-m .m-ground .m-small{position:absolute;left:var(--side);right:var(--side);top:calc(var(--u)*.1 + var(--big)*2.42)}
+
+/* ---------- clouds: few */
+.body-m .m-cl{position:absolute;height:auto;pointer-events:none}
+.body-m .m-cl1{width:104vw;left:14vw;top:calc(var(--u)*.36);opacity:.95}
+.body-m .m-cl2{width:78vw;left:-30vw;top:calc(var(--u)*.3);opacity:.9}
+.body-m .m-cl3{width:80vw;right:-34vw;top:calc(var(--u)*-.2);opacity:.8}
+
+/* ---------- the plane and its trail: a soft wide line, a thin bright one, and a little shade under them */
+.body-m .m-trail{position:relative;height:calc(var(--u)*.12);overflow:hidden;margin:calc(var(--u)*.02) 0}
+.body-m .m-cut{position:absolute;inset:0;overflow:hidden}
+.body-m .m-cut svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 45%);mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 45%)}
+.body-m .m-cut path{vector-effect:non-scaling-stroke;stroke-width:9px;opacity:.38}
+.body-m .m-cut path:nth-child(1){stroke:#B98A4E;stroke-width:5px;opacity:.16;transform:translateY(3px)}
+.body-m .m-cut path:nth-child(3){stroke-width:2.5px;opacity:1}
+.body-m .m-plane{position:absolute;inset:0;transform:translate3d(100%,66%,0)}
+.body-m .m-plane svg{position:absolute;left:-5px;top:-10px;width:32px;height:20px;fill:#fff;filter:drop-shadow(0 2px 2px rgba(150,104,48,.35))}
+
+/* ---------- five stars: two and three */
+.body-m .m-five{position:absolute;left:0;right:0;top:0;height:50%}
+.body-m .m-five i{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFFDF2;box-shadow:0 0 10px 2px rgba(255,246,214,.55)}
+.body-m .m-five i:nth-child(1){left:18%;top:22%}
+.body-m .m-five i:nth-child(2){left:27%;top:52%}
+.body-m .m-five i:nth-child(3){left:60%;top:12%}
+.body-m .m-five i:nth-child(4){left:70%;top:46%}
+.body-m .m-five i:nth-child(5){left:82%;top:30%}
+
+/* ---------- wide screens: the line stands beside its window, and the empty side of the sky is as large as the full one */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .body-m{--big:clamp(80px,9vw,148px);--say:clamp(28px,2.6vw,44px);--small:clamp(17px,1.32vw,21px);--side:9vw}
+  .body-m .m-near .m-go{display:grid;align-items:end;column-gap:4.5vw;max-width:none;margin:0;left:8vw;right:auto;grid-template-columns:min(48vw,var(--u)*.86) 23vw}
+  .body-m .m-near .m-win{aspect-ratio:3/2}
+  .body-m .m-near .m-say{margin:0 0 6%;padding:0}
+  .body-m .m-crm .m-go{left:auto;right:8vw;grid-template-columns:23vw min(38vw,var(--u)*.68)}
+  .body-m .m-crm .m-win{order:2;aspect-ratio:1.1}
+  .body-m .m-sih .m-go{left:14vw}
+
+  .body-m .m-open .m-big{left:12vw;top:calc(var(--u)*.74)}
+  .body-m .m-open .m-small{left:12.5vw;top:calc(var(--u)*.74 + var(--big)*2.3)}
+  .body-m .m-miq .m-go{right:15vw;width:19vw}
+  .body-m .m-miq .m-win{width:16vw}
+  .body-m .m-app .m-big{padding-left:12vw}
+  .body-m .m-app .m-small{padding:0 0 0 56vw;max-width:84vw}
+  .body-m .m-trail{height:calc(var(--u)*.22)}
+  .body-m .m-ud .m-go{left:20vw;width:auto;display:grid;align-items:end;column-gap:3.5vw;grid-template-columns:28vw 20vw}
+  .body-m .m-ud .m-say{margin:0 0 4%;padding:0}
+  .body-m .m-pair .m-go:first-child{left:19vw;width:18vw;top:calc(var(--u)*.08)}
+  .body-m .m-pair .m-go:first-child .m-win{width:15vw}
+  .body-m .m-pair .m-go:last-child{right:16vw;width:max(15vw,170px);top:calc(var(--u)*.4)}
+  .body-m .m-pair .m-go:last-child .m-win{width:max(10.5vw,136px)}
+  .body-m .m-stage .m-small{left:36vw;right:auto;width:30vw}
+  .body-m .m-ground .m-big{left:12vw}
+  .body-m .m-ground .m-small{left:12.6vw;right:auto;width:30vw}
+
+  .body-m .m-cl1{width:44vw;left:auto;right:3vw;top:calc(var(--u)*.4)}
+  .body-m .m-cl2{width:34vw;left:12vw;top:calc(var(--u)*.1)}
+  .body-m .m-cl3{width:32vw;right:2vw;top:calc(var(--u)*-.24)}
+}
