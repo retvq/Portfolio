@@ -1,12 +1,18 @@
 /* Body m, "The tall sky". Everything starts with .body-m.
    --u is one screen. Every part is so many screens tall (--k, from m.js), and the colours of the sky are placed on the same scale. */
 .body-m{--u:max(100vh,620px);position:relative;color:var(--ink);
-  --big:clamp(50px,15.2vw,84px);--say:clamp(25px,7.1vw,38px);--small:clamp(17px,2.2vw,20px);--side:clamp(24px,7vw,64px)}
+  --big:clamp(50px,min(15.2vw,var(--u)*.1),92px);--say:clamp(25px,min(7.1vw,var(--u)*.036),38px);--small:clamp(17px,2.2vw,20px);--side:clamp(24px,7vw,64px)}
 @supports (height:100svh){.body-m{--u:max(100svh,620px)}}
 .body-m .m-sky{position:absolute;inset:0;pointer-events:none}
 .body-m .m-s{position:relative;height:calc(var(--u)*var(--k))}
 .body-m .m-dark{color:#fff}
 .body-m .m-open,.body-m .m-up{color:#fff}
+
+/* the page's paper, grain and all, thins out over the first strokes of the sky and comes back over the last ones: no line anywhere */
+.body-m :is(.m-open,.m-ground)::before,.body-m :is(.m-open,.m-ground)::after{content:'';position:absolute;left:0;right:0;top:0;height:calc(var(--u)*.32);background:#EAF1F8;pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.6) 35%,transparent);mask-image:linear-gradient(#000,rgba(0,0,0,.6) 35%,transparent)}
+.body-m :is(.m-open,.m-ground)::after{background:url(grain.webp) 0 0/240px;opacity:.42}
+.body-m .m-ground::before,.body-m .m-ground::after{top:auto;bottom:0;height:calc(var(--u)*.14);transform:scaleY(-1)}
 
 /* three sizes of type: the big lines, what near windows say, and what far ones say */
 .body-m .m-big{font:400 var(--big)/.96 var(--se);letter-spacing:-.016em}
@@ -20,6 +26,10 @@
 .body-m .m-say{padding-top:26px;font:400 var(--say)/1.14 var(--se);letter-spacing:-.006em;text-wrap:balance}
 .body-m .m-say b{font-weight:400;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.17em;text-decoration-color:rgba(31,127,192,.55);transition:text-decoration-color .3s}
 .body-m .m-up .m-say b,.body-m .m-dark .m-say b{text-decoration-color:var(--sun)}
+@media (hover:hover){
+  .body-m .m-go:hover .win{transform:scale(1.012)}
+  .body-m .m-go:hover b{text-decoration-color:currentColor}
+}
 .body-m .m-go:focus-visible{outline:none}
 .body-m .m-go:focus-visible .m-say{outline:2px solid currentColor;outline-offset:6px;border-radius:6px}
 
@@ -35,8 +45,8 @@
 .body-m :is(.m-far,.m-pair) .win .bar b{display:none}
 
 /* ---------- the parts, on a phone */
-.body-m .m-open .m-big{position:absolute;left:var(--side);right:0;top:calc(var(--u)*.78)}
-.body-m .m-open .m-small{position:absolute;left:var(--side);right:var(--side);top:calc(var(--u)*.78 + var(--big)*2.3)}
+.body-m .m-open .m-big{position:absolute;left:var(--side);right:0;top:calc(var(--u)*.68)}
+.body-m .m-open .m-small{position:absolute;left:var(--side);right:var(--side);top:calc(var(--u)*.68 + var(--big)*2.3)}
 .body-m .m-miq .m-go{right:var(--side);width:min(48vw,260px);top:calc(var(--u)*.12)}
 .body-m .m-miq .m-win{width:88%}
 .body-m .m-app{padding-top:calc(var(--u)*.12)}
@@ -52,9 +62,9 @@
 
 /* ---------- clouds: few */
 .body-m .m-cl{position:absolute;height:auto;pointer-events:none}
-.body-m .m-cl1{width:104vw;left:14vw;top:calc(var(--u)*.36);opacity:.95}
-.body-m .m-cl2{width:78vw;left:-30vw;top:calc(var(--u)*.3);opacity:.9}
-.body-m .m-cl3{width:80vw;right:-34vw;top:calc(var(--u)*-.2);opacity:.8}
+.body-m .m-cl1{width:min(104vw,var(--u)*.5);left:14vw;top:calc(var(--u)*.27);opacity:.95}
+.body-m .m-cl2{width:min(78vw,var(--u)*.4);left:-30vw;top:calc(var(--u)*.3);opacity:.9}
+.body-m .m-cl3{width:min(80vw,var(--u)*.4);right:-34vw;top:calc(var(--u)*-.2);opacity:.8}
 
 /* ---------- the plane and its trail: a soft wide line, a thin bright one, and a little shade under them */
 .body-m .m-trail{position:relative;height:calc(var(--u)*.12);overflow:hidden;margin:calc(var(--u)*.02) 0}
@@ -75,9 +85,11 @@
 .body-m .m-five i:nth-child(4){left:70%;top:46%}
 .body-m .m-five i:nth-child(5){left:82%;top:30%}
 
+@media (min-width:600px){.body-m .m-crm .m-win{aspect-ratio:6/5}}
+
 /* ---------- wide screens: the line stands beside its window, and the empty side of the sky is as large as the full one */
 @media (min-width:900px) and (min-aspect-ratio:1/1){
-  .body-m{--big:clamp(80px,9vw,148px);--say:clamp(28px,2.6vw,44px);--small:clamp(17px,1.32vw,21px);--side:9vw}
+  .body-m{--big:clamp(68px,min(9vw,var(--u)*.145),148px);--say:clamp(28px,2.6vw,44px);--small:clamp(17px,1.32vw,21px);--side:9vw}
   .body-m .m-near .m-go{display:grid;align-items:end;column-gap:4.5vw;max-width:none;margin:0;left:8vw;right:auto;grid-template-columns:min(48vw,var(--u)*.86) 23vw}
   .body-m .m-near .m-win{aspect-ratio:3/2}
   .body-m .m-near .m-say{margin:0 0 6%;padding:0}
@@ -85,8 +97,8 @@
   .body-m .m-crm .m-win{order:2;aspect-ratio:1.1}
   .body-m .m-sih .m-go{left:14vw}
 
-  .body-m .m-open .m-big{left:12vw;top:calc(var(--u)*.74)}
-  .body-m .m-open .m-small{left:12.5vw;top:calc(var(--u)*.74 + var(--big)*2.3)}
+  .body-m .m-open .m-big{left:12vw;top:calc(var(--u)*.64)}
+  .body-m .m-open .m-small{left:12.5vw;top:calc(var(--u)*.64 + var(--big)*2.3)}
   .body-m .m-miq .m-go{right:15vw;width:19vw}
   .body-m .m-miq .m-win{width:16vw}
   .body-m .m-app .m-big{padding-left:12vw}
@@ -102,7 +114,7 @@
   .body-m .m-ground .m-big{left:12vw}
   .body-m .m-ground .m-small{left:12.6vw;right:auto;width:30vw}
 
-  .body-m .m-cl1{width:44vw;left:auto;right:3vw;top:calc(var(--u)*.4)}
+  .body-m .m-cl1{width:44vw;left:auto;right:3vw;top:calc(var(--u)*.3)}
   .body-m .m-cl2{width:34vw;left:12vw;top:calc(var(--u)*.1)}
   .body-m .m-cl3{width:32vw;right:2vw;top:calc(var(--u)*-.24)}
 }
