@@ -1,11 +1,11 @@
 // Body h, "After hours".
 // A gallery after closing time: one very long pale wall in the evening, and one lamp. The lamp is always over the thing
 // nearest the middle of the screen, so wherever you stop there is one thing in the light and the rest of the wall is dusk.
-// Four paintings (a painted sky with its monitor in it), a card where a picture is missing, three small ones in the
-// storeroom, and a few sentences set on the wall. A painting or its label opens the story. Whoever touches a painting
+// Four paintings (a painted sky with its monitor in it), a card where a picture is missing, a few sentences set on the
+// wall, and the names of three more that did not fit. A painting or its label opens the story. Whoever touches a painting
 // leaves it hanging a little crooked.
 (function(){
-  var OPEN={h:'We’re closed.',s:'Come in.',p:'The light follows you. You may touch the paintings.'};
+  var OPEN={h:'It’s after hours.',s:'Come in.',p:'You may touch the paintings.'};
 
   // the four on the wall: id of the project, name on the label, its one line, how many clouds drift by
   var HUNG={
@@ -16,23 +16,20 @@
   };
   var HOW={h:'I hang it early and watch where people',s:'squint.',p:'You get something to use within days. Then I want the complaints.'};
   var LOAN=['On loan','Utilitarian Labs has lent me to L&amp;T Finance, to help build a checker for loan papers.'];
-  // the three in the storeroom
-  var STORE={h:'In the',s:'storeroom',l:[
-    ['utildraw','UtilDraw','Ask for one flowchart, get three.'],
-    ['devhack','DevHack','The 36-hour hackathon our college was missing.'],
-    ['rag','Multi-modal RAG','Answers from a PDF, tables and all.']]};
-  var END={p:'I’ve hosted three international IEEE conferences, about 900 people in all, and spoken twice at Microsoft Season of AI.',h:'Tonight it’s',s:'just you.'};
+  // the three that did not fit: only their names, the story says the rest
+  var STORE={h:'I ran out of',s:'wall.',p:'Three more are in the storeroom.',l:[['utildraw','UtilDraw'],['devhack','DevHack'],['rag','Multi-modal RAG']]};
+  var END={p:'I’ve hosted three international IEEE conferences and spoken twice at Microsoft Season of AI.',h:'Tonight it’s',s:'just you.'};
 
   function sky(id){ return WORK.filter(function(w){ return w.id===id; })[0].sky; }
   function head(o,tag){ return '<'+tag+' class="hh-d">'+o.h+' <em class="sc">'+o.s+'</em></'+tag+'>'; }
   function text(t){ return '<p class="hh-t">'+t+'</p>'; }
-  // the name on a label is the button; the whole label and the painting itself answer to a touch as well
-  function label(id,name,line){ return '<div class="hh-l"><h3><button class="hh-b hh-n" data-story="'+id+'">'+name+Site.ico.arr+'</button></h3>'+text(line)+'</div>'; }
-  function painting(id,clouds,inside){ return '<div class="hh-f"><div class="hh-r"><div class="hh-c">'+Site.sky(sky(id),clouds)+(inside||'')+'</div></div></div>'; }
+  function name(id,n){ return '<button class="hh-b" data-story="'+id+'">'+n+Site.ico.arr+'</button>'; }
+  function label(title,line){ return '<div class="hh-l"><h3 class="hh-n">'+title+'</h3>'+text(line)+'</div>'; }
+  function painting(id,clouds){ return '<div class="hh-f"><div class="hh-r"><div class="hh-c">'+Site.sky(sky(id),clouds)+'<div class="hh-m" data-cover="'+id+'-calm"></div></div></div></div>'; }
   function stop(cls,inner,more){ return '<section class="hh-s hh-'+cls+'"'+(more||'')+'>'+inner+'</section>'; }
   function hung(id){
     var h=HUNG[id];
-    return stop('p hh-'+id,'<div class="hh-w">'+painting(id,h[2],'<div class="hh-m" data-cover="'+id+'-calm"></div>')+label(id,h[0],h[1])+'</div>');
+    return stop('p hh-'+id,'<div class="hh-w">'+painting(id,h[2])+label(name(id,h[0]),h[1])+'</div>');
   }
 
   BODIES.h={
@@ -44,9 +41,9 @@
         hung('meetingiq')+
         stop('q hh-how','<div class="hh-w">'+head(HOW,'h2')+text(HOW.p)+'</div>',' id="approach"')+
         hung('crm')+
-        stop('g','<div class="hh-w"><i></i><i></i><div class="hh-l"><h3 class="hh-n">'+LOAN[0]+'</h3>'+text(LOAN[1])+'</div></div>')+
+        stop('g','<div class="hh-w"><i></i><i></i>'+label(LOAN[0],LOAN[1])+'</div>')+
         hung('sih')+
-        stop('st','<div class="hh-w">'+head(STORE,'h2')+'<ul>'+STORE.l.map(function(p){ return '<li class="hh-'+p[0]+'">'+painting(p[0],0)+label(p[0],p[1],p[2])+'</li>'; }).join('')+'</ul></div>')+
+        stop('st','<div class="hh-w">'+head(STORE,'h2')+text(STORE.p)+'<ul>'+STORE.l.map(function(p){ return '<li class="hh-n">'+name(p[0],p[1])+'</li>'; }).join('')+'</ul></div>')+
         stop('q hh-end','<div class="hh-w">'+text(END.p)+head(END,'h2')+'</div>')+
       '</div>';
     },
@@ -73,11 +70,11 @@
           [].forEach.call(s.querySelectorAll('.win'),function(w){ Covers.hold(w,i!==lit); });      // in the dark the monitors rest
         });
       }
-      // you may touch them: a painting opens the same story as its label, and hangs a little crooked from then on
+      // you may touch them: a painting and its label open the story, and the painting hangs a little crooked from then on
       function touched(e){
-        var f=e.target.closest('.hh-f'), b=e.target.closest('.hh-b'), all=(f||b)&&(f||b).closest('li,.hh-w'); if(!all) return;
-        all.querySelector('.hh-r').classList.add('hh-x');
-        if(f){ b=all.querySelector('.hh-b'); Story.open(b.getAttribute('data-story'),b); }
+        var t=e.target.closest('.hh-f,.hh-l'), w=t&&t.closest('.hh-p .hh-w'); if(!w) return;
+        w.querySelector('.hh-r').classList.add('hh-x');
+        var b=w.querySelector('.hh-b'); if(!b.contains(e.target)) Story.open(b.getAttribute('data-story'),b);      // the name itself is a button and does it alone
       }
       wall.addEventListener('click',touched);
 
