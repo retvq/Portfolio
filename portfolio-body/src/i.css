@@ -1,6 +1,6 @@
 /* Body i, "One window". One screen that stays, one monitor in the middle of it, one line under that. */
 
-.body-i{--sv:1vh;--lv:1vh;--w:min(100vw - 48px,620px);--h:calc(var(--w)*.8);--cy:calc(var(--sv)*46)}
+.body-i{--sv:1vh;--lv:1vh;--w:min(100vw - 48px,620px);--h:calc(var(--w)*.8);--cy:calc(var(--sv)*46);--gap:34px}
 @supports (height:1svh){.body-i{--sv:1svh;--lv:1lvh}}
 @media (min-aspect-ratio:1/1){.body-i{--h:min(var(--sv)*52,50vw*.625);--w:calc(var(--h)*1.6);--cy:calc(var(--sv)*47)}}
 
@@ -20,16 +20,16 @@
 /* ---------- the window ---------- */
 .i-hold{position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--cy) - var(--h)/2);width:var(--w);height:var(--h);will-change:transform}
 .i-win{position:absolute;inset:0;transform-origin:50% 100%}
-.i-names{display:grid;margin-left:8px;min-width:0}
-.i-names b{grid-area:1/1;margin-left:0!important}
+.i-names{flex:1;display:grid;margin-left:2px;min-width:0}
+.i-names>span{grid-area:1/1;display:flex;align-items:center}
 .i-pane{position:absolute;inset:34px 0 0 0;overflow:hidden}
 .i-pic{position:absolute;inset:0;will-change:transform}
 /* the pictures bring a window of their own; here they are only what is seen through this one */
-.body-i .i-pic .win{position:absolute;inset:0;border-radius:0;box-shadow:none;background:none}
+.body-i .i-pic .win{--sh:8,38,86;position:absolute;inset:0;border-radius:0;box-shadow:none;background:none}
 .body-i .i-pic .win::after,.body-i .i-pic .win .bar{display:none}
 .body-i .i-pic .win .scr{inset:0;content-visibility:visible}
 .body-i .i-pic .win.far .cv{visibility:inherit}
-.i-tap{position:absolute;inset:0;width:100%;border-radius:15px}
+.i-tap{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* closed: nothing but its upper edge, down on the sill */
 .i-shut{position:absolute;left:0;right:0;top:0;height:34px;border-radius:15px;display:flex;align-items:center;gap:6px;padding:0 14px;
@@ -42,25 +42,29 @@
 .i-dots{position:absolute;left:0;top:0;height:34px;display:flex;align-items:center;gap:6px;padding:0 14px;transform-origin:0 0}
 
 /* ---------- the words: big, middle, small ---------- */
-.i-say{position:absolute;left:24px;right:24px;top:calc(var(--cy) + var(--h)/2 + 34px);text-align:center;color:var(--ink);opacity:0;pointer-events:none}
+.i-say{position:absolute;left:24px;right:24px;top:calc(var(--cy) + var(--h)/2 + var(--gap));text-align:center;color:var(--ink);opacity:0;pointer-events:none}
 .i-say.i-now{pointer-events:auto}
 .i-h{font:400 54px/.98 var(--se);letter-spacing:-.014em;text-wrap:balance}
 .i-h em.sc{color:#1A72B4}
 .i-l{display:block;width:100%;max-width:32em;margin:0 auto;text-align:center;text-wrap:balance}
 .rest .i-l{font:400 27px/1.18 var(--se)}
-.i-l b{font-weight:400;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:rgba(11,46,99,.36)}
-.i-l svg.ic{width:.62em;height:.62em;margin-left:.36em;vertical-align:0}
+.i-l b{font-weight:400;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:rgba(11,46,99,.45);transition:text-decoration-color .3s}
+@media (hover:hover){.i-l:hover b,.i-tap:hover~.i-now .i-l b{text-decoration-color:currentColor}}
 .rest .i-s{font:400 17px/1.45 var(--sa);text-wrap:balance;max-width:26em;margin:16px auto 0}
 .i-on-night{color:var(--cream)}
 .i-on-night .i-l b{text-decoration-color:var(--sun)}
 .i-on-night .i-h em.sc{color:var(--sun)}
+.i-low{top:calc(var(--cy) + var(--h)*.2 + var(--gap))}
 .i-near{top:0;height:100%;display:flex;flex-direction:column;justify-content:center;color:var(--ink)}
 
 /* the opening scrolls away like any words do */
-.i-open{position:absolute;left:24px;right:24px;top:calc(var(--sv)*15);text-align:center;color:var(--ink)}
+.i-open{position:absolute;left:24px;right:24px;top:max(var(--sv)*14,84px);text-align:center;color:var(--ink)}
 
 @media (min-aspect-ratio:1/1){
-  .i-h{font-size:clamp(44px,min(7vw,12.4vh),104px)}
+  .i-h{font-size:clamp(40px,min(7vw,12vh),104px)}
   .rest .i-l{font-size:clamp(23px,min(2.6vw,4.4vh),40px)}
-  .rest .i-s{font-size:clamp(16px,1.3vw,19px)}
+  .rest .i-s{font-size:clamp(16px,1.3vw,19px);max-width:50em}
+  .rest .i-h+.i-s{margin-top:clamp(16px,3.6vh,34px)}
 }
+/* a phone on its side */
+@media (min-aspect-ratio:1/1) and (max-height:480px){.body-i{--gap:18px;--cy:calc(var(--sv)*50)}.rest .i-l+.i-s{margin-top:10px}}

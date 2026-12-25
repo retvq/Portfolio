@@ -24,9 +24,10 @@
     {sky:'night',at:'shut',h:'Some work needs <em class="sc">a stage</em>',s:'I spoke twice at Microsoft Season of AI and hosted three international IEEE conferences.'},
     {sky:'dawn',at:'shut',h:'Gone <em class="sc">to work</em>',s:'On-site at L&amp;T Finance, for Utilitarian Labs.'}
   ];
-  var LAST=STOPS.length-1, NEAR=5, SHUT=9;
+  var LAST=STOPS.length-1, NEAR=5, DARK=8, SHUT=9, LIFT=.3;        // LIFT: how far above its sill the closed window rests (also in i.css)
   var SKIES=['white','day','gold','dawn','dusk','night'];
-  function name(id){ return Covers.D[id+'-calm'].ttl; }
+  // what the bar of the window says while a project is in it
+  function title(p,k){ var c=Covers.D[p.id+'-calm']; return '<span data-k="'+k+'"><b>'+c.ttl+'</b>'+(c.smp?'<small>sample data</small>':'')+'</span>'; }
 
   function html(){
     var dots='<s></s><s></s><s></s>';
@@ -36,21 +37,20 @@
         '<i class="i-mist i-top"></i><i class="i-mist i-end"></i>'+
         '<div class="i-room">'+
           '<div class="i-hold">'+
-            '<div class="win i-win" data-lit="white"><div class="bar">'+dots+'<span class="i-names" aria-hidden="true">'+
-              STOPS.map(function(p,k){ return p.id?'<b data-k="'+k+'">'+name(p.id)+'</b>':''; }).join('')+'</span></div>'+
+            '<div class="win i-win" data-lit="white"><div class="bar">'+dots+'<div class="i-names" aria-hidden="true">'+
+              STOPS.map(function(p,k){ return p.id?title(p,k):''; }).join('')+'</div></div>'+
               '<div class="i-pane">'+STOPS.map(function(p,k){ return p.id?'<div class="i-pic" data-k="'+k+'" data-cover="'+p.id+'-calm"></div>':''; }).join('')+'</div></div>'+
             '<div class="i-shut" aria-hidden="true">'+dots+'<b>Back on Monday</b></div>'+
-            '<button class="i-tap" tabindex="-1" aria-hidden="true" data-story="utilpulse"></button>'+
           '</div>'+
           '<div class="i-glass" aria-hidden="true"><div class="i-dots">'+dots+'</div></div>'+
           STOPS.map(function(p,k){
-            var small=p.s?'<p class="i-s">'+p.s+'</p>':'', cls='i-say i-on-'+p.sky+(p.at==='near'?' i-near':'');
-            if(p.id) return '<div class="'+cls+'" data-k="'+k+'"><button class="i-l" data-story="'+p.id+'">'+p.l+Site.ico.arr+'</button>'+small+'</div>';
+            var small=p.s?'<p class="i-s">'+p.s+'</p>':'', cls='i-say i-on-'+p.sky+(p.at==='near'?' i-near':p.at==='shut'?' i-low':'');
+            if(p.id) return '<div class="'+cls+'" data-k="'+k+'"><button class="i-l" data-story="'+p.id+'">'+p.l+'</button>'+small+'</div>';
             return p.h?'<div class="'+cls+'" data-k="'+k+'"><h2 class="i-h">'+p.h+'</h2>'+small+'</div>':'';
           }).join('')+
         '</div>'+
       '</div>'+
-      '<div class="i-open"><h2 class="i-h">Just the one <em class="sc">window</em></h2><p class="i-s">Everything I’ve built passes through it.</p></div>'+
+      '<div class="i-open"><h2 class="i-h">Just the one <em class="sc">window</em></h2><p class="i-s">Everything I’ve built passes through it. Tap for the story.</p></div>'+
       '<i class="i-at" id="approach" data-off="0"></i>'+
     '</section>';
   }
@@ -63,29 +63,28 @@
     function $(s){ return R.querySelector(s); }
     function all(s){ return [].slice.call(R.querySelectorAll(s)); }
     function at(l){ return l.map(function(e){ return {e:e,k:+e.getAttribute('data-k')}; }); }
-    var track=$('.i-track'), room=$('.i-room'), hold=$('.i-hold'), win=$('.i-win'), shut=$('.i-shut'), label=$('.i-shut b'), glass=$('.i-glass'), dots=$('.i-dots'), tap=$('.i-tap'),
+    var track=$('.i-track'), room=$('.i-room'), hold=$('.i-hold'), win=$('.i-win'), shut=$('.i-shut'), label=$('.i-shut b'), glass=$('.i-glass'), dots=$('.i-dots'),
         top=$('.i-top'), end=$('.i-end'), painted=$('.i-skies'),
-        pics=at(all('.i-pic')), names=at(all('.i-names b')), says=at(all('.i-say')), skies={};
+        pics=at(all('.i-pic')), names=at(all('.i-names>span')), says=at(all('.i-say')), skies={};
     all('.i-sky').forEach(function(e){ skies[e.getAttribute('data-n')]={e:e}; });
 
     // ---- sizes
-    var W=0, H=0, step=1, box={}, band=.2, far=.4, zoom=3, x1=0, y1=0;
+    var W=0, H=0, sv=0, step=1, box={}, band=.2, far=.4, zoom=3, x1=0, y1=0;
     function size(){
-      W=room.parentNode.clientWidth; H=room.parentNode.clientHeight; step=room.clientHeight*STEP;
+      W=room.parentNode.clientWidth; H=room.parentNode.clientHeight; sv=room.clientHeight; step=sv*STEP;
       box={x:hold.offsetLeft,y:hold.offsetTop,w:hold.offsetWidth,h:hold.offsetHeight};
-      band=W>H?.27:.2;                                          // how much of the way the picture is moving
-      far=W>H?.36:.4;
+      band=.34;                                         // how much of the way the picture is moving
+      far=.36;
       // close up: the window's three dots stand under the top bar, and its glass reaches past every other edge
       var bar=W<760?60:78;
       zoom=Math.max(W/box.w*1.08,(H-bar+20)/box.h,2.2); x1=W>H?W*.02:-4; y1=bar+22-9*zoom;
-      dots.style.transform='translate3d('+x1+'px,'+y1+'px,0) scale('+zoom+')';
       last={}; put();
     }
 
     // ---- where things are.  v: the stop the window is at, w: the same for the sky, which takes its time, p: the page
     var p=0, v=0, w=0, moved=0, y0=null, then=0, last={}, now=-1;
     function css(e,key,prop,val){ if(last[key]!==val){ last[key]=val; e.style[prop]=val; } }
-    function fade(e,key,o){ css(e,key+'o','opacity',o.toFixed(3)); css(e,key+'v','visibility',o<.004?'hidden':'visible'); }
+    function fade(e,key,o){ css(e,key+'o','opacity',o.toFixed(3)); css(e,key+'v','visibility',o<.004?'hidden':'inherit'); }
 
     function put(){
       var u=Math.max(1,v), g=0, c=0, near=quiet?(v>=1?1:0):soft(Math.max(v,Math.min(p,1))/.94), k;
@@ -96,41 +95,46 @@
 
       pics.forEach(function(s){
         var d=s.k-u, on=Math.abs(d)<.999;
-        css(s.e,'p'+s.k+'v','visibility',on?'visible':'hidden');
+        css(s.e,'p'+s.k+'v','visibility',on?'inherit':'hidden');
         if(on) css(s.e,'p'+s.k,'transform','translate3d(0,'+(d*100).toFixed(2)+'%,0)');
       });
       names.forEach(function(s){ fade(s.e,'n'+s.k,clamp(1-Math.abs(s.k-u)*2.4)); });
       says.forEach(function(s){
         var d=s.k-v, o=clamp(1.25-Math.abs(d)*3.2);
+        if(s.k>=DARK-1) o=Math.min(o,clamp(2.3-Math.abs(s.k-w)*4));                       // from dusk on light and dark letters take turns: they wait for their sky
         css(s.e,'s'+s.k+'o','opacity',o.toFixed(3));
         if(o>0) css(s.e,'s'+s.k,'transform','translate3d(0,'+(quiet?0:d*34).toFixed(1)+'px,0)');
       });
 
       // the window: from far to its place, or towards you around the one point that stays where it is
-      var s=far+(1-far)*near, t='scale('+s.toFixed(4)+')';
+      // (far away it is also a little lower, near the horizon)
+      var s=far+(1-far)*near, t='translate3d(0,'+((1-near)*sv*.11-c*box.h*LIFT).toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
       if(g>0){
         s=Math.pow(zoom,g);
         var fx=(x1-box.x*zoom)/(1-zoom), fy=(y1-box.y*zoom)/(1-zoom), dx=fx+(box.x-fx)*s-box.x+box.w*(s-1)/2, dy=fy+(box.y-fy)*s-box.y+box.h*(s-1)/2;
         t='translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
+        css(dots,'dots','transform','translate3d('+(fx+(box.x-fx)*s).toFixed(1)+'px,'+(fy+(box.y-fy)*s).toFixed(1)+'px,0) scale('+s.toFixed(4)+')');      // the same three dots, sharp
       }
       css(hold,'hold','transform',t);
       css(hold,'holdv','visibility',g>.995?'hidden':'visible');
       fade(glass,'glass',soft((g-.8)/.2));
 
-      // closing: the frame comes down to the sill and takes the window with it
+      // closing: the frame comes down and takes the window with it
       var full=34/box.h, h=1-c*(1-full);
       css(win,'win','transform',c?'scaleY('+h.toFixed(4)+')':'none');
-      css(win,'wino','visibility',c>.995||g>.995?'hidden':'visible');
+      css(win,'wino','opacity',clamp((h*box.h-40)/26).toFixed(3));
+      css(win,'winv','visibility',c>.995?'hidden':'inherit');
       css(shut,'shut','transform','translate3d(0,'+(box.h*(1-h)).toFixed(1)+'px,0)');
-      css(shut,'shutv','visibility',c>0?'visible':'hidden');
+      css(shut,'shutv','visibility',c>0?'inherit':'hidden');
       fade(label,'label',soft((v-LAST+.6)/.5));
 
       // the sky: the one that is there, and the one that comes in over it
       var a=Math.min(LAST,Math.floor(w)), b=Math.min(LAST,a+1), f=soft(w-a), A=STOPS[a].sky, B=STOPS[b].sky, C=STOPS[Math.min(LAST,b+1)].sky, Z=STOPS[Math.max(0,a-1)].sky;
       Object.keys(skies).forEach(function(n){
         var on=n===A||n===B, o=n===A?1:n===B?f:0;
-        css(skies[n].e,'k'+n+'d','display',on||n===C||n===Z?'block':'none');             // the neighbours are ready, the others rest
+        css(skies[n].e,'k'+n+'d','display',on||n===C||n===Z?'block':'none');             // the neighbours load, the others rest
         css(skies[n].e,'k'+n+'z','zIndex',n===A?'0':on?'1':'-1');
+        css(skies[n].e,'k'+n+'v','visibility',on&&g<.995?'visible':'hidden');
         css(skies[n].e,'k'+n+'o','opacity',o.toFixed(3));
       });
       css(painted,'par','transform','translate3d(0,'+(quiet?0:-w*1.1).toFixed(2)+'%,0)');
@@ -142,7 +146,7 @@
         now=n;
         says.forEach(function(s){ s.e.classList.toggle('i-now',s.k===n); });
         win.setAttribute('data-lit',STOPS[n].sky);
-        tap.style.display=STOPS[n].id?'':'none'; if(STOPS[n].id) tap.setAttribute('data-story',STOPS[n].id);
+        hold.classList.toggle('i-tap',!!STOPS[n].id);
       }
     }
 
@@ -153,10 +157,10 @@
       if(r.bottom<-H||r.top>H*1.5) return false;
       p=Math.max(0,Math.min(LAST,-r.top/step));
       if(r.top!==y0){ y0=r.top; moved=n; }
-      var still=n-moved>130, i=Math.min(LAST-1,Math.floor(p)), k=p-i, to=still||quiet?Math.round(p):i+soft((k-.5+band)/(2*band));
+      var still=n-moved>170, i=Math.min(LAST-1,Math.floor(p)), k=p-i, to=still||quiet?Math.round(p):i+soft((k-.5+band)/(2*band));
       if(quiet){ v=w=to; put(); return false; }
       v+=(to-v)*(1-Math.exp(-dt/(still?120:60)));
-      w+=(v-w)*(1-Math.exp(-dt/330));
+      w+=(v-w)*(1-Math.exp(-dt/250));
       if(Math.abs(to-v)<.001) v=to;
       if(Math.abs(v-w)<.002) w=v;
       put();
@@ -170,6 +174,8 @@
       window.scrollTo(0,Math.round(track.getBoundingClientRect().top+scrollY+k*step));
     }
     R.addEventListener('focusin',focus);
+    // a tap on the window is a tap on the line under it
+    hold.addEventListener('click',function(){ var b=R.querySelector('.i-now .i-l'); if(b) b.click(); });
     size();
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ Site.kick(); });
     return {frame:frame,size:size,
