@@ -12,7 +12,7 @@
   var STEP=.62;                       // screens of scrolling from one stop to the next (also in i.css)
   // sky: the painting behind it. id: a project, l: its line (the name in <b>). A stop without a project has big words, h, and a small line, s
   var STOPS=[
-    {sky:'white',at:'far'},
+    {sky:'white'},
     {sky:'day',id:'utilpulse',l:'<b>UtilPulse</b> can tell a person from a script that clicks.'},
     {sky:'white',id:'meetingiq',l:'<b>MeetingIQ</b> sends your tasks about two minutes after the call.'},
     {sky:'gold',id:'crm',l:'A client asked if Frappe could replace Salesforce. <b>It could.</b>'},
@@ -24,7 +24,10 @@
     {sky:'night',at:'shut',h:'Some work needs <em class="sc">a stage</em>',s:'I spoke twice at Microsoft Season of AI and hosted three international IEEE conferences.'},
     {sky:'dawn',at:'shut',h:'Gone <em class="sc">to work</em>',s:'On-site at L&amp;T Finance, for Utilitarian Labs.'}
   ];
-  var LAST=STOPS.length-1, NEAR=5, DARK=8, SHUT=9, LIFT=.3;        // LIFT: how far above its sill the closed window rests (also in i.css)
+  var LAST=STOPS.length-1, NEAR=5, DARK=8, SHUT=9;      // where the window comes close, where the letters turn light, where it closes
+  var FAR=.36;                        // the size of the window at the start
+  var LIFT=.3;                        // how far above its sill it rests when it is closed (also in i.css)
+  var BAND=.34;                       // the picture moves this much of a step before and after the middle between two stops
   var SKIES=['white','day','gold','dawn','dusk','night'];
   // what the bar of the window says while a project is in it
   function title(p,k){ var c=Covers.D[p.id+'-calm']; return '<span data-k="'+k+'"><b>'+c.ttl+'</b>'+(c.smp?'<small>sample data</small>':'')+'</span>'; }
@@ -69,12 +72,10 @@
     all('.i-sky').forEach(function(e){ skies[e.getAttribute('data-n')]={e:e}; });
 
     // ---- sizes
-    var W=0, H=0, sv=0, step=1, box={}, band=.2, far=.4, zoom=3, x1=0, y1=0;
+    var W=0, H=0, sv=0, step=1, box={}, zoom=3, x1=0, y1=0;
     function size(){
       W=room.parentNode.clientWidth; H=room.parentNode.clientHeight; sv=room.clientHeight; step=sv*STEP;
       box={x:hold.offsetLeft,y:hold.offsetTop,w:hold.offsetWidth,h:hold.offsetHeight};
-      band=.34;                                         // how much of the way the picture is moving
-      far=.36;
       // close up: the window's three dots stand under the top bar, and its glass reaches past every other edge
       var bar=W<760?60:78;
       zoom=Math.max(W/box.w*1.08,(H-bar+20)/box.h,2.2); x1=W>H?W*.02:-4; y1=bar+22-9*zoom;
@@ -108,7 +109,7 @@
 
       // the window: from far to its place, or towards you around the one point that stays where it is
       // (far away it is also a little lower, near the horizon)
-      var s=far+(1-far)*near, t='translate3d(0,'+((1-near)*sv*.11-c*box.h*LIFT).toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
+      var s=FAR+(1-FAR)*near, t='translate3d(0,'+((1-near)*sv*.11-c*box.h*LIFT).toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
       if(g>0){
         s=Math.pow(zoom,g);
         var fx=(x1-box.x*zoom)/(1-zoom), fy=(y1-box.y*zoom)/(1-zoom), dx=fx+(box.x-fx)*s-box.x+box.w*(s-1)/2, dy=fy+(box.y-fy)*s-box.y+box.h*(s-1)/2;
@@ -157,7 +158,7 @@
       if(r.bottom<-H||r.top>H*1.5) return false;
       p=Math.max(0,Math.min(LAST,-r.top/step));
       if(r.top!==y0){ y0=r.top; moved=n; }
-      var still=n-moved>170, i=Math.min(LAST-1,Math.floor(p)), k=p-i, to=still||quiet?Math.round(p):i+soft((k-.5+band)/(2*band));
+      var still=n-moved>170, i=Math.min(LAST-1,Math.floor(p)), k=p-i, to=still||quiet?Math.round(p):i+soft((k-.5+BAND)/(2*BAND));
       if(quiet){ v=w=to; put(); return false; }
       v+=(to-v)*(1-Math.exp(-dt/(still?120:60)));
       w+=(v-w)*(1-Math.exp(-dt/250));
