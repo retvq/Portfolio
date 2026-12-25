@@ -1,0 +1,70 @@
+/* Body n, "The letter". Three sizes in all: the letter, the hand, and the one small link.
+   --z  size of the letter      --h  height of a painting      --m  the margin      --o  how far a painting reaches into the margin
+   --air  what lies between two paragraphs on top of a painting */
+.body-n{--z:clamp(29px,8.7vw,38px);--h:min(80vw,42vh);--m:max(26px,7.2vw);--o:12px;--air:37vh;--pen:cubic-bezier(.3,0,.12,1);overflow:hidden}
+@supports (height:1svh){.body-n{--h:min(80vw,42svh);--air:37svh}}
+
+.n-l{padding:0 var(--m)}
+.body-n .n-t{font:400 var(--z)/1.21 var(--se);letter-spacing:-.008em;text-wrap:pretty}
+.n-p{position:relative;padding-bottom:var(--air)}
+.n-top{padding-top:26vh;padding-bottom:44vh}
+
+/* ---- by hand. The span is a frame with a soft right edge that comes in from the left, the word inside goes the other way */
+.body-n .n-h{font:400 calc(var(--z)*2.4)/.8 var(--sc);color:var(--blue);white-space:nowrap}
+.n-h>span,.n-h>span>span{display:inline-block;transition:transform 1.7s cubic-bezier(.4,.1,.4,1) .15s}
+.n-h>span>span{padding:.35em .75em .4em .3em}
+.n-h>span{overflow:hidden;margin:-.35em -.75em -.4em -.33em;transform:translate3d(-100%,0,0);-webkit-mask:linear-gradient(90deg,#000 calc(100% - .7em),transparent);mask:linear-gradient(90deg,#000 calc(100% - .7em),transparent)}
+.n-h>span>span{transform:translate3d(100%,0,0)}
+.n-h.on>span,.n-h.on>span>span{transform:none}
+.n-top .n-h{margin-bottom:.3em}
+.body-n .n-bye{margin:3.2em 0 .7em}
+
+/* ---- a name: underlined in the colours of its sky */
+.n-one{display:inline-block}
+.n-nb{white-space:nowrap}
+.body-n .n-w{position:relative;display:inline-block;letter-spacing:inherit;line-height:1.1;isolation:isolate}
+.n-w::before{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:-.055em;height:max(2px,.062em);border-radius:9px;background:linear-gradient(90deg,var(--c1),var(--c2));transform-origin:50% 0;transition:transform .6s var(--pen)}
+.n-w::after{content:'';position:absolute;inset:-5px -6px}                       /* room for a finger */
+.n-w[aria-expanded=true]::before{transform:scaleY(1.9)}
+@media (hover:hover){.n-w:hover::before{transform:scaleY(1.9)}}
+.n-day{--c1:#0F66B0;--c2:#4BA3DC}.n-white{--c1:#3D8FC9;--c2:#86BFE4}.n-dawn{--c1:#8E86C4;--c2:#D59CB4}
+.n-gold{--c1:#B5852B;--c2:#E0B552}.n-dusk{--c1:#5B4B9E;--c2:#C9799A}.n-night{--c1:#14265E;--c2:#4765B5}
+
+/* ---- the air under a paragraph, and the painting that is let down into it
+   n-c cuts it off, n-a comes down, n-b goes up by as much, so the sky stands still while it is uncovered. n-m is the monitor */
+.n-air{position:relative;height:calc(var(--h) + 54px);margin:26px calc(-1*var(--o)) 0}
+.n-shut:not(.n-room) .n-air{height:0}
+.n-v{position:absolute;inset:0;visibility:hidden;transition:visibility 0s .8s}
+.n-v.in{visibility:visible;transition-delay:0s;z-index:1}
+.n-v.under{z-index:0}
+.n-c{position:absolute;left:0;right:0;top:0;height:var(--h);border-radius:22px;overflow:hidden;cursor:pointer}
+.n-a,.n-b{position:absolute;inset:0;transition:transform .8s var(--pen)}
+.n-a{overflow:hidden;border-radius:22px;transform:translate3d(0,-100%,0)}
+.n-b{transform:translate3d(0,100%,0)}
+.n-m{position:absolute;left:var(--l,11%);right:var(--r,11%);top:var(--t,21%);bottom:0;transform:translate3d(0,112%,0);transition:transform .6s var(--pen)}
+.n-m .win{position:absolute;inset:0;border-radius:15px 15px 0 0}
+.n-v.in .n-a,.n-v.in .n-b{transform:none;transition-duration:1.15s}
+.n-v.in .n-m{transform:none;transition:transform 1.2s cubic-bezier(.2,.7,.15,1) .55s}
+.n-v.cut *{transition:none!important}
+
+.body-n .n-s{                                                                   /* never quite 0, so that the switcher's tag already keeps clear of it */
+  position:absolute;left:var(--o);top:calc(var(--h) + 10px);min-height:44px;display:inline-flex;align-items:center;gap:8px;font:500 16px/1 var(--sa);opacity:.01;transition:opacity .3s ease}
+.n-v.in .n-s{opacity:1;transition:opacity .8s ease 1.5s}
+.n-v.under .n-s{opacity:.01;transition:none}
+.n-s .ic{transition:transform .4s var(--pen)}
+@media (hover:hover){.n-s:hover .ic,.n-c:hover+.n-s .ic{transform:translateX(4px)}}
+
+/* ---- a laptop: the painting is a wide one in the middle of the page, the words keep to its left edge */
+@media (min-width:761px){
+  .body-n{--w:min(860px,100vw - 120px);--m:calc((100vw - var(--w))/2);--z:clamp(38px,min(3.7vw,6.4vh),58px);--h:min(430px,48vh);--o:0px;--air:32vh}
+  .n-t{max-width:15.6em}
+  .n-air{margin-top:32px}
+  .body-n .n-s{font-size:17px}
+  .n-m{left:var(--l,24%);right:var(--r,24%);top:var(--t,18%)}
+}
+
+/* each monitor has its own place in its sky */
+#n-crm{--l:24%;--r:9%;--t:16%}#n-sih{--l:14%;--r:14%;--t:25%}#n-devhack{--l:8%;--r:20%;--t:24%}
+@media (min-width:761px){#n-crm{--l:48%;--r:9%;--t:14%}#n-sih{--l:27%;--r:27%;--t:25%}#n-devhack{--l:9%;--r:41%;--t:20%}}
+
+@media (prefers-reduced-motion:reduce){.n-h>span,.n-h>span>span{transform:none}}
