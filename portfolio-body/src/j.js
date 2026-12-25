@@ -41,7 +41,7 @@
       var quiet=Covers.quiet, strip=root.querySelector('.j-strip'), row=root.querySelector('.j-row'), hang=root.querySelector('.j-hang');
       function all(q){ return [].slice.call(root.querySelectorAll(q)); }
       var shots=all('.j-ph'), skies=all('.j-ph .sky'), caps=all('.j-cap'), mark=root.querySelector('.j-dots b'), prev=root.querySelector('.j-prev'), next=root.querySelector('.j-next');
-      var last=shots.length-1, now=-1, step=1, slack=0, dot=1, trip=0;
+      var last=shots.length-1, now=-1, aim=0, step=1, slack=0, dot=1, trip=0;
 
       // ---- the row
       function measure(){
@@ -72,7 +72,7 @@
       function hold(){ shots.forEach(function(s,n){ Covers.hold(s.querySelector('.win'),n!==now); }); }
       function stop(){ if(trip){ cancelAnimationFrame(trip); trip=0; strip.style.scrollSnapType=''; } }
       function to(i){
-        i=Math.max(0,Math.min(last,i)); stop();
+        i=aim=Math.max(0,Math.min(last,i)); stop();
         var x0=strip.scrollLeft, x1=Math.min(i*step,strip.scrollWidth-strip.clientWidth), t0=0;
         if(quiet){ strip.scrollLeft=x1; return; }
         strip.style.scrollSnapType='none';
@@ -83,9 +83,10 @@
           if(k<1) trip=requestAnimationFrame(go); else stop();
         });
       }
+      function by(d){ to((trip?aim:now)+d); }                                           // pressed twice in a hurry: two steps
       function press(e){
-        if(e.target.closest('.j-prev')) return to(now-1);
-        if(e.target.closest('.j-next')) return to(now+1);
+        if(e.target.closest('.j-prev')) return by(-1);
+        if(e.target.closest('.j-next')) return by(1);
         var s=e.target.closest('.j-ph'), i=shots.indexOf(s);
         if(s&&i!==now){ e.stopPropagation(); to(i); }                                  // the edge of a neighbour brings the neighbour
         if(e.target.closest('.j-hang')) knock();
@@ -94,7 +95,7 @@
         var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0, r;
         if(!d||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||Story.isOpen()||e.target.closest('input,textarea,select,#sw')) return;
         r=row.getBoundingClientRect(); if(r.top>innerHeight*.6||r.bottom<innerHeight*.4) return;
-        e.preventDefault(); to(now+d);
+        e.preventDefault(); by(d);
       }
 
       // ---- the crooked picture: put straight once it is well in sight. Knock on it and it does it again

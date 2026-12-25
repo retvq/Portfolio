@@ -13,7 +13,7 @@
 .j-strip.rv{--x:110px;transition-duration:.9s,1.7s}
 
 /* ---------- the row ---------- */
-.body-j .j-open{padding:13vh var(--m) 9vh}
+.body-j .j-open{padding:24vh var(--m) 20vh}
 .body-j .j-open em.sc{display:table}
 .j-row{position:relative;padding-top:var(--top)}
 .j-strip{display:flex;gap:var(--gap);position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;
@@ -39,6 +39,7 @@
 .j-cap{padding-top:22px}
 .body-j .j-cap h3{min-height:2.16em}
 .body-j .j-go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:16px;font-weight:500;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:6px}
+@media (hover:hover){.j-ph:hover .j-go{color:var(--blue)}}
 .j-go::after{content:'';position:absolute;inset:0}                    /* the photograph itself opens the story too */
 .body-j .j-go:focus-visible{outline:none}
 .j-go:focus-visible::after{outline:2px solid var(--blue);outline-offset:-2px;border-radius:22px}
@@ -53,7 +54,7 @@
 .j-nav .j-no{visibility:hidden}
 
 /* ---------- how I work: a picture that hangs crooked ---------- */
-.j-how{padding:40vh var(--m) 0}
+.j-how{padding:48vh var(--m) 0}
 .j-hang{margin:44px 0 40px;cursor:pointer;transform:rotate(-5.5deg);transform-origin:50% 0;transition:transform .5s ease-out}
 .j-hang.j-ok{transform:none;transition:transform 2.2s cubic-bezier(.35,1.55,.5,1)}
 .j-hang .j-fr{height:min(270px,40vh)}
@@ -66,7 +67,7 @@
 .j-ok .j-lv i{transform:none;transition:transform 2.6s cubic-bezier(.4,1.35,.5,1) .15s}
 
 /* ---------- the rest ---------- */
-.j-rest{padding:42vh var(--m) 0}
+.j-rest{padding:50vh var(--m) 0}
 .body-j .j-l li{margin-bottom:12px}
 .body-j .j-back{--d:.7s;margin-top:34px}
 .body-j .j-back em.sc{display:block;color:var(--blue);font-size:calc(var(--mid)*1.42);line-height:1}
@@ -76,7 +77,7 @@
 @media (min-width:761px){
   .body-j{--m:clamp(48px,7.8vw,150px);--gap:var(--m);--peek:clamp(56px,8vw,150px);--top:102px;--big:clamp(68px,7.4vw,128px);--mid:clamp(30px,2.8vw,46px);
     --ph:clamp(260px,calc(100vh - 292px),600px);padding-bottom:48vh}
-  .body-j .j-open{padding:16vh var(--m) 12vh}
+  .body-j .j-open{padding:22vh var(--m) 16vh}
   .body-j .j-open em.sc{display:inline}
   .j-ph .sky{inset:0 -7%}
   .low .j-w{left:34%;right:12%;height:70%}
@@ -87,9 +88,8 @@
   .j-cap br{display:none}
   .body-j .j-go{margin-top:8px;font-size:17px}
   .j-nav{bottom:auto;top:calc(var(--top) + var(--ph) + 24px);height:52px;gap:26px}
-  .body-j .j-nav button{position:static;width:52px;height:52px;border-radius:50%;opacity:1;font-size:21px;box-shadow:inset 0 0 0 1.5px rgba(11,46,99,.22);transition:background .3s,opacity .3s,visibility .3s}
+  .body-j .j-nav button{position:static;width:52px;height:52px;border-radius:50%;opacity:1;font-size:21px;box-shadow:inset 0 0 0 1.5px rgba(11,46,99,.22);transition:background .3s}
   .body-j .j-nav button:hover{background:#fff}
-  .body-j .j-nav .j-no{opacity:0}
   .j-prev svg{transform:scaleX(-1)}
   .body-j .j-cap h3{max-width:calc(100% - 230px)}
   .j-hang{width:min(560px,100%)}
@@ -97,12 +97,12 @@
 @media (min-width:1000px){
   /* two columns with the same line down the middle: words and picture, then what was and what is */
   .j-how,.j-rest{display:grid;grid-template-columns:calc(var(--big)*4.9) minmax(0,1fr);column-gap:5vw}
-  .j-how{padding-top:34vh}
+  .j-how{padding-top:42vh}
   .j-hang{grid-column:2;grid-row:1/3;margin:0;width:auto}
   .j-hang .j-fr{height:min(29vw,54vh)}
   .body-j .j-how .j-h{align-self:end}
   .body-j .j-how .j-m{margin-top:44px}
-  .j-rest{padding-top:46vh;align-items:end}
+  .j-rest{padding-top:52vh;align-items:end}
   .body-j .j-l li:last-child{margin:0}
   .body-j .j-back{margin:0}
   .body-j .j-back em.sc{font-size:calc(var(--mid)*1.85)}
@@ -111,4 +111,4 @@
 /* a phone on its side: the photograph fills the screen */
 @media (max-height:500px){.body-j{--top:88px;--ph:calc(100vh - 112px)}}
 
-@media (prefers-reduced-motion:reduce){.body-j .rv{transform:none}}
+@media (prefers-reduced-motion:reduce){.body-j .rv{transform:none}.j-cap[inert]{visibility:hidden}}
