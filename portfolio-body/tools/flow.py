@@ -1,11 +1,11 @@
 # The locked header running into each body: one row per body.
-#   python3 tools/flow.py <W> <H> <dpr> <out.jpg> [bodies, abcde] [places, in screens after the end of the header, -1,-.5,0,.5]
+#   python3 tools/flow.py <W> <H> <dpr> <out.jpg> [bodies, all] [places, in screens after the end of the header, -1,-.5,0,.5]
 # The header has to play its opening first, so without a graphics card this takes about a minute.
 import sys
 from shot import *
 
 W, H, d, out = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
-bodies = sys.argv[5] if len(sys.argv) > 5 else 'abcde'
+bodies = sys.argv[5] if len(sys.argv) > 5 else BODIES
 places = [float(x) for x in (sys.argv[6] if len(sys.argv) > 6 else '-1,-.5,0,.5').split(',')]
 
 srv, port = serve()

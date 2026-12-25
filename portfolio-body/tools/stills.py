@@ -1,10 +1,10 @@
 # The pictures in stills/, taken from the page as it is now.
-#   python3 tools/stills.py [what, "a b c d e 1 2"] [laptop|phone|both] [folder, stills/]
+#   python3 tools/stills.py [what, all: "a b c d e ... 1 2"] [laptop|phone|both] [folder, stills/]
 #   a letter is a whole body from its first to its last screen, a number is a footer coming in, in eight steps
 import sys, os
 from shot import *
 
-what = (sys.argv[1] if len(sys.argv) > 1 else 'a b c d e 1 2').split()
+what = (sys.argv[1].split() if len(sys.argv) > 1 else list(BODIES) + ['1', '2'])
 kinds = sys.argv[2] if len(sys.argv) > 2 else 'both'
 folder = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'stills')
 UNDER = {'1': 'e', '2': 'b'}                              # the body a footer is shown under

@@ -180,20 +180,25 @@ window.Site=(function(){
     var el=document.createElement('div'), full=false, timer=0, rested=0, y0=0, up=0, at='br', shown=false, news='';
     el.id='sw';
     el.innerHTML='<button class="sw-c" id="swc" aria-expanded="false"><b></b><span></span></button>'+
-      '<div class="sw-f"><div class="sw-m" id="swm" role="dialog" aria-label="Choose a body and a footer"><h6>Body</h6><div id="swb"></div><h6>Footer</h6><div id="swf"></div></div>'+
+      '<div class="sw-f"><div class="sw-m" id="swm" role="dialog" aria-label="Choose a body and a footer"><h6>New, calmer</h6><div id="swb"></div><h6>Earlier ones</h6><div id="swo"></div><h6>Footer</h6><div id="swf"></div></div>'+
       '<div class="sw-p"><button id="swl" aria-label="Previous body">'+icon('M15 5l-7 7 7 7')+'</button>'+
       '<button id="swn" aria-haspopup="dialog" aria-expanded="false"></button>'+
       '<button id="swr" aria-label="Next body">'+icon('M9 5l7 7-7 7')+'</button>'+
       '<span class="sw-k" role="group" aria-label="Footer"><button data-f="1" aria-label="Footer 1">1</button><button data-f="2" aria-label="Footer 2">2</button></span></div></div>';
     document.body.appendChild(el);
-    function ids(){ return ['a','b','c','d','e'].filter(function(i){ return BODIES[i]; }); }
-    function name(){ var l=ids(); return news?'<b>'+news+'</b><small>Tap to see it</small>':'<b>'+BODIES[S.b].n+'</b><small>Body '+(l.indexOf(S.b)+1)+' of '+l.length+'<span>, footer '+S.f+'</span></small>'; }
+    // the second round (f and on) comes first, the first five follow for reference
+    function fresh(){ return Object.keys(BODIES).filter(function(i){ return i>'e'; }).sort(); }
+    function olds(){ return Object.keys(BODIES).filter(function(i){ return i<'f'; }).sort(); }
+    function ids(){ return fresh().concat(olds()); }
+    function which(){ var o=S.b<'f', l=o?olds():fresh(); return (o?'Earlier ':'New ')+(l.indexOf(S.b)+1)+' of '+l.length; }
+    function name(){ return news?'<b>'+news+'</b><small>Tap to see it</small>':'<b>'+BODIES[S.b].n+'</b><small>'+which()+'<span>, footer '+S.f+'</span></small>'; }
     function label(){
       if(!S.b||!S.f) return;
       $('swn').innerHTML=name();
       $('swc').innerHTML='<b>'+S.b.toUpperCase()+S.f+'</b>';
       $('swc').setAttribute('aria-label','Compare versions. Now: '+BODIES[S.b].n+', footer '+S.f);
-      $('swb').innerHTML=ids().map(function(i){ return '<button data-b="'+i+'"'+(i===S.b?' aria-current="true"':'')+'><b>'+i.toUpperCase()+'</b><span>'+BODIES[i].n+'<i>'+BODIES[i].d+'</i></span></button>'; }).join('');
+      var row=function(i){ return '<button data-b="'+i+'"'+(i===S.b?' aria-current="true"':'')+'><b>'+i.toUpperCase()+'</b><span>'+BODIES[i].n+'<i>'+BODIES[i].d+'</i></span></button>'; };
+      $('swb').innerHTML=fresh().map(row).join(''); $('swo').innerHTML=olds().map(row).join('');
       $('swf').innerHTML=[1,2].filter(function(k){ return Foot.list[k]; }).map(function(k){ return '<button data-f="'+k+'"'+(k===S.f?' aria-current="true"':'')+'><b>'+k+'</b><span>'+Foot.list[k].n+'</span></button>'; }).join('');
       all(el,'.sw-k button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.f==S.f); });
       if(!/^#[a-z][12]$/.test(location.hash)||location.hash!=='#'+S.b+S.f) try{ history.replaceState(history.state,'','#'+S.b+S.f); }catch(e){}

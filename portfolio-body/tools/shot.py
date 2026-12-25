@@ -7,6 +7,7 @@ import sys, os, glob, shutil, threading, http.server, socketserver, subprocess, 
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))      # the portfolio-body folder
 SITE = os.path.join(HERE, 'site')
+BODIES = ''.join(sorted(f[:-3] for f in os.listdir(os.path.join(HERE, 'src')) if len(f) == 4 and f.endswith('.js')))      # every body there is
 
 try:
     from playwright.sync_api import sync_playwright

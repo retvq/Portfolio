@@ -1,4 +1,4 @@
-# How heavy is a body on a weak phone?  python3 tools/perf.py [bodies, abcde] [cpu slow-down, 4] [phone|laptop] [page, dev.html]
+# How heavy is a body on a weak phone?  python3 tools/perf.py [bodies, all] [cpu slow-down, 4] [phone|laptop] [page, dev.html]
 # Scrolls each body with real finger swipes (the browser's own gestures, not scrollTo) and reports, per body:
 #   jank   share of frames that came later than 50 ms while scrolling, and the longest wait
 #   long   long tasks (over 50 ms) while scrolling, and their total
@@ -10,7 +10,7 @@ import sys, io, json
 from shot import *
 from PIL import Image
 
-bodies = sys.argv[1] if len(sys.argv) > 1 else 'abcde'
+bodies = sys.argv[1] if len(sys.argv) > 1 else BODIES
 slow = float(sys.argv[2]) if len(sys.argv) > 2 else 4
 phone = (sys.argv[3] if len(sys.argv) > 3 else 'phone') == 'phone'
 page = sys.argv[4] if len(sys.argv) > 4 else 'dev.html'

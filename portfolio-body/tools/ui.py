@@ -1,10 +1,10 @@
 # Uses the shell like a visitor: the menu, the version switcher, the story sheet.
-#   python3 tools/ui.py [bodies, abcde] [phone|laptop|both] [folder for pictures]
+#   python3 tools/ui.py [bodies, all] [phone|laptop|both] [folder for pictures]
 # Every line is a promise; the ones that are broken are listed at the end and the exit code is 1.
 import sys, os
 from shot import *
 
-bodies = sys.argv[1] if len(sys.argv) > 1 else 'abcde'
+bodies = sys.argv[1] if len(sys.argv) > 1 else BODIES
 only = sys.argv[2] if len(sys.argv) > 2 else 'both'
 pics = sys.argv[3] if len(sys.argv) > 3 else None
 bad = []

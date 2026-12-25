@@ -1,4 +1,4 @@
-# One command that says whether the page is fit to show.   python3 tools/check.py [bodies, abcde]
+# One command that says whether the page is fit to show.   python3 tools/check.py [bodies, all]
 #
 # FAILS (exit code 1) on
 #   script and console errors, files that are missing            sideways scrolling at 10 sizes from 320 to 1920 wide
@@ -13,7 +13,7 @@ import sys, os, re, time, collections
 from urllib.parse import urlparse, unquote
 from shot import *
 
-bodies = sys.argv[1] if len(sys.argv) > 1 else 'abcde'
+bodies = sys.argv[1] if len(sys.argv) > 1 else BODIES
 SIZES = [(320, 568), (360, 682), (390, 844), (667, 375), (844, 390), (768, 1024), (1024, 768), (1366, 650), (1440, 900), (1920, 1000)]      # two are phones on their side, 1366x650 is what a small laptop leaves
 
 # whole words, in any case. "word*" also catches its endings.

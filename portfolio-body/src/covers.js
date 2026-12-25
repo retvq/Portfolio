@@ -216,7 +216,7 @@ window.Covers=(function(){
   function light(host,id){
     var e=host, i, s, w;
     for(i=0;e&&i<6;i++,e=e.parentElement){ s=e.querySelector(':scope>.sky[data-sky]'); s=s&&s.getAttribute('data-sky'); if(LIGHT.test(s)) return s; }
-    w=(window.WORK||[]).filter(function(x){ return x.id===id; })[0];
+    w=(window.WORK||[]).filter(function(x){ return x.id===id.replace(/-calm$/,''); })[0];
     return w?w.sky:'white';
   }
   // a monitor with its picture inside. On the host element: data-at="4" starts at second 4, data-still keeps it there.

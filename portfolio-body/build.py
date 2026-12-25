@@ -45,10 +45,10 @@ def js(name):
     return '\n'.join(l for l in read(SRC + name).split('\n') if l.strip() and not l.lstrip().startswith('//'))
 
 
-bodies = [b for b in 'abcde' if os.path.exists(SRC + b + '.js')]
-styles = '\n'.join(css(f) for f in ['base.css', 'covers.css', 'covers-1.css', 'covers-2.css', 'main.css', 'story.css']
+bodies = [b for b in 'abcdefghijklmnopqrstuvwxyz' if os.path.exists(SRC + b + '.js')]
+styles = '\n'.join(css(f) for f in ['base.css', 'covers.css', 'covers-1.css', 'covers-2.css', 'covers-calm.css', 'main.css', 'story.css']
                    + [b + '.css' for b in bodies] + ['foot-1.css', 'foot-2.css'])
-script = 'window.BODIES={};\n' + '\n'.join(js(f) for f in ['data.js', 'covers.js', 'covers-1.js', 'covers-2.js', 'foot-1.js', 'foot-2.js', 'foot.js', 'main.js', 'story.js']
+script = 'window.BODIES={};\n' + '\n'.join(js(f) for f in ['data.js', 'covers.js', 'covers-1.js', 'covers-2.js', 'covers-calm.js', 'foot-1.js', 'foot-2.js', 'foot.js', 'main.js', 'story.js']
                                          + [b + '.js' for b in bodies]) + '\nSite.start();'
 page = '<style>\n' + styles + '\n</style>\n<section class="rest" id="rest"><div id="bd"></div><div id="ft"></div></section>'
 
