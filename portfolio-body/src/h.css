@@ -13,7 +13,7 @@
 
 /* ---------- words: three sizes */
 .body-h .hh-d{font:400 50px/1 var(--se);letter-spacing:-.012em;text-wrap:balance}
-.body-h .hh-d em.sc{color:#1A72B4;letter-spacing:0}
+.body-h .hh-d em.sc{color:#1466A2;letter-spacing:0}
 .body-h .hh-o em.sc,.body-h .hh-end em.sc{display:block;padding-left:.12em}
 .body-h .hh-n{font:400 26px/1.1 var(--se)}
 .body-h button.hh-b{font:inherit}
@@ -24,9 +24,10 @@
   background:url(sc/h-light.webp) center/100% 100% no-repeat,radial-gradient(50% 42% at 50% 42%,rgba(255,240,208,.75),rgba(255,240,208,0));opacity:0;transition:opacity 1.7s cubic-bezier(.4,0,.3,1)}
 .body-h .hh-p.on .hh-f::before,.body-h .on:not(.hh-p)>.hh-w::before{opacity:1;transition-duration:.95s}
 
-/* out of the light, words and labels step back too */
+/* out of the light, words and labels step back too, as far as they can still be read easily */
 .body-h .hh-d,.body-h .hh-n,.body-h .hh-t{opacity:.74;transition:opacity 1.5s ease}
-.body-h .hh-t{opacity:.9}
+.body-h .hh-d{opacity:.82}
+.body-h .hh-t{opacity:.95}
 .body-h .on .hh-d,.body-h .on .hh-n,.body-h .on .hh-t{opacity:1}
 
 /* ---------- a painting */
@@ -97,7 +98,7 @@
 .body-h .hh-g .hh-w i+i{left:auto;right:22%}
 
 /* the three names that are left */
-.body-h .hh-st{padding-top:32svh;padding-bottom:26svh}
+.body-h .hh-st{padding-top:32svh;padding-bottom:34svh}
 .body-h .hh-st .hh-t{margin-top:22px}
 .body-h .hh-st ul{margin-top:26px}
 .body-h .hh-st .hh-b{display:flex;align-items:center;min-height:56px}
@@ -159,7 +160,7 @@
   .body-h .hh-sih .hh-w{margin-left:min(36%,calc(100% - var(--w) - 350px))}
   .body-h .hh-sih .hh-l{width:318px}
 
-  .body-h .hh-st{padding-top:30svh;padding-bottom:30svh}
+  .body-h .hh-st{padding-top:32svh;padding-bottom:42svh}
   .body-h .hh-st .hh-w{padding-left:8%;--lx:40%}
   .body-h .hh-st .hh-t{margin-top:30px}
   .body-h .hh-st ul{margin-top:34px;display:flex;gap:64px}
