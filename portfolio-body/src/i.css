@@ -50,7 +50,7 @@
 .rest .i-l{font:400 27px/1.18 var(--se)}
 .i-l b{font-weight:400;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:rgba(11,46,99,.45);transition:text-decoration-color .3s}
 @media (hover:hover){.i-l:hover b,.i-tap:hover~.i-now .i-l b{text-decoration-color:currentColor}}
-.rest .i-s{font:400 17px/1.45 var(--sa);text-wrap:balance;max-width:26em;margin:16px auto 0}
+.rest .i-s{display:block;font:400 17px/1.45 var(--sa);text-wrap:balance;max-width:26em;margin:16px auto 0}
 .i-on-night{color:var(--cream)}
 .i-on-night .i-l b{text-decoration-color:var(--sun)}
 .i-on-night .i-h em.sc{color:var(--sun)}
@@ -67,4 +67,4 @@
   .rest .i-h+.i-s{margin-top:clamp(16px,3.6vh,34px)}
 }
 /* a phone on its side */
-@media (min-aspect-ratio:1/1) and (max-height:480px){.body-i{--gap:18px;--cy:calc(var(--sv)*50)}.rest .i-l+.i-s{margin-top:10px}}
+@media (min-aspect-ratio:1/1) and (max-height:480px){.body-i{--gap:18px;--cy:calc(var(--sv)*50)}.rest .i-l .i-s{margin-top:10px}}

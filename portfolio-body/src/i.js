@@ -44,9 +44,9 @@
           '</div>'+
           '<div class="i-glass" aria-hidden="true"><div class="i-dots">'+dots+'</div></div>'+
           STOPS.map(function(p,k){
-            var small=p.s?'<p class="i-s">'+p.s+'</p>':'', cls='i-say i-on-'+p.sky+(p.at==='near'?' i-near':p.at==='shut'?' i-low':'');
-            if(p.id) return '<div class="'+cls+'" data-k="'+k+'"><button class="i-l" data-story="'+p.id+'">'+p.l+'</button>'+small+'</div>';
-            return p.h?'<div class="'+cls+'" data-k="'+k+'"><h2 class="i-h">'+p.h+'</h2>'+small+'</div>':'';
+            var cls='i-say i-on-'+p.sky+(p.at==='near'?' i-near':p.at==='shut'?' i-low':'');
+            if(p.id) return '<div class="'+cls+'" data-k="'+k+'"><button class="i-l" data-story="'+p.id+'">'+p.l+(p.s?'<span class="i-s">'+p.s+'</span>':'')+'</button></div>';
+            return p.h?'<div class="'+cls+'" data-k="'+k+'"><h2 class="i-h">'+p.h+'</h2><p class="i-s">'+p.s+'</p></div>':'';
           }).join('')+
         '</div>'+
       '</div>'+
@@ -167,9 +167,13 @@
       return !still||v!==to||w!==v;
     }
 
-    // with the keyboard: a line that gets the focus is brought to its stop
+    // with the Tab key a line that gets the focus is brought to its stop
+    // (only then: a story that closes gives the focus back as well, and the page has to stay where it is)
+    var tab=-1e9;
+    function key(e){ tab=e.key==='Tab'?performance.now():-1e9; }
+    document.addEventListener('keydown',key,true);
     function focus(e){
-      var s=e.target.closest&&e.target.closest('.i-say'); if(!s) return;
+      var s=e.target.closest&&e.target.closest('.i-say'); if(!s||performance.now()-tab>150) return;
       var k=+s.getAttribute('data-k'); if(k===now) return;
       window.scrollTo(0,Math.round(track.getBoundingClientRect().top+scrollY+k*step));
     }
@@ -181,7 +185,7 @@
     return {frame:frame,size:size,
       mark:function(){ var t=track.getBoundingClientRect().top; return t<=0&&-t/step<=LAST?{p:-t/step}:null; },
       back:function(m){ window.scrollTo(0,Math.round(track.getBoundingClientRect().top+scrollY+m.p*step)); },
-      kill:function(){ R.removeEventListener('focusin',focus); }};
+      kill:function(){ R.removeEventListener('focusin',focus); document.removeEventListener('keydown',key,true); }};
   }
 
   BODIES.i={n:'One window',d:'It stands still. The work passes through it.',html:html,init:init};
