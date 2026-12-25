@@ -9,13 +9,13 @@
 
   // the four on the wall: id of the project, name on the label, its one line, how many clouds drift by
   var HUNG={
-    utilpulse:['UtilPulse','Shows a company where its day went. About 100 people work with it.',1],
+    utilpulse:['UtilPulse','Tells about 100 people where their workday went.',1],
     meetingiq:['MeetingIQ','Everyone in the meeting gets their own minutes. Takes about two.',0],
     crm:['Real estate CRM','I hung it next to Salesforce. The client kept this one.',0],
     sih:['Smart India Hackathon','I was the substitute. It became my second national win, after Smart Agro Hackathon 2023.',0]
   };
   var HOW={h:'I hang it early and watch where people',s:'squint.',p:'You get something to use within days. Then I want the complaints.'};
-  var LOAN=['On loan','So am I: at L&amp;T Finance for Utilitarian Labs, building a checker for loan papers.'];
+  var LOAN=['On loan','Utilitarian Labs has lent me to L&amp;T Finance, to help build a checker for loan papers.'];
   // the three in the storeroom
   var STORE={h:'In the',s:'storeroom',l:[
     ['utildraw','UtilDraw','Ask for one flowchart, get three.'],
@@ -26,9 +26,9 @@
   function sky(id){ return WORK.filter(function(w){ return w.id===id; })[0].sky; }
   function head(o,tag){ return '<'+tag+' class="hh-d">'+o.h+' <em class="sc">'+o.s+'</em></'+tag+'>'; }
   function text(t){ return '<p class="hh-t">'+t+'</p>'; }
-  // the name on a label is the button, and its touch reaches over the whole painting (see .hh-b::after)
+  // the name on a label is the button; the whole label and the painting itself answer to a touch as well
   function label(id,name,line){ return '<div class="hh-l"><h3><button class="hh-b hh-n" data-story="'+id+'">'+name+Site.ico.arr+'</button></h3>'+text(line)+'</div>'; }
-  function painting(id,clouds,inside){ return '<div class="hh-f"><div class="hh-c">'+Site.sky(sky(id),clouds)+(inside||'')+'</div></div>'; }
+  function painting(id,clouds,inside){ return '<div class="hh-f"><div class="hh-r"><div class="hh-c">'+Site.sky(sky(id),clouds)+(inside||'')+'</div></div></div>'; }
   function stop(cls,inner,more){ return '<section class="hh-s hh-'+cls+'"'+(more||'')+'>'+inner+'</section>'; }
   function hung(id){
     var h=HUNG[id];
@@ -44,9 +44,9 @@
         hung('meetingiq')+
         stop('q hh-how','<div class="hh-w">'+head(HOW,'h2')+text(HOW.p)+'</div>',' id="approach"')+
         hung('crm')+
-        stop('g','<div class="hh-w"><div class="hh-l"><h3 class="hh-n">'+LOAN[0]+'</h3>'+text(LOAN[1])+'</div></div>')+
+        stop('g','<div class="hh-w"><i></i><i></i><div class="hh-l"><h3 class="hh-n">'+LOAN[0]+'</h3>'+text(LOAN[1])+'</div></div>')+
         hung('sih')+
-        stop('r','<div class="hh-w">'+head(STORE,'h2')+'<ul>'+STORE.l.map(function(p){ return '<li class="hh-'+p[0]+'">'+painting(p[0],0)+label(p[0],p[1],p[2])+'</li>'; }).join('')+'</ul></div>')+
+        stop('st','<div class="hh-w">'+head(STORE,'h2')+'<ul>'+STORE.l.map(function(p){ return '<li class="hh-'+p[0]+'">'+painting(p[0],0)+label(p[0],p[1],p[2])+'</li>'; }).join('')+'</ul></div>')+
         stop('q hh-end','<div class="hh-w">'+text(END.p)+head(END,'h2')+'</div>')+
       '</div>';
     },
@@ -57,7 +57,8 @@
 
       // where the middle of each thing is, counted from the top of the wall
       function measure(){
-        mid=stops.map(function(s){ var w=s.firstChild; return s.offsetTop+w.offsetTop+w.offsetHeight/2; });
+        var top=wall.getBoundingClientRect().top;
+        mid=stops.map(function(s){ var r=s.firstChild.getBoundingClientRect(); return r.top-top+r.height/2; });
         // the menu's "Approach" puts the sentence in the middle of the screen
         how.setAttribute('data-off',Math.round(Math.max(60,(innerHeight-how.offsetHeight)/2)));
       }
@@ -72,10 +73,11 @@
           [].forEach.call(s.querySelectorAll('.win'),function(w){ Covers.hold(w,i!==lit); });      // in the dark the monitors rest
         });
       }
-      // you may touch them, and it shows
+      // you may touch them: a painting opens the same story as its label, and hangs a little crooked from then on
       function touched(e){
-        var b=e.target.closest('.hh-b'), f=b&&b.closest('.hh-w,li').querySelector('.hh-f');
-        if(f) f.classList.add('hh-x');
+        var f=e.target.closest('.hh-f'), b=e.target.closest('.hh-b'), all=(f||b)&&(f||b).closest('li,.hh-w'); if(!all) return;
+        all.querySelector('.hh-r').classList.add('hh-x');
+        if(f){ b=all.querySelector('.hh-b'); Story.open(b.getAttribute('data-story'),b); }
       }
       wall.addEventListener('click',touched);
 

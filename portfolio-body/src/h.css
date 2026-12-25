@@ -1,79 +1,169 @@
 /* Body h, "After hours": one long pale wall in the evening, and one lamp.
    .hh      the wall             .hh-s  a stop on it, .on = the lamp is here        .hh-w  what hangs there
-   .hh-f    frame   .hh-c canvas   .hh-m monitor   .hh-l the label   .hh-d large words   .hh-n a name   .hh-t text
+   .hh-f    painting   .hh-r its frame   .hh-c the canvas   .hh-m the monitor   .hh-l the label
+   .hh-d    large words   .hh-n a name   .hh-t text
    From back to front: wall, light (0), grain of the wall (1), things (2). Only opacity and transform ever move. */
 
-.body-h .hh{position:relative;isolation:isolate;--gap:15svh;--dusk:#CBD8E8;
-  background:linear-gradient(#EAF1F8 0,#D9E4F0 60svh,var(--dusk) 150svh,var(--dusk) calc(100% - 190svh),#EAF1F8 calc(100% - 90svh))}
+.body-h .hh{position:relative;isolation:isolate;overflow-x:clip;--gap:15svh;--dusk:#C8D5E6;
+  background:linear-gradient(#EAF1F8 0,#D5E1EF 60svh,var(--dusk) 150svh,var(--dusk) calc(100% - 190svh),#EAF1F8 calc(100% - 90svh))}
 .body-h .hh::before{content:'';position:absolute;inset:0;z-index:1;background:url(grain.webp) 0 0/240px;opacity:.42;pointer-events:none}
-.body-h .hh-s{position:relative;padding:var(--gap) 24px}
-.body-h .hh-w{position:relative;z-index:2}
+.body-h .hh-s{padding:var(--gap) 24px}
+.body-h .hh-w,.body-h .hh-f{position:relative}
+.body-h .hh-r,.body-h .hh-l,.body-h .hh-d,.body-h .hh-w>.hh-t{position:relative;z-index:2}
 
 /* ---------- words: three sizes */
 .body-h .hh-d{font:400 50px/1 var(--se);letter-spacing:-.012em;text-wrap:balance}
-.body-h .hh-d em.sc{color:var(--blue);letter-spacing:0}
-.body-h .hh-n{font:400 26px/1.1 var(--se)}
-.body-h .hh-t{font:400 16px/1.45 var(--sa);color:var(--soft)}
+.body-h .hh-d em.sc{color:#1A72B4;letter-spacing:0}
+.body-h .hh-o em.sc,.body-h .hh-end em.sc{display:block;padding-left:.12em}
+.body-h .hh-n,.body-h button.hh-b{font:400 26px/1.1 var(--se)}
+.body-h .hh-t{font:400 16px/1.45 var(--sa);color:var(--soft);text-wrap:balance}
 
-/* ---------- the light: what a lamp on the ceiling throws on a wall */
-.body-h .hh-s::before{content:'';position:absolute;z-index:0;pointer-events:none;left:50%;top:50%;width:210vw;height:150%;margin:-75% 0 0 -105vw;
+/* ---------- the light: what a lamp on the ceiling throws on a wall. It hangs on the thing it is for */
+.body-h .hh-p .hh-f::before,.body-h .hh-s:not(.hh-p)>.hh-w::before{content:'';position:absolute;z-index:0;pointer-events:none;left:var(--lx,50%);width:var(--lw,170%);height:var(--lh,185%);top:var(--lt,-25%);margin-left:calc(var(--lw,170%)/-2);
   background:url(sc/h-light.webp) center/100% 100% no-repeat;opacity:0;transition:opacity 1.7s cubic-bezier(.4,0,.3,1)}
-.body-h .hh-s.on::before{opacity:1;transition-duration:1.3s;transition-delay:.1s}
+.body-h .hh-p.on .hh-f::before,.body-h .on:not(.hh-p)>.hh-w::before{opacity:1;transition-duration:1.2s}
+
+/* out of the light, words and labels step back too */
+.body-h .hh-d,.body-h .hh-w>.hh-t{opacity:.7;transition:opacity 1.5s ease}
+.body-h .hh-w>.hh-t{opacity:.85}
+.body-h .on .hh-d,.body-h .on .hh-w>.hh-t{opacity:1}
 
 /* ---------- a painting */
-.body-h .hh-f{position:relative;padding:7px;background:linear-gradient(#FFFEFA,#F1ECE0);border-radius:2px;transform-origin:50% 0;transition:transform .9s cubic-bezier(.3,1.5,.5,1);
+.body-h .hh-f{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.body-h .hh-r{height:100%;padding:7px;background:linear-gradient(#FFFEFA,#EFE9DC);border-radius:2px;transform-origin:50% 0;transition:transform .9s cubic-bezier(.3,1.5,.5,1);
   box-shadow:0 1px 1px rgba(24,44,86,.30),0 6px 12px -4px rgba(24,44,86,.24)}
 /* the shadow the lamp gives it: only there when the lamp is */
-.body-h .hh-f::before{content:'';position:absolute;inset:0;border-radius:2px;opacity:0;transition:opacity 1.5s ease;box-shadow:0 3px 4px rgba(24,44,86,.22),0 18px 22px -8px rgba(24,44,86,.34),0 52px 60px -22px rgba(24,44,86,.42)}
-.body-h .on .hh-f::before{opacity:1}
+.body-h .hh-r::before{content:'';position:absolute;inset:0;border-radius:2px;opacity:0;transition:opacity 1.5s ease;box-shadow:0 3px 4px rgba(24,44,86,.22),0 18px 22px -8px rgba(24,44,86,.34),0 52px 60px -22px rgba(24,44,86,.42)}
+.body-h .on .hh-r::before{opacity:1}
 .body-h .hh-x{transform:rotate(-1.1deg)}
 .body-h .hh-c{position:relative;overflow:hidden;height:100%;box-shadow:0 0 0 1px rgba(24,44,86,.22)}
+.body-h .hh-crm .hh-r{background:linear-gradient(#F3E9C6,#D9C791)}
 /* dusk on the canvas, and the shade the frame throws on it */
-.body-h .hh-c::after{content:'';position:absolute;inset:0;z-index:3;background:#223A66;opacity:.46;transition:opacity 1.5s cubic-bezier(.4,0,.3,1)}
+.body-h .hh-c::after{content:'';position:absolute;inset:0;z-index:3;background:#24447C;opacity:.44;transition:opacity 1.7s cubic-bezier(.4,0,.3,1)}
 .body-h .on .hh-c::after{opacity:0;transition-duration:1.2s}
-.body-h .hh-c::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 5px 6px -3px rgba(16,34,74,.42)}
+.body-h .hh-c::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 5px 6px -3px rgba(16,34,74,.42);background:radial-gradient(85% 55% at 50% -6%,rgba(255,252,238,.28),rgba(255,252,238,0))}
+.body-h .hh-sih .hh-c::before{background:none}
 .body-h .hh-m{position:absolute;z-index:1}
 .body-h .hh-m .win{position:absolute;inset:0}
 
 /* ---------- the label next to it */
-.body-h .hh-l{position:relative;width:252px;padding:14px 16px 16px;background:#FFFEFB;border-radius:2px;box-shadow:0 1px 1px rgba(24,44,86,.22),0 5px 10px -3px rgba(24,44,86,.22)}
+.body-h .hh-l{width:268px;padding:14px 16px 16px;background:#D9E3EF;border-radius:2px;box-shadow:0 1px 1px rgba(24,44,86,.22),0 5px 10px -3px rgba(24,44,86,.22)}
+.body-h .hh-l::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#FFFEFB;opacity:0;transition:opacity 1.5s ease}
+.body-h .on .hh-l::before{opacity:1}
 .body-h .hh-l .hh-t{margin-top:5px}
 .body-h .hh-l h3{margin:0;font-weight:400}
-.body-h button.hh-b{font:400 26px/1.1 var(--se);text-align:left}
-.body-h .hh-b .ic{width:17px;height:17px;margin-left:9px;vertical-align:0;color:var(--blue);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.body-h .hh-b::after{content:'';position:absolute;inset:0;z-index:4}
+.body-h button.hh-b{text-align:left;white-space:nowrap}
+.body-h .hh-b .ic{width:17px;height:17px;margin-left:8px;vertical-align:0;color:var(--blue);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.body-h .hh-b::after{content:'';position:absolute;inset:0}
+@media (hover:hover){.body-h .hh-w:has(.hh-f:hover) .hh-b .ic,.body-h .hh-l:hover .ic{transform:translateX(5px)}}
 
-/* ---------- a phone: how things hang */
-.body-h .hh-o{padding-top:27svh;padding-bottom:12svh}
+/* ---------- how things hang, on a phone */
+.body-h .hh-o{padding-top:24svh;padding-bottom:13svh}
 .body-h .hh-o .hh-t{margin-top:22px}
 .body-h .hh-p .hh-f{height:var(--h)}
 .body-h .hh-p .hh-l{margin-top:26px}
-.body-h .hh-p .hh-b::after{top:calc(-26px - var(--h))}
+.body-h .hh-s:not(.hh-p){--lw:150vw;--lh:max(230%,72svh);--lt:-16svh}
 
-.body-h .hh-utilpulse{--h:min(440px,54svh)}
+.body-h .hh-utilpulse{--h:min(430px,52svh)}
 .body-h .hh-utilpulse .hh-m{left:8%;right:8%;top:33%;bottom:9%}
-.body-h .hh-meetingiq{--h:min(290px,36svh)}
-.body-h .hh-meetingiq .hh-f{width:232px;margin-left:auto}
-.body-h .hh-meetingiq .hh-m{left:10%;right:10%;top:20%;bottom:22%}
-.body-h .hh-crm{--h:226px}
-.body-h .hh-crm .hh-m{left:15%;right:15%;top:19%;bottom:-6%}
+
+.body-h .hh-meetingiq{--h:min(290px,36svh);--lw:210%;--lt:-30%}
+.body-h .hh-meetingiq .hh-f{width:240px;margin-left:auto}
+.body-h .hh-meetingiq .hh-m{left:9%;right:9%;top:20%;bottom:20%}
+
+.body-h .hh-crm{--h:232px;--lh:230%;--lt:-38%}
+.body-h .hh-crm .hh-m{left:14%;right:14%;top:17%;bottom:-6%}
 .body-h .hh-crm .hh-l{margin-left:auto}
-.body-h .hh-sih{--h:min(520px,60svh)}
-.body-h .hh-sih .hh-f{width:270px}
-.body-h .hh-sih .hh-m{left:10%;right:10%;top:52%;bottom:12%}
+
+.body-h .hh-sih{--h:min(500px,57svh);--lw:200%;--lh:160%;--lt:-20%}
+.body-h .hh-sih .hh-f{width:276px}
+.body-h .hh-sih .hh-m{left:9%;right:9%;top:50%;bottom:11%}
 
 .body-h .hh-q .hh-t{margin-top:22px;max-width:19em}
 .body-h .hh-end .hh-t{margin:0 0 26px}
 
 /* the place where a picture is missing: the wall behind it never saw the sun */
-.body-h .hh-g .hh-w{height:min(400px,50svh);width:290px;margin:0 auto;display:grid;place-items:center;background:rgba(255,255,255,.34);box-shadow:0 0 14px 6px rgba(255,255,255,.22)}
-.body-h .hh-g .hh-w::before,.body-h .hh-g .hh-w::after{content:'';position:absolute;top:22px;width:5px;height:5px;border-radius:50%;background:#6F7F98;box-shadow:0 7px 5px -1px rgba(24,44,86,.45);left:64px}
-.body-h .hh-g .hh-w::after{left:auto;right:64px}
+.body-h .hh-g .hh-w{height:min(400px,50svh);width:min(326px,100%);margin:0 auto;display:grid;place-items:center;--lw:480px;--lh:200%;--lt:-26%}
+.body-h .hh-g .hh-w::after{content:'';position:absolute;inset:0;z-index:0;background:rgba(255,255,255,.30);box-shadow:0 0 5px rgba(255,255,255,.30)}
+.body-h .hh-g .hh-l{width:252px}
+.body-h .hh-g .hh-w i{position:absolute;z-index:2;top:24px;left:22%;width:5px;height:5px;border-radius:50%;background:#6F7F98;box-shadow:0 7px 5px -1px rgba(24,44,86,.45)}
+.body-h .hh-g .hh-w i+i{left:auto;right:22%}
 
 /* the storeroom */
-.body-h .hh-r ul{margin-top:44px;display:grid;gap:40px}
-.body-h .hh-r li{position:relative;display:flex;gap:20px;align-items:center}
-.body-h .hh-r .hh-f{flex:none;width:92px;height:92px;padding:4px}
-.body-h .hh-r .hh-l{flex:1;width:auto;padding:0;background:none;box-shadow:none;position:static}
-.body-h .hh-r .hh-utildraw .hh-f{height:70px}
-.body-h .hh-r .hh-devhack .hh-f{width:74px;height:104px;margin:0 9px}
+.body-h .hh-st ul{margin-top:44px;display:grid;gap:40px}
+.body-h .hh-st li{position:relative;display:flex;gap:20px;align-items:center}
+.body-h .hh-st .hh-f{flex:none;width:92px;height:92px}
+.body-h .hh-st .hh-r{padding:4px}
+.body-h .hh-st .hh-l{flex:1;width:auto;padding:0;background:none;box-shadow:none}
+.body-h .hh-st .hh-l::before{display:none}
+.body-h .hh-st .hh-utildraw .hh-f{height:70px}
+.body-h .hh-st .hh-devhack .hh-f{width:74px;height:104px;margin:0 9px}
+
+/* ---------- a tablet held upright: the same hanging with more wall at the sides */
+@media (min-width:600px) and (max-aspect-ratio:1/1){
+  .body-h .hh-s{padding-left:12vw;padding-right:12vw}
+  .body-h .hh-d{font-size:76px}
+  .body-h .hh-t{font-size:17px}
+  .body-h .hh-l{width:290px}
+  .body-h .hh-utilpulse{--h:min(620px,50svh)}
+  .body-h .hh-meetingiq{--h:min(420px,38svh)}
+  .body-h .hh-meetingiq .hh-f{width:340px}
+  .body-h .hh-meetingiq .hh-l{margin-left:calc(100% - 340px - 60px)}
+  .body-h .hh-crm{--h:340px}
+  .body-h .hh-sih{--h:min(660px,56svh)}
+  .body-h .hh-sih .hh-f{width:380px}
+  .body-h .hh-s:not(.hh-p){--lw:110vw}
+  .body-h .hh-g .hh-w{--lw:680px}
+}
+
+/* ---------- a wide wall: the label hangs beside the painting, low, as in a museum */
+@media (min-width:640px) and (min-aspect-ratio:1/1){
+  .body-h .hh{--gap:16svh;--m:max(40px,(100vw - 1240px)/2)}
+  .body-h .hh-s{padding-left:var(--m);padding-right:var(--m)}
+  .body-h .hh-d{font-size:clamp(52px,min(7.4vw,13svh),116px)}
+  .body-h .hh-n,.body-h button.hh-b{font-size:30px}
+  .body-h .hh-t{font-size:17px}
+  .body-h .hh-l{width:290px;padding:18px 20px 20px}
+  .body-h .hh-p .hh-w{display:flex;align-items:flex-end;gap:32px}
+  .body-h .hh-p .hh-f{flex:none;width:var(--w)}
+  .body-h .hh-p .hh-l{margin:0;flex:none}
+  .body-h .hh-r{padding:9px}
+  .body-h .hh-s:not(.hh-p){--lw:min(100vw,1300px);--lh:100svh;--lt:-24svh}
+
+  .body-h .hh-o{padding-top:30svh;padding-bottom:16svh}
+  .body-h .hh-o .hh-w{padding-left:12%;--lx:34%}
+  .body-h .hh-o .hh-t{margin-top:30px}
+
+  .body-h .hh-utilpulse{--h:min(590px,64svh);--w:min(calc(var(--h)*1.42),calc(100vw - 2*var(--m) - 322px))}
+  .body-h .hh-utilpulse .hh-m{left:15%;right:15%;top:27%;bottom:10%}
+
+  .body-h .hh-meetingiq{--h:min(430px,48svh);--w:calc(var(--h)*.86);--lw:240%;--lh:200%;--lt:-32%}
+  .body-h .hh-meetingiq .hh-w{flex-direction:row-reverse;margin-right:9%}
+  .body-h .hh-meetingiq .hh-f{margin-left:0}
+
+  .body-h .hh-how .hh-w{padding-left:20%}
+  .body-h .hh-q .hh-t{margin-top:30px}
+
+  .body-h .hh-crm{--h:min(420px,46svh);--w:min(100%,calc(var(--h)*2.3));--lw:130%}
+  .body-h .hh-crm .hh-w{flex-direction:column;align-items:flex-end;gap:30px}
+  .body-h .hh-crm .hh-l{align-self:flex-start;margin-left:calc(100% - var(--w))}
+  .body-h .hh-crm .hh-m{left:24%;right:24%;top:16%;bottom:-6%}
+
+  .body-h .hh-g .hh-l{width:290px}
+  .body-h .hh-g .hh-w{width:min(390px,46svh);min-width:330px;height:min(470px,54svh);margin:0 0 0 14%;--lw:800px}
+
+  .body-h .hh-sih{--h:min(690px,74svh);--w:calc(var(--h)*.62);--lw:220%}
+  .body-h .hh-sih .hh-w{margin-left:min(36%,calc(100% - var(--w) - 322px))}
+
+  .body-h .hh-st ul{grid-template-columns:repeat(3,1fr);gap:48px;margin-top:min(64px,7svh);align-items:end}
+  .body-h .hh-st li{display:block}
+  .body-h .hh-st .hh-l{margin-top:24px}
+  .body-h .hh-st{--u:min(190px,25svh)}
+  .body-h .hh-st .hh-f{width:var(--u);height:var(--u)}
+  .body-h .hh-st .hh-r{padding:6px}
+  .body-h .hh-st .hh-utildraw .hh-f{height:calc(var(--u)*.74)}
+  .body-h .hh-st .hh-devhack .hh-f{width:calc(var(--u)*.84);height:calc(var(--u)*1.18);margin:0}
+
+  .body-h .hh-end .hh-w{padding-left:44%;--lx:58%}
+  .body-h .hh-end .hh-t{margin:0 0 36px;max-width:24em}
+}
