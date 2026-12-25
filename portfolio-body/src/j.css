@@ -1,0 +1,127 @@
+/* Body j, "Sideways". Three sizes of type: --big for what a screen says, --mid under a photograph, 16 to 18px for the rest. */
+.body-j{--m:24px;--gap:24px;--peek:28px;--top:76px;--big:clamp(50px,14.9vw,60px);--mid:clamp(25px,7.9vw,33px);
+  --ph:clamp(250px,calc(100vh - 272px),436px);padding-bottom:30vh}
+@supports (height:1svh){.body-j{--ph:clamp(250px,calc(100svh - 272px),436px)}}
+.body-j .j-h{font:400 var(--big)/.98 var(--se);letter-spacing:-.02em;text-wrap:balance}
+.body-j .j-h em.sc{color:var(--blue);margin-right:.05em}
+
+.body-j .j-m,.body-j .j-cap h3,.body-j .j-nt li{font:400 var(--mid)/1.08 var(--se);letter-spacing:-.012em;text-wrap:balance}
+
+/* what arrives in this body arrives from the side */
+.body-j .rv{transform:translate3d(var(--x,36px),0,0)}
+.body-j .rv.on{transform:none}
+.j-strip.rv{--x:110px;transition-duration:.9s,1.7s}
+
+/* ---------- the row ---------- */
+.body-j .j-open{padding:25vh var(--m) 24vh}
+.body-j .j-open em.sc{display:table}
+.j-row{position:relative;padding-top:var(--top)}
+.j-strip{display:flex;gap:var(--gap);position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;
+  scroll-snap-type:x mandatory;scroll-padding:0 var(--m);padding-left:var(--m);-webkit-user-select:none;user-select:none}
+.j-strip::-webkit-scrollbar{display:none}
+.j-strip::after{content:'';flex:none;width:calc(var(--m) - var(--gap))}
+.j-ph{position:relative;cursor:pointer;flex:none;width:calc(100vw - var(--m) - var(--gap) - var(--peek));scroll-snap-align:start;scroll-snap-stop:always}
+.j-ph:last-child{width:calc(100vw - 2*var(--m))}                    /* the last one has no neighbour to show */
+.j-fr{position:relative;height:var(--ph);border-radius:22px;overflow:hidden;isolation:isolate;transform:translateZ(0)}
+.j-ph .sky{inset:0 -13%}                                      /* wider than its frame: j.js lets it lag behind */
+.j-ph .sky:not(.off){will-change:transform}
+.body-j .win.far .cv{visibility:visible}                          /* a neighbour is one swipe away, never far */
+/* where the window stands: running off the bottom, running off the side, or free */
+.j-w{position:absolute}
+.j-w .win{position:absolute;inset:0}
+.j-low .j-w{left:9%;right:9%;bottom:0;height:52%}
+.j-low .win{border-radius:15px 15px 0 0}
+.j-cut .j-w{left:15%;right:0;bottom:15%;height:48%}
+.j-cut .win{border-radius:15px 0 0 15px}
+.j-free .j-w{left:9%;right:9%;bottom:11%;height:48%}
+
+.j-cap{padding:22px 0 8px}
+.body-j .j-cap h3{min-height:2.16em}
+.body-j .j-go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:16px;font-weight:500;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:6px}
+@media (hover:hover){.j-ph:hover .j-go{color:var(--blue)}}
+.j-go::after{content:'';position:absolute;inset:0}                    /* the photograph itself opens the story too */
+.body-j .j-go:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.j-strip.j-held,.j-held .j-ph{cursor:grabbing}
+
+/* the dots. Their two halves can be pressed; with room, the arrows show */
+.j-nav{position:absolute;right:var(--m);bottom:8px;height:44px;display:flex;align-items:center}
+.j-dots{position:relative;pointer-events:none;display:flex;gap:9px;padding:0 2px}
+.j-dots i,.j-dots b{width:6px;height:6px;border-radius:50%;background:rgba(11,46,99,.2)}
+.j-dots b{position:absolute;left:2px;top:0;background:var(--ink)}
+.body-j .j-nav button{position:absolute;top:0;width:50%;height:44px;opacity:0}
+.j-prev{left:0}.j-next{right:0}
+.j-nav .j-no{visibility:hidden}
+
+/* the colour behind this body's own paintings */
+.sky[data-sky=j-day],.sky[data-sky=j-deep]{background:linear-gradient(#3F93D2,#A9D4F0 60%,#E3F1FB)}
+.sky[data-sky=j-white]{background:linear-gradient(#9CCDF0,#E9F4FC 55%,#FFFFFF)}
+.sky[data-sky=j-gold]{background:linear-gradient(#B9CAD8,#FBEBC8 52%,#FFF0C4)}
+.sky[data-sky=j-dawn],.sky[data-sky=j-sun]{background:linear-gradient(#C9D8F2,#F6E6EA 52%,#FFF6EC)}
+.sky[data-sky=j-dusk]{background:linear-gradient(#7C74BE,#E7B4C4 60%,#FFDCC0)}
+.sky[data-sky=j-night],.sky[data-sky=j-late]{background:linear-gradient(#1B2C66,#4A549C 60%,#8A78B4)}
+
+/* ---------- how I work: a picture that hangs crooked ---------- */
+.j-how{margin-top:46vh;padding:0 var(--m)}
+.body-j .j-now{margin-top:14px;font-size:16px;color:var(--soft);text-wrap:balance}
+.j-hang{margin:44px 0 40px;cursor:pointer;transform:rotate(-5.5deg);transform-origin:50% 0;transition:transform .5s ease-out}
+.j-hang.j-ok{transform:none;transition:transform 2.2s cubic-bezier(.35,1.55,.5,1)}
+.j-hang .j-fr{height:clamp(200px,34vh,236px)}
+/* its window is a spirit level, and the bubble finds the middle when the picture does */
+.j-lv.win{--v:clamp(38px,3.1vw,56px);position:absolute;left:10%;right:10%;bottom:6%;height:calc(var(--v)*2.05)}
+.j-lv u{position:absolute;left:50%;top:50%;width:calc(var(--v)*4);height:var(--v);margin:calc(var(--v)*-.5) 0 0 calc(var(--v)*-2);border-radius:99px;overflow:hidden;
+  background:linear-gradient(#EFE27A,#F5EC98 45%,#FBF6CC);box-shadow:inset 0 2px 5px rgba(120,104,20,.28),inset 0 0 0 1px rgba(120,104,20,.10)}
+.j-lv s{position:absolute;left:34%;right:34%;top:0;bottom:0;border:solid rgba(11,46,99,.6);border-width:0 1.5px}
+.j-lv i{position:absolute;left:36.5%;right:36.5%;top:12%;height:50%;border-radius:99px;background:rgba(255,255,255,.86);box-shadow:0 2px 4px rgba(120,104,20,.22);transform:translate3d(118%,0,0);transition:transform .7s ease-out}
+.j-ok .j-lv i{transform:none;transition:transform 2.6s cubic-bezier(.4,1.35,.5,1) .15s}
+
+/* ---------- on the side: a picture that hangs on the side of the page, and so does its window ---------- */
+.j-side{padding:50vh 0 0}
+.body-j .j-side .j-h{padding:0 var(--m)}
+.body-j .j-edge{--x:-60px;margin:44px 36px 0 0;height:clamp(310px,42vh,346px);border-radius:0 22px 22px 0}
+.j-nt.win{position:absolute;left:0;right:10%;bottom:12%;border-radius:0 15px 15px 0;padding:60px 20px 26px var(--m)}
+.j-nt .bar{padding-left:var(--m)}
+.body-j .j-nt li{font-size:calc(var(--mid)*.8);margin-bottom:12px;text-wrap:balance}
+.body-j .j-nt li span{display:none}                               /* on a phone every line stays one line */
+/* the list isn't finished */
+.j-type{display:block;width:2px;height:calc(var(--mid)*.8);background:var(--ink);animation:j-type 1.5s ease-in-out infinite alternate}
+@keyframes j-type{0%,40%{opacity:.9}70%,100%{opacity:0}}
+.sky.off~.j-nt .j-type{animation:none}
+
+/* ---------- with room: a wide, slow strip, and the words on one line under it ---------- */
+@media (min-width:761px){
+  .body-j{--m:clamp(48px,7.8vw,150px);--gap:var(--m);--peek:clamp(56px,8vw,150px);--top:102px;--big:clamp(68px,7.4vw,128px);--mid:clamp(30px,2.8vw,46px);
+    --ph:clamp(260px,calc(100vh - 292px),600px);padding-bottom:34vh}
+  .body-j .j-open{padding:22vh var(--m) 16vh}
+  .body-j .j-open em.sc{display:inline}
+  .j-ph .sky{inset:0 -7%}
+  .j-low .j-w{left:34%;right:12%;height:70%}
+  .j-cut .j-w{left:46%;bottom:14%;height:62%}
+  .j-free .j-w{left:12%;right:38%;bottom:15%;height:62%}
+  .j-cap{padding-top:28px}
+  .body-j .j-cap h3{min-height:0}
+  .body-j .j-go{margin-top:8px;font-size:17px}
+  .j-nav{bottom:auto;top:calc(var(--top) + var(--ph) + 24px);height:52px;gap:14px;margin-right:-14px}
+  .body-j .j-nav button{position:static;width:52px;height:52px;border-radius:50%;opacity:1;font-size:21px;transition:background .3s}
+  .body-j .j-nav button:hover{background:#fff}
+  .j-prev svg{transform:scaleX(-1)}
+  .body-j .j-cap h3{max-width:calc(100% - 230px)}
+  .j-hang .j-fr{height:clamp(200px,40vh,440px)}
+  .j-lv.win{bottom:15%}
+  .body-j .j-nt li span{display:inline}
+}
+@media (min-width:1000px){
+  /* words on the left, picture on the right, and then the other way round */
+  .j-how{display:grid;grid-template-columns:calc(var(--big)*4.9) minmax(0,1fr);column-gap:5vw;margin-top:40vh}
+  .j-hang{grid-column:2;grid-row:1/3;margin:0;width:auto}
+  .j-hang .j-fr{height:min(29vw,54vh)}
+  .body-j .j-how .j-h{align-self:end}
+  .j-stay{margin-top:44px}
+  .j-side{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--big)*4.9);column-gap:5vw;align-items:center;padding:50vh var(--m) 0 0}
+  .body-j .j-side .j-h{grid-column:2;grid-row:1;padding:0}
+  .body-j .j-edge{grid-column:1;grid-row:1;margin:0;height:min(33vw,60vh)}
+}
+
+/* a phone on its side: the photograph fills the screen */
+@media (max-height:500px){.body-j{--top:88px;--ph:calc(100vh - 112px)}}
+
+@media (prefers-reduced-motion:reduce){.body-j .rv{transform:none}.j-cap[inert]{visibility:hidden}}
