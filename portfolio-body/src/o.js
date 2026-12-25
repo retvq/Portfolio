@@ -3,72 +3,119 @@
 // back (one zoom, tied to the scroll) until the page around the detail turns out to be the inside of a monitor in a painted sky.
 // Near, then far, then quiet. Everything in the pictures is SVG and CSS, so it stays sharp at any size.
 (function(){
-  var PAGE='#EAF1F8', NAVY='#0B2E63', BLUE='#1F7FC0', SUN='#F2DE6A', SOFT='#BDD3E8', MID='#9DBEDD';
+  var PAGE='#EAF1F8', NAVY='#0B2E63', BLUE='#1F7FC0', SOFT='#BDD3E8', MID='#9DBEDD';
   var W=300, N=0;                              // the pictures are drawn on a sheet of 300 by 230. N counts them, for the names of their gradients
 
-  // ---------- the four pictures. eye: middle and width of the detail on that sheet. html: the detail itself, then everything around it
+  function shade(id,x2,y2,stops){ return '<linearGradient id="'+id+'" x1="0" y1="0" x2="'+x2+'" y2="'+y2+'">'+tones(stops)+'</linearGradient>'; }
+  function light(id,cx,cy,r,stops){ return '<radialGradient id="'+id+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'">'+tones(stops)+'</radialGradient>'; }
+  function tones(l){ return l.map(function(s){ return '<stop offset="'+s[0]+'" stop-color="'+s[1]+'"'+(s[2]===undefined?'':' stop-opacity="'+s[2]+'"')+'/>'; }).join(''); }
+  function chance(seed){ return function(){ seed=(seed*16807)%2147483647; return seed/2147483647; }; }
+  function n(x){ return +x.toFixed(2); }
+
+  // Paint: short strokes of a brush, sorted by colour. each(k) gives x, y, length, how far it hangs through, and the number of its colour
+  function dabs(count,colours,width,each){
+    var d=colours.map(function(){ return ''; }), i, s;
+    for(i=0;i<count;i++){ s=each(i); d[s[4]]+='M'+n(s[0])+' '+n(s[1])+'q'+n(s[2]/2)+' '+n(s[3])+' '+n(s[2])+' 0'; }
+    return '<g fill="none" stroke-width="'+width+'" stroke-linecap="round">'+d.map(function(p,i){ return '<path d="'+p+'" stroke="'+colours[i]+'"/>'; }).join('')+'</g>';
+  }
+  // a soft edge without a blur: the same shape a few times, each a little wider
+  function soft(steps,f){ var o='', i; for(i=0;i<steps;i++) o+=f(i/(steps-1)); return o; }
+
+  // ---------- the four pictures. eye: middle and width of the detail on that sheet. html: the detail, and everything around it (.o-rest)
+
+  // A note at one seat of a long table. In the end there is one at every seat
+  function note(){
+    N++; var r=chance(41), x=210, y=147, seats='', others='';
+    // handwriting that nobody can read: words of small loops and arches
+    function scrawl(x,y,w){
+      var d='', end=x+w, k, h, a;
+      while(x<end-2){
+        d+='M'+n(x)+' '+n(y+r()*.2);
+        for(k=2+Math.floor(r()*4);k>0;k--){
+          a=.75+r()*.35; h=r()>.72?2.1:.85+r()*.25;
+          d+=r()>.45?'c'+n(a*.9)+' '+n(-h*.2)+' '+n(a*.75)+' '+n(-h*1.25)+' '+n(a*.35)+' '+n(-h)+'c'+n(-a*.35)+' '+n(h*.25)+' '+n(-a*.15)+' '+n(h*1.1)+' '+n(a*.65)+' '+n(h):
+            'q'+n(a*.15)+' '+n(-h*1.1)+' '+n(a*.5)+' '+n(-h*.85)+'q'+n(a*.25)+' '+n(h*.3)+' '+n(a*.5)+' '+n(h*.85);
+          x+=a;
+        }
+        x+=.9+r()*.4;
+      }
+      return d;
+    }
+    function sheet(x,y,turn,steps,inside){
+      return '<g transform="translate('+x+' '+y+') rotate('+turn+')">'+
+        soft(steps,function(k){ return '<path d="M-10-12h20v21l-4 4h-16z" transform="translate(.2 '+n(.3+k*.7)+')" fill="'+NAVY+'" stroke="'+NAVY+'" stroke-width="'+n(k*2.4)+'" stroke-linejoin="round" opacity="'+n(.2/steps)+'"/>'; })+
+        '<path d="M-10-12.5h20v21l-4 4h-16z" fill="url(#o-paper'+N+')"/>'+inside+'<path d="M10 8.5l-4 4c.4-1.5.3-2.9-.3-4.2 1.4.6 2.8.6 4.3.2z" fill="url(#o-fold'+N+')"/></g>';
+    }
+    [90,150,210].forEach(function(c,i){
+      seats+='<rect x="'+(c-16)+'" y="51" width="32" height="20" rx="6"/><rect x="'+(c-16)+'" y="162" width="32" height="20" rx="6"/>';
+      [[86,180],[147,0]].forEach(function(s,k){ if(i===2&&k) return;
+        others+=sheet(c,s[0],s[1]+[-4,3,5,2,-3][i*2+k],2,'<path class="o-written" style="--i:'+[2,0,3,1,4][i*2+k]+'" d="'+scrawl(-7,-5,8)+scrawl(-7,.5,14)+scrawl(-7,5,10)+'"/>'); });
+    });
+    return {eye:[x,y,20],html:'<defs>'+shade('o-paper'+N,.5,1,[[0,'#FFFFFF'],[.6,'#FBFDFF'],[1,'#EDF4FA']])+shade('o-fold'+N,1,1,[[0,'#C9DAEA'],[.5,'#FFFFFF'],[1,'#E3EDF6']])+shade('o-table'+N,.3,1,[[0,'#D9E7F4'],[1,'#C6DAEC']])+'</defs>'+
+      '<g class="o-rest"><g fill="'+SOFT+'">'+seats+'</g><rect x="48" y="60" width="204" height="113" rx="24" fill="url(#o-table'+N+')"/>'+others+'</g>'+
+      sheet(x,y,-4,9,'<path d="M-7.4-5.6c3.3-.8 8.3-1.1 13-.8l.3 2.2c-4.2-.2-9.2.1-13 .9z" fill="#F2E77E" opacity=".85"/><text class="o-you" x="-6.6" y="-3.9">for you</text><path class="o-pen" d="'+scrawl(-6.8,1.7,14)+scrawl(-6.8,5.5,13.5)+scrawl(-6.8,9.3,10)+'"/>')};
+  }
 
   // One lit flat with nothing in it but a bulb, in a tower of flats that are taken
   function flat(){
-    N++; var P=27, S=19, X=86.5, Y=22, o='', r, c, x=X+3*P, y=Y+3*P;
-    for(r=0;r<8;r++) for(c=0;c<5;c++){
-      if((r<2&&(c<1||c>3))||(r===3&&c===3)) continue;
-      o+='<rect x="'+(X+c*P)+'" y="'+(Y+r*P)+'" width="'+S+'" height="'+S+'" rx="2.4" fill="'+((r*3+c*5+r*c)%4?SOFT:MID)+'"/>';
+    N++; var r=chance(7), PX=26, PY=28.5, w=17, h=20, X=115.5, Y=21, x=X+2*PX, y=Y+3*PY, mx=x+w/2, o='', s='', i, a, c;
+    for(i=0;i<24;i++){
+      c=i%3; a=Math.floor(i/3); if((!a&&c!==1)||(a===3&&c===2)) continue;
+      o+='<rect x="'+(X+c*PX)+'" y="'+(Y+a*PY)+'" width="'+w+'" height="'+h+'" rx=".8" fill="'+([4,12,20].indexOf(i)<0?SOFT:MID)+'"/>';
     }
-    return {eye:[x+S/2,y+S/2,S],html:
-      '<g class="o-rest">'+o+'<rect class="o-floor" x="'+(X-5)+'" y="'+(y-4)+'" width="'+(4*P+S+10)+'" height="'+(S+8)+'" rx="6" fill="none" stroke="'+BLUE+'" stroke-width="1.3"/></g>'+
-      '<defs><radialGradient id="o-glow'+N+'" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".45" stop-color="#F9EDA6"/><stop offset="1" stop-color="'+SUN+'"/></radialGradient>'+
-      '<clipPath id="o-room'+N+'"><rect x="'+x+'" y="'+y+'" width="'+S+'" height="'+S+'" rx="2.4"/></clipPath></defs>'+
-      '<g clip-path="url(#o-room'+N+')"><rect x="'+x+'" y="'+y+'" width="'+S+'" height="'+S+'" fill="url(#o-glow'+N+')"/>'+
-      '<path d="M'+x+' '+(y+S)+'l3.600-4.200h'+(S-7.2)+'l3.600 4.200z" fill="#E3C955" opacity=".55"/>'+
-      '<g class="o-bulb" style="transform-origin:'+(x+S/2)+'px '+y+'px"><path d="M'+(x+S/2)+' '+y+'v5.700" stroke="'+NAVY+'" stroke-width=".22"/><rect x="'+(x+S/2-.55)+'" y="'+(y+5.5)+'" width="1.100" height="1.100" rx=".25" fill="'+NAVY+'"/><circle cx="'+(x+S/2)+'" cy="'+(y+7.7)+'" r="1.350" fill="#FFFFFF"/></g></g>'};
+    // the wall is painted like the skies are, lighter near the lamp
+    s=dabs(190,['#FFFDF0','#FCF2BE','#F2DC83','#E2C255'],.42,function(){
+      var bx=x-1+r()*w, by=y+r()*h, d=Math.hypot(bx+1-mx,by-y-8)+r()*4-2;
+      return [bx,by,1+r()*2.2,(r()-.5)*.3,d<4.5?0:d<8.5?1:d<11?2:3];
+    });
+    return {eye:[mx,y+h/2,w],html:
+      '<g class="o-rest" data-from=".25" data-over=".45"><path d="M105.5 230V39h26V11h37v28h26v191z" fill="#DBE7F3"/>'+o+'</g>'+
+      '<defs>'+light('o-glow'+N,.5,.4,.75,[[0,'#FFFBE6'],[.42,'#F9ECA8'],[1,'#EACF70']])+shade('o-floor'+N,0,1,[[0,'#DDBF5A'],[1,'#EFDA86']])+light('o-pool'+N,.5,.5,.5,[[0,'#FFFBE2',.95],[.5,'#FFF7CF',.6],[1,'#FFF3BE',0]])+light('o-halo'+N,.5,.5,.5,[[0,'#FFFFFF',.95],[.35,'#FFFBE0',.55],[1,'#FFF6C4',0]])+
+      '<clipPath id="o-room'+N+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/></clipPath></defs>'+
+      '<rect x="'+(x-1.9)+'" y="'+(y+h+1.3)+'" width="'+(w+3.8)+'" height="1.9" rx=".3" fill="#C3D6E9"/><rect x="'+(x-1.1)+'" y="'+(y-1.1)+'" width="'+(w+2.2)+'" height="'+(h+2.2)+'" rx=".4" fill="#FBFDFF"/><rect x="'+(x-1.9)+'" y="'+(y+h+.9)+'" width="'+(w+3.8)+'" height="1.3" rx=".3" fill="#FBFDFF"/>'+
+      '<g clip-path="url(#o-room'+N+')"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#o-glow'+N+')"/><g opacity=".52">'+s+'</g>'+
+      '<path d="M'+x+' '+(y+h)+'l3-4.6h'+(w-6)+'l3 4.6z" fill="url(#o-floor'+N+')"/><ellipse cx="'+mx+'" cy="'+(y+h-2)+'" rx="6" ry="2" fill="url(#o-pool'+N+')"/>'+
+      '<path d="M'+x+' '+y+'h'+w+'v1l-'+(w-.9)+' .3v'+(h-1.3)+'h-.9z" fill="#A98A2E" opacity=".28"/>'+
+      '<circle class="o-halo" cx="'+mx+'" cy="'+(y+8)+'" r="6" fill="url(#o-halo'+N+')"/>'+
+      '<g class="o-bulb" style="transform-origin:'+mx+'px '+y+'px"><path d="M'+mx+' '+y+'v5.5" stroke="'+NAVY+'" stroke-width=".2"/><path d="M'+(mx-.5)+' '+(y+5.4)+'h1l.1 1.3h-1.2z" fill="'+NAVY+'"/><path d="M'+(mx-.55)+' '+(y+6.6)+'h1.1c.1.6.75.8.75 1.650a1.3 1.3 0 0 1-2.6 0c0-.85.65-1.050.75-1.650z" fill="#FFFFFF"/></g></g>'};
   }
 
   // A gap in somebody's working day, and what is in it
   function tea(){
-    var rows=[[24,96,104,196,204,276],[24,70,82,276],[24,148,176,276],[24,218,226,276],[24,60,68,160,172,276]], o='', own='', cx=162, cy=117;
-    rows.forEach(function(r,i){
-      var y=27+i*39, s='';
-      for(var k=0;k<r.length;k+=2) s+='<rect x="'+r[k]+'" y="'+y+'" width="'+(r[k+1]-r[k])+'" height="12" rx="3" fill="'+(i===2?BLUE:SOFT)+'"/>';
+    N++; var r=chance(19), body='M155.2 105.2c0 6.3 2.9 9.6 4.4 11 1.5.7 3.3.7 4.8 0 1.5-1.4 4.4-4.7 4.4-11z', rows=[[24,96,104,196,204,276],[24,70,82,276],[24,146,180,276],[24,218,226,276],[24,60,68,160,172,276]], o='', own='', x=162;
+    rows.forEach(function(p,i){
+      var y=29+i*39, s='';
+      for(var k=0;k<p.length;k+=2) s+='<rect x="'+p[k]+'" y="'+y+'" width="'+(p[k+1]-p[k])+'" height="9" rx="2.5"/>';
       if(i===2) own=s; else o+=s;
     });
-    return {eye:[cx,cy-6,28],html:'<g class="o-rest">'+o+'</g>'+own+
-      '<g class="o-day"><rect x="250" y="16" width="50" height="190" fill="'+PAGE+'"/><path class="o-rest" d="M250 16v190" stroke="'+NAVY+'" stroke-width="1.200"/></g>'+
-      '<g class="o-cup"><path d="M157.500 112.200h8.200v2.900a4.100 3.900 0 0 1-8.200 0z" fill="'+NAVY+'"/><path d="M165.600 113.200h.7a1.350 1.350 0 0 1 0 2.700h-1" fill="none" stroke="'+NAVY+'" stroke-width=".65"/>'+
-      '<path d="M155.600 120.700h12" stroke="'+NAVY+'" stroke-width=".7" stroke-linecap="round"/><path class="o-steam" d="M161.600 110.400c-1.500-1.500 1.500-2.700 0-4.300s1.300-2.500 0-3.900" fill="none" stroke="'+NAVY+'" stroke-width=".45" stroke-linecap="round" opacity=".5"/></g>'};
-  }
-
-  // The first company that said yes, among the 500 that were asked. 60 are lit in the end
-  function yes(){
-    N++; var P=10.6, R=3.5, A=2.5, X=22.8, Y=14.3, at=[11,8], x=X+at[0]*P, y=Y+at[1]*P, seed=11, asked='', all=[[0,0,at[1],at[0]]], lit='';
-    function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
-    for(var r=0;r<20;r++) for(var c=0;c<25;c++){
-      if(r===at[1]&&c===at[0]) continue;
-      var d=Math.hypot(r-at[1],c-at[0]);
-      asked+='M'+(X+c*P).toFixed(1)+' '+(Y+r*P).toFixed(1)+'h0'; all.push([d*(.25+rnd()),d,r,c]);
-    }
-    all.sort(function(a,b){ return a[0]-b[0]; }).slice(0,60).sort(function(a,b){ return a[1]-b[1]; }).forEach(function(a,i){
-      lit+='<circle cx="'+(X+a[3]*P).toFixed(1)+'" cy="'+(Y+a[2]*P).toFixed(1)+'" r="'+R+'" style="--i:'+i+'"/>';
-    });
-    return {eye:[x,y,2*R],html:'<g class="o-rest"><path d="'+asked+'" stroke="'+SOFT+'" stroke-width="'+2*A+'" stroke-linecap="round" fill="none"/></g>'+
-      '<defs><radialGradient id="o-sun'+N+'" cx=".42" cy=".36" r=".8"><stop offset="0" stop-color="#FBF2B4"/><stop offset=".55" stop-color="#F5E27C"/><stop offset="1" stop-color="#EBCF55"/></radialGradient></defs>'+
-      '<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="url(#o-sun'+N+')"/><g class="o-yes" transform="translate('+x+' '+y+') scale(.025)"><text text-anchor="middle" y="28">yes</text></g><g class="o-lit" fill="#EFD54E">'+lit+'</g>'};
+    return {eye:[x,107,27],html:'<defs>'+shade('o-cup'+N,1,.25,[[0,'#6DB2DE'],[.28,'#2F8CCB'],[.7,'#1A6BAA'],[1,'#0F4C8A']])+shade('o-tea'+N,1,.4,[[0,'#F3E08E'],[1,'#CFAC4B']])+shade('o-dish'+N,1,.3,[[0,'#FFFFFF'],[1,'#BFD6EA']])+light('o-under'+N,.5,.5,.5,[[0,NAVY,.3],[.6,NAVY,.12],[1,NAVY,0]])+'<clipPath id="o-round'+N+'"><path d="'+body+'"/></clipPath></defs>'+
+      '<g fill="#D3E2F0">'+own+'</g><g class="o-rest" data-from=".2" data-over=".5" fill="'+SOFT+'">'+o+'</g><g class="o-rest" fill="'+BLUE+'">'+own+'</g>'+
+      '<g class="o-day"><rect x="250" y="16" width="50" height="190" fill="'+PAGE+'"/><path class="o-rest" d="M250 16v190" stroke="'+NAVY+'" stroke-width="1.2"/></g>'+
+      // the cup: its shadow, the dish, the handle, the body with the light on it, the tea, the steam
+      '<g><ellipse cx="163" cy="118.3" rx="12.5" ry="2.7" fill="url(#o-under'+N+')"/><ellipse cx="'+x+'" cy="117" rx="9.8" ry="2" fill="#9DBEDC"/><ellipse cx="'+x+'" cy="116.6" rx="9.8" ry="2" fill="url(#o-dish'+N+')"/><ellipse cx="162.6" cy="116.7" rx="5.6" ry="1.2" fill="url(#o-under'+N+')"/>'+
+      '<path d="M167.6 107.3c4.6-1.2 4.9 5.1-1.5 5.6" fill="none" stroke="#1A66A4" stroke-width="1.15" stroke-linecap="round"/><path d="M168 107.1c2.2-.4 3 .9 2.5 2.3" fill="none" stroke="#6DB2DE" stroke-width=".3" stroke-linecap="round" opacity=".7"/>'+
+      '<path d="'+body+'" fill="url(#o-cup'+N+')"/><g clip-path="url(#o-round'+N+')" opacity=".42">'+dabs(90,['#A9D6F0','#4FA3D8','#0E4783'],.36,function(){
+        var a=(r()-.5)*2, v=r(); return [x-1+a*6.6*(1-v*.45),105.5+v*11,1.1+r()*1.6,(1-Math.abs(a))*.35,a+r()*.7-.35<-.35?0:a<.35?1:2];
+      })+'</g>'+
+      '<ellipse cx="'+x+'" cy="105.2" rx="6.8" ry="1.75" fill="#E6F1FA"/><ellipse cx="'+x+'" cy="105.4" rx="6.05" ry="1.35" fill="url(#o-tea'+N+')"/><path d="M157.6 105.2c1.7-.7 4-.9 6-.7" fill="none" stroke="#FFFBE6" stroke-width=".4" stroke-linecap="round" opacity=".8"/>'+
+      '<g class="o-steam" fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity=".9">'+soft(9,function(k){ return '<path d="M160.4 102.6c-2-2 1.9-3.6.3-6.1s1.7-3.5.4-5.7M164 102.9c-1.3-1.5 1.3-2.5.2-4.4s1-2.3.3-3.7" stroke-width="'+n(.3+k*2.8)+'" opacity=".1"/>'; })+'</g></g>'};
   }
 
   // One name on five papers, spelled in two ways
   function name(){
-    var o='';
-    for(var i=0;i<5;i++){ if(i!==2) o+='<text x="64" y="'+(50+i*38)+'">Lakshmi</text>'; o+='<path class="o-tick" style="--i:'+[0,1,4,2,3][i]+'" d="M212 '+(42+i*38)+'l5 5 10-11"/>'; }
+    N++; var o='', i;
+    for(i=0;i<5;i++) if(i!==2) o+='<text x="64" y="'+(50+i*38)+'">Lakshmi</text><path class="o-tick" style="--i:'+(i<2?i:i-1)+'" d="M212 '+(42+i*38)+'l5 5 10-11"/>';
     // the odd one is set in three pieces, so that its x can stand alone. First it becomes a name, then the others come and stand around it
-    return {eye:null,html:'<g class="o-names"><g class="o-rest" data-from=".3">'+o+'</g><text x="64" y="126" class="o-odd"><tspan class="o-rest" data-from=".12">La</tspan><tspan class="o-x">x</tspan><tspan class="o-rest" data-from=".12">mi</tspan></text></g>'};
+    return {eye:null,html:'<defs><linearGradient id="o-ink'+N+'" gradientUnits="userSpaceOnUse" x1="84" y1="110" x2="98" y2="128">'+tones([[0,'#58A9DC'],[.45,BLUE],[1,'#125A98']])+'</linearGradient></defs>'+
+      '<g class="o-names"><g class="o-rest" data-from=".3">'+o+'</g><text x="64" y="126" class="o-odd"><tspan class="o-rest" data-from=".12">La</tspan><tspan class="o-x" fill="url(#o-ink'+N+')">x</tspan><tspan class="o-rest" data-from=".12">mi</tspan></text></g>'};
   }
 
-  // ---------- the pages of the piece, in order
+  // ---------- the pages of the piece
   var STAGES={
+    meetingiq:{sky:'white',pic:note,near:'Somebody took notes',n:'MeetingIQ',p:'I built an AI that writes everyone in the meeting their own minutes.',story:'meetingiq'},
+    utilpulse:{sky:'day',pic:tea,bar:'sample data',near:'It’s only tea',n:'UtilPulse',p:'It shows about 100&nbsp;people where the workday went. Two of us built it.',story:'utilpulse'},
     crm:{sky:'gold',pic:flat,bar:'sample data',near:'One flat, <em class="sc">still free</em>',n:'Real estate CRM',p:'I rebuilt a client’s Salesforce screens in Frappe. They went with Frappe.',story:'crm'},
-    utilpulse:{sky:'day',pic:tea,bar:'sample data',near:'Somebody went <em class="sc">for tea</em>',n:'UtilPulse',p:'The workday as it really goes, for about 100 people. Tea included.',story:'utilpulse'},
-    devhack:{sky:'dusk',pic:yes,bar:'',near:'Somebody finally <em class="sc">said it</em>',n:'DevHack',p:'We asked 500+ companies to back our college hackathon. 60+ said yes.',story:'devhack'},
-    now:{sky:'dawn',pic:name,bar:'sample data',near:'One letter is <em class="sc">off</em>',n:'Right now',p:'On-site at L&amp;T Finance for Utilitarian Labs, comparing loan papers field by field.'}
+    now:{sky:'dawn',pic:name,bar:'sample data',near:'One letter is off',n:'Right now',p:'I’m on-site at L&amp;T Finance for Utilitarian Labs, building AI that checks loan papers.'}
   };
 
   // end: 0 only the near words, 1 only the far ones, nothing for both
@@ -76,7 +123,7 @@
     var s=STAGES[k], d=s.pic();
     return '<div class="o-stage" data-k="'+k+'">'+
       '<div class="o-air">'+Site.sky(s.sky,0)+'</div>'+
-      '<div class="o-cam"><i class="o-seat o-shade"></i><div class="o-seat o-win"'+(s.story?' data-tap':'')+'><div class="o-bar"><s></s><s></s><s></s>'+(s.bar?'<small>'+s.bar+'</small>':'')+'</div>'+
+      '<div class="o-cam"><i class="o-seat o-shade"></i><div class="o-seat o-win"'+(s.story?' data-tap':'')+'><i class="o-fill"></i><div class="o-bar"><s></s><s></s><s></s>'+(s.bar?'<small>'+s.bar+'</small>':'')+'</div>'+
         '<svg viewBox="0 0 300 230" aria-hidden="true">'+d.html+'</svg></div></div>'+
       '<i class="o-eye"></i>'+
       (end===1?'':'<p class="o-near">'+s.near+'</p>')+
@@ -91,14 +138,16 @@
     n:'Up close',
     d:'One tiny detail at a time. Scroll, and the view pulls back.',
 
+    // near, far, quiet, and again
     html:function(){
-      return pull('crm','work')+pull('utilpulse')+
-        '<section class="o-q" id="approach" data-off="60"><h2>I start close, <em class="sc">too</em></h2><p>First the one small part that could sink it. Everything else comes after.</p></section>'+
-        pull('devhack')+
-        '<section class="o-q o-won"><h2>I’ve won two <em class="sc">national ones</em></h2><p><button data-story="sih">Smart India Hackathon 2024</button> and Smart Agro Hackathon 2023</p></section>'+
-        pull('now')+
-        '<section class="o-q o-rows"><ul>'+[['meetingiq','MeetingIQ','takes the minutes'],['utildraw','UtilDraw','draws the flowcharts'],['rag','Multi-modal RAG','reads tables']].map(function(l){ return '<li><button data-story="'+l[0]+'"><b>'+l[1]+'</b> '+l[2]+'</button></li>'; }).join('')+'</ul>'+
-          '<h2>I do the <em class="sc">talking</em></h2><p>Twice at Microsoft Season of AI, and as host of three international IEEE conferences.</p></section>';
+      function story(id,w){ return '<button data-story="'+id+'">'+w+'</button>'; }
+      return pull('meetingiq','work')+
+        '<section class="o-q"><div id="approach" data-off="300"><h2>I start with one <em class="sc">small thing</em></h2><p>The part that could sink the project.<br>If it floats, I build the rest.</p></div></section>'+
+        pull('utilpulse')+
+        '<section class="o-q"><h2>I’ve won two national hackathons</h2><p>'+story('sih','Smart India')+' in&nbsp;2024 and Smart Agro in&nbsp;2023. I&nbsp;also co-founded one, '+story('devhack','DevHack')+'.</p></section>'+
+        pull('crm')+
+        '<section class="o-q o-more-of"><h2>'+story('utildraw','UtilDraw')+' draws flowcharts, '+story('rag','Multi-modal RAG')+' reads PDFs, and I do the talking.</h2><p>Twice at Microsoft Season of AI.<br>I also helped host three international IEEE conferences.</p></section>'+
+        pull('now');
     },
 
     init:function(root){
@@ -106,7 +155,7 @@
       function q(e,s){ return e.querySelector(s); }
       var list=NS.call(root.querySelectorAll('.o-stage')).map(function(e){
         var twin=quiet&&e.previousElementSibling;
-        return {e:e,sec:e.parentNode,win:q(e,'.o-win'),air:q(e,'.o-air'),shade:q(e,'.o-shade'),rest:NS.call(e.querySelectorAll('.o-rest')),eye:q(e,'.o-eye'),far:q(e,'.o-far'),d:STAGES[e.getAttribute('data-k')].pic().eye,fix:quiet?(twin?1:0):null,p:-1};
+        return {e:e,sec:e.parentNode,win:q(e,'.o-win'),air:q(e,'.o-air'),shade:q(e,'.o-shade'),fill:q(e,'.o-fill'),rest:NS.call(e.querySelectorAll('.o-rest')),eye:q(e,'.o-eye'),far:q(e,'.o-far'),d:STAGES[e.getAttribute('data-k')].pic().eye,fix:quiet?(twin?1:0):null,p:-1};
       });
 
       // where the x of the odd name stands is only known once the font is there
@@ -127,18 +176,20 @@
         });
       }
 
+      // The way from near to far, p from 0 to 1
+      var LONE=.06, SHEET=.1, THERE=.74;       // until then the detail is alone with its words. From here the window is a closed sheet. From here it is a monitor with a name
       function clamp(x){ return x<0?0:x>1?1:x; }
       function draw(s,p){
         if(p===s.p) return; s.p=p;
         var left=(1-p)*(1-p), z=Math.pow(s.big,left);               // quick at first, then it settles
         s.win.style.transform=s.shade.style.transform='scale('+z.toFixed(4)+')';
+        s.fill.style.opacity=clamp((p-.01)/(SHEET-.02)).toFixed(3);  // near, the page itself and a little paint show through. Then the sheet closes
         s.rest.forEach(function(g){                                  // what stands around the detail comes in with the first bit of the way
-          var mist=clamp((p-(g.getAttribute('data-from')||.08))/.2); g.setAttribute(g.tagName==='tspan'?'fill-opacity':'opacity',mist.toFixed(3)); g.style.visibility=mist?'':'hidden';
+          var mist=clamp((p-(g.getAttribute('data-from')||SHEET))/(g.getAttribute('data-over')||.2)); g.setAttribute(g.tagName==='tspan'?'fill-opacity':'opacity',mist.toFixed(3)); g.style.visibility=mist?'':'hidden';
         });
-        s.air.style.visibility=p>.12?'visible':'hidden';             // until then the window covers everything
         s.shade.style.opacity=clamp((p-.45)/.3).toFixed(3);
-        s.e.classList.toggle('o-is-near',p<.02);
-        s.e.classList.toggle('o-is-far',p>.9); s.win.classList.toggle('win',p>.9);      // from here on it is a monitor like all the others
+        s.e.classList.toggle('o-is-near',p<LONE); s.e.classList.toggle('o-is-open',p>SHEET);
+        s.e.classList.toggle('o-is-far',p>THERE); s.win.classList.toggle('win',p>THERE);
       }
       function frame(){
         var H=innerHeight, at=list.map(function(s){ return s.sec.getBoundingClientRect(); });
@@ -154,7 +205,7 @@
       function focus(e){
         if(performance.now()-tab>300) return;
         var b=e.target, s=list.filter(function(l){ return l.far&&l.far.contains(b); })[0];
-        if(s&&s.fix===null&&s.p<.9) window.scrollTo(0,scrollY+s.sec.getBoundingClientRect().top+s.way*.96);
+        if(s&&s.fix===null&&s.p<THERE) window.scrollTo(0,scrollY+s.sec.getBoundingClientRect().top+s.way*.96);
       }
       // a tap on a small monitor is a tap on the link under it
       function tap(e){ var w=e.target.closest('.o-win'), b=w&&q(w.closest('.o-stage'),'.o-more'); if(b) b.click(); }
