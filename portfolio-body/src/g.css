@@ -24,12 +24,13 @@
 .body-g .g-c h3{margin-top:clamp(12px,2vh,20px)}
 .body-g .g-t{position:relative;min-height:48px;font:inherit;letter-spacing:inherit}
 .body-g .g-t .ic{position:absolute;left:calc(100% + .3em);top:50%;margin-top:-.22em;width:.52em;height:.52em;color:var(--blue);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.body-g .g-c h3:first-child{margin-top:0}
 @media (hover:hover){.body-g .g-t:hover .ic{transform:translateX(4px)}}
 
 /* every second painting is wider than the page and melts into it: a mist of the page's own colour (.g-mi) lies over its edges.
    The night picture fades out along the same slope */
 .body-g .g-w .g-a{width:auto;height:clamp(300px,49vh,560px);margin:0 -24px;border-radius:0;overflow:visible}
-.body-g .g-w .g-a .win{left:24px;right:24px;top:20%;bottom:20%}
+.body-g .g-w .g-a .win{left:max(24px,50% - 280px);right:max(24px,50% - 280px);top:20%;bottom:20%}
 .body-g .g-w{
   --mist:linear-gradient(rgba(234,241,248,1) 0%,rgba(234,241,248,.86) 5%,rgba(234,241,248,.5) 12%,rgba(234,241,248,.16) 19%,rgba(234,241,248,0) 26%,rgba(234,241,248,0) 74%,rgba(234,241,248,.16) 81%,rgba(234,241,248,.5) 88%,rgba(234,241,248,.86) 95%,rgba(234,241,248,1) 100%);
   --edge:linear-gradient(rgba(0,0,0,0) 0%,rgba(0,0,0,.14) 5%,rgba(0,0,0,.5) 12%,rgba(0,0,0,.84) 19%,rgba(0,0,0,1) 26%,rgba(0,0,0,1) 74%,rgba(0,0,0,.84) 81%,rgba(0,0,0,.5) 88%,rgba(0,0,0,.14) 95%,rgba(0,0,0,0) 100%);
@@ -80,7 +81,7 @@
 .body-g .g-vo i{width:5%;height:100%;display:flex;align-items:center;transition:transform .5s cubic-bezier(.5,0,.2,1)}
 .body-g .g-vo b{display:block;width:100%;border-radius:99px;background:currentColor;animation:g-talk var(--t) var(--d) ease-in-out infinite alternate}
 @keyframes g-talk{from{transform:scaleY(1)}to{transform:scaleY(.42)}}
-.body-g .down .g-vo i{transform:scaleY(.045)}
+.body-g .down .g-vo i{transform:scaleY(.06)}
 .body-g [data-n="1"] .g-vo{color:#1F7FC0}
 .body-g [data-n="2"] .g-vo{color:#7FB4DC}
 .body-g [data-n="3"] .g-vo{color:#5B6FB5}
@@ -140,7 +141,7 @@
 .body-g .g-h .ic{color:var(--sun)}
 .body-g .g-h p{font-size:17px;line-height:1.45;max-width:19em;margin:0 auto;text-wrap:balance}
 /* a sentence alone on the page */
-.body-g .g-e{padding:0 24px;margin-bottom:calc(var(--air)*1.25)}
+.body-g .g-e{padding:0 24px;margin-block:calc(var(--air)*1.25)}
 .body-g .g-e .g-big{font:400 var(--name)/1.18 var(--se);letter-spacing:-.01em;max-width:16em;margin:0 auto;text-wrap:balance}
 .body-g .g-e span{white-space:nowrap}
 .body-g .g-e .g-l{margin-top:clamp(14px,2.2vh,22px);min-height:0}
@@ -161,7 +162,7 @@
   .body-g .g-l,.body-g .g-h p{font-size:clamp(17px,1.35vw,20px)}
   .body-g .g-o{padding-bottom:clamp(36px,7vh,76px)}
   .body-g .g-o h2 em{display:inline;margin:0}
-  .body-g .g-e{margin-bottom:var(--air)}
+  .body-g .g-e{margin-block:var(--air)}
   .body-g .g-h{width:var(--page);margin-inline:auto}
   /* the wide ones run over the left edge of the screen, and melt on the side of the switch too */
   .body-g .g-w{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);
