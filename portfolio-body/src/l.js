@@ -1,7 +1,7 @@
 // Body l, "By numbers".
 // One number per project, drawn very large and cut out of the page like a stencil, with that project's painted sky behind it.
 // Nothing is explained here: a number, what it counts, and the name of the project, which opens its story.
-// It is a countdown, 100, 60+, 3, 2, 1, 0, and then it is night and the stars are out. The work going on now is only drawn.
+// It is a countdown, 100, 60+, 3, 2, 1, 0. Then it is night and the stars are out, and then it is morning, which is now.
 (function(){
 
   // The numerals, drawn for this page: thick where the stroke goes down, a hair where it goes across.
@@ -44,14 +44,14 @@
     return {w:x-gap,d:d};
   }
   // A sheet of the page's own paper lies over the sky, and the number is the hole in it. That is far cheaper than a mask:
-  // the sky drifts below, the sheet never has to be painted again. Its shadow is the outline once more, drawn wide and faint
+  // the sky drifts below, the sheet never has to be painted again. Its shadow is the outline once more, drawn wide and blurred
   // under the sheet, so that only the inner half shows. (A real drop-shadow left hairlines at the edge of the sheet in Safari.)
   function cut(text,sky,o){
     o=o||{}; var n=outline(text,o.gap||30), h=o.h||1000, W=n.w+40, H=h+68;      // a little margin all round
-    var id='l-g-'+text.join('').replace('+','p'), shade='<use href="#'+id+'"/>';
+    var box=' viewBox="-20 -34 '+W+' '+H+'" aria-hidden="true">';
     var far=Site.sky(sky,0); if(/^l-/.test(sky)) far=far.replace('data-sky','data-wide data-sky');      // the two skies made for this page come in one size
-    return '<div class="l-cut" style="aspect-ratio:'+W+'/'+H+'"><div class="l-hole"><div class="l-far">'+far+'</div></div>'+
-      '<svg class="l-paper" viewBox="-20 -34 '+W+' '+H+'" aria-hidden="true"><defs><path id="'+id+'" d="'+n.d+'"/></defs><g class="l-deep">'+shade+shade+shade+shade+'</g>'+(o.lit||'')+
+    return '<div class="l-cut" style="aspect-ratio:'+W+'/'+H+'"><div class="l-hole"><div class="l-far">'+far+'</div><svg class="l-deep"'+box+'<path d="'+n.d+'"/></svg></div>'+
+      '<svg class="l-paper"'+box+(o.lit||'')+
       '<path class="l-sheet" fill-rule="evenodd" d="M-300-300H'+(n.w+300)+'V'+(h+300)+'H-300z'+n.d+'"/>'+(o.on||'')+'</svg></div>';
   }
   function mon(id){ return '<div class="l-mon" data-cover="'+id+'-calm"></div>'; }
@@ -85,34 +85,33 @@
   function say(n,line,id,name,more){
     return '<div class="l-t rv"><h3><span class="l-sr">'+n+' </span>'+line.join(' <br>')+'</h3>'+(more?'<p>'+more+'</p>':'')+(id?'<button class="l-to" data-story="'+id+'">'+name+Site.ico.arr+'</button>':'')+'</div>';
   }
-  function number(cls,inner,text){ return '<section class="l-s '+cls+'"><div class="l-n l-tap">'+inner+'</div>'+text+'</section>'; }
-  var ABOUT='<em class="sc l-ab" aria-hidden="true">about</em>';
+  function number(cls,inner,text){ return '<section class="l-s '+cls+'"'+(cls==='l-100'?' id="work" data-off="0"><h2 class="l-sr">My work, by numbers</h2>':'>')+'<div class="l-n l-tap">'+inner+'</div>'+text+'</section>'; }
+  function script(w){ return '<em class="sc l-ab" aria-hidden="true">'+w+'</em>'; }
 
   BODIES.l={
     n:'By numbers',
     d:'One number per project, with its sky showing through.',
 
     html:function(){
-      return '<section class="l-open" id="work" data-off="0"><h2 class="rv">My work, <span class="l-nb">by numbers</span></h2></section>'+
-        number('l-100',cut(['1','0','0'],'day')+ABOUT+mon('utilpulse'),
-          say('About 100',['people use it every day.','Two of us built it.'],'utilpulse','UtilPulse'))+
+      return number('l-100',cut(['1','0','0'],'day')+script('about')+mon('utilpulse'),
+          say('About 100',['people use it every day:','a live view of the workday.'],'utilpulse','UtilPulse'))+
         number('l-60',cut(['6','0','+'],'dusk')+mon('devhack'),
           say('60+',['companies backed our college hackathon.','I signed most of them.'],'devhack','DevHack'))+
         '<section class="l-s l-3"><div class="l-n" role="group" aria-label="Three ways to draw a 3">'+['3','lean','hand'].map(pick).join('')+'</div>'+
           say('3',['versions of every flowchart.','You pick one.'],'utildraw','UtilDraw')+'</section>'+
-        number('l-2',cut(['2'],'l-2')+ABOUT+mon('meetingiq'),
+        number('l-2',cut(['2'],'l-2')+script('about')+mon('meetingiq'),
           say('About 2',['minutes after an <span class="l-nb">hour-long</span> call, everyone has their own summary.'],'meetingiq','MeetingIQ'))+
         number('l-1',cut(['tower'],'l-1',{h:1460,lit:lights(),on:floors()}),
-          say('1',['test, side by&nbsp;side with&nbsp;Salesforce.','The client took&nbsp;mine.'],'crm','Real estate CRM'))+
+          say('1',['test, side&nbsp;by&nbsp;side with&nbsp;Salesforce.','They chose&nbsp;mine.'],'crm','Real estate CRM'))+
+        '<section class="l-s l-how" id="approach" data-off="170"><h2 class="rv">I ask first, <em class="sc">then build</em></h2><p class="rv">Before I built the real estate CRM, I sat with the client’s team twice.</p></section>'+
         number('l-0',cut(['0'],'day'),
-          say('0',['AI quota left.','Your PDF still answers questions.'],'rag','Multi-modal RAG'))+
+          say('0 left.',['When the AI quota runs out,','your PDF still answers questions.'],'rag','Multi-modal RAG'))+
         '<section class="l-s l-500"><div class="l-n l-tap">'+Site.sky('night',0)+stars()+'</div>'+
           say('500+',['proposals nationwide.','Ours, the yellow one, won.'],'sih','Smart India Hackathon')+'</section>'+
-        '<section class="l-s l-also">'+[['Once','more a national winner, at Smart Agro Hackathon.'],['Twice','a speaker at Microsoft Season of AI.'],['Three times','organising host of an international IEEE conference.']].map(function(a){
+        '<section class="l-s l-also">'+[['One more','national&nbsp;win, at&nbsp;Smart&nbsp;Agro&nbsp;Hackathon.'],['Twice','a speaker at Microsoft&nbsp;Season&nbsp;of&nbsp;AI.'],['Three','IEEE conferences, as&nbsp;organising&nbsp;host.']].map(function(a){
             return '<h3 class="rv"><b>'+a[0]+'</b> '+a[1]+'</h3>'; }).join('')+'</section>'+
-        '<section class="l-s l-how" id="approach" data-off="170"><h2 class="rv">I ask first, <em class="sc">then build</em></h2><p class="rv">Before I built the real estate CRM, I sat with the client’s team twice.</p></section>'+
-        '<section class="l-s l-5"><div class="l-n"><svg class="l-line" viewBox="-6 -20 572 1040" aria-hidden="true"><path d="M0 0'+DRAWN['5'][1]+'"/></svg>'+ABOUT+'</div>'+
-          say('About 5',['documents per loan application, checked against each other.'],'','','My work now, <span class="l-nb">on-site</span> at L&amp;T&nbsp;Finance for Utilitarian Labs.')+'</section>';
+        '<section class="l-s l-5"><div class="l-n">'+cut(['5'],'dawn')+script('now, about')+'</div>'+
+          say('Now, about 5',['documents per loan application.','At&nbsp;L&amp;T&nbsp;Finance, I’m building the&nbsp;part&nbsp;that&nbsp;compares&nbsp;them.'],'','','On-site, for Utilitarian Labs.')+'</section>';
     },
 
     init:function(R){
