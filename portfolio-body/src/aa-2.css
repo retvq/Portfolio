@@ -1,0 +1,21 @@
+/* The seven projects of "The calm one": a window on a line, he beside it, the words under the line */
+.body-aa .aa-utilpulse,.body-aa .aa-meetingiq,.body-aa .aa-crm,.body-aa .aa-utildraw,.body-aa .aa-devhack,.body-aa .aa-rag{min-height:calc(86*var(--v));padding-top:calc(16*var(--v))}
+.body-aa .aa-under{padding-top:22px}
+.body-aa .aa-under .aa-t{margin-top:10px}
+.aa-out{margin:0 var(--wm)}
+.aa-out .aa-win{margin:0}
+.aa-out .aa-wl{margin-right:32%;--l:8%;--r:8%}
+.aa-out .aa-wr{margin-left:32%;--l:8%;--r:8%}
+.body-aa .aa-utildraw{padding-top:calc(8*var(--v));--win:min(70vw,34*var(--v))}
+.body-aa .aa-utildraw .aa-win{border-radius:0 0 22px 22px}
+@media (min-width:1000px){
+  .aa-out .aa-wl{margin-right:calc(100% - 560px)}
+  .aa-out .aa-wr{margin-left:calc(100% - 560px)}
+  .body-aa .aa-utildraw{--win:min(400px,40*var(--v))}
+}
+@media (min-width:1000px){.body-aa .aa-under{max-width:none}.body-aa .aa-under .aa-t{max-width:31em}}
+/* small monitors: the bar keeps the whole name, the note about the numbers sits under it */
+@media (max-width:999.9px){.aa-crm .bar small,.aa-sih .bar small{position:absolute;right:12px;top:calc(100% + 7px);margin:0}
+  .body-aa .aa-sih .aa-mon .bar b{font-size:11.5px;margin-left:4px}.aa-crm .bar b{margin-left:4px}}
+/* lands on its left foot, so nothing sinks under the line */
+.aa-rag .aa-win{transform-origin:0 100%}
