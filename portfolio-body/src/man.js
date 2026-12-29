@@ -256,12 +256,12 @@ window.Man=(function(){
     [.82,{hip:[-3,-37],lean:13,head:-4,arm:[2,14],arm2:[12,14],foot:[A1,0,0],foot2:[A2,0,0]}],[1,'stand']]);
   clip('nod',700,[[0,'stand'],[.12,but('stand',{head:-5,lean:0})],[.32,but('stand',{head:21,lean:3})],[.5,but('stand',{head:2,lean:1})],[.68,but('stand',{head:15,lean:2})],[1,'stand']]);
   clip('kick',760,[[0,'stand'],
-    [.3,{hip:[3,-43],lean:15,head:-4,arm:[44,22],arm2:[-40,12],leg:[-38,74,-34],foot2:[A2,0,0]}],
-    [.4,{hip:[3.4,-42.6],lean:16,head:-2,arm:[48,24],arm2:[-44,12],leg:[-42,80,-34],foot2:[A2,0,0]}],
-    [.46,{hip:[4,-43.4],lean:0,head:8,arm:[4,20],arm2:[4,16],leg:[14,58,-14],foot2:[A2,0,0]}],
-    [.52,{hip:[4,-43.6],lean:-13,head:14,arm:[-40,14],arm2:[52,18],leg:[62,3,16],foot2:[A2,0,0]}],
-    [.62,{hip:[3.6,-43.8],lean:-16,head:16,arm:[-44,12],arm2:[58,20],leg:[74,8,20],foot2:[A2,0,0]}],
-    [.86,{hip:[1,-44],lean:3,head:4,arm:[2,16],arm2:[4,16],foot:[A1+3,.6,6],foot2:[A2,0,0]}],[1,'stand']]);
+    [.24,{hip:[3,-43],lean:15,head:-4,arm:[44,22],arm2:[-40,12],leg:[-38,74,-34],foot2:[A2,0,0]}],
+    [.33,{hip:[3.4,-42.6],lean:16,head:-2,arm:[48,24],arm2:[-44,12],leg:[-42,80,-34],foot2:[A2,0,0]}],
+    [.385,{hip:[4,-43.4],lean:0,head:8,arm:[4,20],arm2:[4,16],leg:[14,58,-14],foot2:[A2,0,0]}],
+    [.44,{hip:[4,-43.6],lean:-13,head:14,arm:[-40,14],arm2:[52,18],leg:[62,3,16],foot2:[A2,0,0]}],
+    [.55,{hip:[3.6,-43.8],lean:-16,head:16,arm:[-44,12],arm2:[58,20],leg:[74,8,20],foot2:[A2,0,0]}],
+    [.82,{hip:[1,-44],lean:3,head:4,arm:[2,16],arm2:[4,16],foot:[A1+3,.6,6],foot2:[A2,0,0]}],[1,'stand']]);
   clip('dust',1250,[[0,'read'],[.1,{lean:4,head:17,arm:[42,60],arm2:[34,74]}],
     [.2,{lean:6,head:18,arm:[56,40],arm2:[20,96]}],[.3,{lean:3,head:17,arm:[22,94],arm2:[56,44]}],[.41,{lean:6,head:18,arm:[56,40],arm2:[20,96]}],[.52,{lean:3,head:16,arm:[24,90],arm2:[54,46]}],
     [.62,{lean:4,head:12,arm:[40,66],arm2:[40,66]}],[.72,{lean:-3,head:-6,arm:[34,60],arm2:[-6,34],sm:1}],[1,'stand']]);
