@@ -1,0 +1,9 @@
+/* wins, people, how I work, contact, goodbye */
+.body-ab .ab-mail{display:flex;align-items:center;min-height:44px;width:max-content;max-width:100%;margin-top:18px;font:400 clamp(24px,7.7vw,30px)/1.2 var(--se);color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.ab-people .ab-room{height:calc(var(--guy) + 40px)}
+.body-ab .ab-how,.body-ab .ab-contact{padding-top:90px}
+.body-ab .ab-bye{padding-bottom:24px}
+@media (min-width:1000px){
+  .body-ab .ab-mail{font-size:44px;margin-top:24px}
+  .body-ab .ab-how,.body-ab .ab-contact{padding-top:120px}
+}
