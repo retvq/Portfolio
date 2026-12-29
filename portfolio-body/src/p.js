@@ -198,7 +198,7 @@
       function fit(i,prev){
         var top=rows[i].b.getBoundingClientRect().top, bar=innerWidth<760?74:96, h=rows[i].b.offsetHeight+full+(rows[i].u?under(i):0);
         if(prev>=0&&prev<i&&rows[prev].gap.getBoundingClientRect().bottom>=60) top-=rows[prev].g+rows[prev].w;
-        var d=Math.min(top+h+(document.getElementById('sw')?64:20)-innerHeight,top-bar); if(top<bar) d=top-bar;
+        var d=top<bar?top-bar:Math.max(0,Math.min(top+h+(document.getElementById('sw')?64:20)-innerHeight,top-bar));      // only as far as needed: what fits already stays where it is
         if(Math.abs(d)>8) Site.glide(scrollY+d,1000);
       }
 
