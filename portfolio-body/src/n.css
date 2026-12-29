@@ -23,7 +23,7 @@
 .n-h>span>span{transform:translate3d(100%,0,0)}
 .n-h.on>span,.n-h.on>span>span{transform:none}
 .n-top .n-h{margin-bottom:.2em}
-.n-end .n-h{margin:.32em 0 .75em}
+.body-n .n-end .n-h{margin:.32em 0 .75em;color:#17629B}                          /* a darker blue than the greeting: it stands on a sky */
 
 /* ---- the last painting was the night. Under the signature it is morning again, and Monday: no frame, it comes out of the paper and
    goes back into it. --k is the height of the picture. Its clouds hang in the air above the greeting, the words stand on the clear part below */

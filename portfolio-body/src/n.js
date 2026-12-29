@@ -14,13 +14,13 @@
   var LETTER=[
     {id:'work',hand:'Hello,',t:'I built [meetingiq|MeetingIQ] by_myself. {It writes the minutes,} so nobody has_to.',auto:'meetingiq'},
     {t:'Two of us built [utilpulse|UtilPulse]. {It counts the hours} of about_a_hundred people. {Correctly, by_now.}',auto:'utilpulse'},
-    {t:'[utildraw|UtilDraw] turns a_sentence into a_flowchart. {[rag|Multi-modal RAG] finds the_answer in a_PDF.} {Please touch.}'},
+    {t:'[utildraw|UtilDraw] turns a_sentence {into a flowchart.} {[rag|Multi-modal RAG] finds the_answer in a_PDF.} {Please touch.}'},
     {t:'One client sold homes with Salesforce. I_rebuilt [crm|their sales screen] in_Frappe, and they chose_it.',auto:'crm'},
     {id:'approach',cls:'n-long',t:'I start with the part that worries me most, and promise nothing until it_works.'},
     {t:'I co-founded a_hackathon, [devhack|DevHack]. Over_200_people came, both_times.',auto:'devhack'},
     {t:'I’ve won two national hackathons. [sih|Smart_India] had over 500_proposals. Ours could read hospital_registers.',auto:'sih'},
     {cls:'n-short',t:'I work for Utilitarian_Labs {and sit at L&amp;T_Finance.}'},
-    {bye:'See you Monday,',sign:'Ritvik',t:'P.S. If I look familiar, Microsoft Season of_AI had_me speak twice, {and three IEEE_conferences had me_host.}'}
+    {bye:'See you Monday,',sign:'Ritvik',t:'P.S. If I look familiar, Microsoft Season of_AI {had me speak twice,} {and three IEEE_conferences had me_host.}'}
   ];
 
   function project(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
