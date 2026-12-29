@@ -60,7 +60,8 @@ window.Man=(function(){
 
   // ---------- the walk. p goes from 0 to 1 for two steps; one round takes STEP units of ground.
   // The foot is planned on the ground and the knee follows from it, so it cannot slip: it lands on the heel, lies flat, rolls off over the toes
-  var STEP=70, RUN=140;
+  // (the pages count on 66 and 118 when they move him themselves)
+  var STEP=66, RUN=118;
   // one smooth curve through points [when, value]: it only stops where the values turn or stay
   function curve(l,p){
     var n=l.length, i=1; if(p<=l[0][0]) return l[0][1]; if(p>=l[n-1][0]) return l[n-1][1]; while(p>l[i][0]) i++;
@@ -77,8 +78,8 @@ window.Man=(function(){
   function armTo(x,y){ var q=two(x,y,UP,FORE); return [q[0]-q[1],q[2]]; }
   function sole(f){ return SOLE*cos(f)+Math.max(3*sin(f),-7.6*sin(f)); }                      // how high the ankle is when the shoe, tilted by f, touches the ground
   function roll(f){ return f>0?3*cos(f)-3-SOLE*sin(f):7.6-7.6*cos(f)-SOLE*sin(f); }           // how far it has moved on since the shoe lay flat
-  var WALK={len:STEP,at:15.5,on:.6,hip:43.2,bob:.72,low:.02,lift:3,early:.8,foot:[[0,22],[.09,0],[.32,0],[.46,-17],[.6,-56],[.7,-54],[.88,6],[1,22]]};
-  var SPRINT={len:RUN,at:13,on:.3,hip:40.4,bob:2.7,low:.15,lift:17,early:.72,foot:[[0,10],[.06,0],[.12,0],[.22,-24],[.3,-54],[.42,-66],[.62,-46],[.88,0],[1,10]]};
+  var WALK={len:STEP,at:14.6,on:.6,hip:43.3,bob:.62,low:.02,lift:3,early:.8,foot:[[0,22],[.09,0],[.32,0],[.46,-17],[.6,-56],[.7,-54],[.88,6],[1,22]]};
+  var SPRINT={len:RUN,at:12,on:.32,hip:40.8,bob:2.7,low:.15,lift:17,early:.72,foot:[[0,10],[.06,0],[.13,0],[.23,-24],[.32,-54],[.43,-66],[.63,-46],[.88,0],[1,10]]};
   var SHOVE={len:50,at:7,on:.62,hip:41.2,bob:.8,low:.02,lift:2,early:.8,foot:[[0,8],[.08,0],[.24,0],[.4,-18],[.62,-52],[.72,-46],[.9,2],[1,8]]};
   var SNEAK={len:46,at:14,on:.64,hip:40.6,bob:1.3,low:.04,lift:13,early:1,foot:[[0,-30],[.1,-24],[.4,-26],[.64,-44],[.8,-30],[1,-30]]};
   function pace(q,G){                                             // one foot, q counted from its landing: ankle before the hip, clearance, tilt
@@ -125,16 +126,16 @@ window.Man=(function(){
       leg:[l,l-6-s,s-14+wob(t-.18,1.62,13*a)],leg2:[m,m-3-r,r-15+wob(t+.74,1.81,13*b)]}));
   }
   // one hand over the other on a rope at his point; q = one round, both hands. He gains ROPE units a round, and the hand that holds does not slip
-  var ROPE=40;
-  function grips(q){ q=(q%1+1)%1; return q<.6?[0,-19+ROPE*q]:(q=(q-.6)/.4,[7*Math.sin(Math.PI*q),mix(-19+ROPE*.6,-19,soft(q))]); }
+  var ROPE=50;
+  function grips(q){ q=(q%1+1)%1; return q<.56?[0,-19+ROPE*q]:(q=(q-.56)/.44,[7*Math.sin(Math.PI*q),mix(-19+ROPE*.56,-19,soft(q))]); }
   function rope(q){
     var a=grips(q), b=grips(q+.5), s=Math.sin((q-.12)*4*Math.PI), c=Math.sin((q-.05)*2*Math.PI), h=[-9,34], l=3+c*3, S=[h[0]+TORSO*sin(l),h[1]-TORSO*cos(l)];
     var m=(1+s)/2, f=[-1+c,h[1]+24+7*m], g=[1+c,h[1]+27+7*m];
     return row({hip:h,lean:l,head:-17+c*4,arm:armTo(a[0]-S[0],a[1]-S[1]),arm2:armTo(b[0]-S[0],b[1]-S[1]),leg:legTo(f[0]-h[0]+2,f[1]-h[1]).concat(-16),leg2:legTo(g[0]-h[0]-1,g[1]-h[1]).concat(-16)});
   }
-  function climbs(a){                                             // the same for a number from -1 to 1: the near hand up at 1, the far one at -1
-    var h=[-9,34-Math.abs(a)*2], l=3+a*3, S=[h[0]+TORSO*sin(l),h[1]-TORSO*cos(l)];
-    return row({hip:h,lean:l,head:-17+a*4,arm:armTo(-S[0],-11-a*11-S[1]),arm2:armTo(1-S[0],-11+a*11-S[1]),leg:[62+a*9,92+a*13,-12],leg2:[52-a*9,80-a*13,-12]});
+  function climbs(a){                                             // the same for a number that goes like a sine: the near hand up at 1, the far one at -1. Even speed, ROPE units a round here too
+    var e=Math.asin(Math.max(-1,Math.min(1,a)))/R/90, h=[-9,34-Math.abs(e)*1.4], l=3+a*3, S=[h[0]+TORSO*sin(l),h[1]-TORSO*cos(l)], m=(1+a)/2;
+    return row({hip:h,lean:l,head:-17+a*4,arm:armTo(-S[0],ROPE/8-19-e*ROPE/4-S[1]+ROPE/8),arm2:armTo(1-S[0],ROPE/8-19+e*ROPE/4-S[1]+ROPE/8),leg:legTo(10,24+7*m).concat(-14),leg2:legTo(7,27+7*(1-m)).concat(-14)});
   }
   function onfeet(x,y,o){                                         // stands: the shoes stay where they are, the hip goes where it likes
     o.on='feet'; o.hip=[x,0]; o.leg=legTo(-2.9-x,-sole(0)-y).concat(0); o.leg2=legTo(3.3-x,-sole(0)-y).concat(0); o=row(o); o[16]=1; return o;
@@ -142,7 +143,7 @@ window.Man=(function(){
   var LOOP={
     idle:function(t){                                             // breathes, and now and then the weight goes over to the other leg
       var w=curve([[0,0],[.3,0],[.42,1],[.72,1],[.86,0],[1,0]],(t%11)/11), b=wob(t,3.7,1);
-      return onfeet(w*1.9,-44.1+b*.22+w*.3,{lean:1-w*2.4+b*.5,head:w*2-b*.8,arm:[-4+b*1.5+w*3,12+w*2],arm2:[8+wob(t-.3,3.7,1.5)+w*2,14]});
+      return onfeet(w*1.9,-44.44+b*.04+w*.34,{lean:1-w*2.4+b*.5,head:w*2-b*.8,arm:[-4+b*1.5+w*3,12+w*2],arm2:[8+wob(t-.3,3.7,1.5)+w*2,14]});
     },
     swing:swings,
     walk:function(t){ return walking(t*62.7/STEP); },
