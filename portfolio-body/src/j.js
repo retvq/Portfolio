@@ -39,7 +39,7 @@
           '<h2 class="j-h rv">Software goes <em class="sc">sideways</em> too.</h2>'+
           '<div class="j-hang" aria-hidden="true"><div class="j-fr">'+own('sun')+'<div class="j-lv win"><u><s></s><i></i></u></div></div></div>'+
           '<p class="j-m j-stay rv">I stay until it hangs straight.</p></section>'+
-        '<p class="j-m j-now rv">Right now I’m on-site at L&amp;T&nbsp;Finance, for Utilitarian&nbsp;Labs.</p>'+
+        '<p class="j-m j-now rv">You’ll find me at L&amp;T&nbsp;Finance, <span>on-site for Utilitarian&nbsp;Labs.</span></p>'+
         '<section class="j-side"><h2 class="j-h rv">A few things on the <em class="sc">side.</em></h2>'+
           '<div class="j-fr j-edge rv">'+own('late')+'<div class="j-nt win"><div class="bar"><s></s><s></s><s></s></div>'+
           '<ul><li>Won two national hackathons.</li><li>Spoke twice at Microsoft Season of&nbsp;AI.</li><li>Hosted three <span>international </span>IEEE conferences.</li></ul></div></div></section>';

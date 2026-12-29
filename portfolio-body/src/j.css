@@ -38,7 +38,7 @@
 
 .j-cap{padding:22px 0 8px}
 .body-j .j-cap h3{min-height:2.16em}
-.body-j .j-go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:16px;font-weight:500;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:6px}
+.body-j .j-go{display:inline-block;line-height:44px;margin-top:6px;font-size:16px;font-weight:500;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:6px}
 .body-j .j-go span{display:none}                                  /* a phone has no room for the whole name beside the dots */
 @media (hover:hover){.j-ph:hover .j-go{color:var(--blue)}}
 .j-go::after{content:'';position:absolute;inset:0}                    /* the photograph itself opens the story too */
@@ -66,6 +66,7 @@
 .j-how{margin-top:62vh;padding:0 var(--m)}
 /* where I am now: one line with nothing beside it */
 .body-j .j-now{margin:36vh var(--m) 0}
+.j-now span{display:inline-block}                                 /* the line breaks before it or not at all */
 .j-hang{margin:44px 0 40px;cursor:pointer;transform:rotate(-5.5deg);transform-origin:50% 0;transition:transform .5s ease-out}
 .j-hang.j-ok{transform:none;transition:transform 2.2s cubic-bezier(.35,1.55,.5,1)}
 .j-hang .j-fr{height:clamp(200px,34vh,236px)}
