@@ -1,5 +1,5 @@
 /* ae, parts 10 to 14: one question on a screen, the next one just coming in below */
-.body-ae .ae-hello{padding-top:3vh;padding-bottom:36vh}
-.body-ae .ae-who{padding-bottom:28vh}
-.body-ae .ae-now{padding-top:96px;padding-bottom:30vh}
-@media (min-width:1000px){.body-ae .ae-hello{padding-top:5vh;padding-bottom:36vh}.body-ae .ae-who{padding-bottom:34vh}.body-ae .ae-now{padding-top:120px}}
+.body-ae .ae-hello{padding-top:3vh;padding-bottom:38vh}
+.body-ae .ae-who{padding-top:40px;padding-bottom:20vh}
+.body-ae .ae-now{padding-top:110px;padding-bottom:18vh}
+@media (min-width:1000px){.body-ae .ae-hello{padding-top:5vh}.body-ae .ae-who{padding-top:60px;padding-bottom:24vh}.body-ae .ae-now{padding-top:180px}}

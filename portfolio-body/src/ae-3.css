@@ -1,6 +1,9 @@
 /* Body ae, the last third */
 .body-ae .ae-mail{display:inline-flex;align-items:center;min-height:52px;margin-top:10px;font:400 clamp(29px,8.6vw,38px)/1.1 var(--se);letter-spacing:-.01em;padding-bottom:7px}
 .ae-mail::after{inset:-4px -6px}
-.ae-wins,.ae-stage,.ae-approach,.ae-contact{--air:32vh}
+.ae-wins,.ae-approach{--air:22vh}
+.ae-contact{--air:32vh}
 .ae-bye{--air:16vh}
-@media (min-width:1000px){.body-ae .ae-mail{font-size:52px;min-height:72px;margin-top:14px}}
+/* the low box he sits on: --s wide, its foot is his ground */
+.ae-box{position:absolute;--s:62px;right:calc(63px - var(--s)/2);bottom:12px;width:var(--s);height:36px;border-radius:5px;background:linear-gradient(#C3DDF0 0 10px,#7FB0D6 10px);box-shadow:0 0 0 1px rgba(11,46,99,.16),0 7px 12px -6px rgba(11,46,99,.3)}
+@media (min-width:1000px){.body-ae .ae-mail{font-size:52px;min-height:72px;margin-top:14px}.ae-box{--s:80px;right:calc(97px - var(--s)/2);height:47px}}
