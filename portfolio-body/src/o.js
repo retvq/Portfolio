@@ -38,9 +38,9 @@
       return d;
     }
     function lie(x,y,turn,inside){ return '<g transform="translate('+x+' '+y+') rotate('+turn+')">'+inside+'</g>'; }
-    // steps: how many shapes the shadow is made of. It falls to the lower right. Black, because a blue as thin as this is rounded to violet
-    function sheet(steps,dark,inside){
-      return soft(steps,function(k){ return '<path d="M-10-12h20v21l-4 4h-16z" transform="translate('+n(.2+k*.9)+' '+n(.3+k*1.2)+')" stroke="#000" stroke-width="'+n(k*1.5)+'" stroke-linejoin="round" opacity="'+(dark/steps).toFixed(4)+'"/>'; })+
+    // steps: how many shapes the shadow is made of. It falls to the lower right, also from a sheet that lies the other way round (over). Black, because a blue as thin as this is rounded to violet
+    function sheet(steps,dark,inside,over){
+      return soft(steps,function(k){ return '<path d="M-10-12h20v21l-4 4h-16z" transform="translate('+n((.2+k*.9)*(over?-1:1))+' '+n((.3+k*1.2)*(over?-1:1))+')" stroke="#000" stroke-width="'+n(k*1.5)+'" stroke-linejoin="round" opacity="'+(dark/steps).toFixed(4)+'"/>'; })+
         '<path d="M-10-12.5h20v21l-4 4h-16z" fill="url(#o-paper'+N+')"/>'+inside+'<path d="M10 8.5l-4 4c.4-1.5.3-2.9-.3-4.2 1.4.6 2.8.6 4.3.2z" fill="url(#o-fold'+N+')"/>';
     }
     // a broad nib: the same line three times, a hair apart
@@ -48,7 +48,7 @@
     [90,150,210].forEach(function(c,i){
       seats+='<rect x="'+(c-16)+'" y="51" width="32" height="20" rx="6"/><rect x="'+(c-16)+'" y="162" width="32" height="20" rx="6"/>';
       [[86,180],[147,0]].forEach(function(s,k){ if(i===2&&k) return; var turn=s[1]+[-4,3,5,2,-3][i*2+k];
-        others+=lie(c,s[0],turn,sheet(7,.3,''));
+        others+=lie(c,s[0],turn,sheet(7,.3,'',!k));
         words+=lie(c,s[0],turn,'<path class="o-written" style="--i:'+[2,0,3,1,4][i*2+k]+'" d="'+scrawl(-7,-5,8)+scrawl(-7,1,14)+scrawl(-7,6.5,9)+'"/>'); });
     });
     return {eye:[x,y,20],html:'<defs>'+shade('o-paper'+N,.5,1,[[0,'#FFFFFF'],[.6,'#FBFDFF'],[1,'#EDF4FA']])+shade('o-fold'+N,1,1,[[0,'#C9DAEA'],[.5,'#FFFFFF'],[1,'#E3EDF6']])+shade('o-table'+N,.35,1,[[0,'#8FB9DC'],[1,'#5F94C6']])+
@@ -117,10 +117,12 @@
   function name(){
     N++; var r=chance(11), o='', ticks='', i;
     for(i=0;i<5;i++) if(i!==2){ o+='<text x="84" y="'+(50+i*38)+'">Vidya</text>'; ticks+='<path class="o-tick" style="--i:'+(i<2?i:i-1)+'" d="M200 '+(42+i*38)+'l5 5 10-11"/>'; }
-    // the odd one is set in three pieces, so that its h can stand alone, painted like the cup. First it becomes a name, then the others come and stand around it
-    return {eye:null,html:'<defs>'+shade('o-blue'+N,.5,1,[[0,'#58A9DC'],[.45,BLUE],[1,'#125A98']])+'<pattern id="o-ink'+N+'" patternUnits="userSpaceOnUse" x="110" y="98" width="40" height="34"><rect width="40" height="34" fill="url(#o-blue'+N+')"/><g opacity=".5">'+
-        dabs(620,INK,.34,function(){ var u=r(), v=r(), k=u*.8+v*.6-.2+r()*.6-.3; return [u*40-1,v*34,.9+r()*1.5,(r()-.5)*.4,k<.3?0:k<.6?1:2]; })+'</g></pattern></defs>'+
-      '<g class="o-names"><g class="o-rest" data-from=".34">'+o+'<g class="o-round">'+ticks+'</g></g><text x="84" y="126" class="o-odd"><tspan class="o-rest" data-from=".19">Vid</tspan><tspan class="o-x" fill="url(#o-ink'+N+')">h</tspan><tspan class="o-rest" data-from=".19">ya</tspan></text></g>'};
+    // the odd one is set in three pieces, so that its h can stand alone. First it becomes a name, then the others come and stand around it.
+    // The h itself is a sheet of paint like the cup, cut out by a letter that letters() puts in the gap
+    return {eye:null,html:'<defs>'+shade('o-blue'+N,.5,1,[[0,'#58A9DC'],[.45,BLUE],[1,'#125A98']])+'<clipPath id="o-h'+N+'"><text class="o-cut" x="118" y="126">h</text></clipPath></defs>'+
+      '<g class="o-paint" clip-path="url(#o-h'+N+')"><rect x="110" y="98" width="40" height="34" fill="url(#o-blue'+N+')"/><g opacity=".5" transform="translate(110 98)">'+
+        dabs(620,INK,.34,function(){ var u=r(), v=r(), k=u*.8+v*.6-.2+r()*.6-.3; return [u*40-1,v*34,.9+r()*1.5,(r()-.5)*.4,k<.3?0:k<.6?1:2]; })+'</g></g>'+
+      '<g class="o-names"><g class="o-rest" data-from=".34">'+o+'<g class="o-round">'+ticks+'</g></g><text x="84" y="126" class="o-odd"><tspan class="o-rest" data-from=".19">Vid</tspan><tspan class="o-x">h</tspan><tspan class="o-rest" data-from=".19">ya</tspan></text></g>'};
   }
 
   // paint for a word of the page: the same strokes as a picture behind the letters
@@ -180,7 +182,8 @@
 
       // where the h of the odd name stands is only known once the font is there
       function letters(s){
-        var x=q(s.e,'.o-x'), w=x&&x.getComputedTextLength(); if(x) s.d=[84+x.previousSibling.getComputedTextLength()+w/2,126-10.5,w];
+        var x=q(s.e,'.o-x'); if(!x) return;
+        var w=x.getComputedTextLength(), at=x.getStartPositionOfChar(0).x; s.d=[at+w/2,126-10.5,w]; q(s.e,'.o-cut').setAttribute('x',at);
       }
 
       // Where the window stands in the end and where the detail begins are both laid out in CSS (.o-seat, .o-eye).
@@ -198,7 +201,7 @@
 
       // The way from near to far, p from 0 to 1. The scroll moves it a little at both ends (up to NEAR, and from FAR on). Between them it
       // runs by itself, there and back, in PLAY milliseconds: half way the window is wider than the screen, and nobody should be left there
-      var NEAR=.05, FAR=.82, PLAY=1000, SHEET=.1;      // SHEET: from here the window is a closed sheet
+      var NEAR=.05, FAR=.82, PLAY=900, SHEET=.1;      // SHEET: from here the window is a closed sheet
       function clamp(x){ return x<0?0:x>1?1:x; }
       function draw(s,p){
         if(p===s.p) return; s.p=p;
@@ -215,7 +218,7 @@
       }
       var clear=false, then=0;                 // clear: is the header's mist away from behind the bar?
       function frame(now){
-        var H=innerHeight, at=list.map(function(s){ return s.sec.getBoundingClientRect(); }), here=come.map(function(e){ return e.getBoundingClientRect().bottom<H*.9; }), step=then&&now>then?Math.min(now-then,100)/PLAY:.02, more=false;
+        var H=innerHeight, at=list.map(function(s){ return s.sec.getBoundingClientRect(); }), here=come.map(function(e){ return e.getBoundingClientRect().bottom<H*.9; }), step=then&&now>then?(now-then)/PLAY:.02, more=false;
         // words come when they have room below them, so the edge of the screen never cuts them
         come.forEach(function(e,i){ e.classList.toggle('o-here',quiet||here[i]); });
         list.forEach(function(s,i){
@@ -228,7 +231,7 @@
             draw(s,a+(b-a)*s.m*s.m*(3-2*s.m));
           } else draw(s,s.fix);
           s.far=far;
-          s.e.classList.toggle('o-is-near',!far&&(quiet||-x<H-s.low));
+          s.e.classList.toggle('o-is-near',!far&&(quiet||-x<Math.max(1,H-s.low)));
           s.e.classList.toggle('o-is-far',far&&(quiet||s.m>.7));
         });
         then=more?now:0;
