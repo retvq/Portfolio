@@ -31,7 +31,7 @@
   // the arrow stays with the last word of the name
   function name(p){
     var n=project(p.w).n, i=n.lastIndexOf(' ')+1;
-    return '<h3><button class="v-n" data-story="'+p.w+'">'+n.slice(0,i)+'<span class="v-nb"><span class="v-push">'+n.slice(i)+'</span>'+Site.ico.arr+'</span></button></h3>';
+    return '<h3><button class="v-n" data-story="'+p.w+'">'+n.slice(0,i)+'<span class="v-nb">'+n.slice(i)+Site.ico.arr+'</span></button></h3>';
   }
   function section(p){
     return '<section class="v-s'+(p.win?' v-pic':'')+(p.cls?' '+p.cls:'')+'"'+(p.id?' id="'+p.id+'" data-off="0"':'')+'>'+
@@ -69,7 +69,7 @@
         GY=at(q('.v-ground'))[1]; END=GY-SZ*1.62;
         seats=all('.v-m').map(function(m){ var p=at(m); return {x:p[0]+m.offsetWidth-SZ*.36,y:p[1]}; });
         var S_=all('.v-s'); knots=[2,6,9].map(function(i){ return at(S_[i])[1]-H*.12; }).concat(END+9);
-        shoves=all('.v-push').map(function(e){ var p=at(e); return {e:e,x:p[0]+e.offsetWidth,y:p[1]+e.offsetHeight*.55}; }).filter(function(w){ return w.x>W*.45; });
+        shoves=all('.v-nb').map(function(e){ var p=at(e); return {e:e.lastChild,x:p[0]+e.offsetWidth,y:p[1]+e.offsetHeight*.55}; }).filter(function(w){ return w.x>RX-SZ*.75; });
         names=all('h2,h3').map(function(e){ var p=at(e); return {x:p[0]+Math.min(e.offsetWidth,SZ*3),y:p[1]+e.offsetHeight*.5,test:!!e.closest('#approach')}; });
         ks.innerHTML=knots.map(function(){ return '<g><path class="v-k" d="M-3.6 1.8C-5.4 -2.6 .8 -4.6 3.4 -2C5.6 .6 1.6 4.4 -1.4 3.4C-3.2 2.8 -3.8 1.2 -2.4 -.6"/></g>'; }).join('');
         if(man) man.resize(SZ);
@@ -84,7 +84,7 @@
       function f(n){ return Math.round(n*100)/100; }
 
       // ---------- the simulation
-      var S={y:0,yv:0,x:0,xv:0,b1:0,b1v:0,b2:0,b2v:0,a:0,av:0,l1:0,l1v:0,l2:0,l2v:0,k:0,kv:0}, v=0, clock=0, aim=0, up=0;
+      var S={y:0,yv:0,x:0,xv:0,b1:0,b1v:0,b2:0,b2v:0,a:0,av:0,l1:0,l1v:0,l2:0,l2v:0,k:0,kv:0}, v=0, clock=0, aim=0, aimTo=0, up=0;
       function pull(k,to,w,z,h){ var u=k+'v'; S[u]+=(w*w*(to-S[k])-2*z*w*S[u])*h; S[k]+=S[u]*h; }
       function step(h){
         clock+=h;
@@ -126,16 +126,19 @@
         for(k=clamp(Math.round(dt*120),1,8),i=0;i<k;i++) step(1/120);
         if(mode==='rope'){ bumps(); u=tb+S.y; }
         act(n,dt); draw(); 
-        return !still()||mode==='on'||mode==='fall'||Math.abs(rest-restTo)>.004||Math.abs(cosy-cosyTo)>.004||Math.abs(sip-sipTo)>.004||Math.abs(aim-S.y)>.4;
+        return !still()||mode==='on'||mode==='fall'||Math.abs(rest-restTo)>.004||Math.abs(cosy-cosyTo)>.004||Math.abs(sip-sipTo)>.004||aim!==aimTo;
       }
 
-      // a knot in the rope, and a word that is near enough for his feet
+      // a knot in the rope, and an arrow that is near enough for his foot: he kicks himself off
       var was=null;
       function bumps(){
         var w=tb+S.y;
         if(was!==null&&Math.abs(w-was)<H*.5){
           knots.forEach(function(y,i){ if(i<3&&(was-y)*(w-y)<0) kick(w>was?-120:90,i%2?14:-16,.7); });
-          shoves.forEach(function(o){ var p=was+HIP*1.5-o.y, r=w+HIP*1.5-o.y; if(p*r<0&&Math.abs(v)<1300&&Math.abs(v)>12){ kick(0,24,-1.3); o.e.style.transform='translate3d(-8px,0,0)'; later(function(){ o.e.style.transform=''; },190); } });
+          shoves.forEach(function(o){
+            var p=was+HIP*1.5-o.y, r=w+HIP*1.5-o.y; if(p*r>=0||Math.abs(v)>1300||Math.abs(v)<12) return;
+            S.l1v+=15; kick(0,20,-.9); later(function(){ o.e.style.transform='translate3d(-9px,0,0)'; },70); later(function(){ o.e.style.transform=''; },260);
+          });
         }
         was=w;
       }
@@ -147,7 +150,8 @@
         if(speed>14||mode!=='rope'){ if(idle){ clearTimeout(t1); idle=0; } if(speed>14) moved=n; }
         rest+=(restTo-rest)*(1-Math.exp(-dt*7)); cosy+=(cosyTo-cosy)*(1-Math.exp(-dt*5)); sip+=(sipTo-sip)*(1-Math.exp(-dt*6));
         if(mode==='rope'){
-          if(speed>14){ aim=0; if(restTo) wake(); man.look(RX-10,u-lo+(v>0?SZ*2.2:-SZ*2.2)); }
+          if(speed>14){ aim=aimTo=0; if(restTo) wake(); man.look(RX-10,u-lo+(v>0?SZ*2.2:-SZ*2.2)); }
+          else if(aim!==aimTo) aim+=clamp(aimTo-aim,-130*dt,130*dt);              // on his way to a window, hand over hand
           else if(!idle&&n-moved>420){ idle=1; t1=later(settle,60); }
           // the upper edge of a window comes by at the height of his seat
           if(speed<460) seats.forEach(function(s){ if(mode==='rope'&&s!==left&&Math.abs(s.y-u-HIP)<18) off(s); });
@@ -166,7 +170,7 @@
         var mid=scr+H*.42, best=names.reduce(function(a,b){ return Math.abs(b.y-mid)<Math.abs(a.y-mid)?b:a; });
         var near=seats.filter(function(s){ var y=s.y-scr; return s!==left&&y>H*.24&&y<H*.74&&Math.abs(s.y-u-HIP)<H*.34; })[0];
         man.look(best.x,best.y-lo);
-        if(near&&tb<END-1){ aim=near.y-HIP-tb; Site.kick(); return; }
+        if(near&&tb<END-1){ aimTo=near.y-HIP-tb; Site.kick(); return; }
         if(best.test&&!tested){ tested=true; tug(); return; }
         restTo=1; man.face(-1); Site.kick();
         t1=later(tea,4600);
@@ -182,14 +186,14 @@
       }
 
       function off(s){                                                           // from the rope to the window: into the page, which carries him from now on
-        wake(); mode='seat'; seat=s; aim=0; S.y=S.yv=0; rest=cosy=sip=0;
+        wake(); mode='seat'; seat=s; aim=aimTo=0; S.y=S.yv=0; rest=cosy=sip=0;
         inn.appendChild(man.el); man.place(RX+S.x,u); man.reach(null); man.face(-1);
         man.pose('sit',620); man.place(s.x,s.y,560); kick(0,30,0);
         later(function(){ if(mode==='seat'&&seat===s) man.look(s.x-SZ*2.6,s.y-SZ*1.1); },900);
       }
       function on(){                                                             // back: into the screen that sticks, and to the rope
         var a=man.at, y=clamp(a.y-lo-(mode==='ground'?SZ*1.05:HIP),SZ*.4,Math.min(H-SZ*.6,END-lo));
-        man.place(a.x,a.y-lo); st.appendChild(man.el); left=seat; mode='on'; ease1=last; yl=y; aim=0;
+        man.place(a.x,a.y-lo); st.appendChild(man.el); left=seat; mode='on'; ease1=last; yl=y; aim=aimTo=0;
         man.look(null); man.face(1); man.pose({hip:[-6,46],lean:4,head:-10,arm:[166,12],arm2:[150,24],leg:[30,52],leg2:[4,40]},290); man.place(RX,y,290); Site.kick();
       }
       // the end of the rope: a look down, and he lets go
