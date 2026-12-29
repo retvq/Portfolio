@@ -1,0 +1,78 @@
+# Brief: a very plain page, and one tiny drawn man
+
+SCRATCH is any folder outside the repo for pictures and worktrees. `slot` there lets at most four browsers run at once.
+
+## What Ritvik asked for
+He looked at the ten calmer bodies (f to o) and none of them felt unique to him. He wants something astounding, or "something which is subtle, common, but really stands out". Of the sites he was shown he picked number one, Benji Taylor's (benji.org), and said: go all out on it and make everything you can around it.
+That page is a plain, calm list of jobs and projects: small type, grey and black, wide margins, nothing else. On the thin line under the name lives a tiny line-drawn man. He climbs up, sits there, swings his legs. That one small thing is what everybody remembers. Pictures of it: SCRATCH/ref/phone-7.jpg, SCRATCH/ref/zoom.jpg.
+We take the IDEA (a very plain page plus one small living figure) and nothing else: not Benji's drawing, not his code, not his layout.
+
+Ritvik looks at everything on his PHONE. He finds pages crowded very fast. He also saw a hard cut between the header and the body in the last ten.
+
+## The rule
+A page so plain that a stranger would call it empty, set in beautiful type, and ONE small figure who does ONE thing nobody has seen before. The figure is the joke, the guide and the signature. Everything else keeps still and quiet for him.
+- One idea per body, carried from the first screen to the last. If something on the page is not needed for it, it goes.
+- One thing per screen: a name, a sentence of up to about 14 words, at most one window, one small link. Big margins (24px or more on a phone). Never two texts competing. Never a screen that is totally empty either: the little man is allowed to be the only thing on it.
+- He is SMALL: about 56 to 84px tall on a phone, about 72 to 110 on a laptop. Small is the charm. He must really touch what he stands on, sits on, holds or pushes: feet on the line to the pixel, hands on the thing. A figure that floats or slides is worse than none.
+- He moves like a person: he prepares, he moves, he settles. He turns round before he walks back. He looks at what matters. When nothing happens he sits, breathes, swings his legs, looks about. Never frantic, never all the time.
+- What he does comes from what the visitor does: scrolling, tapping, waiting. Within one second of arriving, the visitor must have seen him do something.
+- No speech bubbles, no emoji, no sound, no confetti, no doodle look. Dry humour in few words.
+- Everything works without him too: real text, real buttons, keyboard, reduced motion (then he simply sits or stands there, in a good pose, and all content is visible).
+
+## No hard cut
+The header ends in torn paper, mist and hanging ivy, then "I'm an AI developer in Bengaluru..." and a "See the work" button, all on pale paper (#EAF1F8 with a fine grain). The body stays on that very same paper, from its first pixel to the footer. No section with a background of its own, no full-width sky, no coloured band. Skies live inside windows and frames. Whatever is not paper comes in slowly. Look at index.html#x2 (the real page), scrolled from the header into your body, not only at dev.html.
+
+## The seven
+| Body | Name | The one thing |
+| --- | --- | --- |
+| p | Hold that open | A plain list with thin lines. Tap a line and he holds it open for you |
+| t | Out for a walk | One single line runs down the whole page. He walks it as you scroll |
+| v | Down with you | He comes down a rope beside you and stops where you stop |
+| w | Wet paint | Blank windows. He paints the skies in as you scroll |
+| x | In the letters | A few very big words, and he lives in them |
+| y | The Monday after | One week, one small scene a day, on one line |
+| z | Next, please | One stage, one line. He carries the work in, one window at a time |
+They must not look alike, and no two may share a sentence.
+
+## The little man: src/man.js, shared, not yours to edit
+He is a new drawing of Ritvik: tousled dark hair, light hoodie, dark trousers, and a small yellow visitor card on a lanyard that swings when he moves, because he is always at somebody else's office. He has joints, so he can take any pose.
+
+    var m=Man.mount(host,{x:0,y:0,size:72,dir:1,pose:'stand'});   // host: an element with a position. Appends one small <svg>, aria-hidden
+    // x,y  = the point he is attached to, in px inside host: under his feet, under his seat, or where his hands hold on, whichever his pose says
+    m.place(x,y,ms)          moves that point, at once or gliding for ms
+    m.pose(name or object,ms) blends into a still pose (ms 0 = at once). Returns a promise
+    m.play(name,{ms,loop})    plays a clip. One-shots return a promise, loops run until the next order
+    m.walk(x,{speed})         turns round if he must and walks to x along his line, stops, stands. Promise. m.run(x) the same, faster
+    m.stride(px)              for scrolling: puts him into the walk at that distance. Move him by the same px and his feet do not slip. Negative = the other way round, he turns by himself
+    m.scrub(name,k)           for scrolling: puts him at k (0 to 1) of a clip. No clock
+    m.face(1 or -1)           looks right or left, with a real turn
+    m.look(x,y) / m.look(null) turns his head to a point in host / lets it go
+    m.reach({near:[x,y],far:[x,y]}) / m.reach(null)   his hands go to these points (px, host) whatever the rest does / let go
+    m.prop('laptop'|'tea'|'roller'|'bag'|'paper'|'pen'|'phone'|null)   something in his near hand
+    m.hand()                  [x,y] of his near hand in host, to hang things on
+    m.alive(true or false)    small life while he waits (on by default): breath, blink, a glance, swinging legs
+    m.at                      {x,y,dir,pose}
+    m.kill()                  call it in your kill()
+
+Still poses: stand, sit (on an edge, legs hanging), sitback (leaning on his hands), sitfloor, crouch, hang (both hands), hang1 (one hand), hold (arms up, a line on his hands), carry (arms up, a load), push, pull, point, pointup, pointdown, wave, lean (against something, ankles crossed), type (sitting, laptop on his knees), sip, sleep (sitting, head down), lie (on his back), read, cheer, shrug, think, peek (only head and hands above a line), climb, paint, tiptoe, slide.
+Clips, loops: idle, swing (sits and swings his legs), walk, run, climbing (rope or ladder), painting, typing, waving, snoring, pulling, pushing, dangling, trembling (hold, getting heavy).
+Clips, one-shots: climbon (hangs under a line, pulls himself up, sits down on it), sitdown, standup, jump, land, hop, nod, kick, dust (dusts off his hands), stretch.
+A pose of your own is an object. Degrees, for a man who looks right: 0 hangs straight down, + goes forward, 180 is straight up.
+    {on:'feet'|'seat'|'hands', lean:10, head:0, arm:[upper,elbow], arm2:[upper,elbow], leg:[thigh,knee,foot], leg2:[thigh,knee,foot]}
+    arm and leg are the near ones, arm2 and leg2 the far ones. elbow + bends the forearm forward/up, knee + bends the heel back.
+On 'feet' he always stands on y exactly, whatever his legs do. Colours: ink navy, paper, one yellow. He is drawn to be seen at 56 to 110px.
+If something in him looks wrong, say so in your report; the artist of the figure is working on him while you work on your page. Run SCRATCH/bin/sync now and then to get the latest him.
+
+## What the page carries, lightly
+All seven projects, each opens its story with one tap (`<button data-story="utilpulse">`): utilpulse, meetingiq, crm, utildraw, devhack, sih, rag. Then, short: where he works now (on-site at L&T Finance, for Utilitarian Labs), ONE thought about how he works (id="approach"), two national hackathon wins (Smart India Hackathon 2024, Smart Agro Hackathon 2023), speaker twice at Microsoft Season of AI, organising host of three international IEEE conferences (about 900 people). The footer below has the mail button, LinkedIn, GitHub and both resumes, so no contact section: end on something quiet that hands over to it.
+He loves one thing from before: a project on a MONITOR (white window, three pale dots) inside a PAINTED SKY with its small moving picture. Keep a few of these where your idea has room: `'<div class="x-win" ...>'+Site.sky('day',1)+'<div class="..." data-cover="utilpulse-calm"></div></div>'`. See src/n.js, src/j.js and src/h.js for how it is done. Two quiet sets of pictures exist: `<id>-calm` and `<id>-calm-b`. The skies: day, white, dawn, gold, dusk, night.
+
+## Facts, words, look, plugging in
+The parts "Facts and words", "Look" and "Plugging in" of CALM.md hold, word for word. In short: facts only from src/data.js, invent nothing; first person, plain, dry, human; no em dashes, no buzzwords, no "not X, but Y", no three-part lists for effect; made-up numbers in a window say "sample data"; TWO national wins; never write Kubernetes, Electron, 4x or the name of any AI coding tool or model vendor, on the page or in files. Page #EAF1F8, navy #0B2E63, blue #1F7FC0, yellow #F2E77E as a rare accent. Instrument Serif for display, Hurricane (class "sc") rarely, Inter Tight for text (16px or more on a phone). No people, flowers, animals or meadow from the header.
+Length: 3 to 8 phone screens. No scroll hijack, no scroll-snap; sticky is fine. 44px touch targets. The top bar covers 60px on a phone, 78 on a laptop.
+
+## Working, and the clock
+- Work ONLY in SCRATCH/wt/<letter>/portfolio-body, ONLY in src/<letter>.js and src/<letter>.css (new pictures, if you must: site/sc/<letter>-*). Never commit site/index.html or site/dev.html. header/ is locked.
+- `export PYTHONDONTWRITEBYTECODE=1`, `python3 build.py`, then look. Everything that opens a browser goes through SCRATCH/bin/slot, under a minute each: `SCRATCH/bin/slot python3 tools/tour.py "dev.html#p2" 390 844 1 SCRATCH/look/p/a .5 700` gives the whole body in half-screen steps. `tools/shot.py` has serve(), launch(), opened(), picture(), tile() for your own small scripts; for a movement take 6 to 10 frames in a row and look at them side by side. LOOK at the pictures with the Read tool.
+- Time is very short and the clock is real: run `date -u` often. A working version is committed by 19:53 UTC, your finished one by 20:01 UTC. A small idea finished perfectly beats a large one half done. Commit early, commit often, plain short messages, NO co-author or tool lines, no push, no git config.
+- Stop only processes you started.
