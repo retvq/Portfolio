@@ -6,6 +6,7 @@
 //   Site.wire(root)               brings a piece of page to life: skies, monitors, things that appear once. Safe to call again
 //   Site.kick()                   "something moved, call my frame()"
 //   Site.go('work'|'approach'|'contact'), Site.glide(y or function, ms)      an unhurried trip down the page
+//   Site.clear(true or false)     takes the header's pale mist away behind the bar while a dark sky fills the screen, and puts it back
 //   Site.ico.arr .x .up           three small line icons
 window.BODIES=window.BODIES||{};
 window.Site=(function(){
@@ -100,7 +101,7 @@ window.Site=(function(){
   // ---------- one body, one footer
   function setBody(id,jump){
     if(!BODIES[id]) id='a';
-    if(body){ unwire(bd); if(body.kill) body.kill(); }
+    if(body){ unwire(bd); if(body.kill) body.kill(); } clear(false);
     S.b=id; bd.className='bd body-'+id; bd.innerHTML=BODIES[id].html();
     body=BODIES[id].init?BODIES[id].init(bd)||{}:{};
     wire(bd); fonts(id==='c'); switcher.label(); kick();
@@ -109,6 +110,8 @@ window.Site=(function(){
       if(!quiet&&bd.animate) bd.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});
     }
   }
+  // the header lays a pale mist behind its bar. Over a dark sky that fills the screen it looks like fog, so a body can ask for it to go: Site.clear(true)
+  function clear(on){ html.classList.toggle('clear-top',!!on); }
   function end(){ return foot.glide(); }      // where the footer has arrived
   // The page stays where it was. Inside the footer that means: as far into the new one as into the old one.
   function setFoot(k,jump){
@@ -326,11 +329,11 @@ window.Site=(function(){
   });
   function start(){
     var h=read(), id=location.hash.slice(1), sw=$('seework'); if(sw) sw.onclick=function(){ go('work'); };
-    setFoot(+h[1]||2); setBody(h[0]||'d'); idle(ahead);
+    setFoot(+h[1]||2); setBody(h[0]||(BODIES.f?'f':'d')); idle(ahead);
     // a link to #work, #approach or #contact from outside: the page opens as always and then goes there
     if(id==='work'||id==='approach'||id==='contact') (function up(){ if(window.Curtain&&!Curtain.done) setTimeout(up,150); else go(id); })();
   }
-  return {start:start,sky:sky,ico:ICO,wire:wire,unwire:unwire,body:setBody,foot:setFoot,kick:kick,go:go,glide:glide,state:S,
+  return {start:start,sky:sky,ico:ICO,wire:wire,unwire:unwire,body:setBody,foot:setFoot,kick:kick,go:go,glide:glide,clear:clear,state:S,
     // for the tools: one still picture at second t, with the clock stopped
     step:function(t){ manual=true; if(raf){ cancelAnimationFrame(raf); raf=0; } if(body&&body.frame) body.frame(t*1000,t); if(foot) foot.frame(t*1000,t); switcher.frame(scrollY,rest.getBoundingClientRect().top); },
     foot_:function(){ return foot; }};
