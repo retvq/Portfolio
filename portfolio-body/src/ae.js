@@ -35,7 +35,7 @@ window.AE=(function(){
   }
   // stands as stone: no breath, no blink. Then a blink, and he is back
   async function freeze(g,ms){
-    var t=0, ok=true; g.rate=0; g.nb=1e9;
+    var t=0, ok=true; g.rate=0; g.bl=0; g.nb=1e9;
     while(ok&&t<ms){ ok=await g.wait(80); t+=80; }      // in small steps, so that he can walk again at once when you scroll on
     g.rate=1; g.nb=0; return ok;
   }
