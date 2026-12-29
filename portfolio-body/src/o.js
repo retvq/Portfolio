@@ -76,7 +76,7 @@
     });
     return {eye:[mx,y+h/2,w],html:
       '<defs>'+shade('o-eve'+N,0,1,[[0,PAGE],[.35,'#F1F2EE'],[1,'#FCEFC9']])+shade('o-wall'+N,.5,1,[[0,'#9DC0DF'],[1,'#6C9BC8']])+shade('o-pane'+N,.3,1,[[0,'#4A7DB3'],[1,'#6E9FCB']])+shade('o-warm'+N,0,1,[[0,'#FFF6D2'],[1,'#F3DC92']])+light('o-spill'+N,.5,.5,.5,[[0,'#FFF3B8',.95],[.4,'#FFEFA8',.5],[1,'#FFEFA8',0]])+'<clipPath id="o-tower'+N+'"><path d="'+tower+'"/></clipPath></defs>'+
-      '<g class="o-rest" data-from=".25" data-over=".45"><rect width="300" height="230" fill="url(#o-eve'+N+')"/><g clip-path="url(#o-tower'+N+')"><path d="'+tower+'" fill="url(#o-wall'+N+')"/><g opacity=".4">'+
+      '<g class="o-rest" data-from=".12" data-over=".5"><rect width="300" height="230" fill="url(#o-eve'+N+')"/><g clip-path="url(#o-tower'+N+')"><path d="'+tower+'" fill="url(#o-wall'+N+')"/><g opacity=".4">'+
         dabs(230,['#BFD8EC','#86B0D6','#5587BA'],1.2,function(){ var u=r(), k=u+r()*.6-.3; return [103+u*90,10+r()*222,5+r()*11,(r()-.5)*.6,k<.35?0:k<.72?1:2]; })+'</g></g>'+o+
         '<circle class="o-spill" cx="'+mx+'" cy="'+(y+h/2)+'" r="27" fill="url(#o-spill'+N+')"/></g>'+
       '<defs>'+light('o-glow'+N,.5,.4,.75,[[0,'#FFFBE6'],[.42,'#F9ECA8'],[1,'#EACF70']])+shade('o-floor'+N,0,1,[[0,'#DDBF5A'],[1,'#EFDA86']])+light('o-pool'+N,.5,.5,.5,[[0,'#FFFBE2',.95],[.5,'#FFF7CF',.6],[1,'#FFF3BE',0]])+light('o-halo'+N,.5,.5,.5,[[0,'#FFFFFF',.95],[.35,'#FFFBE0',.55],[1,'#FFF6C4',0]])+
@@ -102,8 +102,10 @@
       if(i===2) own=s; else o+=s;
     });
     pale=brushed(o,['#CFE2F1','#93BADB'],27,197,330); deep=brushed(own,['#56A6D9','#15609F'],105,118,70); N++;
-    return {eye:[x,107,27],html:'<defs>'+shade('o-cup'+N,1,.25,[[0,'#6DB2DE'],[.28,'#2F8CCB'],[.7,'#1A6BAA'],[1,'#0F4C8A']])+shade('o-tea'+N,1,.4,[[0,'#F3E08E'],[1,'#CFAC4B']])+shade('o-dish'+N,1,.3,[[0,'#FFFFFF'],[1,'#BFD6EA']])+light('o-under'+N,.5,.5,.5,[[0,NAVY,.3],[.6,NAVY,.12],[1,NAVY,0]])+'<clipPath id="o-round'+N+'"><path d="'+body+'"/></clipPath></defs>'+
-      '<g fill="#D3E2F0">'+own+'</g><g class="o-rest" data-from=".2" data-over=".5" fill="#B5D0E8">'+pale+'</g><g class="o-rest" fill="'+BLUE+'">'+deep+'</g>'+
+    return {eye:[x,107,27],html:'<defs>'+shade('o-cup'+N,1,.25,[[0,'#6DB2DE'],[.28,'#2F8CCB'],[.7,'#1A6BAA'],[1,'#0F4C8A']])+shade('o-tea'+N,1,.4,[[0,'#F3E08E'],[1,'#CFAC4B']])+shade('o-dish'+N,1,.3,[[0,'#FFFFFF'],[1,'#BFD6EA']])+light('o-under'+N,.5,.5,.5,[[0,NAVY,.3],[.6,NAVY,.12],[1,NAVY,0]])+
+      // near, the bars beside the cup run out like a dry brush
+      '<linearGradient id="o-out'+N+'" gradientUnits="userSpaceOnUse" x1="108" y1="0" x2="218" y2="0">'+tones([[0,'#CFE0EF',0],[.32,'#CFE0EF'],[.68,'#CFE0EF'],[1,'#CFE0EF',0]])+'</linearGradient><clipPath id="o-round'+N+'"><path d="'+body+'"/></clipPath></defs>'+
+      '<g fill="url(#o-out'+N+')">'+own+'</g><g class="o-rest" data-from=".2" data-over=".5" fill="#B5D0E8">'+pale+'</g><g class="o-rest" fill="'+BLUE+'">'+deep+'</g>'+
       '<g class="o-day"><rect x="250" y="16" width="50" height="190" fill="'+PAGE+'"/><path class="o-rest" d="M250 16v190" stroke="'+NAVY+'" stroke-width="1.2"/></g>'+
       // the cup: its shadow, the dish, the handle, the body with the light on it, the tea, the steam
       '<g><ellipse cx="163" cy="118.3" rx="12.5" ry="2.7" fill="url(#o-under'+N+')"/><ellipse cx="'+x+'" cy="117" rx="9.8" ry="2" fill="#9DBEDC"/><ellipse cx="'+x+'" cy="116.6" rx="9.8" ry="2" fill="url(#o-dish'+N+')"/><ellipse cx="162.6" cy="116.7" rx="5.6" ry="1.2" fill="url(#o-under'+N+')"/>'+
@@ -121,14 +123,14 @@
     for(i=0;i<5;i++) if(i!==2){ o+='<text x="84" y="'+(50+i*38)+'">Vidya</text>'; ticks+='<path class="o-tick" style="--i:'+(i<2?i:i-1)+'" d="M200 '+(42+i*38)+'l5 5 10-11"/>'; }
     // the odd one is set in three pieces, so that its h can stand alone. First it becomes a name, then the others come and stand around it
     return {eye:null,html:'<defs><linearGradient id="o-ink'+N+'" gradientUnits="userSpaceOnUse" x1="118" y1="104" x2="132" y2="128">'+tones([[0,'#58A9DC'],[.45,BLUE],[1,'#125A98']])+'</linearGradient></defs>'+
-      '<g class="o-names"><g class="o-rest" data-from=".3">'+o+'<g class="o-round">'+ticks+'</g></g><text x="84" y="126" class="o-odd"><tspan class="o-rest" data-from=".12">Vid</tspan><tspan class="o-x" fill="url(#o-ink'+N+')">h</tspan><tspan class="o-rest" data-from=".12">ya</tspan></text></g>'};
+      '<g class="o-names"><g class="o-rest" data-from=".34">'+o+'<g class="o-round">'+ticks+'</g></g><text x="84" y="126" class="o-odd"><tspan class="o-rest" data-from=".19">Vid</tspan><tspan class="o-x" fill="url(#o-ink'+N+')">h</tspan><tspan class="o-rest" data-from=".19">ya</tspan></text></g>'};
   }
 
   // ---------- the pages of the piece
   var STAGES={
     meetingiq:{sky:'white',pic:note,near:'Somebody took notes',n:'MeetingIQ',p:'I built an AI that writes everyone in the meeting their own minutes.',story:'meetingiq'},
     utilpulse:{sky:'day',pic:tea,bar:'sample data',near:'It’s only tea',n:'UtilPulse',p:'It shows about 100&nbsp;people where the workday went.',story:'utilpulse'},
-    crm:{sky:'gold',pic:flat,bar:'sample data',near:'One flat, <em class="sc">still free</em>',n:'Real estate CRM',p:'I rebuilt a client’s Salesforce screens in Frappe. They chose mine.',story:'crm'},
+    crm:{sky:'gold',pic:flat,bar:'sample data',near:'One flat, <em class="sc">still free</em>',n:'Real estate CRM',p:'A client paid a lot for Salesforce. I&nbsp;showed them Frappe could do it.',story:'crm'},
     now:{sky:'dawn',pic:name,bar:'sample data',near:'One letter too many',n:'Right now',p:'I’m on-site at L&amp;T Finance for Utilitarian Labs, building AI that checks loan papers.'}
   };
 
@@ -201,16 +203,20 @@
         s.rest.forEach(function(g){                                  // what stands around the detail comes in with the first bit of the way
           var mist=clamp((p-(g.getAttribute('data-from')||SHEET))/(g.getAttribute('data-over')||.2)); g.setAttribute(g.tagName==='tspan'?'fill-opacity':'opacity',mist.toFixed(3)); g.style.visibility=mist?'':'hidden';
         });
-        s.shade.style.opacity=clamp((p-.12)/.2).toFixed(3);
+        s.shade.style.opacity=clamp((p-.2)/(THERE-.2)).toFixed(3);      // enlarged it is a dark band, so it is only whole when the window is small
         s.e.classList.toggle('o-is-near',p<LONE); s.e.classList.toggle('o-is-open',p>SHEET);
         s.e.classList.toggle('o-is-far',p>THERE); s.win.classList.toggle('win',p>THERE);
       }
+      var clear=false;                         // is the header's mist away from behind the bar?
       function frame(){
         var H=innerHeight, at=list.map(function(s){ return s.sec.getBoundingClientRect(); });
         list.forEach(function(s,i){
           s.e.classList.toggle('o-live',at[i].top<H&&at[i].bottom>0);
           draw(s,s.fix===null?clamp(-at[i].top/(s.way*.88)):s.fix);      // the last bit of the way it just stands there
         });
+        // while a sky fills the top of the screen the mist would lie on it like fog
+        var open=list.some(function(s,i){ if(s.p<.3||at[i].top>H||at[i].bottom<0) return false; var r=s.e.getBoundingClientRect(); return r.top<20&&r.bottom>H*.5; });
+        if(open!==clear) Site.clear(clear=open);
       }
 
       // with the Tab key a link may be reached before its picture has pulled back: then the page goes there
@@ -226,7 +232,7 @@
       document.addEventListener('keydown',key); root.addEventListener('focusin',focus); root.addEventListener('click',tap);
       size(); frame();
       if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!dead){ size(); frame(); } });
-      return {frame:frame,size:function(){ size(); frame(); },kill:function(){ dead=true; document.removeEventListener('keydown',key); root.removeEventListener('focusin',focus); root.removeEventListener('click',tap); }};
+      return {frame:frame,size:function(){ size(); frame(); },kill:function(){ dead=true; Site.clear(false); document.removeEventListener('keydown',key); root.removeEventListener('focusin',focus); root.removeEventListener('click',tap); }};
     }
   };
 })();

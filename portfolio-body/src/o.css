@@ -79,8 +79,9 @@
 @keyframes o-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .o-halo{animation:o-halo 5s ease-in-out infinite alternate}
 @keyframes o-halo{from{opacity:1}to{opacity:.6}}
-.o-is-open .o-day{animation:o-day 14s linear .3s both}
-@keyframes o-day{to{transform:translateX(28px)}}
+/* the day goes on until the bars are whole. Then its last hours fade, and it is afternoon again */
+.o-is-open .o-day{animation:o-day 20s linear .3s infinite both}
+@keyframes o-day{0%{transform:none;opacity:1}70%{transform:translateX(28px);opacity:1}73%{transform:translateX(28px);opacity:0}90%{transform:translateX(28px);opacity:0}90.1%{transform:none;opacity:0}98%,100%{transform:none;opacity:1}}
 .o-steam{animation:o-steam 5s ease-in-out infinite alternate}
 @keyframes o-steam{from{transform:translateY(.5px)}to{transform:translateY(-.7px)}}
 .o-names text{font:400 30px/1 var(--se);fill:#4F7098}
