@@ -36,7 +36,7 @@
 .z-b{padding:calc(30*var(--v)) var(--m) 0}
 .z-l{margin-top:14px}
 .body-z .z-l button{display:block;width:100%;min-height:52px;text-align:left;font:400 30px/1.1 var(--se);letter-spacing:-.006em;transition:color .3s ease}
-.body-z .z-l [aria-current]{color:#7E95B3}
+.body-z .z-l [aria-current]{color:#6A83A3}
 
 /* ---- the rest, in plain sentences */
 .z-c{padding:calc(44*var(--v)) var(--m) 0}
@@ -48,7 +48,7 @@
 
 /* ---- the end of the line */
 .z-e{padding:calc(46*var(--v)) 0 calc(66*var(--v))}
-.z-e .z-t{padding:0 var(--m)}
+.z-e .z-t{margin:0 var(--m)}
 .z-st2{position:relative;height:calc(var(--s)*1.9);width:62%;margin-top:34px}
 .z-st2 .z-line{top:calc(100% - var(--s)*.62)}
 

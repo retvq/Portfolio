@@ -13,7 +13,7 @@
   var SHOW=[
     {id:'meetingiq',set:'-calm-b',sky:'white',how:'over',t:'It writes everyone on the call their own minutes. I made it alone.'},
     {id:'utilpulse',set:'-calm-b',sky:'day',how:'push',t:'About 100 people use it every day. You can tell by the weight.'},
-    {id:'crm',set:'-calm',sky:'gold',how:'rope',n:'Real estate CRM',t:'A client was on Salesforce. I rebuilt one screen in Frappe, and they moved.'},
+    {id:'crm',set:'-calm',sky:'gold',how:'rope',n:'Real estate CRM',t:'A client was on Salesforce. I rebuilt one screen in Frappe, and that settled it.'},
     {id:'utildraw',set:'-calm',sky:'dawn',how:'back',t:'Say what you need drawn. Three flowcharts come back, and you pick one.'},
     {id:'devhack',set:'-calm-b',sky:'night',how:'tip',t:'A 36-hour hackathon. Our college had none, so three of us made it.'},
     {id:'sih',set:'-calm-b',sky:'dusk',how:'late',n:'Smart India',t:'A national hackathon. I came in late, as a substitute, and we won.'},
@@ -103,13 +103,16 @@
         var r=Math.atan2(yh-yl,xh-xl), m=w*V.k/2; V.r=-deg(r); V.x=xl+m*Math.cos(r); V.y=yl+m*Math.sin(r);
       }
       function draw(){
-        if(!man) hang();
+        if(!man||!man._tick) hang();
         if(!man||free) return;
         man.place(B.x,H); man.pose(B.run?Man.loops.run(B.run/1.7):pose(),0);
         var p=hands&&hands(); man.reach(p?{near:p[0],far:p[1]}:null);
         if(tow){ rope.style.display=''; tow(rope.firstChild,p); } else rope.style.display='none';
       }
-      function hang(){ if(el) el.style.transform='translate3d('+(V.x-w/2).toFixed(2)+'px,'+(-V.y).toFixed(2)+'px,0) rotate('+(V.r+V.sw).toFixed(3)+'deg) scale('+V.k+')'; }
+      function hang(){                                // while it stands and shakes, a corner stays on the line
+        var up=V.y<2?Math.abs(Math.sin(V.sw*Math.PI/180))*w*V.k/2:0;
+        if(el) el.style.transform='translate3d('+(V.x-w/2).toFixed(2)+'px,'+(-V.y-up).toFixed(2)+'px,0) rotate('+(V.r+V.sw).toFixed(3)+'deg) scale('+V.k+')';
+      }
       function under(d){ return function(){ var a=B.x-d-S*.13, b=B.x-d+S*.13, e=V.x+w*V.k/2-4; a=Math.min(a,e-S*.2); b=Math.min(b,e); return [[a,H-edge(a)],[b,H-edge(b)]]; }; }
 
       // ---- one movement: where the numbers go, and what else happens on the way
@@ -300,10 +303,11 @@
         draw();
         return !(now&&now[2]==='wait')||Math.abs(V.vs)>.05||Math.abs(V.sw)>.01;
       }
-      function ask(i,far){
-        want=(i+SHOW.length)%SHOW.length; if(!begun) cur=want;
-        if(begun&&now&&!now[2]){ hurry=true; say(want); }
-        if(quiet||!window.Man||!Man.mount){ if(want!==cur){ put(wins[cur]); cur=want; still(); } }
+      function ask(i){
+        want=(i+SHOW.length)%SHOW.length;
+        if(quiet||!man){ if(want!==cur){ put(wins[cur]); cur=want; still(); } return; }
+        if(!begun) cur=want;
+        else if(now&&!now[2]){ hurry=true; say(want); }
         last=performance.now(); Site.kick();
       }
       // without motion, or without him: the window stands there, and so does he
@@ -342,13 +346,19 @@
       wins.forEach(function(e){ Covers.hold(e.querySelector('.win'),true); });
       if(window.Man&&Man.mount){
         man=Man.mount(floor,{x:-200,y:H,size:S,dir:-1,pose:'stand'});
-        var tick=man._tick; man._tick=function(n,odd){ var r=tick(n,odd); hang(); return r; };      // the window moves in the very moment he does
+        var tick=man._tick; if(tick) man._tick=function(n,odd){ var r=tick.call(man,n,odd); hang(); return r; };      // the window moves in the very moment he does
       }
       if(quiet||!man) still();
       if(quiet&&man) finale();
 
       return {frame:frame,
-        size:function(){ measure(); if(man) man.resize(S); if(begun&&now&&now[2]){ V.x=x0+w*V.k/2; B.x=x0+w*V.k+S*.3; if(man) man.place(B.x,H); draw(); } else if(quiet||!man) still(); },
+        size:function(){
+          var old=[W,H,S,w,h,x0].join(); measure(); if(old===[W,H,S,w,h,x0].join()) return;           // a phone's address bar comes and goes: nothing to do
+          if(man) man.resize(S);
+          if(last2){ last2.resize(S); last2.place(end2.clientWidth,end2.clientHeight-S*.62); }
+          if(quiet||!man) return still();
+          if(begun&&now&&now[2]){ V.x=x0+w*V.k/2; B.x=x0+w*V.k+S*REST; man.place(high1?B.x-S*(REST+.34):B.x,high1?H-h*V.k:H); if(!high1&&now[0]===8500) man.pose('stand',200); hang(); }
+        },
         kill:function(){ gone=true; timers.forEach(clearTimeout); R.removeEventListener('click',onClick); q('.z-a').removeEventListener('touchstart',onStart); q('.z-a').removeEventListener('touchend',onEnd); document.removeEventListener('keydown',onKey); if(man) man.kill(); if(last2) last2.kill(); }};
     }
   };
