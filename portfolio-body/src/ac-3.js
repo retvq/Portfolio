@@ -41,12 +41,13 @@
       if(!await g.walk(s.x,{speed:pace(k)})) return; g.look(null); await s.join(); if(!await g.face('you')) return; g.wave(1300);
     }});
 
-  // the light sinks, both go down with it
-  AC.part(46,{name:'last',hour:'night',from:'there',floor:function(k){ return k.el.clientHeight*.6; },x:function(k){ return k.W()*.35; },dir:25,
+  // the light sinks, the shadow sits down first
+  AC.part(46,{name:'last',hour:'dusk',from:'there',floor:function(k){ return k.el.clientHeight*.7; },x:function(k){ return k.W()*.35; },dir:40,
     html:function(){ return ''; },
     play:async function(g,k,s){
-      if(!k.there&&!await g.walk(k.W()*.35,{speed:pace(k)})) return; if(!await g.face(25)) return; if(!await g.wait(500)) return;
-      s.hour('low',2200); g.look(g.x+g.h,g.y); if(!await g.wait(2500)) return;
-      g.look(null); g.play('crouch',{fade:.6});
+      if(!k.there&&!await g.walk(k.W()*.35,{speed:pace(k)})) return; if(!await g.face(40)) return; if(!await g.wait(250)) return;
+      s.hour([-64,.72],1800); s.split(); s.play('slidein',{fade:.3}).then(function(v){ if(v) s.play('slide',{fade:.35}); });
+      g.look(g.x+g.h*.8,g.y); if(!await g.wait(1700)) return;
+      g.look(null); if(!await g.play('slidein',{fade:.3})) return; g.play('slide',{fade:.35}); s.join();
     }});
 })();
