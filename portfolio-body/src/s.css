@@ -1,0 +1,120 @@
+/* Body s, "Send me". Paper, eight thin lines, and one small man.
+   A ledge (.ss-l) is as wide as its line. On the line: the name and the plug or the small drawing. Under it: the room for the window and the words.
+   --x and --w  where the line begins and how long it is      --f  what is kept free of the window at the end where he comes and goes
+   --c  how wide the page is for them: the phone, or a column of 480 on a tablet
+   .on  it runs      .in  the plug is in      .ss-fr / .ss-fl  the right or the left end is his */
+.body-s{--c:100vw;--off:#7F95B5;--thin:#A9BBD2;--h:196px;--f:46px;--pen:cubic-bezier(.3,0,.12,1);--t1:40px;--gap:64px}
+.ss{position:relative;padding-bottom:40px;-webkit-tap-highlight-color:transparent}
+.ss-h{padding:112px 24px 0}
+.body-s .ss-h h2{font:400 clamp(36px,10.4vw,46px)/1.06 var(--se);letter-spacing:-.012em}
+.ss-h h2 span{display:block}
+
+/* ---- the ledges */
+.ss-l{position:relative;margin-left:var(--x);width:var(--w);margin-top:var(--gap)}
+.ss-on{position:relative;display:flex;align-items:flex-end;min-height:44px}
+.body-s .ss-n{display:block;min-height:44px;padding:8px 6px 3px 0;font:400 clamp(29px,7.9vw,34px)/.98 var(--se);letter-spacing:-.006em;color:var(--off);text-align:left;white-space:nowrap;transition:color .9s ease .25s}
+.ask .ss-n{color:var(--soft);transition:color .2s ease}                       /* the tap was heard, he is on his way */
+.on .ss-n{color:var(--ink)}
+.ss-line{position:relative;display:block;height:2px;border-radius:2px;background:var(--thin)}
+.ss-line b{position:absolute;inset:0;border-radius:2px;background:var(--ink);transform:scaleX(0);transition:transform .9s var(--pen)}
+.ss-fr .ss-line b{transform-origin:100% 50%}.ss-fl .ss-line b{transform-origin:0 50%}
+.on .ss-line b{transform:none}
+
+/* the plug and its socket, at the free end. Drawn for a left end, turned over for a right one */
+.ss-p{position:absolute;bottom:-26px;left:0;fill:none;stroke:var(--off);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transition:stroke .5s ease}
+.ss-fr .ss-p{left:auto;right:0;transform:scaleX(-1)}
+.ss-so,.ss-pb{fill:var(--pale,#EAF1F8)}
+.ss-p .ss-pb{fill:#FDFEFF}
+.ss-pg{transition:transform .26s ease-in-out}
+.in .ss-pg{transform:translateX(8px)}
+.on .ss-p{stroke:var(--ink)}.on .ss-pb{fill:var(--sun)}
+
+/* the small drawings */
+.ss-ic{position:absolute;bottom:0;width:36px;height:36px;fill:none;stroke:var(--off);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transition:stroke .5s ease}
+.ss-fr .ss-ic{right:57px;transform-origin:0 100%}.ss-fl .ss-ic{left:57px;transform-origin:100% 100%}
+.on .ss-ic{stroke:var(--ink);animation:ss-kick .7s ease-out}
+.ss-fl.on .ss-ic{animation-name:ss-kick2}
+@keyframes ss-kick{0%{transform:none}25%{transform:rotate(-13deg)}50%{transform:rotate(5deg)}72%{transform:rotate(-3deg)}100%{transform:none}}
+@keyframes ss-kick2{0%{transform:none}25%{transform:rotate(13deg)}50%{transform:rotate(-5deg)}72%{transform:rotate(3deg)}100%{transform:none}}
+.ss-dot,.ss-scan{opacity:0}
+.on .ss-dot{fill:var(--sun);animation:ss-dot 4.8s ease-in-out .8s infinite}
+@keyframes ss-dot{0%{opacity:0;transform:none}6%{opacity:1;transform:none}16%{opacity:1;transform:translate(0,6px)}30%{opacity:1;transform:translate(-9.5px,6px)}42%{opacity:1;transform:translate(-9.5px,17.5px)}49%{opacity:0;transform:translate(-9.5px,17.5px)}50%{opacity:0;transform:none}56%{opacity:1;transform:none}66%{opacity:1;transform:translate(0,6px)}80%{opacity:1;transform:translate(9.5px,6px)}92%{opacity:1;transform:translate(9.5px,17.5px)}99%,100%{opacity:0;transform:translate(9.5px,17.5px)}}
+.ss-flag{transform-origin:7px 11px}
+.on .ss-flag{fill:var(--sun);animation:ss-flag 1.7s ease-in-out .5s infinite alternate}
+@keyframes ss-flag{0%{transform:skewY(-7deg) scaleX(.94)}100%{transform:skewY(8deg)}}
+.on .ss-scan{stroke:var(--blue);animation:ss-scan 3.6s ease-in-out .7s infinite}
+@keyframes ss-scan{0%{opacity:0;transform:none}10%{opacity:1}80%{opacity:1}92%,100%{opacity:0;transform:translateY(19px)}}
+.ss-t1,.ss-t2,.ss-t3{opacity:0;stroke:var(--blue);stroke-width:2.2}
+.on .ss-t1{animation:ss-t1 6s linear .5s infinite}.on .ss-t2{animation:ss-t2 6s linear .5s infinite}.on .ss-t3{animation:ss-t3 6s linear .5s infinite}
+@keyframes ss-t1{0%,8%{opacity:0}12%,90%{opacity:1}96%,100%{opacity:0}}
+@keyframes ss-t2{0%,28%{opacity:0}32%,90%{opacity:1}96%,100%{opacity:0}}
+@keyframes ss-t3{0%,50%{opacity:0}54%,90%{opacity:1}96%,100%{opacity:0}}
+
+/* ---- the window: a sky let down from the line into the room that was kept for it. ss-v cuts it off, ss-a comes down, ss-b goes up by as much */
+.ss-v{position:relative;height:var(--h);overflow:hidden;border-radius:0 0 20px 20px;pointer-events:none}
+.ss-fr .ss-v{margin-right:var(--f)}.ss-fl .ss-v{margin-left:var(--f)}
+.ss-a,.ss-b{position:absolute;inset:0;transition:transform 1.15s var(--pen) .3s}
+.ss-a{overflow:hidden;border-radius:0 0 20px 20px;transform:translate3d(0,-101%,0);visibility:hidden}
+.ss-b{transform:translate3d(0,101%,0)}
+.on .ss-v{pointer-events:auto;cursor:pointer}
+.on .ss-a,.on .ss-b{transform:none;visibility:visible}
+.ss-m{position:absolute;left:8%;right:8%;top:17%;bottom:0;transform:translate3d(0,114%,0);transition:transform 1.1s cubic-bezier(.2,.7,.15,1) .95s}
+.on .ss-m{transform:none}
+.ss-m .win{position:absolute;inset:0;border-radius:13px 13px 0 0}
+
+/* ---- the words under it */
+.ss-t{min-height:100px;padding-top:12px;opacity:0;visibility:hidden;transition:opacity .8s ease 1.2s,visibility 0s 1.2s}
+.ss-sm .ss-t{transition-delay:.45s;padding-top:10px}
+.on .ss-t{opacity:1;visibility:visible}
+.ss-fr.ss-big .ss-t{margin-right:var(--f)}.ss-fl.ss-big .ss-t{margin-left:var(--f)}
+.body-s .ss-t p{font-size:16px;line-height:1.4;color:var(--soft);text-wrap:pretty}
+.body-s .ss-s{display:inline-flex;white-space:nowrap;align-items:center;gap:7px;min-height:44px;font:500 15px/1 var(--sa);color:#17629B}
+.ss-s .ic{transition:transform .4s var(--pen)}
+@media (hover:hover){.ss-s:hover .ic{transform:translateX(4px)}.ss-l:not(.on) .ss-n:hover{color:var(--soft)}}
+
+.ss-rope{position:absolute;width:2px;background:var(--ink);transform:scaleY(0);z-index:2}
+
+/* what stands where on a line: the name keeps clear of the end that is his, and the words under a small one of his legs when he sits */
+.ss-fl.ss-big .ss-on{padding-left:86px}
+.ss-fr.ss-sm .ss-on,.ss-fr.ss-sm .ss-t{padding-left:34px}.ss-fr.ss-sm .ss-t{margin-right:44px}
+.ss-fl.ss-sm .ss-on{padding-left:104px}.ss-fl.ss-sm .ss-t{padding-left:57px}
+
+/* ---- where the lines are, on a phone. The end he leaves by is over the free end of the next one */
+.ss-1{--x:24px;--w:calc(var(--c) - 74px);margin-top:118px}
+.ss-2{--x:calc(.27*var(--c));--w:calc(.73*var(--c) - 28px)}
+.ss-3{--x:calc(.27*var(--c) - 21px);--w:calc(.73*var(--c) - 3px);margin-top:40px}
+.ss-4{--x:calc(.27*var(--c) - 42px);--w:calc(.73*var(--c) - 30px)}.ss-4 .ss-t{margin-right:22px}                     /* here he goes down past the end of the words */
+.ss-5{--x:24px;--w:calc(var(--c) - 74px);margin-top:40px}
+.ss-6{--x:calc(.23*var(--c) - 12px);--w:calc(.77*var(--c) - 16px)}
+.ss-7{--x:calc(.23*var(--c) - 21px);--w:calc(.77*var(--c) - 3px)}
+.ss-8{--x:calc(.23*var(--c) - 42px);--w:262px}
+@media (min-width:481px) and (max-width:999px){.body-s{--c:480px;--h:230px}.ss{width:480px;margin:0 auto}}
+
+/* ---- a laptop: the same eight across the whole width. The top of a ledge is its line, the name stands above it */
+@media (min-width:1000px){
+  .body-s{--u:min(calc(100vw/1440),1.16px);--h:250px;--f:60px}
+  .ss{width:calc(1440*var(--u));height:2660px;margin:0 auto;padding:0}
+  .ss-h{position:absolute;left:calc(100*var(--u));top:0;padding:148px 0 0}
+  .body-s .ss-h h2,.body-s .ss-e{font-size:clamp(56px,5vw,76px);line-height:1.02}
+  .ss-l{position:absolute;margin:0;left:calc(var(--x)*var(--u));width:calc(var(--w)*var(--u));top:var(--y)}
+  .ss-on{position:absolute;left:0;right:0;bottom:100%}
+  .body-s .ss-n{font-size:42px;padding-right:10px}
+  .ss-p{width:100px;height:62.5px;bottom:-32.5px}
+  .ss-ic{width:46px;height:46px}.ss-fr .ss-ic{right:78px}.ss-fl .ss-ic{left:78px}
+  .ss-fl.ss-big .ss-on{padding-left:112px}
+  .ss-fr.ss-sm .ss-on,.ss-fr.ss-sm .ss-t{padding-left:40px}.ss-fr.ss-sm .ss-t{margin-right:60px}
+  .ss-fl.ss-sm .ss-on{padding-left:140px}.ss-fl.ss-sm .ss-t{padding-left:78px;margin-right:36px}
+  .body-s .ss-t p{font-size:17px}.body-s .ss-s{font-size:16px}
+  .ss-1{--x:100;--w:490;--y:470px}.ss-2{--x:670;--w:320;--y:540px}.ss-3{--x:951;--w:389;--y:760px}.ss-4{--x:520;--w:470;--y:1000px}
+  .ss-5{--x:100;--w:450;--y:1220px}.ss-6{--x:630;--w:360;--y:1290px}.ss-7{--x:951;--w:389;--y:1530px}.ss-8{--x:590;--w:400;--y:1900px}
+  .ss-end{position:absolute;left:calc(100*var(--u));bottom:0;padding:0 0 30vh}
+  .body-s .ss-x{font-size:17px;max-width:25em;margin-bottom:110px}
+}
+
+/* ---- the end */
+@media (max-width:999px){.ss-end{padding:96px 24px 36vh}}
+.body-s .ss-e{font:400 clamp(36px,10.4vw,46px)/1.06 var(--se);letter-spacing:-.012em;color:var(--off);transition:color 1s ease}
+.ss-all .ss-e{color:var(--ink)}
+.body-s .ss-x{margin-bottom:92px;font-size:16px;line-height:1.45;color:var(--soft);max-width:19em}
+
+@media (prefers-reduced-motion:reduce){.ss-dot,.ss-t1,.ss-t2,.ss-t3{opacity:1}}
