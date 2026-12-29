@@ -1,10 +1,6 @@
-// Body ae, the last third: wins, stage, how I work, contact, goodbye. Each act is about three seconds (see AE.part in ae.js)
-AE.part(40,{name:'wins',q:'Did you win anything?',
-  a:'Two national hackathons: Smart India Hackathon 2024 and '+AE.tap('Smart Agro Hackathon 2023')+'.',say:'That is all the dancing.',
-  act:async function(g,k){ g.play('dance'); if(!await g.wait(3200)) return false; return true; }});
-
-AE.part(42,{name:'stage',q:'Do you talk on stage too?',
-  a:'Twice at Microsoft Season of AI. I was also organising host of '+AE.tap('three international IEEE conferences')+', about 900 people in all.',say:'Can you hear me at the back?',
+// Body ae, the last third: wins and stage, how I work, contact, goodbye. Each act is about three seconds (see AE.part in ae.js)
+AE.part(40,{name:'wins',q:'What about outside work?',
+  a:'I won two national hackathons, Smart India Hackathon 2024 and Smart Agro Hackathon 2023. I spoke '+AE.tap('twice at Microsoft Season of AI')+' and was organising host of three international IEEE conferences, about 900 people in all.',say:'Can you hear me at the back?',
   act:async function(g,k){ g.play('talk'); if(!await g.wait(1300)) return false; g.play('idle',{fade:.4}); if(!await g.wave(1700)) return false; return true; }});
 
 AE.part(44,{name:'approach',id:'approach',q:'How do you work?',
