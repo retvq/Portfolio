@@ -1,7 +1,7 @@
 // Body l, "By numbers".
 // One number per project, drawn very large and cut out of the page like a stencil, with that project's painted sky behind it.
 // Nothing is explained here: a number, what it counts, and the name of the project, which opens its story.
-// It is a countdown, 100, 60+, 3, 2, 1, 0. Then it is night and the stars are out, and then it is morning, which is now.
+// It is a countdown: 100, 60+, a word in between, then 3, 2, 1, 0 without a stop. Then it is night and the stars are out, and then it is morning, which is now.
 (function(){
 
   // The numerals, drawn for this page: thick where the stroke goes down, a hair where it goes across.
@@ -49,12 +49,12 @@
   function cut(text,sky,o){
     o=o||{}; var n=outline(text,o.gap||30), h=o.h||1000, W=n.w+40, H=h+68;      // a little margin all round
     var box=' viewBox="-20 -34 '+W+' '+H+'" aria-hidden="true">';
-    var far=Site.sky(sky,0); if(/^l-/.test(sky)) far=far.replace('data-sky','data-wide data-sky');      // the two skies made for this page come in one size
-    return '<div class="l-cut" style="aspect-ratio:'+W+'/'+H+'"><div class="l-hole"><div class="l-far">'+far+'</div><svg class="l-deep"'+box+'<path d="'+n.d+'"/></svg></div>'+
+    var far=Site.sky(sky,0); if(/^l-/.test(sky)) far=far.replace('data-sky','data-wide data-sky');      // the skies made for this page come in one size
+    return '<div class="l-cut" style="aspect-ratio:'+W+'/'+H+'"><div class="l-hole"><div class="l-far">'+far+'</div><svg class="l-deep"'+box+(o.shade||'')+'<path d="'+n.d+'"/></svg></div>'+
       '<svg class="l-paper"'+box+(o.lit||'')+
       '<path class="l-sheet" fill-rule="evenodd" d="M-300-300H'+(n.w+300)+'V'+(h+300)+'H-300z'+n.d+'"/>'+(o.on||'')+'</svg></div>';
   }
-  function mon(id){ return '<div class="l-mon" data-cover="'+id+'-calm"></div>'; }
+  function mon(id){ return '<div class="l-mon" data-cover="'+id+'-calm-b"></div>'; }
 
   // The 3 comes in three versions, like everything UtilDraw makes. The one you pick is painted, the others wait
   function pick(k,i){
@@ -93,25 +93,25 @@
     d:'One number per project, with its sky showing through.',
 
     html:function(){
-      return number('l-100',cut(['1','0','0'],'day')+script('about')+mon('utilpulse'),
-          say('About 100',['people use it every day:','a live view of the workday.'],'utilpulse','UtilPulse'))+
-        number('l-60',cut(['6','0','+'],'dusk')+mon('devhack'),
+      return number('l-100',cut(['1','0','0'],'l-100')+script('about')+mon('utilpulse'),
+          say('About 100',['people see where their day&nbsp;goes.'],'utilpulse','UtilPulse'))+
+        number('l-60',cut(['6','0','+'],'l-60')+mon('devhack'),
           say('60+',['companies backed our college hackathon.','I signed most of them.'],'devhack','DevHack'))+
+        '<section class="l-s l-how" id="approach" data-off="170"><h2 class="rv">I ask first, <em class="sc">then build</em></h2></section>'+
         '<section class="l-s l-3"><div class="l-n" role="group" aria-label="Three ways to draw a 3">'+['3','lean','hand'].map(pick).join('')+'</div>'+
-          say('3',['versions of every flowchart.','You pick one.'],'utildraw','UtilDraw')+'</section>'+
+          say('3',['versions of any flowchart','you describe. Pick one.'],'utildraw','UtilDraw')+'</section>'+
         number('l-2',cut(['2'],'l-2')+script('about')+mon('meetingiq'),
           say('About 2',['minutes after an <span class="l-nb">hour-long</span> call, everyone has their own summary.'],'meetingiq','MeetingIQ'))+
-        number('l-1',cut(['tower'],'l-1',{h:1460,lit:lights(),on:floors()}),
-          say('1',['test, side&nbsp;by&nbsp;side with&nbsp;Salesforce.','They chose&nbsp;mine.'],'crm','Real estate CRM'))+
-        '<section class="l-s l-how" id="approach" data-off="170"><h2 class="rv">I ask first, <em class="sc">then build</em></h2><p class="rv">Before I built the real estate CRM, I sat with the client’s team twice.</p></section>'+
-        number('l-0',cut(['0'],'day'),
-          say('0 left.',['When the AI quota runs out,','your PDF still answers questions.'],'rag','Multi-modal RAG'))+
+        number('l-1',cut(['tower'],'l-1',{h:1460,shade:'<linearGradient id="l-dusk" x2="0" y2="1"><stop offset=".12" stop-color="#0F3F78"/><stop offset=".34" stop-color="#7A5226"/></linearGradient>',lit:lights(),on:floors()}),
+          say('1',['test, side&nbsp;by&nbsp;side with&nbsp;Salesforce.','The&nbsp;client chose&nbsp;my&nbsp;CRM.'],'crm','Real estate CRM'))+
+        number('l-0',cut(['0'],'day')+script('left'),
+          say('0 left.',['When the AI quota is gone,','your PDF still takes questions.'],'rag','Multi-modal RAG'))+
         '<section class="l-s l-500"><div class="l-n l-tap">'+Site.sky('night',0)+stars()+'</div>'+
           say('500+',['proposals nationwide.','Ours, the yellow one, won.'],'sih','Smart India Hackathon')+'</section>'+
-        '<section class="l-s l-also">'+[['One more','national&nbsp;win, at&nbsp;Smart&nbsp;Agro&nbsp;Hackathon.'],['Twice','a speaker at Microsoft&nbsp;Season&nbsp;of&nbsp;AI.'],['Three','IEEE conferences, as&nbsp;organising&nbsp;host.']].map(function(a){
-            return '<h3 class="rv"><b>'+a[0]+'</b> '+a[1]+'</h3>'; }).join('')+'</section>'+
+        '<section class="l-s l-also"><h3 class="rv"><b>One more</b> national&nbsp;win, at&nbsp;Smart&nbsp;Agro&nbsp;Hackathon.</h3>'+
+          '<p class="rv">I’ve hosted about 900 people, at three international IEEE&nbsp;conferences, and spoken twice at Microsoft&nbsp;Season&nbsp;of&nbsp;AI.</p></section>'+
         '<section class="l-s l-5"><div class="l-n">'+cut(['5'],'dawn')+script('now, about')+'</div>'+
-          say('Now, about 5',['documents per loan application.','At&nbsp;L&amp;T&nbsp;Finance, I’m building the&nbsp;part&nbsp;that&nbsp;compares&nbsp;them.'],'','','On-site, for Utilitarian Labs.')+'</section>';
+          say('Now, about 5',['documents per loan application.','My part compares them.'],'','','On-site at L&amp;T&nbsp;Finance, for Utilitarian&nbsp;Labs.')+'</section>';
     },
 
     init:function(R){
@@ -130,16 +130,20 @@
       // Behind the stencil the sky stays back a little while the page goes by, so a number reads as a window and not as a print
       var parts=all('.l-s'), now=null, cuts=all('.l-cut').map(function(e){ return {e:e,far:e.querySelector('.l-far'),sky:e.querySelector('.sky')}; });
       if(!quiet) parts.forEach(function(s){ s.classList.add('l-wait'); });
+      // The night is the one dark thing here: while it goes by behind the bar, the header's pale mist steps aside
+      var night=R.querySelector('.l-500 .l-n'), dark=false;
       function frame(){
+        var n=night.getBoundingClientRect(), is=n.top<104&&n.bottom>50;
+        if(is!==dark) Site.clear(dark=is);
         if(quiet) return false;
-        var H=innerHeight, m=H*.52, best=null, near=1e9, l=cuts.filter(function(c){ return !c.sky.classList.contains('off'); });
+        var H=innerHeight, m=H*(innerWidth>H?.46:.52), best=null, near=1e9, l=cuts.filter(function(c){ return !c.sky.classList.contains('off'); });
         parts.forEach(function(s){ var r=s.getBoundingClientRect(), d=Math.max(r.top-m,m-r.bottom,0); if(d<near){ near=d; best=s; } });
         l.forEach(function(c){ var r=c.e.getBoundingClientRect(); c.y=(r.top+r.height/2-H/2)*-.15; });
         if(best!==now){ if(now) now.classList.add('l-wait'); best.classList.remove('l-wait'); now=best; }
         l.forEach(function(c){ c.far.style.transform='translate3d(0,'+c.y.toFixed(1)+'px,0)'; });
         return false;
       }
-      return {frame:frame,kill:function(){ off.forEach(function(f){ f(); }); }};
+      return {frame:frame,kill:function(){ off.forEach(function(f){ f(); }); Site.clear(false); }};
     }
   };
 })();
