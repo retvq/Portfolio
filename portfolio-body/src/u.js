@@ -62,7 +62,7 @@
       var H=R.querySelector('.uu'), rows=[].slice.call(R.querySelectorAll('.uu-r')), grip=R.querySelector('.uu-h'), quiet=Covers.quiet;
       var lines=[].slice.call(R.querySelectorAll('.uu-s')).map(function(e,i){ return {el:e,path:e.firstChild,row:rows[i]||null,d:0,v:0,load:0,at:0,drawn:-1}; });
       var W=0, S=72, s=.72, m=null, timers=[], order=0, raf=0, prev=0, rest=0;
-      var mode='on', on=0, busy=false, moving=false, touched=false, left=0;                          // on: the line he belongs to. busy: he is at work or on his way
+      var mode='on', on=0, busy=false, moving=false, touched=false, touchedDown=false, came=false, left=0;                          // on: the line he belongs to. busy: he is at work or on his way
       var cur=STAND.slice(), P={x:0,y:0,vx:0,vy:0}, A={a:0,v:0}, B={a:0,v:0}, F={x:0,y:0,ox:0,oy:0,tx:0,ty:0}, from=null, held=0, fuss=0, air=null, glued=0;
 
       function later(f,ms){ var t=setTimeout(function(){ timers.splice(timers.indexOf(t),1); f(); },ms); timers.push(t); return t; }
@@ -141,7 +141,7 @@
         F.id=e.pointerId; F.cx=e.clientX; F.cy=e.clientY; var r=H.getBoundingClientRect(); F.x=e.clientX-r.left; F.y=e.clientY-r.top;
         F.ox=P.x-F.x; F.oy=P.y-F.y; F.ty=e.pointerType==='mouse'?-4:-S*.92;                          // a finger hides what is under it, so he hangs above it
         var l=lines[on]; if(mode==='on'||mode==='hang'){ l.v-=90; } weigh(-1,0);
-        held=0; fuss=1; mode='held'; go();
+        held=0; fuss=1; came=false; mode='held'; go();
       }
       function drag(e){ if(mode==='held'&&e.pointerId===F.id){ F.cx=e.clientX; F.cy=e.clientY; } }
       function reach(){                                                                               // the finger in the page, which scrolls slowly at the edge of the screen
@@ -152,7 +152,7 @@
         var k=Math.exp(-dt*11); F.ox*=k; F.oy=F.ty+(F.oy-F.ty)*k; held+=dt;
         var x=clamp(F.x+F.ox,8,W-8), y=clamp(F.y+F.oy,60,lines[lines.length-1].y+60), w=46, ax=(x-P.x)*w*w-P.vx*2*w, ay=(y-P.y)*w*w-P.vy*2*w;
         P.vx+=ax*dt; P.vy+=ay*dt; P.x+=P.vx*dt; P.y+=P.vy*dt;
-        A.v+=(-(2600-clamp(ay,-2600,1900))*sin(A.a)-clamp(ax,-5200,5200)*cos(A.a))/(S*.54)*dt-A.v*2*dt; A.a=clamp(A.a+A.v*dt,-2,2);
+        A.v+=(-(2600-clamp(ay,-2600,1900))*sin(A.a)-(clamp(ax,-5200,5200)+2*P.vx)*cos(A.a))/(S*.54)*dt-A.v*2*dt; A.a=clamp(A.a+A.v*dt,-2,2);
         B.v+=((A.a-B.a)*150-B.v*9)*dt; B.a+=B.v*dt;                                                   // legs and arms come after
         fuss+=(Math.min(1,.1+Math.abs(A.v)*.09)-fuss)*dt*(Math.abs(A.v)*.09>fuss?6:.85);
       }
@@ -202,13 +202,13 @@
         m.pose(pose(r&&r<1?turned(cur,a.roll*r*r*(3-2*r)):cur,'hip'),0); m.place(a.x,a.y);
       }
       function land(i,x,v){
-        var l=lines[i]; mode='on'; on=i; l.at=x; weigh(i,2.4*s/.72,x); l.v+=clamp(v*.36,60,330);
-        m.pose(pose(cur),0); m.place(x,l.y+l.d); wake(i); go();
-        then([function(){ return m.play('land',{into:90,ms:640}); },function(){ work(i); }]);
+        var l=lines[i]; mode='on'; on=i; touchedDown=true; l.at=x; weigh(i,2.4*s/.72,x); l.v+=clamp(v*.36,60,330);
+        m.pose(pose(cur),0); m.place(x,l.y+l.d); wake(i); if(!came) see(i); go();
+        then([function(){ return m.play('land',{into:90,ms:580}); },function(){ work(i); }]);
       }
       // by his hands from line i, then up and over it
       function cling(i,x,ms){
-        var l=lines[i]; mode='hang'; on=i; busy=true; air=null; glued=performance.now()+ms+20; weigh(i,4.6*s/.72,x); l.v+=110; wake(i);
+        var l=lines[i]; mode='hang'; on=i; busy=true; air=null; glued=performance.now()+ms+20; weigh(i,4.6*s/.72,x); l.v+=110; wake(i); see(i);
         m.look(null); m.place(x,l.y+3,ms); m.pose('hang1',ms+40);
         then([function(){ return 420; },function(){ m.play('dangling',{ms:260}); return 760; },
           function(){ go(); return m.play('climbon',{ms:1750}); },function(){ mode='on'; weigh(i,2.4*s/.72,x); work(i,true); }]);
@@ -220,17 +220,24 @@
           function(){ go(); return m.play('climbon',{ms:1750}); },function(){ mode='on'; weigh(i,2.4*s/.72,x); work(i,true); }]);
       }
 
+      // what he is about to start should be on the screen: the page goes on just far enough, and only after you moved him
+      function see(i){
+        var l=lines[i], y=H.getBoundingClientRect().top+l.y, h=innerHeight, room=!l.row?100:l.row.classList.contains('uu-w')?(W>760?300:344):130, d=0;
+        if(y+room+20>h) d=Math.min(y+room+20-h,y-160); else if(y<130) d=y-h*.36;
+        if(Math.abs(d)>8) Site.glide(scrollY+d,900);
+      }
+
       // ---------- he sees what is wrong, sits down and gets it running
       function work(i,sits){
         var l=lines[i], r=rows[i], fresh=r&&!runs(i), x=spot(l), list=[];
         busy=true; on=i; mode='on';
         if(!sits){
-          list.push(function(){ if(r) m.look((l.x0+l.free)/2,l.y+34); return m.play('dust',{ms:900,into:120}); });
-          if(m.at.x<x-6) list.push(function(){ m.look(null); moving=true; go(); return m.walk(x,{speed:S*2}); });
-          list.push(function(){ moving=false; m.look(null); m.face(-1); return m.play('sitdown',{ms:620}); });
+          list.push(function(){ if(r) m.look((l.x0+l.free)/2,l.y+34); return m.play('dust',{ms:700,into:120}); });
+          if(m.at.x<x-6) list.push(function(){ m.look(null); moving=true; go(); return m.walk(x,{speed:S*2.5}); });
+          list.push(function(){ moving=false; m.look(null); m.face(-1); return m.play('sitdown',{ms:520}); });
         } else list.push(function(){ m.face(-1); return 160; });
         if(fresh) list.push(
-          function(){ m.prop('laptop'); m.play('typing',{ms:240}); return 460; },
+          function(){ m.prop('laptop'); m.play('typing',{ms:220}); return 360; },
           function(){ start(i); return 2300; },
           function(){ m.prop(null); m.pose('sit',420); return 60; });
         list.push(function(){ busy=false; wake(-1); idle(); if(left) follow(); return 0; });
@@ -240,7 +247,8 @@
       // ---------- on his own: to a line below he jumps off the end and catches it, a line above throws him up to it
       function send(i){
         if(mode!=='on') return; touched=true; var l=lines[on], t=lines[i], up=[], sits=/sit|typ|swing/.test(m.at.pose); wake(i);
-        if(out(on)) return come(i);
+        came=false; if(out(on)) return come(i);
+        see(i);
         m.prop(null); m.look(null); busy=true;
         if(sits&&i===on) return work(i,true);
         if(i===on) return work(i);
@@ -248,7 +256,7 @@
         if(i>on){
           up.push(function(){ moving=true; go(); return m.run(l.x1-4,{speed:S*4.4}); },function(){
             moving=false; var y=l.y-44*s, h=t.y+52*s-y, vy=-330, T=(-vy+Math.sqrt(vy*vy+2*G*h))/G; cur=FALL.slice(); m.face(1);
-            throwing({x:l.x1-4,y:y,vx:13/T,vy:vy,to:i,grab:true}); return 0; });
+            throwing({x:l.x1-4,y:y,vx:10/T,vy:vy,to:i,grab:true}); return 0; });
         } else {
           up.push(function(){ m.face(spot(t)>m.at.x?1:-1); weigh(on,17,m.at.x); return m.pose('crouch',260); },function(){ return 90; },function(){
             var y=l.y-40*s, h=l.y-t.y+S*.55, vy=-Math.sqrt(2*G*h), T=(-vy+Math.sqrt(2*G*(S*.55)))/G; cur=RISE.slice(); l.v=-420;
@@ -258,23 +266,24 @@
       }
       // from the top of the screen
       function come(i){
-        var l=lines[i], y=-H.getBoundingClientRect().top; order++; m.prop(null); m.look(null); left=0; moving=false; cur=FALL.slice();
+        var l=lines[i], y=-H.getBoundingClientRect().top; order++; m.prop(null); m.look(null); left=0; moving=false; came=true; cur=FALL.slice();
         m.face(-1); throwing({x:spot(l),y:Math.min(y-S*.2,l.y-160),vx:0,vy:260,to:i});
       }
       function out(i){ var y=H.getBoundingClientRect().top+lines[i].y; return y<70||y>innerHeight-8; }
       // whoever scrolls on is not left alone: he drops in on the next line that needs him
       function follow(){
-        if(mode!=='on'||!out(on)){ left=0; return; } if(busy) return;
+        if(mode!=='on') return; if(!out(on)){ left=0; return; }
         var top=H.getBoundingClientRect().top, h=innerHeight, best=-1, b=1e9;
-        lines.forEach(function(l,i){ var y=top+l.y, c=Math.abs(y-h*.46)+(l.row&&runs(i)?h:0); if(y>150&&y<h*.86&&c<b){ b=c; best=i; } });
-        if(best>=0) come(best);
+        lines.forEach(function(l,i){ var y=top+l.y, c=Math.abs(y-h*.38)+(l.row&&runs(i)?h:0); if(y>150&&y<h*.84&&c<b){ b=c; best=i; } });
+        if(best<0) return; if(busy&&rows[on]&&!runs(on)&&touchedDown) start(on); come(best);
       }
 
       // ---------- nobody touches him: he waves, and holds up his arms
       var UP={lean:-3,head:-20,yaw:.12,arm:[164,8],arm2:[194,-8],leg:[2,2,-24],leg2:[-3,2,-24],sm:1}, UP0={lean:-1,head:-18,yaw:.12,arm:[156,12],arm2:[200,-12],leg:[2,2,0],leg2:[-3,2,0],sm:1}, asks=0, ask=0;
-      function idle(){ clearTimeout(ask); if(touched||asks>5) return; ask=later(please,asks?6500:900); }
+      function idle(){ clearTimeout(ask); if(touched||asks>2) return; ask=later(please,asks?4200:700); }
       function please(){
         if(touched||mode!=='on'||busy) return; if(out(on)) return idle(); asks++;
+        if(asks>2) return then([function(){ m.look(m.at.x,m.at.y-S); return m.pose('shrug',300); },function(){ return 800; },function(){ m.look(null); touchedDown=true; work(on); return 0; }]);      // then he starts by himself
         then([function(){ m.look(m.at.x,m.at.y-S); if(asks>1) return 200; m.play('waving',{ms:260}); return 1500; },
           function(){ return m.pose(UP0,300); },function(){ return m.pose(UP,170); },function(){ return m.pose(UP0,170); },function(){ return m.pose(UP,170); },function(){ return m.pose(UP0,200); },
           function(){ return 700; },function(){ m.look(null); m.pose('stand',360); idle(); return 0; }]);

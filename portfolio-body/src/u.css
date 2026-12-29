@@ -5,7 +5,7 @@
 
 .uu-t{padding:max(104px,14vh) 0 124px}
 .body-u .uu-t h2{font-size:46px;line-height:1.04}
-.uu-t p{margin-top:16px;color:var(--soft)}
+.body-u .uu-t p{margin-top:16px;color:var(--soft)}
 
 /* ---- a line, and the name that hangs from it. While it is broken the name is pale and one letter is not where it should be */
 .uu-s{display:block;width:100%;height:1px;overflow:visible}
@@ -14,7 +14,7 @@
 .uu-r h3{width:max-content;max-width:100%}
 .body-u .uu-n{display:block;padding:9px 0 5px;white-space:nowrap;letter-spacing:inherit;opacity:.6;transition:opacity .5s ease}
 .uu-n i{display:inline-block;font-style:normal;transition:transform .75s cubic-bezier(.3,1.9,.5,1)}
-.uu-flip i{transform:rotate(180deg);transform-origin:50% 58%}
+.uu-flip i{transform:rotate(180deg);transform-origin:50% 47%}
 .uu-sag i{transform:translate(.06em,.2em) rotate(13deg)}
 .uu-tip i{transform:rotate(-15deg);transform-origin:0 76%}
 .uu-lean i{transform:translateX(.05em) rotate(19deg);transform-origin:50% 76%}
@@ -40,14 +40,14 @@
 @media (hover:hover){.uu-m:hover .ic{transform:translateX(4px)}}
 
 /* ---- the end */
-.uu-b{padding:70px 0 220px;max-width:11.5em}
+.body-u .uu-b{padding:80px 0 230px;max-width:11.5em}
 .uu-e h3{padding-bottom:26px}
 .uu-e li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid rgba(11,46,99,.14);white-space:nowrap}
 .uu-e li span+span{color:var(--mute)}
-.uu-z{padding:220px 0 150px}
-.uu-z p{padding-top:18px}
-.uu-z .uu-all{position:absolute;visibility:hidden;opacity:0;transition:opacity 1s ease}
-.uu-z .uu-q{padding-top:18px}
+.uu-z{padding:230px 0 34vh}
+.body-u .uu-all{top:176px;position:absolute;visibility:hidden;opacity:0;transition:opacity 1s ease}
+.body-u .uu-q{padding-top:16px}
+.all .uu-all{visibility:visible;opacity:1}
 
 /* ---- his handle: the only place where the page does not scroll under a finger */
 .uu-h{position:absolute;left:0;top:0;width:84px;height:104px;z-index:4;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -64,7 +64,7 @@
   .uu-o p{max-width:19em}
   .uu-w{height:430px;padding:0}
   .uu-k{position:absolute;right:0;top:30px;width:440px;margin:0}
-  .uu-b{padding:90px 0 260px}
+  .body-u .uu-b{padding:90px 0 260px}
   .uu-e li{padding:17px 0}
-  .uu-z{padding:260px 0 170px}
+  .uu-z{padding:260px 0 30vh}
 }
