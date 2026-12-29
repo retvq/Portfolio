@@ -177,7 +177,7 @@
       function q(e,s){ return e.querySelector(s); }
       var list=NS.call(root.querySelectorAll('.o-stage')).map(function(e){
         var twin=quiet&&e.previousElementSibling;
-        return {e:e,sec:e.parentNode,win:q(e,'.o-win'),air:q(e,'.o-air'),shade:q(e,'.o-shade'),fill:q(e,'.o-fill'),rest:NS.call(e.querySelectorAll('.o-rest')),eye:q(e,'.o-eye'),near:q(e,'.o-near'),links:q(e,'.o-far'),d:STAGES[e.getAttribute('data-k')].pic().eye,fix:quiet?(twin?1:0):null,p:-1};
+        return {e:e,sec:e.parentNode,win:q(e,'.o-win'),air:q(e,'.o-air'),shade:q(e,'.o-shade'),fill:q(e,'.o-fill'),rest:NS.call(e.querySelectorAll('.o-rest')),eye:q(e,'.o-eye'),near:q(e,'.o-near'),links:q(e,'.o-far'),d:STAGES[e.getAttribute('data-k')].pic().eye,fix:quiet?(twin?1:0):null,p:-1,m:null};      // m: how much of the way has run, 0 to 1
       });
 
       // where the h of the odd name stands is only known once the font is there
@@ -195,7 +195,7 @@
           var dx=s.d[0]*k, dy=bar+s.d[1]*k, cx=i.offsetLeft+i.offsetWidth/2-w.offsetLeft, cy=i.offsetTop+i.offsetHeight/2-w.offsetTop;
           s.big=i.offsetWidth/(s.d[2]*k); s.aside=dx-cx;
           w.style.transformOrigin=s.shade.style.transformOrigin=(dx*s.big-cx)/(s.big-1)+'px '+(dy*s.big-cy)/(s.big-1)+'px';
-          s.tall=s.e.offsetHeight; s.way=s.sec.offsetHeight-s.tall; s.turn=s.way*.45; s.low=s.near?s.near.offsetTop+s.near.offsetHeight+24:0; s.p=-1; s.m=null;
+          s.tall=s.e.offsetHeight; s.way=s.sec.offsetHeight-s.tall; s.turn=s.way*.45; s.low=s.near?s.near.offsetTop+s.near.offsetHeight+24:0; s.p=-1;
         });
       }
 
@@ -218,11 +218,14 @@
       }
       var clear=false, then=0;                 // clear: is the header's mist away from behind the bar?
       function frame(now){
-        var H=innerHeight, at=list.map(function(s){ return s.sec.getBoundingClientRect(); }), here=come.map(function(e){ return e.getBoundingClientRect().bottom<H*.9; }), step=then&&now>then?(now-then)/PLAY:.02, more=false;
+        var H=innerHeight, at=list.map(function(s){ return s.sec.getBoundingClientRect(); }),
+            here=come.map(function(e){ return e.getBoundingClientRect().bottom<H*.9; }),
+            step=then&&now>then?(now-then)/PLAY:.02, more=false;
         // words come when they have room below them, so the edge of the screen never cuts them
         come.forEach(function(e,i){ e.classList.toggle('o-here',quiet||here[i]); });
         list.forEach(function(s,i){
-          var x=-at[i].top, live=at[i].top<H&&at[i].bottom>0, far=s.fix===null?x>s.turn-(s.m>.5?50:0):s.fix===1;      // a little later on the way back, so that it cannot flicker
+          var x=-at[i].top, live=at[i].top<H&&at[i].bottom>0;
+          var far=s.fix===null?x>s.turn-(s.m>.5?50:0):s.fix===1;        // a little later on the way back, so that it cannot flicker
           s.e.classList.toggle('o-live',live);
           if(s.fix===null){
             if(s.m===null||!live) s.m=far?1:0;                          // nobody was looking
