@@ -106,7 +106,7 @@
 
       // ---------- from one ledge to its neighbour
       async function hop(a,b){
-        var A=G[a], B=G[b], U=G[Math.min(a,b)], D=G[Math.max(a,b)], down=B===D, far=D.y-U.y, v=view(), hidden=A.y<v.t-S||A.y-S>v.b;
+        var A=G[a], B=G[b], U=G[Math.min(a,b)], D=G[Math.max(a,b)], down=B===D, far=D.y-U.y, v=view(), hidden=A.y<v.t+6||A.y-S>v.b;      // hidden: what he does before he comes into sight takes no time
         var x=U.out, land=Math.max(D.x0+10,Math.min(D.x1-10,x)), k=s();
         if(!hidden) await up(); else m.pose('stand',0);
         if(Math.abs(x-land)>12) await leap(A,B,down?x:land,down?land:x,hidden);
@@ -114,9 +114,9 @@
           if(hidden) m.place(x,A.y); else await walk(x);
           // he faces the page, so that his back is where there is nothing
           var d=x>(U.x0+U.x1)/2?-1:1;
-          if(!down) await climb(A,B,x,d);
+          if(!down) await climb(A,B,x,d,hidden,v);
           else if(far>S*3.1) await slide(A,B,x,d,hidden,v);
-          else await letDown(A,B,x,d);
+          else await letDown(A,B,x,d,hidden);
         }
         here=b;
       }
@@ -141,11 +141,14 @@
       }
 
       // not so deep: down on his hands, and let go
-      async function letDown(A,B,x,d){
+      async function letDown(A,B,x,d,hidden){
         var k=s(), P=Man.poses.hang, f, y0;
-        m.face(-d); m.look(x-d*16,B.y); await look(420); m.look(null); m.face(d); await wait(120);
-        await step(m.pose('crouch',280));
-        m.reach({near:[x,A.y],far:[x-d*5,A.y]}); await step(m.pose('hang',560)); m.reach(null); await look(260);
+        if(hidden){ m.face(d); m.pose('hang',0); await wait(120); }
+        else {
+          m.face(-d); m.look(x-d*16,B.y); await look(420); m.look(null); m.face(d); await wait(120);
+          await step(m.pose('crouch',280));
+          m.reach({near:[x,A.y],far:[x-d*5,A.y]}); await step(m.pose('hang',560)); m.reach(null); await look(260);
+        }
         // from now on he is measured at his feet
         f={}; for(var q in P) f[q]=P[q]; f.on='feet';
         y0=m.point('hip')[1]+low(P)*k; m.pose(f,0); m.place(x,y0);
@@ -155,11 +158,15 @@
       function low(p){ return Math.max.apply(0,[p.leg,p.leg2].map(function(l){ var r=Math.PI/180; return 21*Math.cos(l[0]*r)+21*Math.cos((l[0]-l[1])*r)+2.6; })); }
 
       // up: a rope, hand over hand, and the last bit is a pull
-      async function climb(A,B,x,d){
+      async function climb(A,B,x,d,hidden,v){
         var k=s(), y0=A.y-72*k, y1=B.y+24*k, D=13*k;
-        m.face(d); m.look(x,B.y); await look(260);
-        m.pose('pointup',260); await wait(200); throwRope(x,B.y,A.y,false,360); await wait(330);
-        m.look(null); m.pose('climb',300); m.place(x,y0,300); await wait(310);
+        m.face(d);
+        if(hidden){ y0=Math.max(y1+S*.6,Math.min(y0,v.b+S*.2)); throwRope(x,B.y,A.y,false); m.pose('climb',0); m.place(x,y0); }
+        else {
+          m.look(x,B.y); await look(260);
+          m.pose('pointup',260); await wait(200); throwRope(x,B.y,A.y,false,360); await wait(330);
+          m.look(null); m.pose('climb',300); m.place(x,y0,300); await wait(310);
+        }
         m.play('climbing',{ms:200});
         await tween((y0-y1)/S*(hurry?330:430),function(t){
           var y=y0+(y1-y0)*t, u=(y0-y)/(2*D);
@@ -190,12 +197,13 @@
           m.look(px,g.y); m.pose(BEND,360); await wait(260); m.reach({near:[px,y]}); await wait(300);
           e.classList.add('in'); await tween(260,function(t){ m.reach({near:[px+g.in*8*Z*soft(t),y]}); });
           light(i); await wait(260); m.reach(null); m.look(null); await step(m.pose('stand',420));
-          m.look(g.x0+(g.x1-g.x0)*.5,g.y+120); await wait(1500); m.look(null);
+          m.look(g.x0+(g.x1-g.x0)*.5,g.y+120); await linger(i,1500); m.look(null);
         } else {
           var p=m.play('kick',{ms:700}); await wait(360); light(i); await step(p);
-          m.look(g.spot+g.in*40,g.y-14); await wait(900); m.look(null);
+          m.look(g.spot+g.in*40,g.y-14); await linger(i,900); m.look(null);
         }
       }
+      async function linger(i,ms){ for(;ms>0&&(sight[i]||!alone);ms-=100) await wait(100); }      // he looks at it for a while, if anybody else does
       function light(i){
         var e=L[i], v=e.querySelector('.ss-m'); e.classList.add('on','in'); e.classList.remove('ask'); e.querySelector('.ss-n').setAttribute('aria-pressed','true');
         if(v){ v.setAttribute('data-cover',PLACES[i].id+'-calm'); Site.wire(e); }
@@ -236,7 +244,7 @@
       // Somebody who has just tapped likes to say it himself, so he waits longer then
       function next(){
         var v=view(), n=performance.now(), gone=m.at.y<v.t+S*.4||m.at.y-S*.4>v.b, all=!off(), best=-1;
-        if(n-scrolled<350||n-tapped<6500) return -1;
+        if(n-scrolled<350||(n-tapped<6500&&!gone)) return -1;
         G.forEach(function(g,i){
           var want=!lit(i)||gone||(all&&i===LAST&&here!==LAST);
           if(sight[i]&&want&&(i!==here||!lit(i))&&n-sight[i]>(gone?400:1900)&&(best<0||rank(i)<rank(best))) best=i;
@@ -246,7 +254,7 @@
       function rank(i){ return Math.abs(i-here)+(lit(i)?20:0); }
       function see(){
         var v=view(), n=performance.now();
-        G.forEach(function(g,i){ if(g.y>v.t+S&&g.y<v.b-(PLACES[i].win?130:46)) sight[i]=sight[i]||n; else sight[i]=0; });
+        G.forEach(function(g,i){ var w=PLACES[i].win; if(g.y>v.t+(w?12:S*.8)&&g.y<v.b-(w?130:46)) sight[i]=sight[i]||n; else sight[i]=0; });
       }
       function think(){
         if(dead||document.hidden||document.documentElement.classList.contains('s-open')) return;
