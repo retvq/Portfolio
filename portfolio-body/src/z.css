@@ -47,7 +47,7 @@
 .z-d .z-s{color:var(--ink);font-size:18px}
 
 /* ---- the end of the line */
-.z-e{padding:calc(40*var(--v)) 0 calc(52*var(--v))}
+.z-e{padding:calc(46*var(--v)) 0 calc(66*var(--v))}
 .z-e .z-t{padding:0 var(--m)}
 .z-st2{position:relative;height:calc(var(--s)*1.9);width:62%;margin-top:34px}
 .z-st2 .z-line{top:calc(100% - var(--s)*.62)}

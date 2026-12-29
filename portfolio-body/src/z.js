@@ -42,7 +42,7 @@
     html:function(){
       return '<section class="z-a" id="work" data-off="0">'+
           '<div class="z-st" aria-hidden="true"><div class="z-fl"><i class="z-line"></i>'+SHOW.map(piece).join('')+
-            '<svg class="z-rope" hidden><path/></svg></div></div>'+
+            '<svg class="z-rope" style="display:none"><path/></svg></div></div>'+
           '<div class="z-u"><div class="z-tx" aria-live="polite"><h2><button class="z-n" data-story="'+SHOW[0].id+'">'+short(SHOW[0])+'</button></h2><p class="z-s">'+SHOW[0].t+'</p></div>'+
           '<button class="z-next">Next, please'+Site.ico.arr+'</button></div></section>'+
         '<section class="z-b"><p class="z-s">Or ask for one by name.</p><ul class="z-l">'+
@@ -107,7 +107,7 @@
         if(!man||free) return;
         man.place(B.x,H); if(B.run) man.scrub('run',B.run+99); else man.pose(pose(),0);
         var p=hands&&hands(); man.reach(p?{near:p[0],far:p[1]}:null);
-        if(tow){ rope.removeAttribute('hidden'); tow(rope.firstChild,p); } else rope.setAttribute('hidden','');
+        if(tow){ rope.style.display=''; tow(rope.firstChild,p); } else rope.style.display='none';
       }
       function hang(){ if(el) el.style.transform='translate3d('+(V.x-w/2).toFixed(2)+'px,'+(-V.y).toFixed(2)+'px,0) rotate('+(V.r+V.sw).toFixed(3)+'deg) scale('+V.k+')'; }
       function under(d){ return function(){ var a=B.x-d-S*.13, b=B.x-d+S*.13, e=V.x+w*V.k/2-4; a=Math.min(a,e-S*.2); b=Math.min(b,e); return [[a,H-edge(a)],[b,H-edge(b)]]; }; }
@@ -145,7 +145,7 @@
       var REST=.3;                                       // so far from the window he stands when it is down
       function* come(){
         var p=SHOW[cur], o=HOW[p.how]||HOW.over, k=p.k||1, m=w*k, end, X, f;
-        el=wins[cur]; V.k=k; V.sw=V.vs=V.vx=0; el.classList.add('on'); Covers.hold(el.querySelector('.win'),false); say(cur);
+        el=wins[cur]; V.k=k; V.sw=V.vs=V.vx=0; el.classList.add('on'); Covers.hold(el.querySelector('.win'),false); say(want); hurry=false;
         end=x0+m+S*REST; free=false; tow=null; if(man){ man.alive(false); man.face(-1); man.el.style.zIndex=''; }
         B.g=.2; B.sp=.07; B.head=0; B.a1=2; B.a2=14; B.b1=6; B.b2=12; B.walk=1;
 
@@ -164,15 +164,15 @@
         }
         if(p.how==='rope'){                              // he is in front, the window follows
           B.x=W+S*.2; B.hip=.88; B.lean=33; B.head=-14; B.len=.31; B.lift=.045; V.y=0; V.r=0;
-          var gap=S*1.05; hands=function(){ return [[B.x-S*.06,H-S*.62],[B.x-S*.0,H-S*.56]]; };
-          tow=function(path,h){ var a=h[1], b=[V.x-m/2+3,H-S*.42], c=[(a[0]+b[0])/2,(a[1]+b[1])/2+3]; path.setAttribute('d','M'+a+'Q'+c+' '+b); };
+          var gap=S*.8, slack=0; hands=function(){ return [[B.x-S*.06,H-S*.62],[B.x-S*.0,H-S*.56]]; };
+          tow=function(path,h){ var a=h[1], b=[V.x-m/2+3,H-S*.42], c; b=[b[0]+(a[0]-b[0])*slack,b[1]+(a[1]-b[1])*slack]; c=[(a[0]+b[0])/2,(a[1]+b[1])/2+3+slack*9]; path.setAttribute('d','M'+a+'Q'+c+' '+b); };
           yield walk(x0-gap,1.7,function(){ V.x=B.x+gap+m/2; });
-          yield move(200,{walk:0,lean:16,head:0});
+          yield move(180,{walk:0,lean:16,head:0});
+          yield move(240,{lean:-2,hip:.985},function(e){ slack=e; });
           tow=null; hands=null;
-          yield move(260,{lean:-2,hip:.985});
           if(want!==cur) return;
           if(man){ man.el.style.zIndex=-1; man.face(1); }                           // round behind it, back to his side
-          yield walk(end,2.1,null,soft,{walk:1,lean:4,hip:.96,len:.34});
+          yield walk(end,2.5,null,function(k){ return k*.5+soft(k)*.5; },{walk:1,lean:4,hip:.95,len:.38});
           yield move(120,{walk:0});
           if(man){ man.el.style.zIndex=''; man.face(-1); }
           yield move(200,{});
@@ -205,27 +205,41 @@
 
       // ---- down it is. He wipes his hands, shows it, leans on it, waits
       function* settle(){
-        var right=V.x+w*V.k/2;
-        yield own(1150,function(){ man.play('dust'); },'cut');
-        yield own(1500,function(){ man.pose('point',260); },'cut');
-        yield own(1e9,function(){ man.face(1); man.place(right+S*.125,H,380); man.pose('lean',420); },'wait');
+        var right=V.x+w*V.k/2, high=h*V.k, x=right-S*.34, a, b;
+        yield own(1150,function(){ man.play('dust'); },'cut'); if(want!==cur) return;
+        yield own(1500,function(){ man.pose('point',260); },'cut'); if(want!==cur) return;
+        yield own(8500,function(){ man.face(1); man.place(right+S*.125,H,380); man.pose('lean',420); },'cut'); if(want!==cur) return;
+        // nobody asks for anything: up he goes, and sits on it
+        yield own(420,function(){ man.face(-1); man.place(right+S*.16,H,260); man.pose({lean:-4,head:-24,arm:[150,16],arm2:[120,40],leg:[-3,2],leg2:[6,3]},300); });
+        a=H-S*.86; b=H-high+S*.1;
+        yield [Math.max(300,(a-b)/(S*1.25)*1000),function(k){ man.place(right+S*.02,a+(b-a)*k); man.scrub('climbing',(a-b)*k/(S*.62)); }];
+        high1=true;
+        yield own(2150,function(){ man.place(x,H-high,240); man.play('climbon',{into:200}); });
+        yield own(1e9,function(){ },'wait');
+      }
+      var high1=false;                                    // he is up there
+      function* jump(at){
+        var x=man?man.at.x:at, y=H-h*V.k; high1=false; done=false;
+        var done; yield [300,function(k){ if(!done){ done=true; free=true; if(man){ man.reach(null); man.play('land',{ms:1000,into:80}); } } if(man) man.place(x+(at-x)*k,y+(H-y)*k*k); }];
+        yield [330,function(){}];
       }
 
       // ---- away with it: a sigh, under it, up, and off to the left
       function* go(){
         var m=w*V.k, xl=V.x-m/2, at=xl+m+S*REST, y1;
-        tow=null; hands=null; B.x=at; B.walk=0; B.lean=2; B.head=0; B.hip=.985; B.sp=.06; B.a1=2; B.a2=14; B.b1=6; B.b2=12;
-        yield mine(200);
-        yield move(300,{lean:8,head:22,hip:.95,a1:10,b1:14},null,out);             // well
-        tx.classList.add('z-off');
-        yield move(280,{lean:72,head:-34,hip:.5,sp:.13});
+        tow=null; hands=null; B.run=0; B.x=at; B.walk=0; B.lean=2; B.head=0; B.hip=.985; B.sp=.06; B.a1=2; B.a2=14; B.b1=6; B.b2=12;
+        if(high1) yield* jump(at);
+        yield mine(190);
+        yield move(300,{lean:9,head:24,hip:.95,a1:10,b1:14},null,out);             // well
+        yield move(250,{lean:72,head:-34,hip:.5,sp:.13});
         hands=under(S*.1);
-        yield move(130,{hip:.47});
-        yield move(400,{lean:4,head:0,hip:.92,sp:.08},function(e){ tilt(xl,0,xl+m-3,1+(top()-1)*e); });
-        B.len=.3; B.lift=.05; hands=under(0);
-        yield walk(xl+m/2,1.8,function(t){ y1=top(); tilt(xl,y1*soft(t),Math.min(B.x+S*.02,xl+m-3),y1); },soft,{walk:1,hip:.89,lean:7,head:8});
+        yield move(120,{hip:.46});
+        say(want);
+        yield move(380,{lean:4,head:0,hip:.92,sp:.08},function(e){ tilt(xl,0,xl+m-3,1+(top()-1)*e); });
+        B.len=.34; B.lift=.055; hands=under(0);
+        yield walk(xl+m/2,2,function(t){ y1=top(); tilt(xl,y1*soft(t),Math.min(B.x+S*.02,xl+m-3),y1); },soft,{walk:1,hip:.88,lean:7,head:8});
         var g0=B.g;
-        yield walk(-Math.max(m/2,S*.4)-4,2.2,function(){ V.x=B.x; V.y=top(); V.r=1.1*Math.sin(Math.PI*(B.g-g0)); },function(t){ return t*(.6+.4*t); },{len:.36});
+        yield walk(-Math.max(m/2,S*.4)-4,2.1,function(){ V.x=B.x; V.y=top(); V.r=1.1*Math.sin(Math.PI*(B.g-g0)); },function(t){ return t*(.7+.3*t); },{len:.39});
       }
 
       function* play(){
@@ -241,20 +255,23 @@
       function put(e){ if(!e) return; e.classList.remove('on'); Covers.hold(e.querySelector('.win'),true); }
 
       // ---- the words under the line
+      var said=0;
       function say(i){
-        var p=SHOW[i]; tx.classList.remove('z-off'); name.textContent=short(p); name.setAttribute('data-story',p.id); words.textContent=p.t;
+        if(said===i) return; said=i;
+        var p=SHOW[i], set=function(){ if(said!==i) return; name.textContent=short(p); name.setAttribute('data-story',p.id); words.textContent=p.t; tx.classList.remove('z-off'); };
         names.forEach(function(b,n){ if(n===i) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+        if(quiet) set(); else { tx.classList.add('z-off'); later(set,230); }
       }
 
       // ---- the clock
-      var scene=null, now=null, t=0, last=0, rush=1, wake=0;
+      var scene=null, now=null, t=0, last=0, rush=1, hurry=false;
       function next(){ var n=scene.next(); now=n.done?null:n.value; }
       function frame(n){
         if(gone||quiet) return false;
         if(!ended&&man&&end2.getBoundingClientRect().bottom<innerHeight*.94) finale();
         if(!begun){ var r=floor.getBoundingClientRect(); if(r.bottom>innerHeight*.98||r.bottom<0) return false; begun=true; scene=play(); next(); last=n; }
         var dt=Math.min(48,Math.max(0,n-last)); last=n;
-        var hurry=want!==cur; rush+=((hurry&&now&&!now.first?1.9:1)-rush)*Math.min(1,dt/160);
+        rush+=((hurry?1.8:1.08)-rush)*Math.min(1,dt/200);
         t+=dt*rush;
         for(var i=0;now&&i<9;i++){
           if(now[2]&&want!==cur){ now[1](1); next(); t=0; continue; }             // he was only waiting
@@ -269,6 +286,7 @@
       }
       function ask(i,far){
         want=(i+SHOW.length)%SHOW.length; if(!begun) cur=want;
+        if(begun&&now&&!now[2]){ hurry=true; say(want); }
         if(quiet||!window.Man||!Man.mount){ if(want!==cur){ put(wins[cur]); cur=want; still(); } }
         last=performance.now(); Site.kick();
       }
