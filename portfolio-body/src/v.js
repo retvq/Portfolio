@@ -23,7 +23,7 @@
     {w:'devhack',t:'We had never seen a sponsor deck. Over 60 partners signed.'},
     {w:'rag',t:'Ask a PDF something. It shows you where the answer was.'},
     {big:'These days I’m at L&amp;T_Finance.',t:'On-site, for Utilitarian_Labs.'},
-    {big:'Now and then I_hold a_microphone.',t:'Twice at Microsoft Season of_AI, and as host of three IEEE_conferences.'},
+    {big:'I also hold microphones.',t:'Twice at Microsoft Season of_AI, and as host of three IEEE_conferences.'},
     {cls:'v-end',end:1,big:'That’s all the rope I_have.',t:'The rest is easier to talk about.'}
   ];
   function project(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
@@ -50,13 +50,13 @@
     html:function(){
       return '<div class="v-p">'+PAGE.map(section).join('')+
         '<div class="v-in" aria-hidden="true"></div>'+
-        '<div class="v-air" aria-hidden="true"><div class="v-st"><i class="v-x"></i><svg class="v-rope"><path class="v-r1"/><path class="v-r2"/><g class="v-ks"></g></svg></div></div></div>';
+        '<div class="v-air" aria-hidden="true"><div class="v-st"><i class="v-x"></i><button class="v-grab" tabindex="-1"></button><svg class="v-rope"><circle class="v-pin" r="3.4"/><path class="v-r1"/><path class="v-r2"/><g class="v-ks"></g></svg></div></div></div>';
     },
 
     init:function(R){
       function q(s){ return R.querySelector(s); }
       function all(s){ return [].slice.call(R.querySelectorAll(s)); }
-      var quiet=Covers.quiet, page=q('.v-p'), st=q('.v-st'), inn=q('.v-in'), ks=q('.v-ks'), r1=q('.v-r1'), r2=q('.v-r2');
+      var quiet=Covers.quiet, page=q('.v-p'), st=q('.v-st'), inn=q('.v-in'), ks=q('.v-ks'), r1=q('.v-r1'), r2=q('.v-r2'), pin=q('.v-pin'), grab=q('.v-grab');
 
       // ---------- the measures of the page
       var W,H,SZ,U,RX,LEN,TOP,END,GY,HOME,HIP,UP=0,seats=[],knots=[],shoves=[],names=[];
@@ -65,12 +65,12 @@
         var above=page.getBoundingClientRect().top+scrollY, whole=above>innerHeight*1.5;      // whole: the header is there
         W=page.offsetWidth; H=innerHeight; LEN=page.offsetHeight; RX=q('.v-x').offsetLeft; SZ=W<761?74:98; U=SZ/100; HIP=47*U;
         HOME=W<761?H*.4:H*.38;
-        page.style.setProperty('--up',whole?1.13:0); UP=whole?H*1.13:0; TOP=whole?-H*.34:H*.1;      // under the header the rope begins at its torn paper
+        UP=whole?Math.round(W<760?H*1.04+66:H*1.1+98):0; page.style.setProperty('--up',UP+'px'); TOP=whole?-H*.34:H*.1;      // under the header the rope begins at the edge of its torn paper
         GY=at(q('.v-ground'))[1]; END=GY-SZ*1.62;
         seats=all('.v-m').map(function(m){ var p=at(m); return {x:p[0]+m.offsetWidth-SZ*.36,y:p[1]}; });
         var S_=all('.v-s'); knots=[2,6,9].map(function(i){ return at(S_[i])[1]-H*.12; }).concat(END+9);
         shoves=all('.v-push').map(function(e){ var p=at(e); return {e:e,x:p[0]+e.offsetWidth,y:p[1]+e.offsetHeight*.55}; }).filter(function(w){ return w.x>W*.45; });
-        names=all('h2,h3').map(function(e){ var p=at(e); return {x:p[0]+Math.min(e.offsetWidth,SZ*3),y:p[1]+e.offsetHeight*.5}; });
+        names=all('h2,h3').map(function(e){ var p=at(e); return {x:p[0]+Math.min(e.offsetWidth,SZ*3),y:p[1]+e.offsetHeight*.5,test:!!e.closest('#approach')}; });
         ks.innerHTML=knots.map(function(){ return '<g><path class="v-k" d="M-3.6 1.8C-5.4 -2.6 .8 -4.6 3.4 -2C5.6 .6 1.6 4.4 -1.4 3.4C-3.2 2.8 -3.8 1.2 -2.4 -.6"/></g>'; }).join('');
         if(man) man.resize(SZ);
       }
@@ -167,9 +167,12 @@
         var near=seats.filter(function(s){ var y=s.y-scr; return s!==left&&y>H*.24&&y<H*.74&&Math.abs(s.y-u-HIP)<H*.34; })[0];
         man.look(best.x,best.y-lo);
         if(near&&tb<END-1){ aim=near.y-HIP-tb; Site.kick(); return; }
+        if(best.test&&!tested){ tested=true; tug(); return; }
         restTo=1; man.face(-1); Site.kick();
         t1=later(tea,4600);
       }
+      var tested=false;
+      function tug(){ kick(330,0,.3); later(function(){ if(mode==='rope') kick(360,0,-.3); },620); t1=later(settle,1700); }
       function wake(){ restTo=cosyTo=sipTo=0; clearTimeout(t1); man.prop(null); if(mode==='rope') man.face(1); }
       function resting(){ return mode==='rope'&&restTo; }
       function tea(){ if(!resting()) return; cosyTo=1; man.prop('tea'); man.look(null); Site.kick(); t1=later(drink,2600); }
@@ -215,7 +218,7 @@
           p=N[i]; w=N[i+1]; h=(w[0]-p[0])/3;
           s+='C'+f(RX+p[1]+p[2]*h)+' '+f(p[0]+h)+' '+f(RX+w[1]-w[2]*h)+' '+f(w[0]-h)+' '+f(RX+w[1])+' '+f(w[0]);
         }
-        r1.setAttribute('d',s); r2.setAttribute('d',s); r2.style.strokeDashoffset=f(((a+lo)%6+6)%6);
+        r1.setAttribute('d',s); r2.setAttribute('d',s); pin.setAttribute('transform','translate('+RX+' '+f(Math.max(-UP-lo,-60))+')'); r2.style.strokeDashoffset=f(((a+lo)%6+6)%6);
         [].forEach.call(ks.children,function(g,i){ var y=knots[i]-lo; g.setAttribute('transform','translate('+f(RX+curve(y))+' '+f(clamp(y,-60,H+60))+')'); });
         if(held&&man&&!quiet) body(hy);
       }
@@ -248,19 +251,16 @@
         man.reach({near:on(n,r),far:on(m,0)});
       }
 
-      // ---------- a touch on him, or on the rope: it swings
-      function poke(e){
-        if(quiet||!man||Math.abs(e.clientX-RX)>30||mode!=='rope') return;
-        var y=e.clientY-(lo-scr); kick(-30,(e.clientX>RX+S.x?-1:1)*46,(e.clientX>RX?-1:1)*(y>u-lo?1.6:.4));
-      }
-      window.addEventListener('pointerdown',poke,{passive:true});
+      // ---------- a touch on him: he swings
+      function poke(e){ if(mode==='rope') kick(-40,e.clientX>RX+S.x?-52:-30,e.clientX>RX+S.x?1.9:1.3); }
+      if(!quiet) grab.addEventListener('click',poke);
 
       // ---------- timers
       var timers=[]; function later(g,ms){ var t=setTimeout(g,ms); timers.push(t); return t; }
 
       size(); measure(); tb=u=goal(); if(!man) mode='none'; if(quiet&&man) calm(); else draw();
       return {frame:frame,size:function(){ size(); tb=null; was=null; if(man&&(mode==='seat')) man.place(seat.x,seat.y); },
-        kill:function(){ timers.forEach(clearTimeout); window.removeEventListener('pointerdown',poke); if(man) man.kill(); },S:S,kick:kick,see:function(){ return {mode:mode,v:v,u:u,lo:lo,tb:tb,rest:rest,cosy:cosy,aim:aim}; }};
+        kill:function(){ timers.forEach(clearTimeout); if(man) man.kill(); },S:S,kick:kick,see:function(){ return {mode:mode,v:v,u:u,lo:lo,tb:tb,rest:rest,cosy:cosy,aim:aim}; }};
     }
   };
 })();
