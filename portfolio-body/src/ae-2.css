@@ -1,3 +1,5 @@
 /* the source he points at */
 .body-ae .ae-rag .ae-tap{transition:background-color .3s;border-radius:4px}
 .body-ae .ae-rag .ae-tap.lit{background-color:#F2E77E}
+/* a little less air here, so that he is never out of sight for long between two projects */
+.body-ae .ae-utilpulse,.body-ae .ae-meetingiq,.body-ae .ae-crm,.body-ae .ae-utildraw,.body-ae .ae-devhack,.body-ae .ae-sih{padding-bottom:12vh}
