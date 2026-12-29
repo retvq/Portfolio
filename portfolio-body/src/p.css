@@ -5,8 +5,8 @@
 
 .p-w{position:relative;padding:0 var(--m);overflow-anchor:none}
 .p-one{padding-top:116px}
-.p-two{padding-top:calc(34*var(--v))}
-.p-end{padding:calc(40*var(--v)) 0 calc(30*var(--v))}
+.p-two{padding-top:calc(42*var(--v))}
+.p-end{padding:calc(46*var(--v)) 0 calc(38*var(--v))}
 .body-p .p-t{font:400 var(--w)/1.4 var(--sa);color:var(--soft);padding-bottom:70px}
 .p-end i{display:block;height:1px;background:var(--hair)}
 .body-p .p-end .p-t{padding:22px 0 0}
@@ -25,8 +25,8 @@
 .p-g{position:relative;height:0;overflow:hidden;visibility:hidden}
 .p-g.in{visibility:visible}
 .p-g::before{content:'';position:absolute;z-index:2;left:0;right:0;top:0;height:1px;background:#6F87A8}
-.p-r:has(+.p-r),.p-l{--on:0}
 .p-r.open+.p-r{border-top-color:#6F87A8}
+.p-l:has(>.open:last-child){border-bottom-color:#6F87A8}
 .body-p .p-s{position:absolute;left:0;top:0;right:92px;height:var(--r);display:flex;align-items:center;font:400 var(--w)/1.38 var(--sa);color:var(--ink);text-wrap:balance}
 
 /* what hangs under his feet: the painting with the monitor in it, and the way to the story */

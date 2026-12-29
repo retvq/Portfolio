@@ -20,7 +20,7 @@
     ['sih','Smart India Hackathon','won','I was the stand-in. We_won the national final anyway.'],
     ['rag','Multi-modal RAG','open source','Answers from a_PDF, tables too, and shows you_where.']
   ], ALSO=[
-    ['','L&amp;T Finance','now','On-site, for Utilitarian Labs. My part compares loan documents, field by_field.'],
+    ['','L&amp;T Finance','now','On-site for Utilitarian_Labs. My code compares loan_papers.'],
     ['','How I work','always','I test the part that scares me first. Then I say_yes.','approach'],
     ['','Smart Agro Hackathon','won','My first national win, in_2023. The second one is further_up.'],
     ['','Microsoft Season of AI','twice','I spoke there. Then I spoke there_again.'],
@@ -60,7 +60,7 @@
 
       // ---------- the gap. g: from the line in his hands to his feet. w: what hangs under his feet
       function set(i,g,w){
-        var r=rows[i]; r.g=g; r.w=w; r.gap.style.height=(g+w).toFixed(2)+'px';
+        var r=rows[i]; if(Math.abs(r.g-g)+Math.abs(r.w-w)<.02) return; r.g=g; r.w=w; r.gap.style.height=(g+w).toFixed(2)+'px';
         if(r.u) r.u.style.transform='translate3d(0,'+g.toFixed(2)+'px,0)';
       }
       function under(i){ return rows[i].u?rows[i].u.offsetHeight:0; }
@@ -68,7 +68,9 @@
       function build(i){
         var u=rows[i].u, w; if(!u||u.p_) return; u.p_=1; w=project(u.dataset.p);
         u.querySelector('.p-v').innerHTML=Site.sky(w.sky,1)+'<div class="p-m" data-cover="'+w.id+'-calm"></div>'; Site.wire(u);
+        u.querySelector('.sky>i').style.backgroundImage='url('+picture(w)+')';    // at once: in a gap that is still shut nobody asks for it
       }
+      function picture(w){ return 'sc/'+w.sky+(matchMedia('(max-aspect-ratio:9/10)').matches?'-p':'-w')+'.webp'; }
       function tell(i,is){ var r=rows[i]; r.b.setAttribute('aria-expanded',is); r.li.classList.toggle('open',is); if(is) r.gap.classList.add('in'); }
       function hush(i,j){ rows.forEach(function(r,n){ r.li.classList.toggle('hush',n===i||n===j); }); }      // a quiet word makes room for him
 
@@ -158,7 +160,6 @@
       // ---------- holding. He breathes; after some seconds it gets heavy: the gap gives a little, he shifts his feet, he looks at you, he pushes it up again
       function hold(i,still){
         var x=lane(), y=line(i), w=under(i), round=10.5;
-        if(quiet){ set(i,full,w); show(lift(x,y,full,{yaw:0})); return; }
         run(1e9,function(k,n){
           if(!hold.t) hold.t=n; var t=(n-hold.t)/1000, r=t%round, heavy=soft((r-5)/2.6)*(1-soft((r-9.3)/.5));
           if(!near(y)) return;                                                   // nobody is looking. He holds on
@@ -176,7 +177,7 @@
         function still(){ return me===r.turn; }
         function gone(){ set(i,0,0); r.gap.classList.remove('in'); r.u&&all('#p-g'+i+' .win').forEach(function(e){ Covers.hold(e,true); }); }
         if(!h0){ gone(); return Promise.resolve(true); }
-        if(quiet||box.bottom<60){ gone(); if(box.bottom<60) window.scrollBy(0,-h0); return Promise.resolve(true); }      // out of sight above you: the page stays where it is
+        if(box.bottom<60){ gone(); if(box.bottom<60) window.scrollBy(0,-h0); return Promise.resolve(true); }      // out of sight above you: the page stays where it is
         return run(200+Math.min(170,h0*.5),function(k){ var h=h0*(1-Math.pow(k,2.1)); set(i,Math.min(g0,h),Math.max(0,h-g0)); },still)
           .then(function(ok){ return ok&&run(190,function(k){ set(i,Math.sin(Math.PI*k)*(1-k)*9,0); },still); })
           .then(function(ok){ if(ok) gone(); return ok; });
@@ -192,6 +193,7 @@
 
       // ---------- a name was picked
       async function pick(i){
+        if(quiet){ var is=!rows[i].g; tell(i,is); set(i,is?full:0,is?under(i):0); if(!is) rows[i].gap.classList.remove('in'); return; }      // no motion: all are open, each one shuts by itself
         var me=++job, prev=open, still=function(){ return me===job&&!dead; };
         rows.forEach(function(r,n){ if(n!==i&&(r.g||r.w||n===prev)){ tell(n,false); if(m||n===prev||r.g) shut(n); } });
         if(prev===i){                                                            // the same one again: he lets go
@@ -199,9 +201,10 @@
           if(m){ hush(i,i+1); if(await leap(lane(),y,still)) await settle(y,still); }
           return;
         }
+        if(m) m.look(null);
         open=i; build(i); rows[i].turn++; tell(i,true); fit(i,prev);
         if(rows[i].u) all('#p-g'+i+' .win').forEach(function(e){ Covers.hold(e,false); });
-        if(!m||quiet){ await run(420,function(k){ var h=(full+under(i))*soft(k); set(i,Math.min(full,h),Math.max(0,h-full)); },still); if(m) hold(i,still); return; }
+        if(!m){ await run(420,function(k){ var h=(full+under(i))*soft(k); set(i,Math.min(full,h),Math.max(0,h-full)); },still); return; }
         hush(i);
         var to=line(i); for(var n=0;n<i;n++) to-=rows[n].g+rows[n].w;            // where the line will be once the others are shut
         if(rows[i].g){ set(i,0,0); }
@@ -232,12 +235,17 @@
       }
       async function drop(l,screen){
         var me=++job, still=function(){ return me===job&&!dead; }, x=l.top?seat(l.e):lane();
-        P=loose(x,screen-60,FALL); hush(l.top?rows.findIndex(function(r){ return l.e.contains(r.li); }):l.i+1);
+        m.look(null); P=loose(x,screen-60,FALL); hush(l.top?rows.findIndex(function(r){ return l.e.contains(r.li); }):l.i+1);
         if(await leap(x,l.y,still)) await settle(l.y,still,x);
       }
 
       W.addEventListener('click',function(e){ var b=e.target.closest('.p-b'); if(b) pick(rows.findIndex(function(r){ return r.b===b; })); });
-      W.addEventListener('pointerdown',function(e){ var b=e.target.closest('.p-b'); if(b) build(rows.findIndex(function(r){ return r.b===b; })); },{passive:true});
+      // with a mouse: while he sits there he follows it with his eyes
+      W.addEventListener('pointermove',function(e){ if(m&&!P&&here&&e.pointerType==='mouse'){ var b=W.getBoundingClientRect(); m.look(e.clientX-b.left,e.clientY-b.top); } });
+      W.addEventListener('pointerleave',function(){ if(m&&!P) m.look(null); });
+      // the menu's Approach is a row of the second list: he goes there and opens it
+      function menu(e){ var a=e.target.closest&&e.target.closest('.links span,a[href="#approach"]'); if(a&&/^approach$/i.test(a.textContent.trim())){ clearTimeout(menu.t); menu.t=setTimeout(function(){ var i=rows.findIndex(function(r){ return r.li.id==='approach'; }); if(!dead&&open!==i) pick(i); },1350); } }
+      window.addEventListener('click',menu,true);
 
       // ---------- arriving. Two hands on the line, then hair and eyes, a look round, and up. Until his legs come over he is behind the paper
       function seat(e){ return e===tops[0]?W.clientWidth*(innerWidth<760?.555:.6):e===tops[1]?W.clientWidth*.62:W.clientWidth*.5; }
@@ -250,13 +258,14 @@
         await run(2500,function(k){
           var i=1; while(k>W1[i][0]) i++; var c=mix(W1[i-1][1],W1[i][1],soft((k-W1[i-1][0])/(W1[i][0]-W1[i-1][0])));
           m.look.apply(m,k>.34&&k<.47?[x-90,y-20]:k<.62&&k>.47?[x+90,y-20]:[null]);
+          var h=soft((c-.62)/.22); m.reach(c<.84?{far:[x+mix(-25,10,h)*s,y-11*h*s]}:null);      // one hand on each side of his head
           m.scrub('climbon',c); hide(soft((c-.68)/.16));
         },still);
-        hide(1); m.look(null); if(still()){ m.play('swing',{ms:400}); }
+        hide(1); m.look(null); m.reach(null); if(still()){ m.play('swing',{ms:400}); }
       }
 
       var here=false, later=0;
-      function arrive(){ if(here||!m) return; var t=tops[0].getBoundingClientRect().top; if(t<innerHeight*.86&&t>40){ here=true; climb(lines()[0]); } }
+      function arrive(){ if(here||!m||quiet) return; var t=tops[0].getBoundingClientRect().top; if(t<innerHeight*.86&&t>40){ here=true; climb(lines()[0]); setTimeout(function(){ if(!dead) WORK.forEach(function(w){ new Image().src=picture(w); }); },2600); } }
 
       function frame(){}
       function measure(){
@@ -267,12 +276,12 @@
         m=Man.mount(W,{x:seat(tops[0]),y:up(tops[0]),size:size,dir:1,pose:'sit'});
         if(!quiet) m.el.style.opacity='0';
       }
-      if(quiet){ rows.forEach(function(r,i){ build(i); tell(i,true); set(i,full,under(i)); }); if(m) hold(0); }
+      if(quiet){ rows.forEach(function(r,i){ build(i); tell(i,true); set(i,full,under(i)); }); if(m) m.pose('sit',0); }
 
       return {
         frame:function(){ arrive(); if(scrollY!==frame.y){ frame.y=scrollY; clearTimeout(later); later=setTimeout(follow,420); } return false; },
         size:function(){ measure(); if(open>=0){ job++; pickAgain(); } },
-        kill:function(){ dead=true; job++; clearTimeout(later); if(m) m.kill(); }
+        kill:function(){ dead=true; job++; clearTimeout(later); clearTimeout(menu.t); window.removeEventListener('click',menu,true); if(m) m.kill(); }
       };
       function pickAgain(){ var i=open, me=job, still=function(){ return me===job&&!dead; }; if(m) m.resize(size); set(i,full,under(i)); if(m) hold(i,still); }
     }
