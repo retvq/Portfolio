@@ -1,0 +1,9 @@
+/* Body ac, first parts */
+.ac-out{min-height:75vh;min-height:75svh}
+.ac-out .ac-line{bottom:auto;top:60%}
+.ac-out .ac-low{position:absolute;left:var(--m);right:var(--m);top:calc(60% + 52px)}
+.ac-who,.ac-work{display:flex;flex-direction:column;justify-content:center}
+.ac-who .ac-low,.ac-work .ac-low{margin-top:8px}
+.ac-alone{min-height:90vh;min-height:90svh}
+.ac-alone .ac-line{bottom:auto;top:62%}
+@media (min-width:1000px){.ac-who .ac-big{max-width:11em}}
