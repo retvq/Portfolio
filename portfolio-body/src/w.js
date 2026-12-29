@@ -35,11 +35,11 @@
       return '<div class="w">'+
         '<section class="w-open" id="work" data-off="0"><h2 class="w-h">You’re early.</h2><p class="w-p">The skies aren’t painted yet. Keep scrolling and I’ll get on with&nbsp;it.</p></section>'+
         job(JOBS[0],0)+job(JOBS[1],1)+
-        '<section class="w-say" id="approach"><div class="w-seat"></div><h2 class="w-h">I start with the worst&nbsp;wall.</h2><p class="w-p">Whatever is most likely to go wrong goes first, while there is time to fix&nbsp;it.</p></section>'+
+        '<section class="w-say" id="approach"><div class="w-seat" data-does="tea"></div><h2 class="w-h">I start with the worst&nbsp;wall.</h2><p class="w-p">Whatever is most likely to go wrong goes first, while there is time to fix&nbsp;it.</p></section>'+
         job(JOBS[2],2)+job(JOBS[3],3)+
         '<section class="w-dry"><h2 class="w-h">Already dry.</h2><ul>'+DRY.map(function(d){ return '<li class="w-n"><button data-story="'+d[0]+'"><canvas class="w-s" data-s="'+d[2]+'" aria-hidden="true"></canvas><span>'+d[1]+'</span></button></li>'; }).join('')+'</ul></section>'+
-        '<section class="w-now"><h3 class="w-n">My day job is at L&amp;T&nbsp;Finance</h3><p class="w-p">On-site, for Utilitarian&nbsp;Labs.</p></section>'+
-        '<section class="w-end"><h3 class="w-n">Smart Agro was the first&nbsp;win</h3><p class="w-p">National, in 2023. I’ve also spoken twice at Microsoft Season of&nbsp;AI and hosted three IEEE&nbsp;conferences.</p>'+
+        '<section class="w-now"><div class="w-seat" data-does="type"></div><h3 class="w-n">My day job is at L&amp;T&nbsp;Finance</h3><p class="w-p">On-site, for Utilitarian&nbsp;Labs.</p></section>'+
+        '<section class="w-end"><h3 class="w-n">Two national wins so&nbsp;far</h3><p class="w-p">Smart Agro came first, in&nbsp;2023. I’ve also spoken twice at Microsoft Season of&nbsp;AI and hosted three IEEE&nbsp;conferences.</p>'+
           '<div class="w-seat w-last"></div><p class="w-sign">Dry by Monday.</p></section>'+
         '<div class="w-cr" aria-hidden="true"><i class="w-r"></i><i class="w-r w-r2"></i><i class="w-hook"></i><i class="w-hook w-r2"></i><div class="w-deck">'+ROLL+'<i class="w-plank"></i><div class="w-man"></div></div></div>'+
       '</div>';
@@ -58,7 +58,7 @@
       // his places, in the order of the page
       all('.w-track,.w-seat').forEach(function(e){
         var f=e.querySelector('.w-f');
-        way.push(f?{e:e,f:f,c:f.querySelector('canvas'),job:JOBS[way.filter(function(p){ return p.f; }).length],lanes:null,d:-1,drips:[]}:{e:e,f:null});
+        way.push(f?{e:e,f:f,c:f.querySelector('canvas'),job:JOBS[way.filter(function(p){ return p.f; }).length],lanes:null,d:-1,drips:[]}:{e:e,f:null,does:e.getAttribute('data-does')});
       });
       function measure(){
         var small=innerWidth<761, p, i; size=small?72:96; OM=Math.round(size*.54); RIDE=size*6.4; SPEED=size*9;
@@ -69,7 +69,7 @@
           if(p.f){
             p.h=p.f.offsetHeight; p.n=Math.max(3,Math.round(p.h/(size*1.24))); p.lane=p.h/p.n; p.t=parseFloat(getComputedStyle(p.f).top)||0; p.extra=p.e.offsetHeight-p.h;
             p.run=p.r1-p.r0; p.low=size*1.15; p.len=p.n*p.run+(p.n-1)*p.low; if(p.n%2) side=-side;
-            if(p.img) build(p); else load(p);
+            if(!p.img) load(p); else if(p.bw!==p.w||p.bh!==p.h) build(p);
           } else { p.h=p.e.offsetHeight; p.len=0; }
           at=p.s1=p.s0+p.len; at+=RIDE;
         }
@@ -77,7 +77,6 @@
         nap.setAttribute('x',-7); nap.setAttribute('width',14); nap.setAttribute('y',-l-5); nap.setAttribute('height',l+3);
         roll.querySelector('.w-hi').setAttribute('d','M-2.6 '+(-l+2)+'V'+(-12)); roll.querySelector('.w-cap').setAttribute('d','M-3 '+(-l-7.4)+'H3');
         hy=-size*.61; arm.firstChild.setAttribute('d','M0 '+(-l-7)+'H-13V'+hy+'H-20'); arm.lastChild.setAttribute('d','M-20 '+hy+'H'+(-(OM-4)));
-        way.forEach(function(q){ q.d=-1; });
         all('.w-s').forEach(swatch);
       }
       var hy=-44;
@@ -126,7 +125,7 @@
         return grain=c;
       }
       function build(p){
-        var w=p.w+2*PAD, im=p.img, k=Math.max(p.w/im.width,p.h/im.height), ix=(p.w-im.width*k)/2, iy=(p.h-im.height*k)*.4, j;
+        p.bw=p.w; p.bh=p.h; p.d=-1; var w=p.w+2*PAD, im=p.img, k=Math.max(p.w/im.width,p.h/im.height), ix=(p.w-im.width*k)/2, iy=(p.h-im.height*k)*.4, j;
         p.c.width=Math.ceil(w*dpr); p.c.height=Math.ceil((p.h+PAD+LOW)*dpr); p.lanes=[]; p.drips=[];
         for(j=0;j<p.n;j++) p.lanes.push(stroke(p,j,w,k,ix,iy));
         // two slow drips: one that the next lane paints over, and one that stays below the window
@@ -137,7 +136,7 @@
       }
       function stroke(p,j,w,k,ix,iy){
         var h=p.lane+2*OVER, c=sheet(w,h), g=c.g, r=Covers.rnd(31+j*17+p.job.id.length*131), y, i;
-        function noise(n,a){ var l=[]; for(var q=0;q<=n+1;q++) l.push((r()-.5)*2*a); return function(t){ var f=t*n, b=Math.floor(f), e=f-b; e=e*e*(3-2*e); return l[b]+(l[b+1]-l[b])*e; }; }
+        var rough=p.rough||1; function noise(n,a){ a*=rough; var l=[]; for(var q=0;q<=n+1;q++) l.push((r()-.5)*2*a); return function(t){ var f=t*n, b=Math.floor(f), e=f-b; e=e*e*(3-2*e); return l[b]+(l[b+1]-l[b])*e; }; }
         var a1=noise(5,5), a2=noise(26,2.6), a3=noise(44,1), b1=noise(5,5), b2=noise(26,2.6), b3=noise(44,1), t1=noise(8,1.7), t2=noise(90,.7), u1=noise(8,1.7), u2=noise(90,.7);
         g.fillStyle='#000';
         // the body, its two long edges a little uneven
@@ -166,9 +165,9 @@
       }
       // the small dry ones: one pass each
       function swatch(c,i){
-        var w=c.clientWidth, h=c.clientHeight, im=new Image(); if(!w) return;
+        var w=c.clientWidth, h=c.clientHeight, im=new Image(); if(!w||c.bw===w) return; c.bw=w;
         im.onload=function(){
-          if(dead) return; var W0=w-2*PAD, H0=h-2*OVER, k=Math.max(W0/im.width,H0/im.height), p={w:W0,h:H0,lane:H0,r0:3,r1:W0-3,run:W0-6,img:im,job:{id:DRY[i][0]}}, L=stroke(p,0,w,k,(W0-im.width*k)/2,(H0-im.height*k)*.34);
+          if(dead) return; var W0=w-2*PAD, H0=h-2*OVER, k=Math.max(W0/im.width,H0/im.height), p={w:W0,h:H0,lane:H0,r0:3,r1:W0-3,run:W0-6,img:im,job:{id:DRY[i][0]},rough:1.5}, L=stroke(p,0,w,k,(W0-im.width*k)/2,(H0-im.height*k)*.34);
           c.width=L.width; c.height=L.height; c.getContext('2d').drawImage(L,0,0);
         };
         im.src='sc/'+c.getAttribute('data-s')+'-w.webp';
@@ -206,15 +205,15 @@
       // ---------- the man
       var m=null, pose='', fast=false, grip=null;
       function strike(n,ms){ if(pose!==n){ pose=n; m.pose(n,ms); } }
-      function turnArm(o){ var f=clamp((o.R-o.M)/OM,-1,1); arm.style.transform='scaleX('+(Math.abs(f)<.04?.04:f).toFixed(3)+')'; return f; }
+      function turnArm(o,k){ var f=clamp((o.R-o.M)/OM,-1,1), x=f*(.34+.66*k); arm.style.transform='scaleX('+(Math.abs(x)<.04?.04:x).toFixed(3)+')'; return f; }
       function hold(o,dt){
-        var f=turnArm(o), a=[f*size*.17,hy], b=[f*size*.25,hy];
+        var f, a, b;
         if(!grip){ var p=m.hand(), q=m.hand(true); grip={k:0,a:[p[0]-o.M,p[1]],b:[q[0]-o.M,q[1]]}; }
-        grip.k=Math.min(1,grip.k+dt*5.5); var k=soft(grip.k);
+        grip.k=Math.min(1,grip.k+dt*5.5); var k=soft(grip.k); arm.classList.remove('w-idle'); f=turnArm(o,k); a=[f*size*.17,hy]; b=[f*size*.25,hy];
         m.reach({near:[o.M+grip.a[0]+(a[0]-grip.a[0])*k,grip.a[1]+(a[1]-grip.a[1])*k],far:[o.M+grip.b[0]+(b[0]-grip.b[0])*k,grip.b[1]+(b[1]-grip.b[1])*k]});
         return grip.k<1;
       }
-      function drop(){ grip=null; m.reach(null); }
+      function drop(o){ grip=null; m.reach(null); arm.classList.add('w-idle'); turnArm(o,0); }
       // when nothing moves: first a look at the work, then tea or a seat
       var idle=0;
       function quietly(o){
@@ -222,8 +221,9 @@
         var p=o.p, end=!p.f||s>=p.s1-1; m.face(end?o.side:o.face);
         if(end&&p.f) m.look(p.w/2,-p.h*.4); else m.look(o.M-o.face*60,-size*1.7);
         idle=later(function(){
-          if(end||naps%2){ mood='sit'; pose='sit'; drop(); if(end) m.face(-o.side); m.play('sitdown'); if(!p.f) idle=later(function cup(){ if(mood!=='sit') return; var drink=pose!=='cup'; if(pose==='sit') m.prop('tea'); pose=drink?'cup':'held'; m.pose(drink?CUP:HELD,520); m.look(null); idle=later(cup,drink?1500:3000); },2300); }
-          else { mood='tea'; drop(); m.look(null); m.prop('tea'); strike('sip',420); idle=later(function sip(){ if(mood!=='tea') return; strike(pose==='sip'?'stand':'sip',420); idle=later(sip,pose==='sip'?1500:2300); },1700); }
+          if(end||naps%2){ mood='sit'; pose='sit'; drop(o); if(end) m.face(o.side); m.play('sitdown'); if(p.does==='type') idle=later(function(){ pose='typing'; m.look(null); m.prop('laptop'); m.play('typing'); },1000);
+            if(p.does==='tea') idle=later(function cup(){ var drink=pose!=='cup'; if(pose==='sit') m.prop('tea'); pose=drink?'cup':'held'; m.pose(drink?CUP:HELD,520); m.look(null); idle=later(cup,drink?1500:3000); },1500); }
+          else { mood='tea'; drop(o); m.look(null); m.prop('tea'); strike('sip',420); idle=later(function sip(){ if(mood!=='tea') return; strike(pose==='sip'?'stand':'sip',420); idle=later(sip,pose==='sip'?1500:2300); },1700); }
           naps++;
         },end?1100:1900);
       }
@@ -272,7 +272,7 @@
       measure();
       s=to=quiet?way[0].s1:aim();
       var first=where(s); show(first,0);
-      m=Man.mount(root.querySelector('.w-man'),{x:first.M,y:0,size:size,dir:1,pose:'sit'}); pose='sit'; mood='sit'; turnArm(first);
+      m=Man.mount(root.querySelector('.w-man'),{x:first.M,y:0,size:size,dir:1,pose:'sit'}); pose='sit'; mood='sit'; turnArm(first,0);
       later(function(){ way.forEach(function(p){ if(p.f){ p.on=null; lamp(p); } }); },0);
 
       function frame(n,film){
@@ -298,7 +298,7 @@
       function still(){
         way.forEach(function(p){ if(p.f&&p.lanes){ draw(p,p.len,.016); lamp(p); } });
         var k=0; way.forEach(function(p,i){ if(p.e.getBoundingClientRect().top<innerHeight*.6) k=i; });
-        var o=where(way[k].s1); show(o); m.place(o.M,0); m.face(o.side); strike('sit',0); turnArm(o);
+        var o=where(way[k].s1); show(o); m.place(o.M,0); m.face(o.side); strike('sit',0); turnArm(o,0);
       }
 
       // the window itself opens the story too
