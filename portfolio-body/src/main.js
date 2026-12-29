@@ -55,6 +55,8 @@ window.Site=(function(){
   // ---------- what is near, what is in sight, what was seen
   function watch(margin,f){ return IO?new IO(function(l,me){ l.forEach(function(e){ f(e.target,e.isIntersecting,me); }); },{rootMargin:margin}):null; }
   var near=watch('140% 0px',function(e,is,me){ if(is){ paint(e); me.unobserve(e); } });          // load
+  var view=document.querySelector('.view'), plain=function(){ rest.classList.toggle('plain',view.classList.contains('under')); };
+  if(view&&window.MutationObserver){ new MutationObserver(plain).observe(view,{attributes:true,attributeFilter:['class']}); plain(); }
   var seen=watch('35% 0px',function(e,is){ e.classList.toggle('off',!is); });                    // move, or rest
   // a monitor's picture is put away when it is far, and drawn again well before it comes into sight. Chrome and Firefox do that better themselves (see .win .scr in base.css)
   var skips=/Chrome\/|Chromium\/|Firefox\//.test(navigator.userAgent), far=skips?null:watch('80% 0px',function(e,is){ e.classList.toggle('far',!is); });
