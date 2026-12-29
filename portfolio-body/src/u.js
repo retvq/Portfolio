@@ -52,7 +52,7 @@
     html:function(){
       return '<div class="uu"><header class="uu-t" id="work" data-off="0"><h2>Pick me up.<br>Put me down<br>where it’s broken.</h2><p>Or tap a name. I’ll find my own way.</p></header>'+
         '<div class="uu-l">'+ROWS.map(row).join('')+'</div>'+
-        '<div class="uu-b" id="approach" data-off="210">'+line()+'<p class="rv">Once I’m down, I listen first. An hour of that saves a wrong week.</p></div>'+
+        '<div class="uu-b" id="approach" data-off="210">'+line()+'<p class="rv">Once I’m down, I listen first. An hour of that has saved me weeks.</p></div>'+
         '<div class="uu-e">'+line()+'<h3 class="rv">I was also put down here</h3><ul class="rv">'+ELSE.map(function(e){ return '<li><span>'+e[0]+'</span><span>'+e[1]+'</span></li>'; }).join('')+'</ul></div>'+
         '<div class="uu-z">'+line()+'<p class="uu-all">All seven are running.</p><p class="uu-q">Where do you want me next?</p></div>'+
         '<div class="uu-h" aria-hidden="true"></div></div>';
@@ -159,7 +159,7 @@
       }
       function hanging(){
         var d=m.at.dir, a=A.a*DEG*d, b=B.a*DEG*d, t=held, k=3+22*fuss, q=clamp(fuss*1.5-.15,0,1), g=t*8.6;
-        var c=clamp(fuss*1.3-.2,0,1), to=[6-a,17-a*.35-c*22,b+3+q*50+k*.6*sin(t*6.3),10+k*.4*sin(t*7),b-10+q*66+k*.6*sin(t*5.7+2),12+k*.4*sin(t*6+1),
+        var c=clamp(fuss*1.3-.2,0,1), to=[6-a,17-a*.35-c*22,b+4+q*40+k*.7*sin(t*6.3),10+k*.4*sin(t*7),b-10-q*34+k*.7*sin(t*5.7+2),12+k*.4*sin(t*6+1),
           b+6+k*.75*sin(g),12+k*.6*(1+sin(g-1.2)),0,b-1+k*.75*sin(g+1.9),17+k*.6*(1+sin(g+.7)),0];
         to[8]=to[6]-to[7]-52; to[11]=to[9]-to[10]-52;                                                // his toes hang
         cur=from&&held<.2?lerp(from,to,held/.2):to;
@@ -175,7 +175,7 @@
         var c=cos(l), n=sin(l), f=function(x,y){ return (x*c-y*n).toFixed(1)+' '+(x*n+y*c).toFixed(1); };
         hood.style.display='block'; hood.style.transform='translate3d('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px,0) scale('+(s*d).toFixed(3)+','+s.toFixed(3)+')';
         hood.firstChild.setAttribute('d','M'+f(-1.5,.4)+'Q'+f(-3.4,20)+' '+f(-5,39)+'L'+f(15,39)+'Q'+f(9.5,15)+' '+f(1.7,.2)+'Q'+f(0,-1.8)+' '+f(-1.5,.4)+'Z');
-        hood.lastChild.setAttribute('d','M'+f(.1,3)+'Q'+f(.2,12)+' '+f(.6,22)+'M'+f(1.2,3)+'Q'+f(3.4,8)+' '+f(5.2,13));
+        hood.lastChild.setAttribute('d','M'+f(.1,3)+'Q'+f(.2,12)+' '+f(.6,22));
       }
 
       // ---------- let go
@@ -221,8 +221,8 @@
       function cling(i,x,ms){
         var l=lines[i]; mode='hang'; on=i; busy=true; air=null; glued=performance.now()+ms+20; weigh(i,4.6*s/.72,x); l.v+=110; wake(i); see(i);
         m.look(null); m.place(x,l.y+1,ms); m.pose('hang1',ms+40);
-        then([function(){ return 420; },function(){ m.play('dangling',{ms:260}); return 760; },
-          function(){ go(); return m.play('climbon',{ms:1750}); },function(){ mode='on'; weigh(i,2.4*s/.72,x); work(i,true); }]);
+        then([function(){ return 300; },function(){ m.play('dangling',{ms:240}); return 520; },
+          function(){ go(); return m.play('climbon',{ms:1600}); },function(){ mode='on'; weigh(i,2.4*s/.72,x); work(i,true); }]);
       }
       // over the side of the page. A moment of nothing, two hands, and he climbs back in
       function gone(i,side){
@@ -270,7 +270,7 @@
         if(sits) up.push(function(){ return m.play('standup',{ms:480}); });
         if(i>on){
           up.push(function(){ moving=true; go(); return m.run(l.x1-4,{speed:S*4.4}); },function(){
-            moving=false; var y=l.y-44*s, h=t.y+52*s-y, vy=-330, T=(-vy+Math.sqrt(vy*vy+2*G*h))/G; cur=FALL.slice(); m.face(1); see(i,clamp(T*1000+160,500,950));
+            moving=false; var y=l.y-44*s, h=t.y+52*s-y, vy=-330, T=(-vy+Math.sqrt(vy*vy+2*G*h))/G; cur=FALL.slice(); m.face(1); see(i,clamp(T*1000+350,600,1900));
             throwing({x:l.x1-4,y:y,vx:10/T,vy:vy,to:i,grab:true}); return 0; });
         } else {
           up.push(function(){ m.face(spot(t)>m.at.x?1:-1); weigh(on,17,m.at.x); return m.pose('crouch',260); },function(){ return 90; },function(){

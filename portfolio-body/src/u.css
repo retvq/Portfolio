@@ -54,7 +54,7 @@
 /* ---- his hood, pulled up to where he is held */
 .uu-p{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;display:none;pointer-events:none;transform-origin:0 0}
 .uu-p path{fill:#FDFEFF;stroke:#0B2E63;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.uu-p path+path{fill:none;stroke-width:1.2;stroke-opacity:.55}
+.uu-p path+path{fill:none;stroke-width:1.1;stroke-opacity:.4}
 
 /* ---- his handle: the only place where the page does not scroll under a finger */
 .uu-h{position:absolute;left:0;top:0;width:84px;height:104px;z-index:4;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
