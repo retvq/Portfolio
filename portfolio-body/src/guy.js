@@ -118,6 +118,8 @@ window.Guy=(function(){
       o=o||{}; var me=this, st=o.style||'walk', id=this.halt(), s=x>=this.x?1:-1, y=o.y==null?this.y:o.y;
       if(quiet){ this.x=x; this.y=y; this.dirty=true; wake(); return Promise.resolve(true); }
       if(Math.abs(x-this.x)<3) return Promise.resolve(true);
+      // the visitor is already there (hood.js): he jogs the way in about a second instead of walking it
+      if(this.hurry&&st==='walk'&&Math.abs(x-this.x)>this.h*.8){ var sp=Math.abs(x-this.x)/.95/(META.clips.jog.v*this.k); st='jog'; o={speed:sp<.42?.42:sp>.95?.95:sp,ground:o.ground,through:o.through}; } this.hurry=false;
       if(!o.moon) this.face(s>0?'right':'left');
       return new Promise(function(r){ me.mv={x:x,x0:me.x,y0:me.y,y:y,g:o.ground,st:st,s:s,v:Math.abs(me.v||0),top:META.clips[st].v*me.k*(o.speed||1),go:false,through:o.through,done:r}; wake(); });
     },
