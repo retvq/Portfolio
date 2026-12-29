@@ -11,6 +11,7 @@
   function each(a,f){ return a.map(f).join(''); }
   function many(n,f){ var o='', i; for(i=0;i<n;i++) o+=f(i); return o; }
   function svg(cls,box,inside){ return '<svg class="q-s '+cls+'" viewBox="'+box+'">'+inside+'</svg>'; }
+  var ids=0;                                                               // gradients need a name of their own in every window
   function slide(x){ return {transform:'translateX('+x+'%)'}; }
   // fades: moves for act() that show something at one second and put it away at another
   function on(t,d,t2,d2){ return [[t,d,{opacity:1},'ease-in-out'],[t2,d2,{opacity:0},'ease-in-out']]; }
@@ -26,7 +27,7 @@
       html:function(){
         return '<div class="q-st q-day"><div class="q-word"><b>working</b><b>away</b></div>'+
           '<div class="q-track"><div class="q-fill"><div class="q-past"><i style="left:0;width:'+AWAY[0]+'%"></i><u style="left:'+AWAY[0]+'%;width:'+(AWAY[1]-AWAY[0]+4)+'%"></u><i style="left:'+AWAY[1]+'%;right:0"></i></div></div></div>'+
-          '<div class="q-ride"><svg class="q-cur" viewBox="0 0 24 24"><path d="M5 3l14 8.200-6.300 1.600-3.200 5.900z"/></svg></div><small>9</small><small>6</small></div>';
+          '<div class="q-ride"><svg class="q-cur" viewBox="0 0 24 24"><path d="M5 3l14 8.200-6.300 1.600-3.200 5.900z"/></svg></div><small>9 am</small><small>6 pm</small></div>';
       },
       run:function(C){
         var T=C.T, go=END-S;
@@ -50,11 +51,11 @@
   // A voice comes in from the left and becomes a line. The line is broken, so the light turns round, takes the other way,
   // and still ends in a note.
   (function(){
-    var Y=17, LOW=39, GAP=[37,47], FORK=24, BACK=58, NOTE=67;
-    function voice(x){ var a=x>15?0:x>3?(15-x)/12:1; return Y+a*a*(3-2*a)*6.5*Math.sin(x*.66+.6)*(.66+.34*Math.sin(x*.29+1)); }
+    var Y=18, LOW=41, GAP=[37.5,46.5], FORK=26.5, BACK=57, NOTE=64;
+    function voice(x){ var a=x>20?0:x>6?(20-x)/14:1; return Y+a*a*(3-2*a)*7.6*Math.sin(x*.78+.3)*(.66+.34*Math.sin(x*.37+1.2)); }
     // the way round: down, along, up again. u from 0 to 1
     function round(u){
-      var s=u<.5?0:1, v=u<.5?u*2:u*2-1, w=1-v, mid=(FORK+BACK)/2, a=s?[mid,LOW]:[FORK,Y], d=s?[BACK,Y]:[mid,LOW], k=9.5;
+      var s=u<.5?0:1, v=u<.5?u*2:u*2-1, w=1-v, mid=(FORK+BACK)/2, a=s?[mid,LOW]:[FORK,Y], d=s?[BACK,Y]:[mid,LOW], k=8.6;
       return [w*w*w*a[0]+3*w*w*v*(a[0]+k)+3*w*v*v*(d[0]-k)+v*v*v*d[0],w*w*w*a[1]+3*w*w*v*a[1]+3*w*v*v*d[1]+v*v*v*d[1]];
     }
     function line(p){ return 'M'+p.map(function(q){ return q[0].toFixed(2)+' '+q[1].toFixed(2); }).join('L'); }
@@ -107,10 +108,11 @@
     function py(r){ return Y0+r*DY; }
     scene('crm',{T:12,ttl:'Real estate CRM',smp:1,at:1.2,fin:3,
       html:function(){
+        var id='q-t'+(++ids);
         return '<div class="q-st q-crm">'+svg('q-tow','0 0 100 100',
-            '<defs><linearGradient id="q-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9DDF0"/><stop offset="1" stop-color="#E3EEF8"/></linearGradient><linearGradient id="q-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DBFDE"/><stop offset="1" stop-color="#C6DAEC"/></linearGradient></defs>'+
+            '<defs><linearGradient id="'+id+'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BBD3EA"/><stop offset="1" stop-color="#DCE9F5"/></linearGradient><linearGradient id="'+id+'e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83ABD2"/><stop offset="1" stop-color="#B3CDE5"/></linearGradient></defs>'+
             '<rect x="15" y="7" width="9" height="5" rx="1" fill="#9DBFDE"/><rect x="16.500" y="11" width="1" height="4" fill="#9DBFDE"/><rect x="21.500" y="11" width="1" height="4" fill="#9DBFDE"/>'+
-            '<polygon points="42,14.500 50.500,18.500 50.500,101 42,101" fill="url(#q-e)"/><rect x="8" y="14.500" width="34.200" height="87" fill="url(#q-f)"/><rect x="7" y="13" width="35.600" height="2.200" rx=".6" fill="#B4CFE7"/>'+
+            '<polygon points="42,14.500 50.500,18.500 50.500,101 42,101" fill="url(#'+id+'e)"/><rect x="8" y="14.500" width="34.200" height="87" fill="url(#'+id+'f)"/><rect x="7" y="13" width="35.600" height="2.200" rx=".6" fill="#B4CFE7"/>'+
             many(ROWS,function(r){ return many(COLS,function(c){ return '<rect x="'+px(c)+'" y="'+py(r)+'" width="'+W+'" height="'+H+'" rx=".9" fill="#F6FAFE"/>'; })+'<rect x="10.500" y="'+(py(r)+H+.9)+'" width="29.200" height=".9" rx=".45" fill="#B4CFE7"/>'; }))+
           each(PICK,function(p,i){
             var x=px(p[1]), y=py(p[0]);                                    // the line of its floor runs out of the house and carries the name
@@ -165,10 +167,11 @@
           a=r(); c=r(); if(word(x,y)) continue;
           e=Math.hypot((x-11.500)/9.500,(y-CY)/7.500);                          // the field thins out towards the edge of the window
           if(e<1.080) base+=dot(1.750*Math.sqrt(1.120-e*e*.92));
-          t=Math.atan2(y-CY,x-CX-1.200);                                       // yeses do not spread in a circle: further to one side, less to another
-          d=Math.hypot((x-CX-1.200)/1.150,y-CY)*(1-.2*Math.sin(2*t+.6)-.16*Math.sin(3*t+2))+a*.8;
-          k=Math.max(0,Math.floor(d*1.050-1.150));
-          if(k<RINGS&&c>[0,0,.2,.52,.8][k]) ring[k]+=dot(3.050-k*.27,' fill="'+['#0B2E63','#1F7FC0','#6BAADA'][Math.min(2,Math.floor(c*1.300+k*.45))]+'"');
+          // yeses do not spread in a circle: further to one side, less to another. They get smaller, paler and rarer on the way out
+          t=Math.atan2(y-CY,x-CX-1.500);
+          d=Math.hypot((x-CX-1.500)/1.150,y-CY)*(1-.12*Math.sin(2*t+.6)-.08*Math.sin(3*t+2))+a*.9;
+          k=Math.max(0,Math.floor(d-1.250));
+          if(k<RINGS&&c>[0,0,.08,.3,.56][k]) ring[k]+=dot(3.150-k*.3,' fill="'+['#2F88C7','#3F92CC','#6BAADA','#8FC0E4','#A9CEEA'][k]+'"');
         }
         var box='0 0 '+COLS*P+' '+ROWS*P, f=function(cls,h){ return svg(cls,box,h).replace('<svg','<svg preserveAspectRatio="xMidYMid slice"'); };
         return '<div class="q-field">'+f('q-all',base+'<circle cx="'+(CX*P+5)+'" cy="'+(CY*P+5)+'" r="4.400" class="q-one"/><text x="'+(CX*P+13)+'" y="'+(CY*P+9.400)+'">yes</text>')+ring.map(function(h){ return f('q-ring',h); }).join('')+'</div>';
@@ -179,49 +182,65 @@
   })();
 
   // ------------------------------------------------------------------ Smart India Hackathon
-  // Registers filled in by hand, from many places, settle into one clear sheet with one clear curve.
+  // Hospitals counted by hand. Every row of strokes on the sheet becomes a point as high as its count, and the points a curve.
   (function(){
-    var AT=[[-72,-26,-11],[13,-38,6],[70,-14,12],[-42,38,8],[40,37,-8]], SMALL=.46;      // where each one lies: percent of a sheet, and its turn
-    // a page of a register: ruled lines, and on them words in a hurry
-    function scrawl(s){
-      var r=rnd(s), o='', i, x, y, d, n, end;
-      for(i=0;i<5;i++){
-        y=16+i*11; x=7; d=''; end=26+r()*15;
-        while(x<end){
-          d+='M'+x.toFixed(1)+' '+y;
-          for(n=2+Math.floor(r()*3);n>0;n--) d+='q'+(.5+r()*.6).toFixed(1)+' '+(-2-r()*(r()>.7?4.500:2)).toFixed(1)+' '+(1.1+r()*.5).toFixed(1)+' '+(-.4*r()).toFixed(1)+'q'+(.3*r()).toFixed(1)+' '+(1.2+r()).toFixed(1)+' '+(.8+r()*.6).toFixed(1)+' '+(.2*r()).toFixed(1);
-          x+=8+r()*4;
-        }
-        o+='<path class="q-rule" d="M6 '+(y+2)+'H44"/><path d="'+d+'"/>';
+    var COUNT=[4,9,14,11,6], W=54, H=68, X=8, FIRST=1.3, STEP=.95, DONE=FIRST+STEP*COUNT.length+.5;
+    function row(i){ return 22+i*9.500; }
+    function px(i){ return X+1+i*9; }
+    function py(i){ return 59-COUNT[i]*2.500; }
+    // strokes by hand, the fifth one across the other four
+    function tally(n,s){
+      var r=rnd(s), o='', i, x=X, h;
+      for(i=1;i<=n;i++){
+        h=function(k){ return ((r()-.5)*k).toFixed(2); };
+        if(i%5) o+='<path d="M'+(x+.6+ +h(.7)).toFixed(2)+' '+(-2.9+ +h(.7))+'q'+h(.9)+' 2.900 '+(-.5+ +h(.6)).toFixed(2)+' '+(5.7+ +h(.8)).toFixed(2)+'"/>', x+=2.150;
+        else o+='<path d="M'+(x-9.800).toFixed(2)+' '+(1.6+ +h(.6)).toFixed(2)+'q4.600-1.200 10.200-'+(3.4+ +h(.5)).toFixed(2)+'"/>', x+=2.900;
       }
       return o;
     }
-    function lie(p){ return 'translate('+p[0]+'%,'+p[1]+'%) rotate('+p[2]+'deg) scale('+SMALL+')'; }
-    scene('sih',{T:12.5,ttl:'Smart India Hackathon',at:.8,fin:8.5,
+    // a soft curve through all points
+    function curve(){
+      var d='M'+px(0)+' '+py(0), i, m;
+      function at(i){ i=Math.max(0,Math.min(COUNT.length-1,i)); return [px(i),py(i)]; }
+      for(i=0;i<COUNT.length-1;i++){
+        m=[0,1].map(function(k){ var a=at(i+k-1), b=at(i+k+1), p=at(i+k), top=i+k===2; return [(b[0]-a[0])/6*(k?-1:1)+p[0],(top?0:(b[1]-a[1])/6*(k?-1:1))+p[1]]; });
+        d+='C'+m.concat([at(i+1)]).map(function(p){ return p[0].toFixed(2)+' '+p[1].toFixed(2); }).join(' ');
+      }
+      return d;
+    }
+    function lie(x,y){ return 'translate('+(x/W*100).toFixed(2)+'%,'+(y/H*100).toFixed(2)+'%)'; }
+    scene('sih',{T:13.5,ttl:'Smart India Hackathon',smp:1,at:.8,fin:9.5,
       html:function(){
-        return '<div class="q-st q-reg">'+AT.map(function(p,i){
-          return '<div class="q-sheet">'+svg('q-hand','0 0 50 68',scrawl(31+i*17))+(i===AT.length-1?'<div class="q-clear"><b></b>'+svg('q-curve','0 0 50 68','<path class="q-under" d="M7 54C19 54 22 28 31 28C37 28 38 38 43 41.500V58H7Z"/><path d="M7 54C19 54 22 28 31 28C37 28 38 38 43 41.500"/><circle cx="31" cy="28" r="2.700"/>')+'</div>':'')+'</div>';
-        }).join('')+'</div>';
+        var box='0 0 '+W+' '+H, d=curve();
+        return '<div class="q-st q-reg"><div class="q-leaf"><b></b>'+
+          COUNT.map(function(n,i){ return '<div class="q-row" style="top:'+(row(i)/H*100).toFixed(2)+'%">'+svg('q-hand','0 0 '+W+' 1',tally(n,31+i*17))+'</div>'; }).join('')+
+          '<div class="q-area">'+svg('',box,'<path d="'+d+'V59H'+px(0)+'Z"/>')+'</div>'+
+          '<div class="q-draw"><div>'+svg('q-curve',box,'<path d="'+d+'"/>')+'</div></div>'+
+          COUNT.map(function(n,i){ return '<div class="q-bead"><i></i>'+(i===2?'<u></u>':'')+'</div>'; }).join('')+'</div></div>';
       },
       run:function(C){
-        act(C,'.q-sheet',function(e,i){ return {transform:lie(AT[i])}; },function(e,i){
-          return [[1.2+i*.75,1.9,{transform:'translate(0%,0%) rotate(0deg) scale(1)'},SOFT],[10.2,2.1,{transform:lie(AT[i])},SOFT]];
+        function s(i){ return FIRST+STEP*(COUNT.length-1-i); }                // from the last row up, so that a point hardly crosses what is still written
+        var back=11.1;
+        act(C,'.q-row',{opacity:1,transform:'scale(1)'},function(e,i){ return [[s(i),.75,{opacity:0,transform:'scale(.12,.3)'},'cubic-bezier(.5,0,.6,1)'],[back+.6,0,{transform:'scale(1)'}],[back+.8,1.1,{opacity:1},'ease-in-out']]; });
+        act(C,'.q-bead',function(e,i){ return {opacity:0,transform:lie(X+1.200,row(i))}; },function(e,i){
+          return [[s(i)+.3,.4,{opacity:1},'linear'],[s(i)+.5,1.15,{transform:lie(px(i),py(i))},SOFT],[back,.8,{opacity:0},'ease-in-out'],[back+.9,0,{transform:lie(X+1.200,row(i))}]];
         });
-        // a sheet that is covered by the next one goes out of sight, or five shadows would lie on each other
-        act(C,'.q-sheet:not(:last-child)',{opacity:1},function(e,i){ return [[3.9+i*.75,.2,{opacity:0},'linear'],[10.2,.8,{opacity:1},'ease-in-out']]; });
-        act(C,'.q-clear',{opacity:0},on(5.7,1.1,9.5,.9));
+        act(C,'.q-draw',{transform:'translateX(-100%)',opacity:1},[[DONE,1.7,slide(0),SOFT],[back,.8,{opacity:0},'ease-in-out'],[back+.9,0,slide(-100)],[back+1,0,{opacity:1}]]);
+        act(C,'.q-draw>div',slide(100),[[DONE,1.7,slide(0),SOFT],[back+.9,0,slide(100)]]);
+        act(C,'.q-area',{opacity:0},on(DONE+1.1,1.1,back,.8));
+        act(C,'.q-bead u',{opacity:0},[[DONE+1.3,.8,{opacity:1},'ease-in-out'],[back+.9,0,{opacity:0}]]);
       }});
   })();
 
   // ------------------------------------------------------------------ Multi-modal RAG
   // A number in a table and a bar in a chart turn out to be the same thing.
   (function(){
-    var BARS=[26,38,62,48,32];
+    var BARS=[36,66,50,28], HIT=[3,1];                                     // which cell, which bar
     scene('rag',{T:10.5,ttl:'Multi-modal RAG',smp:1,at:2.4,fin:6,
       html:function(){
-        return '<div class="q-st q-rag"><div class="q-tab">'+many(12,function(i){ return i===5?'<div class="q-hit"><u></u><b>42</b></div>':'<div><i style="width:'+[46,34,40,52,30,0,38,46,32,44,36,42][i]+'%"></i></div>'; })+'</div>'+
-          '<div class="q-bars">'+each(BARS,function(h,i){ return '<i style="height:'+h+'%">'+(i===2?'<u></u>':'')+'</i>'; })+'</div>'+
-          '<div class="q-show"><div>'+svg('q-join','0 0 40 30','<path d="M0 18.750C12 18.750 11 6 22 6C31 6 35 9.500 35 18.400"/>')+'</div></div></div>';
+        return '<div class="q-st q-rag"><div class="q-tab">'+many(6,function(i){ return i===HIT[0]?'<div class="q-hit"><u></u><b>42</b></div>':'<div><i style="width:'+[46,34,38,0,32,44][i]+'%"></i></div>'; })+'</div>'+
+          '<div class="q-bars">'+each(BARS,function(h,i){ return '<i style="height:'+h+'%">'+(i===HIT[1]?'<u></u>':'')+'</i>'; })+'</div>'+
+          '<div class="q-show"><div>'+svg('q-join','0 0 40 30','<path d="M0 25C11 25 7 6.500 18.500 6.500C26.500 6.500 29.750 10.500 29.750 16.600"/>')+'</div></div></div>';
       },
       run:function(C){
         act(C,'.q-hit u',{opacity:0},on(.7,1,8.6,1.2));
@@ -235,7 +254,6 @@
   // Set B: Covers.D['<project>-calm-b']. The same seven projects as quite different pictures, so that the bodies which use
   // them do not open with the window the visitor has just seen. Same rules, same stage.
   function second(id,o){ D[id+'-calm-b']=o; }
-  var ids=0;
   function range(n,f){ var o=[], i; for(i=0;i<=n;i++) o.push(f(i/n)); return o; }
   function pts(p){ return p.map(function(q){ return q[0].toFixed(2)+' '+q[1].toFixed(2); }).join('L'); }
   function ease(t){ return X.sm(t); }
@@ -253,8 +271,8 @@
         var id='q-h'+(++ids), top=range(150,function(u){ var x=-60+u*(B+60); return [x,hill(x)]; }), all=range(200,function(u){ var x=-60+u*220; return [x,hill(x)]; });
         return '<div class="q-st q-hill">'+svg('q-land',view(220,130),'<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="66"><stop offset="0" stop-color="#CFE2F4"/><stop offset="1" stop-color="#F3F8FD"/></linearGradient></defs><path style="fill:url(#'+id+')" d="M'+pts(all)+'V125H-60Z"/>')+
           '<div class="q-ink"><div><div>'+svg('q-land',view(WIDE,130),'<defs><linearGradient id="'+id+'b" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="62"><stop offset="0" stop-color="#5FA3D8"/><stop offset="1" stop-color="#DCEBF8"/></linearGradient></defs><path style="fill:url(#'+id+'b)" d="M'+pts(top)+'V125H-60Z"/><path class="q-pen" d="M'+pts(top)+'"/>')+'</div></div></div>'+
-          svg('q-tea','0 0 100 60','<path class="q-steam" d="M47.200 18.400c-1.700-2 1.700-3.400 0-5.600M51.600 18.400c-1.700-2 1.700-3.400 0-5.600"/><path class="q-ear" d="M55.300 23.300h1.500a2.700 2.700 0 0 1 0 5.400h-2.200"/><path d="M43 21.500H55.600V25.700a5.600 5.600 0 0 1-5.600 5.600H48.600A5.600 5.600 0 0 1 43 25.700Z"/>')+
-          '<div class="q-dot"><i></i></div><b>7 h</b></div>';
+          '<div class="q-dot"><i></i></div>'+svg('q-tea','0 0 100 60','<path class="q-steam" d="M47.200 18.400c-1.700-2 1.700-3.400 0-5.600M51.600 18.400c-1.700-2 1.700-3.400 0-5.600"/><path class="q-ear" d="M55.300 23.300h1.500a2.700 2.700 0 0 1 0 5.400h-2.200"/><path d="M43 21.500H55.600V25.700a5.600 5.600 0 0 1-5.600 5.600H48.600A5.600 5.600 0 0 1 43 25.700Z"/>')+
+          '<b>7<span>h</span></b></div>';
       },
       run:function(C){
         var T=C.T, steps=range(43,function(u){ return A+u*(B-A); });
@@ -294,10 +312,10 @@
       html:function(){
         var id='q-r'+(++ids);
         return '<div class="q-st q-plan">'+ROOM.map(function(r,i){
-            return svg('q-room','0 0 100 69','<defs><linearGradient id="'+id+i+'" '+r[4]+'><stop offset="0" stop-color="#F2E77E"/><stop offset="1" stop-color="#FBF6D3"/></linearGradient></defs><rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" fill="url(#'+id+i+')"/>');
+            return svg('q-room','0 0 100 69','<defs><linearGradient id="'+id+i+'" '+r[4]+'><stop offset="0" stop-color="#F5EC9A"/><stop offset="1" stop-color="#FDFAE4"/></linearGradient></defs><rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" fill="url(#'+id+i+')"/>');
           }).join('')+
-          svg('q-wall','0 0 100 69','<path class="q-swing" d="M38 34V24.500a9.500 9.500 0 0 1 9.500 9.500M53 34V24.500a9.500 9.500 0 0 1 9.500 9.500M64 40h9a9 9 0 0 1-9 9M52 63V53a10 10 0 0 1 10 10"/>'+
-            '<path class="q-in2" d="M50 6V34M15 34H38M47.500 34H53M62.500 34H85M64 34V40M64 49V63"/><path d="M52 63H15V6H85V63H62"/>'+
+          svg('q-wall','0 0 100 69','<path class="q-swing" d="M37.500 34V24.500a9.500 9.500 0 0 1 9.500 9.500M62.500 34V24.500a9.500 9.500 0 0 0-9.500 9.500M52 63V53a10 10 0 0 1 10 10"/>'+
+            '<path class="q-in2" d="M50 6V34M15 34H37.500M47 34H53M62.500 34H85M64 34V40M64 49V63"/><path d="M52 63H15V6H85V63H62"/>'+
             '<path class="q-pane" d="M15 42V55M23 6H36M66 6H79M85 44V54"/>')+'<b>sold</b></div>';
       },
       run:function(C){
@@ -309,7 +327,7 @@
   // ------------------------------------------------------------------ UtilDraw, B
   // One pen line, never lifted. It starts as a tangle and turns out to be three tidy boxes.
   (function(){
-    var N=220, T=12.5, TOP=[36,3,28,17], L=[5,41,28,17], R=[67,41,28,17], MID=30.5, to=[], len=[0], from=[], i;
+    var N=320, T=12.5, fine, TOP=[36,3,28,17], L=[5,41,28,17], R=[67,41,28,17], MID=30.5, to=[], len=[0], from=[], i;
     // the tidy line, as corners with a radius: round the left box, up and round the top one, down and round the right one.
     // It turns the same way as the loops of the tangle, so the line opens out and does not fold up on the way
     (function(){
@@ -325,13 +343,14 @@
         var A=[p[0]+(a[0]-p[0])*r/e,p[1]+(a[1]-p[1])*r/e], Z=[p[0]+(b[0]-p[0])*r/f,p[1]+(b[1]-p[1])*r/f];
         for(u=0;u<=1.001;u+=.125) q.push([(1-u)*(1-u)*A[0]+2*u*(1-u)*p[0]+u*u*Z[0],(1-u)*(1-u)*A[1]+2*u*(1-u)*p[1]+u*u*Z[1]]);
       });
+      fine=q;
       for(k=1;k<q.length;k++) len.push(len[k-1]+Math.hypot(q[k][0]-q[k-1][0],q[k][1]-q[k-1][1]));
       for(i=0,k=1;i<=N;i++){ d=len[len.length-1]*i/N; while(k<q.length-1&&len[k]<d) k++; u=(d-len[k-1])/((len[k]-len[k-1])||1); to.push([q[k-1][0]+(q[k][0]-q[k-1][0])*u,q[k-1][1]+(q[k][1]-q[k-1][1])*u]); }
     })();
-    // the tangle: loops that wander from left to right, no two alike
+    // the tangle: a pen that goes round and round from left to right, no two loops alike
     function tangle(u,t){
-      var a=u*Math.PI*2*5.25-1.7, r=12+5*Math.sin(u*9+1)+3*Math.sin(u*23+t*.5);
-      return [16+68*u+3*Math.sin(u*13)+r*1.05*Math.cos(a+.25*Math.sin(t*.52)),31+5*Math.sin(u*5.500+.6)+r*Math.sin(a)*1.05];
+      var a=u*Math.PI*2*6.250-1.900, r=14.500+3.400*Math.sin(u*7.300+.4)+1.600*Math.sin(u*17+t*.5);
+      return [22+56*u+r*Math.cos(a+.22*Math.sin(t*.52)),31.500+4.500*Math.sin(u*8.300+1.1)+r*.98*Math.sin(a+.3*Math.sin(u*9))];
     }
     second('utildraw',{T:T,ttl:'UtilDraw',at:.4,fin:8,
       html:function(){ return '<canvas></canvas>'; },
@@ -348,7 +367,8 @@
           g.fill(); g.globalAlpha=1;
         });
         g.beginPath();
-        for(i=0;i<=N;i++){
+        if(still) fine.forEach(function(p,i){ g[i?'lineTo':'moveTo'](C.x+p[0]*s,C.y+p[1]*s); });
+        else for(i=0;i<=N;i++){
           u=i/N; p=t<9.6?X.sm((t-1.7-u*2)/2.6):1-X.sm((t-9.9-u*.6)/1.9);
           a=p<1?tangle(u,t<9.6?t:t-T):to[i]; b=to[i];
           g[i?'lineTo':'moveTo'](C.x+(a[0]+(b[0]-a[0])*p)*s,C.y+(a[1]+(b[1]-a[1])*p)*s);
@@ -378,7 +398,7 @@
   // ------------------------------------------------------------------ Smart India Hackathon, B
   // More than five hundred proposals in one pile. One of them comes out on top.
   (function(){
-    var F=[38,75.5], U=[33,-13.500], V=[-29,-12.500], H=1.25, N=14;                // the front corner of a sheet, its two sides, and how thick one bundle is
+    var F=[38,75.5], U=[33,-13.500], V=[-29,-12.500], H=1.25, N=11, UP=33;                 // the front corner of a sheet, its two sides, and how thick one bundle is
     function sheet(x,y,cls){
       function c(a,b){ return (F[0]+a*U[0]+b*V[0]+x).toFixed(2)+' '+(F[1]+a*U[1]+b*V[1]+y).toFixed(2); }
       return '<path class="'+cls+'" d="M'+c(0,0)+'L'+c(1,0)+'L'+c(1,1)+'L'+c(0,1)+'Z"/>';
@@ -399,7 +419,7 @@
           '<div class="q-win">'+svg('q-one1','0 0 100 80','<g transform="translate(0 '+(-N*H-.2)+')">'+side(0,0,0,'q-w1')+side(0,0,1,'q-w2')+'<g transform="translate(0 '+(-H)+')">'+sheet(0,0,'q-w3')+lines()+'</g></g>')+'</div><b>500+</b></div>';
       },
       run:function(C){
-        act(C,'.q-win',{transform:'translateY(0%)'},[[1,3.4,{transform:'translateY(-32%)'},SOFT],[9.2,2,{transform:'translateY(0%)'},SOFT]]);
+        act(C,'.q-win',{transform:'translateY(0%)'},[[1,3.4,{transform:'translateY(-'+UP/80*100+'%)'},SOFT],[9.2,2,{transform:'translateY(0%)'},SOFT]]);
         act(C,'.q-shade',{opacity:.9},[[1,3.4,{opacity:.22},SOFT],[9.2,2,{opacity:.9},SOFT]]);
       }});
   })();
@@ -407,17 +427,16 @@
   // ------------------------------------------------------------------ Multi-modal RAG, B
   // A ring goes over a page, finds the line that has the answer, and that line stays lit.
   (function(){
-    var W=[[9,17,7,22,12],[14,9,20,13],[20,8,15,24,6],[11,30,13],[7,16,24,10,9],[18,12,21,14],[13,22]], LINE=9.6, HIT=3, R=21, M=1.75, FIRST=[77,39.5], THERE=[36,HIT*LINE+2.4];
+    var W=[[9,17,7,24],[14,9,22],[12,28,14],[17,7,20,11],[10,21]], LINE=11.6, HIT=2, X0=9, LONG=X0+12+3.2+28+3.2+14, FIRST=[79,43], THERE=[X0+31,HIT*LINE+4.4];
     // one page of writing: every word a short bar. k leaves out the line that counts: inside the ring it can be read
-    function row(i){ var x=3; return each(W[i],function(l){ var o='<path d="M'+(x+1.1)+' '+(i*LINE+2.4)+'h'+(l-2.2)+'"/>'; x+=l+3.2; return o; }); }
+    function row(i){ var x=X0; return each(W[i],function(l){ var o='<path d="M'+(x+1.1)+' '+(i*LINE+4.4)+'h'+(l-2.2)+'"/>'; x+=l+3.2; return o; }); }
     function page(k){ return many(W.length,function(i){ return k&&i===HIT?'':row(i); }); }
-    var END=3+11+3.2+30+3.2+13;
     function lens(p){ return {transform:'translate('+p[0]+'%,'+(p[1]/62*100).toFixed(2)+'%)'}; }
     function under(p){ return {transform:'translate('+(-p[0])+'%,'+(-p[1]/62*100).toFixed(2)+'%)'}; }
     second('rag',{T:12,ttl:'Multi-modal RAG',at:1.4,fin:6,
       html:function(){
-        return '<div class="q-st q-read">'+svg('q-words','0 0 100 62',page())+'<div class="q-hot"><u style="width:'+(END+3)+'%"></u>'+svg('q-words','0 0 100 62',row(HIT))+'</div>'+
-          '<div class="q-lens"><div class="q-glass"><div class="q-big">'+svg('q-words','0 0 100 62','<rect x="0" y="'+(HIT*LINE-1.900)+'" width="'+(END+3)+'" height="8.600" rx="1.600"/>'+page(1))+'<b>the answer</b></div></div></div></div>';
+        return '<div class="q-st q-read">'+svg('q-words','0 0 100 62',page())+'<div class="q-hot"><u style="left:'+(X0-3.500)+'%;top:'+((THERE[1]-4.500)/62*100).toFixed(2)+'%;width:'+(LONG-X0+7)+'%"></u>'+svg('q-words','0 0 100 62',row(HIT))+'</div>'+
+          '<div class="q-lens"><div class="q-glass"><div class="q-big">'+svg('q-words','0 0 100 62','<rect x="'+(X0-3.500)+'" y="'+(THERE[1]-4.500)+'" width="'+(LONG-X0+7)+'" height="9" rx="1.800"/>'+page(1))+'<b style="left:'+THERE[0]+'%;top:'+(THERE[1]/62*100).toFixed(2)+'%">the answer</b></div></div></div></div>';
       },
       run:function(C){
         var go=function(f){ return [[.8,3.2,f(THERE),SOFT],[7.6,2.6,f(FIRST),SOFT]]; };
