@@ -1,0 +1,45 @@
+/* Body r, "Read with me". One size of type, one paragraph.
+   --z  the letters     --p  from line to line     --m  the margin     --c0  a word not yet read     --c1  ink */
+.rr{--z:clamp(32px,9.2vw,38px);--p:112px;--m:24px;--c0:#B3C5DB;--c1:#0B2E63;--w:clamp(176px,51vw,212px);--man:56px;position:relative}
+.rr-st{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip}
+.rr-mv{position:absolute;left:0;right:0;top:0;will-change:transform}
+.rr-at{position:absolute;left:0;width:1px;height:1px}
+.rr-p{padding:0 var(--m);font:400 var(--z)/var(--p) var(--se);letter-spacing:-.008em;text-wrap:pretty}
+
+/* a word: pale, and ink as far as he has come (--e) */
+.rr-i{--e:-20px;white-space:nowrap;color:transparent;padding:0 .05em;margin:0 -.05em;
+  background:linear-gradient(90deg,var(--c1) calc(var(--e) - 7px),var(--c0) calc(var(--e) + 7px));-webkit-background-clip:text;background-clip:text}
+.rr-i.on{background:none;color:var(--c1)}
+.rr-sag{display:inline-block;transform-origin:50% 60%}
+.rr-dot{color:var(--c1);background:none;display:inline-block;padding:0;margin:0}
+.rr-dot.up{transform:translate(var(--dx,0),var(--dy,0))}
+
+/* a name: the same words, and a thin line under them */
+.rr-k{white-space:nowrap}
+.body-r .rr-n{position:relative;display:inline-block;line-height:inherit;letter-spacing:inherit;white-space:nowrap;text-align:left}
+.rr-n::after{content:'';position:absolute;left:0;right:0;top:calc(50% + .40em);height:1.5px;border-radius:2px;background:var(--blue);opacity:.38;transition:opacity .5s ease}
+.rr-n.on::after{opacity:1}
+@media (hover:hover){.rr-n:hover::after{height:2.5px}}
+.body-r .rr-n:focus-visible{outline-offset:-26px}
+
+/* a window, set into the line like a word: its lower edge is the line's. Above it there is room for him */
+.rr-win{position:relative;display:inline-block;vertical-align:baseline;width:var(--w);height:calc(var(--w)*.64);margin:calc(var(--man) + 26px) 4px 0 0;border-radius:14px;overflow:hidden;line-height:1.3;cursor:pointer;opacity:.34;transition:opacity .7s ease}
+.rr-win.on{opacity:1}
+.rr-m{position:absolute;left:13%;right:13%;top:21%;bottom:0}
+.rr-m .win{--bar:17px;position:absolute;inset:0;border-radius:9px 9px 0 0}
+.rr-m .win .bar{padding:0 8px;gap:4px}.rr-m .win .bar s{width:5px;height:5px}.rr-m .win .bar b,.rr-m .win .bar small{display:none}
+
+/* what he stands on beside the words */
+.rr-g{position:absolute;left:0;top:0;height:1px;background:var(--c1);opacity:0;transition:opacity .22s ease;pointer-events:none}
+.rr-g.on{opacity:.42}
+.rr-gl{background:linear-gradient(90deg,transparent,var(--c1))}
+.rr-gr{background:linear-gradient(90deg,var(--c1),transparent)}
+
+@media (min-width:700px){.rr{--z:46px;--p:126px;--m:9vw;--man:64px;--w:270px}}
+@media (min-width:1000px){.rr{--z:60px;--p:148px;--man:72px;--w:330px}.rr-p{width:780px;margin:0 auto;padding:0}.rr-m .win{--bar:22px}.rr-m .win .bar s{width:6px;height:6px}}
+
+/* no motion: a plain paragraph */
+.rr-q .rr-st{position:static;height:auto;overflow:visible}
+.rr-q .rr-mv{position:relative;will-change:auto}
+.rr-q .rr-p{padding-top:110px;padding-bottom:90px}
+.rr-q .rr-win{opacity:1}
