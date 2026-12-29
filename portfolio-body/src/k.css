@@ -84,9 +84,9 @@
   .k-9 .k-t{margin-top:26px}
   .k-9 .k-h{margin-left:22vw;line-height:.8}
 }
-/* a small laptop is wide and low, so the last line is written in one go, across the page */
+/* a small laptop is wide and low: a size less, and the last line is written in one go, across the page */
 @media (min-width:900px) and (min-aspect-ratio:1/1) and (max-height:700px),(min-width:620px) and (max-height:560px){
-  .body-k{--h:min(9.2vw,19.5vh)}
+  .body-k{--q:min(6.9vw,12.4vh);--h:min(9.2vw,19.5vh)}
   .k-9 .k-wide{display:flex;gap:.28em;margin-left:0}
 }
 /* the phone on its side is too low to keep the next question in sight */
