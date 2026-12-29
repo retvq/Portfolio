@@ -1,6 +1,6 @@
 // Body h, "After hours".
-// A gallery after closing time: one very long pale wall in the evening, and one lamp. The lamp is always over the thing
-// nearest the middle of the screen, so wherever you stop there is one thing in the light and the rest of the wall is dusk.
+// A gallery after closing time: one very long wall in the evening, and one lamp. It glides along the wall with the visitor and
+// stands over the thing nearest the middle of the screen, so wherever you stop there is one thing in the light and the rest is dusk.
 // Four paintings (a painted sky with its monitor in it), a card where a picture is missing, a few sentences set on the
 // wall, and the names of three more that did not fit. The first painting is a house at dusk where one window is still lit.
 // A painting or its label opens the story. Whoever touches a painting leaves it hanging a little crooked.
@@ -11,8 +11,8 @@
   var HUNG={
     crm:['Real estate CRM','I hung it next to Salesforce. The client kept this one.','dusk'],
     meetingiq:['MeetingIQ','After an hour-long meeting, your own minutes arrive in about two.','white'],
-    utilpulse:['UtilPulse','An honest clock for the workday. About 100 people use it every day.','day'],
-    sih:['Smart India Hackathon','I was the substitute. It became my second national win, after Smart Agro Hackathon 2023.','night']
+    utilpulse:['UtilPulse','An honest clock for the workday. About 100 people work by it.','day'],
+    sih:['Smart India Hackathon','I was the spare, and we won.<br>Smart Agro was my first national&nbsp;win.','night']
   };
   var HOW={h:'I hang it early and watch where people squint.',p:'You get something to use within days. Then I want the complaints.'};
   var LOAN=['On loan','Utilitarian Labs has lent me to L&amp;T Finance, to help build a checker for loan papers.'];
@@ -34,7 +34,7 @@
   BODIES.h={
     n:'After hours',d:'An empty gallery and one lamp. It follows you.',
     html:function(){
-      return '<div class="hh">'+
+      return '<div class="hh"><i class="hh-lamp"></i>'+
         stop('o','<div class="hh-w">'+head(OPEN,'h2')+text(OPEN.p)+'</div>',' id="work" data-off="0"')+
         hung('crm')+
         hung('meetingiq')+
@@ -49,21 +49,31 @@
 
     init:function(root){
       var wall=root.querySelector('.hh'), stops=[].slice.call(root.querySelectorAll('.hh-s')), quiet=Covers.quiet;
-      var mid=[], lit=-1, dusk=false, how=root.querySelector('#approach');
+      var box=[], lit=-1, dusk=false, how=root.querySelector('#approach'), lamp=root.querySelector('.hh-lamp');
+      // without motion nothing glides: every thing has a lamp of its own, and all of them are on
+      var lamps=stops.map(function(s,i){ return quiet&&i?wall.insertBefore(lamp.cloneNode(),lamp):lamp; });
 
-      // where the middle of each thing is, counted from the top of the wall
+      // where each thing is on the wall: its middle, and the pool of light that takes it in with its label, from a little above to well below
       function measure(){
-        var top=wall.getBoundingClientRect().top;
-        mid=stops.map(function(s){ var r=s.firstChild.getBoundingClientRect(); return r.top-top+r.height/2; });
+        var top=wall.getBoundingClientRect().top, W=wall.clientWidth, H=innerHeight;
+        box=stops.map(function(s){
+          var w=s.firstChild, l=1e9, r=0, t=1e9, b=0;
+          (s.classList.contains('hh-g')?[w]:[].slice.call(w.children)).forEach(function(e){ var q=e.getBoundingClientRect(); l=Math.min(l,q.left); r=Math.max(r,q.right); t=Math.min(t,q.top-top); b=Math.max(b,q.bottom-top); });
+          var high=b-t+H*.56, wide=Math.min(Math.max((r-l)/.62,W*.6+300),high*1.7);
+          return {mid:(t+b)/2,half:Math.max(0,(b-t)/2-H*.18),x:(l+r-wide)/2,y:t-H*.16,w:wide,h:high};
+        });
+        stops.forEach(function(s,i){ if(quiet||i===lit) shine(i); });
         // the menu's "Approach" puts the sentence in the middle of the screen
         how.setAttribute('data-off',Math.round(Math.max(60,(innerHeight-how.offsetHeight)/2)));
       }
-      // one lamp: over the thing nearest the middle of the screen. It stays where it is until another one is clearly nearer
+      function shine(i){ var b=box[i]; lamps[i].style.transform='translate3d('+Math.round(b.x)+'px,'+Math.round(b.y)+'px,0) scale('+(b.w/320).toFixed(3)+','+(b.h/448).toFixed(3)+')'; }
+      // one lamp: over the thing nearest the middle of the screen, or a little below it, where the next one comes from.
+      // It stays where it is until another one is clearly nearer, then it goes there. A tall painting keeps it until its label is read
       function light(top){
-        var y=innerHeight*.52-top, best=lit<0?0:lit;
-        mid.forEach(function(m,i){ if(Math.abs(m-y)<Math.abs(mid[best]-y)-(lit<0?0:24)) best=i; });
+        var y=innerHeight*.58-top, best=lit<0?0:lit, far=function(b){ return Math.max(0,Math.abs(b.mid-y)-b.half); };
+        box.forEach(function(b,i){ if(far(b)<far(box[best])-(lit<0?0:24)) best=i; });
         if(best===lit) return;
-        lit=best;
+        shine(lit=best);
         stops.forEach(function(s,i){
           s.classList.toggle('on',i===lit);
           [].forEach.call(s.querySelectorAll('.win'),function(w){ Covers.hold(w,i!==lit); });      // in the dark the monitors rest
@@ -81,6 +91,7 @@
 
       measure();
       if(quiet) stops.forEach(function(s){ s.classList.add('on'); });
+      else { light(wall.getBoundingClientRect().top); lamp.offsetWidth; lamp.classList.add('hh-go'); }      // it is simply there at first, and glides from then on
       var ro=window.ResizeObserver?new ResizeObserver(function(){ measure(); Site.kick(); }):null;
       if(ro) ro.observe(wall);
       return {

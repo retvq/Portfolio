@@ -1,12 +1,12 @@
-/* Body h, "After hours": one long pale wall in the evening, and one lamp.
-   .hh      the wall             .hh-s  a stop on it, .on = the lamp is here        .hh-w  what hangs there
+/* Body h, "After hours": one long wall in the evening, and one lamp.
+   .hh      the wall             .hh-lamp  the pool of light, h.js moves it          .hh-s  a stop, .on = the lamp is here     .hh-w  what hangs there
    .hh-f    painting   .hh-r its frame   .hh-c the canvas   .hh-m the monitor   .hh-l the label
    .hh-d    large words   .hh-n a name   .hh-t text
    From back to front: wall, light (0), grain of the wall (1), things (2). Only opacity and transform ever move. */
 
 .body-h .hh{position:relative;isolation:isolate;overflow-x:clip;--gap:17svh;--out:40svh;
-  background:linear-gradient(#EAF1F8 0,#C9D1E4 72svh,#CECDDB 46%,#C1C9E0 calc(100% - 170svh),#C3CBE1 calc(100% - var(--out)),#EAF1F8)}      /* the evening comes in under the header and stays until the footer */
-.body-h .hh::before{content:'';position:absolute;inset:0;z-index:1;background:url(grain.webp) 0 0/240px;opacity:.42;pointer-events:none}
+  background:linear-gradient(#EAF1F8 0,#C6CBE1 60svh,#C6BFD6 30%,#BEB8D3 62%,#BDB9D7 calc(100% - 150svh),#BCBFDC calc(100% - var(--out)),#EAF1F8)}      /* the evening comes in under the header and stays until the footer */
+.body-h .hh::before{content:'';position:absolute;inset:0;z-index:1;background:url(grain.webp) 0 0/240px,url(grain.webp) 90px 130px/370px;opacity:.30;pointer-events:none}      /* twice, in two sizes, so that nobody finds the tile */
 /* and the grain ends softly */
 .body-h .hh::after{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--out)*.6);z-index:1;background:linear-gradient(rgba(234,241,248,0),#EAF1F8);pointer-events:none}
 .body-h .hh-s{padding:var(--gap) 24px}
@@ -14,21 +14,22 @@
 .body-h .hh-r,.body-h .hh-l,.body-h .hh-d,.body-h .hh-w>.hh-t,.body-h .hh-st ul{position:relative;z-index:2}
 
 /* ---------- words: three sizes */
-.body-h .hh-d{font:400 50px/1 var(--se);letter-spacing:-.012em;text-wrap:balance}
-.body-h .hh-d em.sc{display:block;padding-left:.12em;color:#145E98;letter-spacing:0}
+.body-h .hh-d{font:400 50px/1 var(--se);letter-spacing:-.012em;text-wrap:balance;width:fit-content}      /* no wider than its words: the lamp is hung over the middle of them */
+.body-h .hh-d em.sc{display:block;padding-left:.12em;color:#0F5088;letter-spacing:0}
 .body-h .hh-n{font:400 26px/1.1 var(--se)}
 .body-h button.hh-b{font:inherit}
 .body-h .hh-t{font:400 16px/1.45 var(--sa);color:var(--soft);text-wrap:balance}
+.body-h .hh-w>.hh-t{color:#2E4770;width:fit-content}      /* straight on the wall, which is darker than a label */
 
-/* ---------- the light: what a lamp on the ceiling throws on a wall. It hangs on the thing it is for */
-.body-h .hh-p .hh-f::before,.body-h .hh-s:not(.hh-p)>.hh-w::before{content:'';position:absolute;z-index:0;pointer-events:none;left:var(--lx,50%);width:var(--lw,220%);height:var(--lh,200%);top:var(--lt,-38%);margin-left:calc(var(--lw,220%)/-2);
-  background:url(sc/h-light.webp) center/100% 100% no-repeat,radial-gradient(50% 42% at 50% 42%,rgba(255,240,208,.75),rgba(255,240,208,0));opacity:0;transition:opacity 1.7s cubic-bezier(.4,0,.3,1)}
-.body-h .hh-p.on .hh-f::before,.body-h .on:not(.hh-p)>.hh-w::before{opacity:1;transition-duration:.95s}
+/* ---------- the light: the pool one lamp on the ceiling throws on a wall. A small soft picture, stretched to what hangs there */
+.body-h .hh-lamp{position:absolute;left:0;top:0;width:320px;height:448px;z-index:0;pointer-events:none;transform-origin:0 0;will-change:transform}
+.body-h .hh-lamp::before{content:'';position:absolute;inset:0;background:url(sc/h-light.webp) 0 0/100% 100%}      /* a pseudo-element, because it is light and not a thing: tools/calm.py counts what fills the screen */
+.body-h .hh-go{transition:transform 1.35s cubic-bezier(.45,.02,.18,1)}
 
 /* out of the light, large words and names step back too, as far as they can still be read easily */
 .body-h .hh-d,.body-h .hh-n{opacity:.74;transition:opacity 1.5s ease}
 .body-h .hh-d{opacity:.6}
-.body-h .hh-o .hh-d,.body-h .hh-end .hh-d{opacity:.82}      /* their script is a lighter blue already */
+.body-h .hh-o .hh-d,.body-h .hh-end .hh-d{opacity:.77}      /* their script is a lighter blue already */
 .body-h .on .hh-d,.body-h .on .hh-n{opacity:1}
 
 /* ---------- a painting */
@@ -74,23 +75,23 @@
 .body-h .hh-o .hh-t{margin-top:22px}
 .body-h .hh-p .hh-f{height:var(--h)}
 .body-h .hh-p .hh-l{margin-top:26px}
-.body-h .hh-s:not(.hh-p){--lw:150vw;--lh:max(230%,72svh);--lt:-16svh}
 
 .body-h .hh-crm{--h:min(430px,52svh)}
 .body-h .hh-crm .hh-m{left:9%;right:9%;top:34%;bottom:-4%}
 
-.body-h .hh-meetingiq{--h:min(290px,36svh);--lw:270%;--lh:230%;--lt:-52%}
+.body-h .hh-meetingiq{--h:min(290px,36svh)}
 .body-h .hh-meetingiq .hh-f{width:240px;margin-left:auto}
 .body-h .hh-meetingiq .hh-m{left:9%;right:9%;top:20%;bottom:20%}
 
-.body-h .hh-utilpulse{--h:232px;--lh:280%;--lt:-66%}
+.body-h .hh-utilpulse{--h:232px}
 .body-h .hh-utilpulse .hh-m{left:14%;right:14%;top:17%;bottom:13%}
 .body-h .hh-utilpulse .hh-l{margin-left:auto}
 
-.body-h .hh-sih{--h:min(500px,57svh);--lw:250%;--lh:175%;--lt:-32%}
+.body-h .hh-sih{--h:min(500px,57svh)}
 .body-h .hh-sih .hh-f,.body-h .hh-sih .hh-l{width:276px}
 .body-h .hh-sih .hh-m{left:9%;right:9%;top:50%;bottom:11%}
 
+.body-h .hh-how{padding-top:21svh}
 .body-h .hh-q .hh-t{margin-top:22px;max-width:19em}
 /* the footer closes in over the last screen, so the last words get some wall below them and can be read first */
 .body-h .hh-end{padding-bottom:36svh}
@@ -99,16 +100,16 @@
 .body-h .hh-end .hh-t{margin:0 0 26px}
 
 /* the place where a picture is missing: the wall behind it never saw the sun */
-.body-h .hh-g .hh-w{height:min(400px,50svh);width:min(326px,100%);margin:0 auto;display:grid;place-items:center;--lw:480px;--lh:200%;--lt:-26%}
-.body-h .hh-g .hh-w::after{content:'';position:absolute;inset:0;z-index:0;background:rgba(255,255,255,.30);box-shadow:0 0 5px rgba(255,255,255,.30)}
+.body-h .hh-g .hh-w{height:min(400px,50svh);width:min(326px,100%);margin:0 auto;display:grid;place-items:center}
+.body-h .hh-g .hh-w::after{content:'';position:absolute;inset:0;z-index:0;background:rgba(255,255,255,.42);box-shadow:0 0 5px rgba(255,255,255,.42)}
 .body-h .hh-g .hh-l{width:252px}
 .body-h .hh-g .hh-w i{position:absolute;z-index:2;top:24px;left:22%;width:5px;height:5px;border-radius:50%;background:#6F7F98;box-shadow:0 7px 5px -1px rgba(24,44,86,.45)}
 .body-h .hh-g .hh-w i+i{left:auto;right:22%}
 
 /* the three names that are left */
-.body-h .hh-st{padding-top:32svh;padding-bottom:24svh}
-.body-h .hh-st ul{margin-top:26px}
-.body-h .hh-st .hh-b{display:flex;align-items:center;min-height:56px}
+.body-h .hh-st{padding-top:11svh;padding-bottom:30svh}      /* hung close under the last label: there really is not much wall left */
+.body-h .hh-st ul{margin-top:20px;width:fit-content}
+.body-h .hh-st .hh-b{display:flex;align-items:center;min-height:50px}
 
 /* ---------- a tablet held upright: the same hanging with more wall at the sides */
 @media (min-width:600px) and (max-aspect-ratio:1/1){
@@ -123,8 +124,6 @@
   .body-h .hh-utilpulse{--h:340px}
   .body-h .hh-sih{--h:min(660px,56svh)}
   .body-h .hh-sih .hh-f{width:380px}
-  .body-h .hh-s:not(.hh-p){--lw:110vw}
-  .body-h .hh-g .hh-w{--lw:680px}
 }
 
 /* ---------- a wide wall: the label hangs beside the painting, low, as in a museum */
@@ -139,39 +138,40 @@
   .body-h .hh-p .hh-f{flex:none;width:var(--w)}
   .body-h .hh-p .hh-l{margin:0;flex:none}
   .body-h .hh-r{padding:9px}
-  .body-h .hh-s:not(.hh-p){--lw:min(100vw,1300px);--lh:100svh;--lt:-24svh}
 
   .body-h .hh-o{padding-top:30svh;padding-bottom:16svh}
-  .body-h .hh-o .hh-w{padding-left:12%;--lx:34%}
+  .body-h .hh-o .hh-w{padding-left:12%}
   .body-h .hh-o .hh-t{margin-top:30px}
 
   .body-h .hh-crm{--h:min(590px,64svh);--w:min(calc(var(--h)*1.42),calc(100vw - 2*var(--m) - 322px))}
   .body-h .hh-crm .hh-m{left:17%;right:17%;top:26%;bottom:-3%}
 
-  .body-h .hh-meetingiq{--h:min(430px,48svh);--w:calc(var(--h)*.86);--lw:280%;--lh:215%;--lt:-42%}
+  .body-h .hh-meetingiq{--h:min(430px,48svh);--w:calc(var(--h)*.86)}
   .body-h .hh-meetingiq .hh-w{flex-direction:row-reverse;margin-right:9%}
   .body-h .hh-meetingiq .hh-f{margin-left:0}
 
   .body-h .hh-how .hh-w{padding-left:20%}
   .body-h .hh-q .hh-t{margin-top:30px}
 
-  .body-h .hh-utilpulse{--h:min(420px,46svh);--w:min(100%,calc(var(--h)*2.3));--lw:150%;--lh:215%;--lt:-42%}
+  .body-h .hh-utilpulse{--h:min(420px,46svh);--w:min(100%,calc(var(--h)*2.3))}
   .body-h .hh-utilpulse .hh-w{flex-direction:column;align-items:flex-end;gap:30px}
   .body-h .hh-utilpulse .hh-l{align-self:flex-start;margin-left:calc(100% - var(--w))}
   .body-h .hh-utilpulse .hh-m{left:26%;right:26%;top:15%;bottom:13%}
+  .body-h .hh-utilpulse .sky:not(.off)>i{background-image:url(sc/h-day-w.webp)!important}      /* one cloud and a lot of blue. The wide day has clouds in every corner */
 
   .body-h .hh-g .hh-l{width:290px}
-  .body-h .hh-g .hh-w{width:min(390px,46svh);min-width:330px;height:min(470px,54svh);margin:0 0 0 14%;--lw:800px}
+  .body-h .hh-g .hh-w{width:min(390px,46svh);min-width:330px;height:min(470px,54svh);margin:0 0 0 14%}
 
-  .body-h .hh-sih{--h:min(690px,74svh);--w:calc(var(--h)*.62);--lw:270%;--lh:160%;--lt:-26%}
+  .body-h .hh-sih{--h:min(690px,74svh);--w:calc(var(--h)*.62)}
   .body-h .hh-sih .hh-w{margin-left:min(36%,calc(100% - var(--w) - 350px))}
   .body-h .hh-sih .hh-l{width:318px}
+  .body-h .hh-sih .sky:not(.off)>i{background-image:url(sc/night-p.webp)!important}      /* this canvas is upright on a laptop too */
 
-  .body-h .hh-st{padding-top:32svh;padding-bottom:27svh}
-  .body-h .hh-st .hh-w{padding-left:8%;--lx:40%}
+  .body-h .hh-st{padding-top:12svh;padding-bottom:31svh}
+  .body-h .hh-st .hh-w{padding-left:8%}
   .body-h .hh-st ul{margin-top:34px;display:flex;gap:64px}
 
   .body-h .hh-end{padding-bottom:40svh}
-  .body-h .hh-end .hh-w{padding-left:44%;--lx:58%}
-  .body-h .hh-end .hh-t{margin:0 0 36px;max-width:24em}
+  .body-h .hh-end .hh-w{padding-left:44%}
+  .body-h .hh-end .hh-t{margin:0 0 36px;max-width:26em}
 }
