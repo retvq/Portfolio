@@ -1,4 +1,5 @@
 /* The seven projects: picture and words are read together, above his strip. */
+.body-ad .ad-win{isolation:isolate}      /* the bright edge of a monitor stays under his strip */
 .body-ad .ad-pj{min-height:calc(95svh - 150px);padding-top:76px;box-sizing:border-box}
 .body-ad .ad-pj .ad-h{margin-bottom:12px}
 .body-ad .ad-pj .ad-big{margin-bottom:10px}
@@ -11,4 +12,11 @@
  .body-ad .ad-pj .ad-win{order:2;margin:0;max-height:calc(100svh - 330px);width:100%}
  .body-ad .ad-pj .ad-mon{left:15%;right:15%;top:48px}
  .body-ad .ad-pt{order:1}
+}
+@media (max-width:999px) and (max-height:740px){
+ .body-ad .ad-pj{padding-top:66px}
+ .body-ad .ad-pj .ad-win{height:148px;margin-bottom:14px}
+ .body-ad .ad-pj .ad-mon{top:20px}
+ .body-ad .ad-pj .ad-h{font-size:34px;margin-bottom:6px}
+ .body-ad .ad-pj .ad-big{font-size:25px;line-height:1.2;margin-bottom:4px}
 }

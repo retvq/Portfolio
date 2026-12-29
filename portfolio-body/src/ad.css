@@ -1,6 +1,6 @@
 /* Version ad: a page like a book, and a strip of paper at the bottom of the screen that is his. */
 .body-ad{--m:24px;padding:0 0 60px}
-.body-ad .ad-part{box-sizing:border-box;max-width:760px;margin:0 auto;padding:0 var(--m) 150px}
+.body-ad .ad-part{box-sizing:border-box;max-width:760px;margin:0 auto;padding:0 var(--m) 90px}
 .body-ad .ad-h{font:400 42px/1.08 'Instrument Serif','Serif Fit',serif;letter-spacing:-.01em;color:var(--navy,#0B2E63);margin:0 0 18px;text-wrap:balance}
 .body-ad .ad-big{font:400 29px/1.28 'Instrument Serif','Serif Fit',serif;color:var(--navy,#0B2E63);margin:0 0 18px;text-wrap:pretty}
 .body-ad .ad-p{font:400 17px/1.55 'Inter Tight','Sans Fit',sans-serif;color:var(--soft,#4A648C);margin:0 0 14px;max-width:34em}
@@ -12,7 +12,7 @@
 .body-ad .ad-strip:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(234,241,248,0),#EAF1F8 34%);opacity:0;transition:opacity .5s}
 .body-ad .ad-strip.on:before{opacity:1}
 @media (min-width:1000px){
- .body-ad .ad-part{padding-bottom:210px}
+ .body-ad .ad-part{padding-bottom:130px}
  .body-ad .ad-h{font-size:64px}.body-ad .ad-big{font-size:38px}.body-ad .ad-p{font-size:18px}
  .body-ad .ad-win{aspect-ratio:16/10}.body-ad .ad-mon{left:17%;right:17%}
  .body-ad .ad-strip{height:220px}

@@ -17,7 +17,7 @@ window.AD=(function(){
     function clear(){ g.reach(null); g.upper(null); g.look(null); }
     async function settle(){      // he stops, then rests the way this part asks for
       var r=++run, e=here(), p=parts[e.dataset.part], n=seen[p.name]=(seen[p.name]||0)+1; mode='rest'; cur=p.name; idle=0;
-      var k={el:e,n:n-1,x:g.x,W:function(){ return innerWidth; },one:function(s){ return e.querySelector(s); },up:function(s){ var a=(e.querySelector(s)||e).getBoundingClientRect(), b=st.getBoundingClientRect(); g.look(a.left+a.width/2-b.left,a.top+a.height/2-b.top); }};
+      var k={el:e,n:n-1,down:function(q){ low=q; mode='sleep'; },x:g.x,W:function(){ return innerWidth; },one:function(s){ return e.querySelector(s); },up:function(s){ var a=(e.querySelector(s)||e).getBoundingClientRect(), b=st.getBoundingClientRect(); g.look(a.left+a.width/2-b.left,a.top+a.height/2-b.top); }};
       g.undrive(); if(p.rest) await p.rest(g,k); else await g.face('you'); return r===run;
     }
     async function late(){      // you were faster than he is: he runs in, bends over, holds up one hand
@@ -50,12 +50,13 @@ window.AD=(function(){
       else if(!Guy.quiet){
         if(mode==='sleep'){ if(a>20) wake(); }
         else if(mode==='wake'){ }
+        else if(mode==='go'&&still>.14&&peak>1500&&Math.abs(g.x-home())>innerWidth*.2){ v=0; late(); }
         else if(mode==='go'?a>(still>.12?60:14):a>40&&still<.1){
-          if(mode!=='go'&&mode!=='in'){ ++run; clear(); mode='go'; peak=0; x=g.x; }
-          if(mode==='go'){ peak=Math.max(peak,a); dir=v>0?1:-1;
-            var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, to=peak>2400?(dir>0?-h()*.8:innerWidth+h()*.8):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>2400?.35:1.1)));
+          if(mode!=='go'&&(mode!=='in'||(a>650&&g.x>20))){ ++run; clear(); mode='go'; peak=0; x=g.x; }
+          if(mode==='go'){ peak=Math.max(peak-(a<650?dt*500:0),a); dir=v>0?1:-1;
+            var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, off=h()*(peak>4500?-.8:.5), to=peak>1800?(dir>0?off:innerWidth-off):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>1800?.35:1.1)));
             g.x+=step; g.drive(dir*s,{hold:true}); }
-        } else if(mode==='go'){ g.drive(0,{hold:true}); if(still>.22){ if(g.x<0||g.x>innerWidth) late(); else settle(); } }
+        } else if(mode==='go'){ g.drive(0,{hold:true}); if(still>.22) settle(); }
         else if(mode==='rest'&&idle>AD.nap) sleep();
       } else if(ins&&g&&still>.2&&here().dataset.part!==cur) settle();
       if(a>4||still<.6||mode==='go') raf=requestAnimationFrame(tick);
