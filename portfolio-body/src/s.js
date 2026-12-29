@@ -55,7 +55,7 @@
 
     init:function(R){
       var box=R.querySelector('.ss'), L=[].slice.call(R.querySelectorAll('.ss-l')), rope=R.querySelector('.ss-rope'), quiet=Man.quiet, LAST=PLACES.length-1;
-      var G=[], here=0, goal=null, busy=false, dead=false, gen=0, sight=[], rested=0, scrolled=0, met=false, hurry=false, S=big()?90:66, Z=1, m, clock=0, wide=innerWidth;
+      var G=[], here=0, goal=null, busy=false, dead=false, gen=0, sight=[], rested=0, scrolled=0, tapped=-1e9, met=false, hurry=false, alone=false, S=big()?90:66, Z=1, m, clock=0, wide=innerWidth;
       function big(){ return innerWidth>=1000; }
       function s(){ return S/100; }
 
@@ -213,7 +213,9 @@
       async function run(){
         if(busy||dead) return; busy=true; var g=gen;
         try{
-          while(goal!=null){
+          while(true){
+            if(goal==null){ var own=next(); if(own<0) break; goal=own; }
+            if(alone&&!sight[goal]){ goal=null; continue; }                 // nobody sees it any more
             if(goal!==here){ shortCut(); hurry=Math.abs(goal-here)>1; await hop(here,here+(goal>here?1:-1)); continue; }
             var i=goal, home=Math.abs(m.at.x-G[i].spot)<2; goal=null; hurry=false; await up();
             if(!lit(i)) await start(i); else if(home) await step(m.play('nod')); else await walk(G[i].spot);      // it runs already, so he only says yes
@@ -226,19 +228,30 @@
         if(quiet){ light(i); here=i; settle(); return; }
         // near the lower edge: the page moves on a little, so that what opens there is seen, but never so far that he is lost
         var v=view(), d=Math.min(G[i].y+(PLACES[i].win?big()?380:300:130)-v.b,G[i].y-v.t-S-40,Math.max(m.at.y,v.t)-v.t-S-20); if(d>12) Site.glide(scrollY+d,1100);
-        met=true; goal=i; L.forEach(function(e,j){ e.classList.toggle('ask',j===i&&!lit(i)); }); if(!busy) m.look((G[i].x0+G[i].x1)/2,G[i].y); setTimeout(function(){ if(!dead) m.look(null); },260); run();
+        met=true; tapped=performance.now(); alone=false; goal=i; L.forEach(function(e,j){ e.classList.toggle('ask',j===i&&!lit(i)); }); if(!busy) m.look((G[i].x0+G[i].x1)/2,G[i].y); setTimeout(function(){ if(!dead) m.look(null); },260); run();
       }
 
       // ---------- nobody has tapped
+      // Which place is his next one? The nearest dark one that has been in sight for two seconds. If he himself is out of sight, he is quicker.
+      // Somebody who has just tapped likes to say it himself, so he waits longer then
+      function next(){
+        var v=view(), n=performance.now(), gone=m.at.y<v.t+S*.4||m.at.y-S*.4>v.b, all=!off(), best=-1;
+        if(n-scrolled<350||n-tapped<6500) return -1;
+        G.forEach(function(g,i){
+          var want=!lit(i)||gone||(all&&i===LAST&&here!==LAST);
+          if(sight[i]&&want&&(i!==here||!lit(i))&&n-sight[i]>(gone?400:1900)&&(best<0||rank(i)<rank(best))) best=i;
+        });
+        if(best>=0) alone=true; return best;
+      }
+      function rank(i){ return Math.abs(i-here)+(lit(i)?20:0); }
+      function see(){
+        var v=view(), n=performance.now();
+        G.forEach(function(g,i){ if(g.y>v.t+S&&g.y<v.b-(PLACES[i].win?130:46)) sight[i]=sight[i]||n; else sight[i]=0; });
+      }
       function think(){
         if(dead||document.hidden||document.documentElement.classList.contains('s-open')) return;
-        var v=view(), n=performance.now(), best=-1;
-        G.forEach(function(g,i){ if(g.y>v.t+S&&g.y<v.b-(PLACES[i].win?130:46)) sight[i]=sight[i]||n; else sight[i]=0; });
-        if(!met){ if(sight[0]||sight[1]){ met=true; rested=n+900; m.play('stretch'); } return; }      // hello
-        if(busy||n-rested<1300||n-scrolled<500) return;
-        G.forEach(function(g,i){ if(sight[i]&&n-sight[i]>1900&&(!lit(i)||(!off()&&i===LAST&&here!==LAST))&&(best<0||Math.abs(i-here)<Math.abs(best-here))) best=i; });
-        if(best<0&&(m.at.y<v.t+S*.4||m.at.y-S*.4>v.b)) G.forEach(function(g,i){ if(sight[i]&&(best<0||Math.abs(i-here)<Math.abs(best-here))) best=i; });      // he keeps up
-        if(best>=0&&best!==here||best>=0&&!lit(best)){ goal=best; run(); }
+        see(); if(!met){ if(sight[0]||sight[1]){ met=true; rested=performance.now()+1500; m.play('stretch'); } return; }      // hello
+        if(!busy&&performance.now()-rested>700&&next()>=0) run();
       }
 
       function settle(){ m.face(-G[here].in); m.place(G[here].spot,G[here].y); m.pose('sit',0); }
