@@ -1,5 +1,7 @@
 /* The quiet set of scenes (covers-calm.js). build.py puts .win in front of every rule here.
    A picture stands on a stage that is 100 units wide. --s is one unit, --h the height in units. */
+@container win (max-width:879.9px){.bar{font-size:12px} .bar small{font-size:12px}}
+.bar b,.bar small{line-height:1.4}                                     /* or the tail of the Q is cut off */
 .q-st{position:absolute;inset:0;margin:auto;width:calc(var(--s)*100);height:calc(var(--s)*var(--h))}
 .q-st b,.q-field text{font-family:'Instrument Serif',serif;font-weight:400}
 .q-st i,.q-st u,.q-st s{display:block;text-decoration:none}
@@ -25,7 +27,7 @@
 .q-day small:nth-of-type(2){right:calc(var(--s)*3)}
 
 /* ---- MeetingIQ: a light that finds its way */
-.c-meetingiq-calm{--s:min(.9cqw,1.6cqh,7px);--h:50}
+.c-meetingiq-calm{--s:min(.94cqw,1.6cqh,7px);--h:50}
 .q-meet{top:calc(var(--s)*10)}
 .cv .q-way path{stroke:#C6DBEE;stroke-width:1.5;stroke-linecap:round}
 .q-run{position:absolute;left:-80%;width:180%;top:0;height:100%;overflow:hidden}
@@ -34,22 +36,24 @@
 .cv .q-run .q-way path{stroke:#1F7FC0}
 .q-go{position:absolute;inset:0}
 .q-go i{position:absolute;left:0;top:0;width:calc(var(--s)*4.4);height:calc(var(--s)*4.4);margin:calc(var(--s)*-2.2) 0 0 calc(var(--s)*-2.2);border-radius:50%;background:#1F7FC0;box-shadow:0 0 0 calc(var(--s)*1.4) rgba(31,127,192,.16)}
-.q-note{position:absolute;left:67%;top:0;width:30%;height:76%;border-radius:calc(var(--s)*2);background:#fff;box-shadow:0 0 0 1px rgba(20,66,127,.10),0 calc(var(--s)*1.6) calc(var(--s)*4) calc(var(--s)*-1) rgba(20,66,127,.22)}
+.q-note{position:absolute;left:64%;top:-3%;width:33.5%;height:86%;border-radius:calc(var(--s)*2);background:#fff;box-shadow:0 0 0 1px rgba(20,66,127,.10),0 calc(var(--s)*1.6) calc(var(--s)*4) calc(var(--s)*-1) rgba(20,66,127,.22)}
 .q-note>i,.q-lit>i{position:absolute;left:14%;height:calc(var(--s)*1.6);border-radius:9px;background:#DCE8F3}
 .q-note>i:nth-of-type(1){top:22%;width:44%}
 .q-note>i:nth-of-type(2){top:48%;width:70%}
 .q-note>i:nth-of-type(3){top:62%;width:54%}
 .q-lit{position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0}
-.q-lit b{position:absolute;left:14%;top:13%;font-size:calc(var(--s)*8);line-height:1;white-space:nowrap}
+.q-lit b{position:absolute;left:14%;top:12%;font-size:calc(var(--s)*9.4);line-height:1;white-space:nowrap}
 .q-lit>i{background:#A9C9E5}
 .q-lit>i:nth-of-type(1){top:48%;width:70%}
 .q-lit>i:nth-of-type(2){top:62%;width:54%}
-.q-lit u{position:absolute;left:14%;bottom:9%;width:calc(var(--s)*5.6);height:calc(var(--s)*5.6);border-radius:50%;background:#F2E77E}
+.q-lit u{position:absolute;left:14%;bottom:9%;width:calc(var(--s)*6.4);height:calc(var(--s)*6.4);border-radius:50%;background:#F2E77E}
 .cv .q-tick path{stroke:#0B2E63;stroke-width:2.6;stroke-linecap:round}
 
-/* ---- Real estate CRM: a tower */
+/* ---- Real estate CRM: a tower. Body h paints it as an evening through the fill of each part, so those stay as they are in the drawing */
 .c-crm-calm{--s:min(1cqw,1cqh);--h:100}
 .q-crm{top:auto}
+.q-tow rect[fill="#F6FAFE"]{fill:#8FB3D7}
+.q-tow rect[fill="#B4CFE7"]{fill:#9DBFDE}
 .q-pick{position:absolute;left:0;right:0;height:0}
 .q-pick i,.q-pick s,.q-pick u{position:absolute}
 .cv .q-pick i{width:6.2%;height:calc(var(--s)*8.2);margin-top:calc(var(--s)*-4.1);border-radius:calc(var(--s)*.9);background:#F2E77E}
@@ -74,34 +78,39 @@
 .q-field text{font-size:17px;fill:#0B2E63}
 .q-ring{opacity:0}
 
-/* ---- Smart India Hackathon: many sheets, one sheet */
-.c-sih-calm{--s:min(1cqw,1.08cqh,6.4px);--h:68}
-.q-sheet{position:absolute;left:25%;top:0;width:50%;height:100%;border-radius:calc(var(--s)*1.6);background:#fff;box-shadow:0 0 0 1px rgba(20,66,127,.12),0 calc(var(--s)*1.4) calc(var(--s)*5) calc(var(--s)*-1) rgba(20,66,127,.20)}
-.cv .q-hand path{stroke:#6F97BF;stroke-width:.75;stroke-linecap:round}
-.cv .q-hand .q-rule{stroke:#DCE8F3;stroke-width:.5}
-.q-clear{position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0}
-.q-clear b{position:absolute;left:14%;top:13%;width:46%;height:calc(var(--s)*2.6);border-radius:9px;background:#0B2E63}
-.cv .q-curve path{stroke:#1F7FC0;stroke-width:1.3;stroke-linecap:round}
-.cv .q-curve .q-under{fill:#E6F0F9;stroke:none}
-.q-curve circle{fill:#F2E77E;stroke:#0B2E63;stroke-width:.9}
+/* ---- Smart India Hackathon: a tally by hand, a curve */
+.c-sih-calm{--s:min(1.26cqw,1.18cqh,6.8px);--h:68}
+.q-reg{width:calc(var(--s)*54)}
+.q-leaf{position:absolute;inset:0;border-radius:calc(var(--s)*1.8);background:#fff;box-shadow:0 0 0 1px rgba(20,66,127,.12),0 calc(var(--s)*1.4) calc(var(--s)*5) calc(var(--s)*-1) rgba(20,66,127,.20)}
+.q-leaf>b{position:absolute;left:14.8%;top:12%;width:38%;height:calc(var(--s)*2.4);border-radius:9px;background:#0B2E63}
+.q-leaf>div{position:absolute;inset:0}
+.q-leaf>.q-row{height:calc(var(--s)*1);bottom:auto;transform-origin:17% 50%}
+.cv .q-hand path{stroke:#4E7FB2;stroke-width:.85;stroke-linecap:round}
+.q-area{opacity:0}
+.cv .q-area path{fill:#E6F0F9;stroke:none}
+.q-draw{overflow:hidden}
+.q-draw>div{position:absolute;inset:0}
+.cv .q-curve path{stroke:#1F7FC0;stroke-width:1.4;stroke-linecap:round}
+.q-bead i{position:absolute;left:0;top:0;width:calc(var(--s)*3.4);height:calc(var(--s)*3.4);margin:calc(var(--s)*-1.7) 0 0 calc(var(--s)*-1.7);border-radius:50%;background:#1F7FC0}
+.cv .q-bead u{position:absolute;left:0;top:0;width:calc(var(--s)*5.6);height:calc(var(--s)*5.6);margin:calc(var(--s)*-2.8) 0 0 calc(var(--s)*-2.8);border-radius:50%;background:#F2E77E;box-shadow:inset 0 0 0 calc(var(--s)*.95) #0B2E63;opacity:0}
 
 /* ---- Multi-modal RAG: a cell and a bar */
 .c-rag-calm{--s:min(.88cqw,1.5cqh,7px);--h:50}
-.q-tab{position:absolute;left:0;top:0;width:46%;height:100%;display:grid;grid-template:repeat(4,1fr)/repeat(3,1fr);border-radius:calc(var(--s)*2);background:#D3E2F0;gap:1px;padding:1px;overflow:hidden}
+.q-tab{position:absolute;left:0;top:0;width:46%;height:100%;display:grid;grid-template:repeat(3,1fr)/repeat(2,1fr);border-radius:calc(var(--s)*2);background:#D3E2F0;gap:1px;padding:1px;overflow:hidden}
 .q-tab>div{position:relative;display:grid;place-items:center;background:#fff}
 .q-tab>div:nth-child(1){border-top-left-radius:calc(var(--s)*2 - 1px)}
-.q-tab>div:nth-child(3){border-top-right-radius:calc(var(--s)*2 - 1px)}
-.q-tab>div:nth-child(10){border-bottom-left-radius:calc(var(--s)*2 - 1px)}
-.q-tab>div:nth-child(12){border-bottom-right-radius:calc(var(--s)*2 - 1px)}
-.q-tab i{height:calc(var(--s)*1.5);border-radius:9px;background:#D3E2F0}
+.q-tab>div:nth-child(2){border-top-right-radius:calc(var(--s)*2 - 1px)}
+.q-tab>div:nth-child(5){border-bottom-left-radius:calc(var(--s)*2 - 1px)}
+.q-tab>div:nth-child(6){border-bottom-right-radius:calc(var(--s)*2 - 1px)}
+.q-tab i{height:calc(var(--s)*1.8);border-radius:9px;background:#D3E2F0}
 .cv .q-hit u{position:absolute;inset:0;width:auto;height:auto;border-radius:0;background:#F2E77E;opacity:0}
-.q-hit b{position:relative;font-size:calc(var(--s)*8.4);line-height:1}
+.q-hit b{position:relative;font-size:calc(var(--s)*11.5);line-height:1}
 .q-bars{position:absolute;right:0;bottom:0;width:38%;height:100%;display:flex;align-items:flex-end;justify-content:space-between}
-.q-bars i{position:relative;width:14%;border-radius:calc(var(--s)*1.2) calc(var(--s)*1.2) 0 0;background:#D8E6F3}
+.q-bars i{position:relative;width:17%;border-radius:calc(var(--s)*1.2) calc(var(--s)*1.2) 0 0;background:#D8E6F3}
 .cv .q-bars u{position:absolute;inset:0;width:auto;height:auto;border-radius:inherit;background:#1F7FC0;opacity:0}
 .q-show{position:absolute;left:46%;top:0;width:40%;height:60%;overflow:hidden}
 .q-show>div{position:absolute;inset:0}
-.cv .q-join path{stroke:#0B2E63;stroke-width:.6}
+.cv .q-join path{stroke:#0B2E63;stroke-width:.8;stroke-linecap:round}
 
 /* =====================================================================================================================
    Set B: the same projects as other pictures */
@@ -120,6 +129,7 @@
 .q-dot{position:absolute;inset:0}
 .q-dot i{position:absolute;left:0;top:0;width:calc(var(--s)*4.6);height:calc(var(--s)*4.6);margin:calc(var(--s)*-2.3) 0 0 calc(var(--s)*-2.3);border-radius:50%;background:#F2E77E;box-shadow:0 0 0 calc(var(--s)*1.1) #0B2E63}
 .q-hill b{position:absolute;right:20%;top:calc(var(--s)*-1);font-size:calc(var(--s)*13);line-height:1;white-space:nowrap;opacity:0}
+.q-hill b span{margin-left:.16em}
 
 /* ---- MeetingIQ, B: one page of minutes, three owners */
 .c-meetingiq-calm-b{--s:min(.96cqw,1.45cqh,7.4px);--h:62}
@@ -138,10 +148,10 @@
 /* ---- Real estate CRM, B: a floor plan */
 .c-crm-calm-b{--s:min(1cqw,1.32cqh,8px);--h:69}
 .q-room{opacity:0}
-.cv .q-wall path{stroke:#0B2E63;stroke-width:2.1;stroke-linecap:butt;stroke-linejoin:miter}
-.cv .q-wall .q-in2{stroke-width:1.4}
+.cv .q-wall path{stroke:#0B2E63;stroke-width:1.7;stroke-linecap:butt;stroke-linejoin:miter}
+.cv .q-wall .q-in2{stroke-width:1.2}
 .cv .q-wall .q-swing{stroke:#A9C9E5;stroke-width:.55}
-.cv .q-wall .q-pane{stroke:#fff;stroke-width:.8}
+.cv .q-wall .q-pane{stroke:#fff;stroke-width:.7}
 .q-plan b{position:absolute;left:21%;top:calc(var(--s)*39.500);font-size:calc(var(--s)*15);line-height:1;opacity:0}
 
 /* ---- UtilDraw, B is a canvas */
@@ -159,17 +169,17 @@
 .q-door b{position:absolute;left:9%;top:15.5%;color:#FFF8E6;font-size:calc(var(--s)*14);line-height:.92;white-space:nowrap}
 
 /* ---- Smart India Hackathon, B: a pile, and one sheet above it */
-.c-sih-calm-b{--s:min(1cqw,1.14cqh,7.4px);--h:80}
+.c-sih-calm-b{--s:min(.96cqw,1.14cqh,7.4px);--h:80}
 .cv .q-pile path{stroke:none}
 .cv .q-pile .q-e1{fill:#C3D9EE;stroke:#9DBFDE;stroke-width:.18}
 .cv .q-pile .q-e2{fill:#E1ECF7;stroke:#B4CFE7;stroke-width:.18}
 .cv .q-pile .q-top{fill:#F6FAFE;stroke:#C3D9EE;stroke-width:.25}
 .q-shade,.q-win{position:absolute;inset:0}
 .cv .q-pile .q-dark{fill:#6F97BF}
-.cv .q-pile .q-w1{fill:#D9CB52}
-.cv .q-pile .q-w2{fill:#E7DA66}
-.cv .q-pile .q-w3{fill:#F6EFA8}
-.cv .q-pile .q-l{fill:none;stroke:#BFB45C;stroke-width:1.1;stroke-linecap:round}
+.cv .q-pile .q-w1{fill:#DFD26C}
+.cv .q-pile .q-w2{fill:#EBE07E}
+.cv .q-pile .q-w3{fill:#F8F2B6}
+.cv .q-pile .q-l{fill:none;stroke:#CDC27A;stroke-width:1.1;stroke-linecap:round}
 .cv .q-pile .q-l1{stroke:#0B2E63;stroke-width:1.8}
 .q-pile b{position:absolute;left:75%;top:calc(var(--s)*61);font-size:calc(var(--s)*11);line-height:1}
 
@@ -179,9 +189,9 @@
 .q-hot{position:absolute;inset:0;opacity:0}
 .cv .q-hot .q-words path{stroke:#0B2E63}
 .q-words rect{fill:#F2E77E}
-.cv .q-hot u{position:absolute;left:0;top:calc(var(--s)*26.900);height:calc(var(--s)*8.600);border-radius:calc(var(--s)*1.600);background:#F2E77E;display:block}
+.cv .q-hot u{position:absolute;height:calc(var(--s)*9);border-radius:calc(var(--s)*1.8);background:#F2E77E;display:block}
 .q-lens{position:absolute;inset:0}
-.q-glass{position:absolute;left:calc(var(--s)*-21);top:calc(var(--s)*-21);width:calc(var(--s)*42);height:calc(var(--s)*42);border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 calc(var(--s)*1.5) #0B2E63,0 calc(var(--s)*3) calc(var(--s)*9) rgba(20,66,127,.34)}
-.q-big{position:absolute;left:calc(var(--s)*21);top:calc(var(--s)*21);width:calc(var(--s)*175);height:calc(var(--s)*108.500)}
-.q-big b{position:absolute;left:36%;top:49.800%;transform:translate(-50%,-50%);font-size:calc(var(--s)*9);line-height:1;white-space:nowrap}
+.q-glass{position:absolute;left:calc(var(--s)*-19);top:calc(var(--s)*-19);width:calc(var(--s)*38);height:calc(var(--s)*38);border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 calc(var(--s)*1.2) #0B2E63,0 calc(var(--s)*3) calc(var(--s)*8) rgba(20,66,127,.24)}
+.q-big{position:absolute;left:calc(var(--s)*19);top:calc(var(--s)*19);width:calc(var(--s)*175);height:calc(var(--s)*108.500)}
+.q-big b{position:absolute;transform:translate(-50%,-50%);font-size:calc(var(--s)*8.4);line-height:1;white-space:nowrap}
 
