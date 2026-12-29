@@ -13,6 +13,7 @@ srv, port = serve(); log = []
 with sync_playwright() as p:
     b = launch(p); W, H = g('w', 390), g('h', 844); pg = opened(b, W, H, g('dpr', 1), log, **({'reduced_motion': 'reduce'} if a.get('quiet') else {}))
     page = g('page', 'dev.html'); pg.clock.install(); pg.goto('http://127.0.0.1:%d/site/%s#%s%d' % (port, page, body, g('foot', 2)))
+    pg.add_style_tag(content='.sky u,.win .scr *,.win .scr{animation-play-state:paused!important}')      # clouds and monitors rest while filming: they cost most of the time
     pg.evaluate('()=>{if(window.Guy)Guy.film=1}')      # he is only drawn for the pictures, which makes this quick
     def run(ms):
         while ms > 0: s = min(ms, 400); pg.clock.run_for(s); ms -= s; pg.wait_for_timeout(8)
