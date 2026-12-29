@@ -153,15 +153,15 @@
           x+=d*g; return seg({t:'gap',go:1,d:d,len:g,at:function(u){ var q=u/g; return [x0+d*u,y0-size*.42*4*q*(1-q)]; }});
         }
         function bridge(to){
-          var d=to>x?1:-1, x0=x, y0=y, w=Math.abs(to-x), deep=wide?46:30, o, e;
-          function rope(u){                                                 // he is on it at u: two hanging pieces that meet under him
-            var q=u<=0||u>=w?0:4*(u/w)*(1-u/w), px=x0+d*u, py=y0+deep*(.55+.45*q)*4*(u/w)*(1-u/w), m;
-            if(!q) return M0+'Q'+(x0+d*w/2)+' '+(y0+deep*1.1)+' '+(x0+d*w)+' '+y0;
-            m=function(ax,ay,bx,by){ return 'Q'+((ax+bx)/2).toFixed(1)+' '+((ay+by)/2+Math.abs(bx-ax)/w*deep*.55).toFixed(1)+' '+bx.toFixed(1)+' '+by.toFixed(1); };
-            return M0+m(x0,y0,px,py)+m(px,py,x0+d*w,y0);
+          var d=to>x?1:-1, x0=x, y0=y, w=Math.abs(to-x), deep=wide?46:30, M0=M(), o, e;
+          function low(u){ var q=4*(u/w)*(1-u/w); return deep*(.5+.5*q)*q; }      // how deep it hangs where he is
+          function rope(u){                                                 // two pieces that meet under his feet, tighter the further he is from the ends
+            var q=u<=0||u>=w?0:4*(u/w)*(1-u/w), px=x0+d*u, py=y0+low(u), sag=deep*(1-.85*q);
+            function part(ax,ay,bx,by){ return 'Q'+((ax+bx)/2).toFixed(1)+' '+((ay+by)/2+Math.abs(bx-ax)/w*sag).toFixed(1)+' '+bx.toFixed(1)+' '+by.toFixed(1); }
+            return M0+(q?part(x0,y0,px,py)+part(px,py,x0+d*w,y0):part(x0,y0,x0+d*w,y0));
           }
-          var M0=M(); e=line(rope(0)); x=to;
-          o=seg({t:'bridge',d:d,len:w,rope:rope,e:e,at:function(u){ return [x0+d*u,y0+deep*(.55+.45*4*(u/w)*(1-u/w))*4*(u/w)*(1-u/w)]; }}); o.ink=inks[inks.length-1]; return o;
+          e=line(rope(0)); C.push([S+LEAD-6,P]); x=to;                      // it is all there before he sets foot on it
+          o=seg({t:'bridge',d:d,len:w,rope:rope,e:e,at:function(u){ return [x0+d*u,y0+low(Math.max(0,Math.min(w,u)))]; }}); o.ink=inks[inks.length-1]; return o;
         }
         function ramp(d){                                                   // the end of the line: it rises, and curls up under his seat
           var up=wide?92:62, w=wide?190:112, c=wide?18:12, e=line(M()+'C'+[x+d*w*.45,y,x+d*w*.5,y-up,x+d*w,y-up].join(' '));
