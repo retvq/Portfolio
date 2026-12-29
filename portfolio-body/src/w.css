@@ -53,9 +53,9 @@
 .w-say .w-p{margin-top:14px}
 .w-dry{padding:calc(6*var(--v)) 0 calc(24*var(--v))}
 .w-dry ul{margin-top:26px}
-.w-dry li+li{margin-top:10px}
+.w-dry li+li{margin-top:16px}
 .body-w .w-dry button{display:flex;align-items:center;gap:0;min-height:64px;text-decoration:none}
-.w-s{flex:none;width:136px;height:82px;margin:-12px -4px -12px -20px}
+.w-s{flex:none;width:140px;height:76px;margin:-6px -2px -6px -18px}
 .w-now{padding-bottom:calc(36*var(--v))}
 .w-now .w-n{margin-top:52px}
 .w-now .w-p,.w-end .w-p{margin-top:8px}

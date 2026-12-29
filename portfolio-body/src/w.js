@@ -150,7 +150,7 @@
           g.fillRect(PAD+p.r0-l,y,l+14,1.5); g.fillRect(PAD+p.r1-14,y,e+14,1.5);
         }
         // and a few loose threads of paint along the edges
-        for(i=0;i<16;i++) g.fillRect(PAD+p.r0+r()*p.run*.9,(i%2?OVER-9.6-r()*2:h-OVER+8.6+r()*2),10+r()*46,.6+r()*.7);
+        for(i=0;i<(p.rough?3:16);i++) g.fillRect(PAD+p.r0+r()*p.run*(p.rough?.5:.9),(i%2?OVER-9.6-r()*2:h-OVER+8.6+r()*2),10+r()*46,.6+r()*.7);
         // the grain of the roller, thicker where a stroke begins and ends
         g.globalCompositeOperation='destination-out'; var pt=g.createPattern(nubs(),'repeat');
         g.fillStyle=pt; g.globalAlpha=.17; g.fillRect(0,0,w,h);
@@ -167,7 +167,7 @@
       function swatch(c,i){
         var w=c.clientWidth, h=c.clientHeight, im=new Image(); if(!w||c.bw===w) return; c.bw=w;
         im.onload=function(){
-          if(dead) return; var W0=w-2*PAD, H0=h-2*OVER, k=Math.max(w/im.width,h/im.height), p={w:W0,h:H0,lane:H0,r0:3,r1:W0-3,run:W0-6,img:im,job:{id:DRY[i][0]},rough:1.5}, L=stroke(p,0,w,k,(W0-im.width*k)/2,-OVER+(h-im.height*k)*.34);
+          if(dead) return; var W0=w-2*PAD, H0=h-2*OVER, k=Math.max(w/im.width,h/im.height), p={w:W0,h:H0,lane:H0,r0:3,r1:W0-3,run:W0-6,img:im,job:{id:DRY[i][0]},rough:.8}, L=stroke(p,0,w,k,(W0-im.width*k)/2,-OVER+(h-im.height*k)*.34);
           c.width=L.width; c.height=L.height; c.getContext('2d').drawImage(L,0,0);
         };
         im.src='sc/'+c.getAttribute('data-s')+'-w.webp';
