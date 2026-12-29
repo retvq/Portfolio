@@ -82,3 +82,18 @@ Length: 3 to 8 phone screens. No scroll hijack, no scroll-snap; sticky is fine. 
 - `export PYTHONDONTWRITEBYTECODE=1`, `python3 build.py`, then look. Everything that opens a browser goes through SCRATCH/bin/slot, under a minute each: `SCRATCH/bin/slot python3 tools/tour.py "dev.html#p2" 390 844 1 SCRATCH/look/p/a .5 700` gives the whole body in half-screen steps. `tools/shot.py` has serve(), launch(), opened(), picture(), tile() for your own small scripts; for a movement take 6 to 10 frames in a row and look at them side by side. LOOK at the pictures with the Read tool.
 - Time is very short and the clock is real: run `date -u` often. A working version is committed by 19:53 UTC, your finished one by 20:01 UTC. A small idea finished perfectly beats a large one half done. Commit early, commit often, plain short messages, NO co-author or tool lines, no push, no git config.
 - Stop only processes you started.
+
+## Notes of the art director, 19:51, after a first look at all ten (reviewers: check these too; whoever fixes: these count like serious points)
+All ten are on the right way. The standard now: every contact exact, him always there, nothing extra.
+- All: get the newest little man (SCRATCH/bin/sync): real head, better climb, no jumps between poses. If he is taller or his hands sit a little differently, correct your own numbers. The screen that hands over to the footer keeps him in sight, in a good last pose.
+- All, scrolling on: he must never be left behind. On every stop of the page he, or something he has set going, is on the screen within about a second. The strip behind the top bar (60px on a phone, 78 on a laptop) does not count as seen: he never stands with his head behind it.
+- p: very good. He may not cover the name or the small word of a row while he waits there: he waits on the free middle of the line.
+- r: beautiful. The window with the word "working" stands right next to the word "working" in the text: take the picture from the other set, or other words.
+- s: on a quick scroll the screens from MeetingIQ on are pale and empty of him. He has to come along (see above) and wake places up on the way; pale names still need 4.5:1 contrast to be read.
+- t: the best line of all ten. The zigzag gap after Smart India is not clear as a thing: make it a real gap he hops, or a plain slope. The line never runs through words.
+- u: on the second to fourth stop he hangs half behind the top bar, on the fifth and sixth he is gone. When his line leaves the screen he drops to the next one below, or climbs up, and stands in clear sight. The teaching gesture (he lifts his arms) is right.
+- v: the rope runs across the pictures of the windows. Either the windows end left of the rope, or the rope goes behind them and he gets off onto their upper edge. Never the rope over a picture or a word.
+- w: gorgeous. While the plank travels past the name and the sentence its two ropes run through the text: let the ropes run outside the text, or fade them where words are.
+- x: the missing letter is the joke of the page. Nothing else may be louder.
+- y: wonderful scenes. The last screen must be the largest moment: ALL seven small scenes on one long line, all still running, and him with his feet up in the middle. If they do not fit side by side on a phone, let the line wrap into three quiet floors, or show them tiny.
+- z: the carrying is the show: knees, back, a short pause before he lifts, the window swinging after his steps. On a phone he stands at the right edge beside the window: give him 60px of floor there.
