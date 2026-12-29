@@ -188,7 +188,7 @@
           var dx=s.d[0]*k, dy=bar+s.d[1]*k, cx=i.offsetLeft+i.offsetWidth/2-w.offsetLeft, cy=i.offsetTop+i.offsetHeight/2-w.offsetTop;
           s.big=i.offsetWidth/(s.d[2]*k);
           w.style.transformOrigin=s.shade.style.transformOrigin=(dx*s.big-cx)/(s.big-1)+'px '+(dy*s.big-cy)/(s.big-1)+'px';
-          s.way=s.sec.offsetHeight-s.e.offsetHeight; s.p=-1;
+          s.tall=s.e.offsetHeight; s.way=s.sec.offsetHeight-s.tall; s.p=-1;
         });
       }
 
@@ -215,7 +215,7 @@
           draw(s,s.fix===null?clamp(-at[i].top/(s.way*.88)):s.fix);      // the last bit of the way it just stands there
         });
         // while a sky fills the top of the screen the mist would lie on it like fog
-        var open=list.some(function(s,i){ if(s.p<.3||at[i].top>H||at[i].bottom<0) return false; var r=s.e.getBoundingClientRect(); return r.top<20&&r.bottom>H*.5; });
+        var open=list.some(function(s,i){ var end=at[i].bottom; return s.p>.3&&end>H*.5&&(!quiet||end<s.tall+20); });
         if(open!==clear) Site.clear(clear=open);
       }
 

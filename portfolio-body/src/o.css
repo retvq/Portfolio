@@ -1,5 +1,6 @@
 /* Body o, "Up close" (o.js). Three sizes of letters: --big, --mid, --txt */
-.body-o{--big:clamp(40px,11.8vw,46px);--mid:clamp(24px,7.7vw,30px);--txt:17px;--bar:60px;text-align:center;padding-bottom:26vh;padding-bottom:26svh}
+/* isolation: without it Safari leaves out the words of the quiet screens once a stage has gone by (seen in index.html only) */
+.body-o{--big:clamp(40px,11.8vw,46px);--mid:clamp(24px,7.7vw,30px);--txt:17px;--bar:60px;text-align:center;padding-bottom:26vh;padding-bottom:26svh;isolation:isolate}
 .body-o h2,.body-o .o-near{font-weight:400;letter-spacing:-.012em;text-wrap:balance}
 .body-o h2{font:400 var(--big)/1.04 var(--se)}
 .body-o em.sc{color:var(--blue)}
