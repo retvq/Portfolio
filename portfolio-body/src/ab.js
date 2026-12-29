@@ -1,5 +1,5 @@
 // The modest one. He hears his own page read out: praise makes him shy, a problem makes him curious. What the parts share.
-Hood.body('ab',{n:'The modest one',d:'He hears his own page read out, and it shows',h:132,H:172,early:.32,
+Hood.body('ab',{n:'The modest one',d:'He hears his own page read out, and it shows',h:132,H:172,early:.36,
   init:function(){ var y=scrollY; AB.dir=0; return {frame:function(){ var d=scrollY-y; if(d){ AB.dir=d>0?1:-1; y=scrollY; } }}; }});
 window.AB={dir:0,                                        // 1: the page was last scrolled down, -1: up
   wide:function(){ return innerWidth>=1000; },
@@ -11,7 +11,7 @@ window.AB={dir:0,                                        // 1: the page was last
   // where he stands: f 0 to 1 across the ground that belongs to him (the window, or the empty paper)
   x:function(k,f){ var b=k.box(k.one('.ab-win')?'.ab-win':'.ab-room'), m=AB.wide()?90:60; return b.l+m+(b.w-2*m)*f; },
   // he is there before his ground comes into sight: wait until the reader can see him whole, then act
-  seen:async function(g,k){ while(!Guy.quiet&&k.el.getBoundingClientRect().top+g.y>innerHeight*.97){ if(!await g.wait(90)) return false; } return true; },
+  seen:async function(g,k){ while(!Guy.quiet&&k.el.getBoundingClientRect().top+g.y>innerHeight*.995){ if(!await g.wait(90)) return false; } return true; },
   // both hands over his face for a moment, then down again
   hide:async function(g,ms){ var a=g.at('Head'), h=g.h; g.reach({l:[a[0]+h*.05,a[1]-h*.03],r:[a[0]-h*.05,a[1]-h*.03]},450); if(!await g.wait(ms||1100)) return false; g.reach(null); return g.wait(500); },
   // one hand on his own chest: me?
