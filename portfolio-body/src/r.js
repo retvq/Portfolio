@@ -8,13 +8,13 @@
 (function(){
 
   // [project|words] is a name that opens its story, (project) a window, =sag= =sit= =toe= a word with something of its own
-  var TEXT='You scroll, I_walk. Two of_us built [utilpulse|UtilPulse]. (utilpulse) It_counts the working day of a_hundred people. '+
-    'The first version counted wrong, and they told_us. [meetingiq|MeetingIQ] was just_me. It_takes the minutes and remembers who promised what. '+
-    'Ask [utildraw|UtilDraw] for one flowchart and it brings three. [rag|Multi-modal RAG] reads the PDF, tables and_all. '+
-    'A_client was paying =sag=heavy fees for Salesforce. I_put a [crm|real estate CRM] (crm) next to_it, and they switched. '+
-    '=sit=I_sit with people first. The code can wait. Three of_us started [devhack|DevHack] at college. '+
-    'I_have won two national hackathons. One was Smart Agro. The [sih|Smart India Hackathon] (sih) I_joined as a last-minute substitute, for two months of late =toe=nights. '+
-    'Now I_am on-site at L&amp;T_Finance, for Utilitarian Labs. I_like to finish things';
+  var TEXT='You scroll, I_walk. Two of_us built [utilpulse|UtilPulse]. It counts the (utilpulse) working day of about a_hundred people. '+
+    'The first version counted wrong, and they told_us. [meetingiq|MeetingIQ] was just_me. It_takes the minutes and knows who promised what. '+
+    'Ask [utildraw|UtilDraw] for a_flowchart and get three. [rag|Multi-modal RAG] reads PDFs, tables and_all. '+
+    'One client was paying =sag=heavy fees for Salesforce. I_put a_[crm|real estate CRM] next to_it. (crm) They went with mine. '+
+    'I_=sit=sit with people first. The code can wait. Three of_us started [devhack|DevHack] at college. '+
+    'I_won two national hackathons, Smart Agro and the [sih|Smart India Hackathon]. That (sih) one I_joined as a_last-minute substitute, for two months of late =toe=nights. '+
+    'Now I_work at L&amp;T_Finance, on-site, for Utilitarian_Labs. I_like to finish things';
 
   function project(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
   function word(t,j){ return '<span class="rr-i'+(j?' rr-'+j:'')+'"'+(j?' data-j="'+j+'"':'')+'>'+t.replace(/_/g,'&nbsp;')+'</span>'; }
@@ -85,7 +85,7 @@
         words.forEach(function(w){ if(!w.win){ w.u0=at(w.l,w.x0); w.u1=at(w.l,w.x1); } });
         first=at(lines[0],lines[0].x0+size*.3);
         // the page: longer than the text, so that a finger's way is a walk and not a race
-        long=Math.round((lines[lines.length-1].f-lines[0].f)*1.75);
+        long=Math.round((lines[lines.length-1].f-lines[0].f)*1.62);
         if(quiet){ still(); return; }
         box.style.height=long+H+'px';
         spot.style.top=Math.round(scrollFor(words.filter(function(w){ return w.j==='sit'; })[0].u0+size))+'px';
@@ -171,10 +171,10 @@
         var r=dot.getBoundingClientRect(), m=mv.getBoundingClientRect(), l=lines[lines.length-1]; ends.forEach(clearTimeout); ends=[];
         if(dot.getAnimations) dot.getAnimations().forEach(function(a){ a.cancel(); });
         dot.style.setProperty('--dx',(l.x1-size*.1-(l.x1+rise*.1)-rise*.3).toFixed(1)+'px'); dot.style.setProperty('--dy',(-rise-1).toFixed(1)+'px');
-        dot.classList.toggle('up',on);
+        dot.classList.toggle('up',on); dot.classList.toggle('on',!on);
       }
       function finish(){
-        if(ended) return; ended=true; man.look(lines[lines.length-1].x1,lines[lines.length-1].y);
+        if(ended) return; ended=true; dot.classList.add('on'); man.look(lines[lines.length-1].x1,lines[lines.length-1].y);
         ends.push(setTimeout(function(){
           if(dead||!ended) return; man.play('kick');
           ends.push(setTimeout(function(){
@@ -222,6 +222,7 @@
       if(document.fonts&&document.fonts.ready) document.fonts.ready.then(again);
       setTimeout(function(){ if(!dead&&!quiet) words.forEach(function(w){ if(w.win&&!w.ink){ var c=w.e.querySelector('.win'); if(c) Covers.hold(c,true); } }); },60);
 
+      window.__rr=function(sel,i,end){ var e=R.querySelectorAll(sel)[i||0], w=words.filter(function(w){ return w.e===e; })[0]; return box.getBoundingClientRect().top+scrollY+scrollFor(end?w.u1:w.u0); }; //TEST
       return {frame:frame,size:again,
         mark:function(){ var r=box.getBoundingClientRect(); return !quiet&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5?{k:clamp(-r.top/long,-.2,1.2)}:null; },
         back:function(o){ window.scrollTo(0,box.getBoundingClientRect().top+scrollY+o.k*long); },

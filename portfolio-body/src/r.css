@@ -4,14 +4,15 @@
 .rr-st{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip}
 .rr-mv{position:absolute;left:0;right:0;top:0;will-change:transform}
 .rr-at{position:absolute;left:0;width:1px;height:1px}
-.rr-p{padding:0 var(--m);font:400 var(--z)/var(--p) var(--se);letter-spacing:-.008em;text-wrap:pretty}
+.rr-p{padding:0 var(--m);font:400 var(--z)/var(--p) var(--se);letter-spacing:-.008em}
 
 /* a word: pale, and ink as far as he has come (--e) */
 .rr-i{--e:-20px;white-space:nowrap;color:transparent;padding:0 .05em;margin:0 -.05em;
   background:linear-gradient(90deg,var(--c1) calc(var(--e) - 7px),var(--c0) calc(var(--e) + 7px));-webkit-background-clip:text;background-clip:text}
 .rr-i.on{background:none;color:var(--c1)}
 .rr-sag{display:inline-block;transform-origin:50% 60%}
-.rr-dot{color:var(--c1);background:none;display:inline-block;padding:0;margin:0}
+.rr-dot,.rr-dot.on{color:var(--c0);background:none;display:inline-block;padding:0;margin:0;transition:color .2s ease}
+.rr-dot.on{color:var(--c1)}
 .rr-dot.up{transform:translate(var(--dx,0),var(--dy,0))}
 
 /* a name: the same words, and a thin line under them */
