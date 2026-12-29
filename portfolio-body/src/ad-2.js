@@ -19,7 +19,7 @@
       g.reach(null); if(!await g.wait(500)) return; g.play('idle'); });
   part(25,'sih','night','Smart India Hackathon','I joined as a last-minute substitute and led the AI work. We won the 2024 Grand Finale.',
     async function(g,k){ if(!await g.face('you',350)) return; g.play('idle'); if(k.n) return; if(!await g.wait(500)) return;
-      if(!await g.play('jump',{back:true})) return; g.play('idle'); });
+      if(!await g.hop(g.x,g.y,{high:34})) return; if(!await g.face('you',250)) return; g.play('idle'); });
   part(26,'rag','white','Multi-modal RAG','Ask about text, tables and figures. Every answer shows where it came from. It is on GitHub.',
-    async function(g){ if(!await g.face(60,350)) return; g.play('crouch',{fade:500}); },'-calm-b');
+    async function(g){ if(!await g.face(60,350)) return; g.play('crouch',{fade:.45}); },'-calm-b');
 })();
