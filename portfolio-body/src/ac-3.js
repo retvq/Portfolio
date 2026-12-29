@@ -32,7 +32,7 @@
       var X=k.W()*.25, go=s.overrun(X-18,k.W()*.6,{speed:pace(k)});
       if(!await g.walk(X,{speed:pace(k)})) return; g.look(k.W()*.6,g.y);
       if(!await go) return; if(!await s.wait(250)) return; s.play('interact',{back:true}); g.look(s.x,g.y); if(!await g.wait(1500)) return;
-      if(!await g.walk(s.x,{speed:pace(k)})) return; g.look(null); s.face(g.yaw); await s.join(); if(!await g.face('you')) return; g.wave(1300);
+      if(!await g.walk(s.x,{speed:pace(k)})) return; g.look(null); await s.join(); if(!await g.face('you')) return; g.wave(1300);
     }});
 
   // the light sinks, both go down with it
