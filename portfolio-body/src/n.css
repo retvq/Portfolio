@@ -2,7 +2,7 @@
    --z  size of the letter      --h  height of a painting      --m  the margin      --o  how far a painting reaches into the margin
    --u  how thick the lines are     --air  what lies under a painting      --far  the same under words alone: two paragraphs never stand whole on one screen
    n-room: the paragraph has room for its painting */
-.body-n{--v:1vh;--z:clamp(29px,8.7vw,38px);--h:min(80vw,42*var(--v));--m:max(26px,7.2vw);--o:12px;--u:2px;--air:calc(37*var(--v));--far:calc(54*var(--v));--pen:cubic-bezier(.3,0,.12,1);overflow:hidden}
+.body-n{--v:1vh;--z:clamp(29px,8.7vw,38px);--h:min(80vw,42*var(--v));--m:max(26px,7.2vw);--o:12px;--u:2px;--air:calc(37*var(--v));--far:calc(58*var(--v));--pen:cubic-bezier(.3,0,.12,1);overflow:hidden}
 @supports (height:1svh){.body-n{--v:1svh}}
 
 .n-l{padding:0 var(--m)}
@@ -36,29 +36,30 @@
 .n-air{position:relative;height:0;margin:26px calc(-1*var(--o)) 0}
 .n-room>.n-air{height:calc(var(--h) + 54px)}
 .n-v{position:absolute;inset:0;visibility:hidden;transition:visibility 0s .8s}
-.n-v.in{visibility:visible;transition-delay:0s;z-index:1}
-.n-v.under{z-index:0}
+.n-v.in{visibility:visible;transition-delay:0s}
 .n-c{position:absolute;left:0;right:0;top:0;height:var(--h);border-radius:22px;overflow:hidden;cursor:pointer}
 .n-a,.n-b{position:absolute;inset:0;transition:transform .8s var(--pen)}
 .n-a{overflow:hidden;border-radius:22px;transform:translate3d(0,-100%,0)}
 .n-b{transform:translate3d(0,100%,0)}
-.n-m{position:absolute;left:var(--l,11%);right:var(--r,11%);top:var(--t,21%);bottom:0;transform:translate3d(0,112%,0);transition:transform .6s var(--pen)}
+.n-m{position:absolute;left:var(--l,11%);right:var(--r,11%);top:calc(var(--t,21%)*var(--k,1));bottom:0;transform:translate3d(0,112%,0);transition:transform .6s var(--pen)}
 .n-m .win{position:absolute;inset:0;border-radius:15px 15px 0 0}
+.body-n .win .bar b{line-height:1.5}                                            /* or the g and the Q of MeetingIQ are cut off */
 .n-v.in .n-a,.n-v.in .n-b{transform:none;transition-duration:1.15s}
 .n-v.in .n-m{transform:none;transition:transform 1.2s cubic-bezier(.2,.7,.15,1) .55s}
-.n-v.cut *{transition:none!important}
+.n-v.n-next.in .n-a,.n-v.n-next.in .n-b{transition-delay:.7s}
+.n-v.n-next.in .n-m{transition-delay:1.25s}
 
 .body-n .n-s{                                                                   /* never quite 0, so that the switcher's tag already keeps clear of it */
   position:absolute;left:var(--o);top:calc(var(--h) + 10px);min-height:44px;display:inline-flex;align-items:center;gap:8px;font:500 16px/1 var(--sa);opacity:.01;transition:opacity .3s ease}
 .n-v.in .n-s{opacity:1;transition:opacity .7s ease 1.1s}
-.n-v.under .n-s{opacity:.01;transition:none}
+.n-v.n-next.in .n-s{transition-delay:1.8s}
 .body-n .n-s:focus-visible{opacity:1;transition:none}
 .n-s .ic{transition:transform .4s var(--pen)}
 @media (hover:hover){.n-s:hover .ic,.n-c:hover+.n-s .ic{transform:translateX(4px)}}
 
 /* ---- a laptop: the painting is a wide one in the middle of the page, the words keep to its left edge */
 @media (min-width:761px){
-  .body-n{--w:min(clamp(860px,48vw,920px),100vw - 120px);--m:calc((100vw - var(--w))/2);--z:clamp(38px,min(3.7vw,6.4vh),58px);--h:min(400px,41*var(--v));--o:0px;--u:3px;--far:calc(64*var(--v))}
+  .body-n{--w:min(clamp(860px,48vw,920px),100vw - 120px);--m:calc((100vw - var(--w))/2);--z:clamp(38px,min(3.7vw,6.4vh),58px);--h:min(430px,44*var(--v));--o:0px;--u:3px;--far:calc(52*var(--v))}
   .n-t{max-width:15.6em}
   .n-top{padding-top:max(100px,13.5*var(--v))}
   .n-top .n-h{margin-bottom:.14em}
@@ -66,7 +67,7 @@
   /* the letter ends the way letters do: from the middle of the page */
   .body-n .n-bye,.body-n .n-end .n-h{margin-left:50%}
   .body-n .n-s{font-size:17px}
-  .n-m{left:var(--l,24%);right:var(--r,24%);top:var(--t,18%)}
+  .n-v{--l:24%;--r:24%;--t:18%}
 }
 
 /* each monitor has its own place in its sky */
@@ -82,11 +83,8 @@
   #n-crm .n-c,#n-sih .n-c{left:calc(-1*var(--out))}
 }
 
-/* a short screen: the painting is lower, so that the line under it is still in sight */
-@media (max-height:700px){.body-n{--h:min(80vw,36.5*var(--v))}}
-
-/* Smart India: one sheet is enough. It lies still in the middle, and its handwriting becomes a curve */
-.body-n .q-sheet:not(:last-child){display:none}
-.body-n .q-sheet:last-child{transform:none!important}
+/* a short screen: the painting is lower, so that the line under it is still in sight. On a phone
+   lying on its side it stays high enough to see something. --k: less sky over the monitor, so that its picture is not the one to shrink */
+@media (max-height:700px){.body-n{--h:max(200px,min(80vw,36.5*var(--v)));--k:.6}}
 
 @media (prefers-reduced-motion:reduce){.n-h>span,.n-h>span>span{transform:none}}

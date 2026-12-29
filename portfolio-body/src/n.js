@@ -1,29 +1,27 @@
 // Body n, "The letter".
 // A short letter in one column of large type, with air around every paragraph. A project's name inside a sentence is underlined
 // in the colours of its own sky. Touch it and its painting is let down under the paragraph, while the rest of the letter makes room.
-// Touch it again and the letter closes up. The painting itself, and the line under it, lead to the whole story.
+// Once the painting is out, the name, the painting and the line under it all lead to the whole story.
 // Most paintings come by themselves as you reach them, the first one right under the greeting. The air for those is already there,
 // so nothing has to move. One paragraph holds two names and waits to be touched.
 // The beginning and the end are written by hand, the way people do it with a typed letter.
-// The paintings go through one day, from noon to night.
+// The paintings go through one day, from morning to night. The monitors in them show set B of covers-calm.js.
 (function(){
 
   // The letter itself. [project|words] is a name that opens, {a sentence} stays in one piece if it can,
   // _ keeps two words on one line. auto: the one that opens by itself. id: where the menu goes.
   // hand: written by hand, above the words. bye and sign: the end of the letter, also above them.
   var LETTER=[
-    {id:'work',hand:'Hello,',t:'Two of us built [utilpulse|UtilPulse]. {It counts the hours} of about_a_hundred people. {Correctly, by_now.}',auto:'utilpulse'},
-    {t:'I built [meetingiq|MeetingIQ] by_myself. {It writes the minutes,} so nobody has_to.',auto:'meetingiq'},
+    {id:'work',hand:'Hello,',t:'I built [meetingiq|MeetingIQ] by_myself. {It writes the minutes,} so nobody has_to.',auto:'meetingiq'},
+    {t:'Two of us built [utilpulse|UtilPulse]. {It counts the hours} of about_a_hundred people. {Correctly, by_now.}',auto:'utilpulse'},
     {t:'[utildraw|UtilDraw] draws what you_describe. {[rag|Multi-modal RAG] reads} the PDF you_didn’t. {Please touch.}'},
-    {t:'One client sold homes with Salesforce. I rebuilt [crm|their_screen] in_Frappe, and Frappe it_was.',auto:'crm'},
+    {t:'One client sold homes with Salesforce. I_built [crm|a_CRM in_Frappe], and they went with_it.',auto:'crm'},
     {id:'approach',t:'I start with the part that worries me most, and promise nothing until it_works.'},
-    {t:'I co-founded a_hackathon, [devhack|DevHack]. We asked over 500_companies. {Some said yes.}',auto:'devhack'},
-    {t:'I’ve won two national hackathons. [sih|Smart India] was the one with the paperwork.',auto:'sih'},
-    {t:'I’m at L&amp;T_Finance now, for Utilitarian_Labs. My code compares loan_papers.'},
-    {bye:'See you Monday,',sign:'Ritvik',t:'P.S. I’ve hosted three IEEE conferences and spoken at Microsoft Season of_AI, twice.'}
+    {t:'I co-founded [devhack|DevHack], a_hackathon. Over_200 people came, both_times.',auto:'devhack'},
+    {t:'I’ve won two national hackathons. [sih|Smart_India] had over 500_proposals. Ours could read hospital_registers.',auto:'sih'},
+    {t:'I work for Utilitarian_Labs. {These days my_desk is at L&amp;T_Finance.}'},
+    {bye:'See you Monday,',sign:'Ritvik',t:'P.S. We may have met. I_spoke twice at Microsoft Season of_AI and hosted three IEEE_conferences.'}
   ];
-  // the second a monitor starts at, where the one in covers-calm.js is not ours: of the five sheets only the last one is left here (n.css)
-  var FROM={sih:3.6};
 
   function project(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
 
@@ -60,38 +58,31 @@
       function all(s){ return [].slice.call(L.querySelectorAll(s)); }
       function later(f,ms){ timers.push(setTimeout(f,ms)); }
       function win(v){ return v.querySelector('.win'); }
-      function tell(v,on){ L.querySelector('[data-w="'+v.dataset.v+'"]').setAttribute('aria-expanded',on); }
+      // a name whose painting is out no longer opens it, but the story
+      function tell(v,out){
+        var b=L.querySelector('[data-w="'+v.dataset.v+'"]');
+        if(out){ b.removeAttribute('aria-expanded'); b.setAttribute('aria-haspopup','dialog'); }
+        else { b.setAttribute('aria-expanded','false'); b.removeAttribute('aria-haspopup'); }
+      }
 
-      // Room for a painting, or none. The page takes its final shape at once, and everything below is put back where it was
-      // and then moves down with the lower edge of the painting. Closing is the same the other way round.
-      function room(v,on){
-        var p=v.closest('.n-p'), n=p.nextElementSibling; if(p.classList.contains('n-room')===on) return;
+      // Room for a painting. The page takes its final shape at once, and everything below is put back where it was
+      // and then moves down with the lower edge of the painting.
+      function room(v){
+        var p=v.closest('.n-p'), n=p.nextElementSibling; if(p.classList.contains('n-room')) return;
         var y0=n.getBoundingClientRect().top, d;
-        p.classList.toggle('n-room',on); d=y0-n.getBoundingClientRect().top;
+        p.classList.add('n-room'); d=y0-n.getBoundingClientRect().top;
         if(quiet||!n.animate) return;
-        for(;n;n=n.nextElementSibling) n.animate([{transform:'translate3d(0,'+d+'px,0)'},{transform:'none'}],{duration:on?1150:800,easing:'cubic-bezier(.3,0,.12,1)'});
+        for(;n;n=n.nextElementSibling) n.animate([{transform:'translate3d(0,'+d+'px,0)'},{transform:'none'}],{duration:1150,easing:'cubic-bezier(.3,0,.12,1)'});
       }
 
-      // One paragraph has room for one painting. A second one is let down over the first, which then goes without a movement.
+      // One paragraph has room for one painting. If the other one is out, it goes up first and this one follows (n-next)
       function show(v){
-        var old=[].filter.call(v.parentNode.children,function(o){ return o!==v&&o.classList.contains('in'); });
-        var m=v.querySelector('.n-m');
-        if(!win(v)){                                                                        // the monitor is built when it is first asked for
-          if(FROM[v.dataset.v]&&!quiet) m.setAttribute('data-at',FROM[v.dataset.v]);
-          m.setAttribute('data-cover',v.dataset.v+'-calm'); Site.wire(v);
-        }
+        var old=v.parentNode.querySelector('.n-v.in');
+        if(!win(v)){ v.querySelector('.n-m').setAttribute('data-cover',v.dataset.v+'-calm-b'); Site.wire(v); }      // the monitor is built when it is first asked for
         else Covers.hold(win(v),false);
-        room(v,true); void v.offsetWidth;
-        v.classList.remove('cut'); v.classList.add('in'); tell(v,true);
-        old.forEach(function(o){
-          o.classList.add('under'); tell(o,false); Covers.hold(win(o),true);
-          later(function(){ if(!o.classList.contains('under')) return; o.classList.add('cut'); o.classList.remove('in','under'); },quiet?0:1500);
-        });
-        v.classList.remove('under');
-      }
-      function hide(v){
-        [].forEach.call(v.parentNode.children,function(o){ if(o.classList.contains('under')){ o.classList.add('cut'); o.classList.remove('in','under'); } });
-        room(v,false); v.classList.remove('in'); tell(v,false); if(win(v)) Covers.hold(win(v),true);
+        room(v); void v.offsetWidth;
+        if(old){ old.classList.remove('in'); tell(old,false); Covers.hold(win(old),true); }
+        v.classList.toggle('n-next',!!old); v.classList.add('in'); tell(v,true); v.came=performance.now();
       }
 
       // touched near the lower edge of the screen: the page goes on just far enough to see it whole. While the bodies are
@@ -103,15 +94,14 @@
       }
 
       // by themselves: once the air under the paragraph is well in sight, or was jumped over
-      function self(p){ var id=p.getAttribute('data-auto'), v; if(id){ p.removeAttribute('data-auto'); v=L.querySelector('#n-'+id); v.came=performance.now(); show(v); } }
+      function self(p){ var id=p.getAttribute('data-auto'); if(id){ p.removeAttribute('data-auto'); show(L.querySelector('#n-'+id)); } }
 
       L.addEventListener('click',function(e){
         var b=e.target.closest('.n-w'), c=e.target.closest('.n-c'), v=b?L.querySelector('#n-'+b.dataset.w):c&&c.parentNode;
         if(!v) return;
         v.closest('.n-p').removeAttribute('data-auto');                                  // from now on it is yours
-        if(!b) v.querySelector('.n-s').click();                                          // the painting leads to its story
-        else if(!v.classList.contains('in')){ show(v); fit(v); }
-        else if(!(performance.now()-v.came<1800)) hide(v);                               // you wanted it open, and it was just coming by itself
+        if(!v.classList.contains('in')){ show(v); fit(v); }
+        else if(!e.detail||performance.now()-v.came>900) Story.open(v.dataset.v,b||v.querySelector('.n-s'));      // a double tap opens the painting, not both
       });
       // with the keyboard you are quicker than the page: what the name opens has to be there before the next Tab
       L.addEventListener('focusin',function(e){ var p=e.target.matches('.n-w:focus-visible')&&e.target.closest('[data-auto]'); if(p) self(p); });
