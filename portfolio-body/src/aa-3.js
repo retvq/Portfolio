@@ -8,16 +8,15 @@
       '<div class="aa-rows"><button data-story="sih"><span>Smart India Hackathon, 2024</span>'+Site.ico.arr+'</button><p>Smart Agro Hackathon, 2023</p></div>'+
       '<p class="aa-t">I’ve spoken at Microsoft Season of AI, twice. I was also organising host of three international IEEE conferences, about 900 people in all.</p></div>'; },
     floor:function(k){ return k.box('.aa-line').t; }, from:'there',
-    x:function(k){ return laptop()?k.box('.aa-num').l-150:k.W()*.26; },
+    x:function(k){ return laptop()?k.W()*.5+8:k.W()*.66; },
     init:function(el,k){ AA.up(k,'.aa-num'); return {}; },
     play:async function(g,k){
       if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
       var b=k.box('.aa-num'), mx=b.l+b.w/2;
-      g.look(mx,-160); if(!await g.wait(350)) return;
-      await AA.drop(k,'.aa-num',{ms:640}); if(!k.here()||k.g!==g) return;
-      if(!await g.walk(g.x-22,{moon:1,speed:1})) return;
-      if(!await g.wait(500)) return;
-      g.look(mx,b.t+b.h*.45); if(!await g.wait(900)) return;
+      g.look(mx,-160); if(!await g.wait(240)) return;
+      await AA.drop(k,'.aa-num',{ms:600,from:300}); if(!k.here()||k.g!==g) return;
+      if(!await g.walk(g.x+22,{moon:1,speed:1})) return;
+      g.look(mx,b.t+b.h*.45); if(!await g.wait(800)) return;
       g.look('you'); if(!await g.play('yes',{back:true})) return;
       g.look('you');
     }});
@@ -32,18 +31,19 @@
     play:async function(g,k){
       if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
       var e=k.one('.aa-board'), p=k.box('.aa-plank');
-      g.look(p.l+p.w*.6,-120); if(!await g.wait(350)) return;
-      await AA.drop(k,e,{ms:600,tilt:-7,end:e.__ok?0:laptop()?-2.4:-4}); if(!k.here()||k.g!==g) return;
-      g.look(p.r-20,p.t); if(!await g.wait(450)) return;
-      if(!e.__ok&&!Guy.quiet){
+      g.look(p.l+p.w*.6,-120); if(!await g.wait(240)) return;
+      await AA.drop(k,e,{ms:600,tilt:-7,end:Guy.quiet?0:laptop()?-2.4:-4}); if(!k.here()||k.g!==g) return;
+      g.look(p.r-20,p.t); if(!await g.wait(300)) return;
+      if(/rotate/.test(e.style.transform)){
         if(!await g.walk(p.r+g.h*.3,{speed:.9})) return;
         var c=k.box(e), x=p.r-10, y=c.t;
         g.reach({r:[x,y]},380); if(!await g.wait(520)) return;
-        e.__ok=1; e.style.transition='transform .42s cubic-bezier(.5,0,.3,1)'; e.style.transform='none'; g.reach({r:[x,p.t]},420);
+        e.style.transition='transform .42s cubic-bezier(.5,0,.3,1)'; e.style.transform='none'; g.reach({r:[x,p.t]},420);
         if(!await g.wait(700)) return;
         g.reach(null); if(!await g.wait(350)) return;
       }
       g.look('you'); if(!await g.face('you')) return;
+      g.play('fold');
     }});
 
   // 44: nothing falls. He looks up all the same, then he sits down
@@ -59,9 +59,9 @@
     play:async function(g,k){
       if(Guy.quiet){ g.play('fold'); return; }
       if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
-      if(!await g.wait(400)) return;
-      g.look(g.x,-160); if(!await g.wait(1100)) return;
-      g.look('you'); if(!await g.wait(600)) return;
+      if(!await g.wait(200)) return;
+      g.look(g.x,-160); if(!await g.wait(900)) return;
+      g.look('you'); if(!await g.wait(400)) return;
       if(!await g.sit({dir:20})) return;
       g.look('you');
     }});
