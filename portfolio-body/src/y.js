@@ -1,0 +1,177 @@
+// Body y, "The Monday after".
+// The seven projects told as one week. One day per screen: its name, one line, him on it with one thing, a sentence, the project.
+// On the wall behind him hangs one window, and the skies in it add up to one day: morning on Monday, night on Friday, morning again.
+// Then the Monday after: he sits alone with his feet up and a cup of tea, the view gets wider, and all seven are still running by themselves.
+//
+// Everything is drawn in units: a scene is 342 wide and 210 high, and its lower edge is the line. --u (set here) is how large a unit is.
+// The things (THING) stand with their foot at 0,0, so that the last picture can use the same drawings, only smaller.
+(function(){
+
+  var INK='#0B2E63', WHITE='#FDFEFF', TALL=76;               // his own two colours, and his height in units
+
+  // ---------- the things, in his own thin line
+  function page(c){ return '<g class="y-pg '+c+'"><rect x="-6" y="-8" width="12" height="16" rx="1"/><path d="M-3-4h6M-3-.5h6M-3 3h3.4"/></g>'; }
+  function floors(){ for(var o='',y=0;y<8;y++) for(var x=0;x<3;x++) o+='M'+(x*17-21)+' '+(y*20-176)+'h8v10h-8z'; return o; }
+  var THING={
+    stool:'<path d="M-10-23H10M-7-23L-9 0M7-23L9 0M-8-9H8"/>',
+    // somebody's table, and on it the laptop the pages come out of
+    table:'<path d="M-52-37H52M-43-37V0M43-37V0"/><path d="M-4-38.6H12L18-51"/><g transform="translate(15 -50)">'+page('y-1')+page('y-2')+page('y-3')+'</g>',
+    clock:'<path d="M0 0V-104M-10 0H10"/><circle cy="-134" r="30" fill="'+WHITE+'"/><g transform="translate(0 -134)"><path d="M0-25v3M25 0h-3M0 25v-3M-25 0h3"/><g class="y-hh"><path d="M0 0L-9-9"/></g><g class="y-mm"><path d="M0 0V-19"/></g><g class="y-ss"><path d="M0 5V-22"/></g><circle r="1.6" fill="'+INK+'"/></g>',
+    tower:'<path d="M-32 0V-190H32V0" fill="'+WHITE+'"/><path class="y-fl" d="'+floors()+'"/><path d="M-6 0V-13H6V0"/><g class="y-on y-1"><rect x="13" y="-116" width="8" height="10"/></g><g class="y-on y-2"><rect x="-4" y="-156" width="8" height="10"/></g><g class="y-on y-3"><rect x="-21" y="-76" width="8" height="10"/></g>',
+    // he draws the first box (y-a). The rest draws itself
+    board:'<path d="M-42-32L-50 0M42-32L50 0"/><rect x="-64" y="-114" width="128" height="82" rx="2" fill="'+WHITE+'"/><path class="y-dr y-a" pathLength="1" d="M-52-61H-36V-47H-52Z"/>'+
+      '<path class="y-dr y-b" pathLength="1" d="M-36-54H-6V-97H18M-6-75H18M-6-54H18"/><g class="y-pk"><rect x="18" y="-82" width="30" height="14"/></g><path class="y-dr y-c" pathLength="1" d="M18-104H48V-90H18ZM18-82H48V-68H18ZM18-61H48V-47H18Z"/>',
+    tent:'<path d="M0-104L-34 0H34Z" class="y-lt"/><path d="M-72 0L5-118M72 0L-5-118"/><path d="M0-108C-3-66-18-30-40 0M0-108C3-66 18-30 40 0"/>',
+    podium:'<rect x="-26" y="-30" width="52" height="30" fill="'+WHITE+'"/><path d="M-4-19L1-23V-7"/><path d="M19-30V-98"/><g transform="translate(19 -98)"><path class="y-fg" d="M0 1L27 9L0 18Z" fill="'+WHITE+'"/></g>',
+    // a reading lamp that reads
+    lamp:'<path d="M-18 0H0M-9 0V-22"/><rect x="-25" y="-64" width="32" height="42" rx="1" fill="'+WHITE+'"/><path class="y-fl" d="M-19-55H1M-19-48H1M-19-41H1M-19-34H-7"/><path class="y-rd" d="M-19-55h6"/>'+
+      '<path d="M32 0H52M42 0L52-46L30-84"/><circle cx="52" cy="-46" r="1.6" fill="'+INK+'"/><g transform="translate(30 -84)"><g class="y-hd"><path class="y-be" d="M-9 9L-54 26L-28 56Z"/><path d="M2-4L-13 3L-4 16L5 3Z" fill="'+WHITE+'"/></g></g>',
+    chair:'<path d="M-12-23H9M-11-23L-27-60M-9-23L-13 0M7-23L10 0"/>',
+    crate:'<path d="M-9-20H9M-6-20L-8 0M6-20L8 0"/>'
+  };
+  function thing(n,x,s,c){ return '<g class="y-g '+(c||'')+'" transform="translate('+x+' 210)'+(s?' scale('+s+')':'')+'">'+THING[n]+'</g>'; }
+
+  // ---------- poses of his that only this week needs
+  var LEGS={leg:[80,76],leg2:[72,66]}, OUT={leg:[92,4,62],leg2:[89,0,60]};
+  function mix(a,b){ var o={on:'seat'}, k; for(k in a) o[k]=a[k]; for(k in b) o[k]=b[k]; return o; }
+  var POSE={
+    listen:mix(LEGS,{lean:15,head:-4,arm:[155,114],arm2:[52,34]}),                 // a hand behind the ear
+    tea:mix(LEGS,{lean:-3,head:-6,arm:[24,84],arm2:[26,16]}),
+    sip:mix(LEGS,{lean:-9,head:-12,arm:[70,140],arm2:[26,16]}),
+    night:mix(OUT,{lean:9,head:18,arm:[26,62],arm2:[32,58]}),
+    night2:mix(OUT,{lean:9,head:16,arm:[30,58],arm2:[28,62]}),
+    lie:{on:'seat',lean:-86,head:62,arm:[-150,-110],arm2:[-140,-110],leg:[130,88,0],leg2:[97,12,50]},
+    lie2:{on:'seat',lean:-85,head:60,arm:[-150,-110],arm2:[-140,-110],leg:[127,81,0],leg2:[97,12,50]},
+    rest:{on:'seat',lean:-26,head:10,arm:[34,86],arm2:[264,-98],leg:[98,10,64],leg2:[92,4,58]},
+    rest2:{on:'seat',lean:-24,head:4,arm:[66,142],arm2:[264,-98],leg:[98,10,64],leg2:[92,4,58]}
+  };
+
+  // ---------- the week. win: the window on the wall, x y width height. back and front: what stands behind and before him.
+  // play: what happens once, when the day arrives. keep: the one small thing that goes on, every so many ms
+  var WEEK=[
+    {d:'Monday',id:'meetingiq',n:'MeetingIQ',t:'An hour of talking. About two minutes later, everyone has their own minutes.',
+      sky:'day',win:[226,8,78,104],back:thing('stool',74),front:thing('table',146),man:{x:74,y:187,pose:'listen'},
+      play:function(c){ c.then(900,function(){ c.live('y-go'); c.look(262,50); }).then(2600,function(){ c.pose('sit',600); }).then(1800,function(){ c.look(); }); }},
+
+    {d:'Tuesday',id:'utilpulse',n:'UtilPulse',t:'We timed the workday and got it wrong. So I sat down with a clock.',
+      sky:'white',win:[20,14,78,104],back:thing('stool',146)+thing('clock',252),man:{x:146,y:187,pose:'tea',prop:'tea'},
+      play:function(c){
+        c.look(252,76);
+        c.turn('.y-mm',[-1080,150,0],3400); c.turn('.y-hh',[-90,12,0],3400);
+        c.then(3500,function(){ c.live('y-go'); }).then(700,function(){ c.pose('sip',700); }).then(1700,function(){ c.pose('tea',700); });
+      },
+      keep:[9000,function(c){ c.pose('sip',700).then(1500,function(){ c.pose('tea',700); }); }]},
+
+    {d:'Wednesday',id:'crm',n:'Real estate CRM',t:'Pick a building, pick a floor. The client picked it over Salesforce.',
+      sky:'gold',win:[26,10,78,104],back:thing('tower',250),man:{x:158,y:210,pose:'stand'},
+      play:function(c){
+        c.look(266,100);
+        c.then(500,function(){ c.pose('pointup',450); }).then(900,function(){ c.live('y-go'); }).then(1500,function(){ c.pose('stand',600); });
+      }},
+
+    {d:'Thursday',id:'utildraw',n:'UtilDraw',t:'Four years of flowcharts, made by hand. Now you describe one and get three.',
+      sky:'dusk',win:[18,6,78,104],back:thing('board',232),man:{x:171,y:210,pose:'stand',prop:'pen'},
+      play:function(c){ c.draw(function(){ c.live('y-go'); c.look(270,120); }); }},
+
+    {d:'Friday',id:'devhack',n:'DevHack',t:'Three of us started a hackathon. Over 200 people stayed up with us.',
+      sky:'night',win:[30,10,78,104],back:thing('tent',222),man:{x:210,y:210,pose:'night',prop:'laptop'},
+      play:function(c){ c.live('y-go'); },
+      keep:[300,function(c,n){ if(n%14<10) c.pose(n%2?'night2':'night',150); }]},
+
+    {d:'Saturday',id:'sih',n:'Smart India Hackathon',t:'A teammate fell ill and I was called in. We won the national finale.',
+      sky:'dawn',win:[22,8,78,104],back:thing('podium',254),man:{x:-40,y:210,pose:'stand'},rest:{x:247,y:180},
+      play:function(c){
+        c.live('y-go');
+        c.m.run(c.u*204).then(function(ok){ if(!ok) return; c.m.play('jump',{ms:760}); c.then(190,function(){ c.m.place(c.u*247,c.u*180,360); }).then(900,function(){ c.pose('cheer',240); }).then(1500,function(){ c.pose('stand',500); }); });
+      }},
+
+    {d:'Sunday',id:'rag',n:'Multi-modal RAG',t:'It reads the whole document, tables and figures too. I sleep.',
+      sky:'day',win:[26,8,78,104],back:thing('lamp',242),front:'<g class="y-nap"><path d="M-10 2L-1-6L9 1" fill="'+WHITE+'"/></g>',man:{x:122,y:210,pose:'lie'},
+      play:function(c){ c.live('y-go'); },
+      keep:[1900,function(c,n){ c.pose(n%2?'lie':'lie2',1800); }]}
+  ];
+
+  // ---------- the last picture: everybody on one line. [thing, where, how large], for a phone 390 wide and for a laptop 1440 wide
+  var ALL={
+    phone:{w:390,man:[180,64],set:[['table',38,.42],['clock',84,.46],['tower',124,.47],['board',258,.37],['tent',306,.33],['podium',346,.4],['lamp',372,.4]]},
+    wide:{w:1440,man:[690,96],set:[['table',170,1],['clock',310,.95],['tower',450,.95],['board',880,.95],['tent',1040,.9],['podium',1170,.95],['lamp',1290,.95]]}
+  };
+
+  function win(w,sky){ return '<div class="y-w" style="--wx:'+w[0]+';--wy:'+w[1]+';--ww:'+w[2]+';--wh:'+w[3]+'"><div class="y-p">'+Site.sky(sky,1)+'</div></div>'; }
+  function svg(c,s){ return '<svg class="y-s '+c+'" viewBox="0 0 342 210">'+(s||'')+'</svg>'; }
+  function day(o,i){
+    return '<section class="y-d"><h2 class="y-n">'+o.d+'</h2><div class="y-st" data-i="'+i+'" aria-hidden="true"><div class="y-box">'+win(o.win,o.sky)+svg('y-back',o.back)+'<div class="y-m"></div>'+svg('y-front',o.front)+'</div></div>'+
+      '<div class="y-x"><p class="y-t">'+o.t+'</p><button class="y-l" data-story="'+o.id+'">'+o.n+Site.ico.arr+'</button></div></section>';
+  }
+  function nb(t){ return t.replace(/_/g,'&nbsp;'); }
+
+  BODIES.y={
+    n:'The Monday after',
+    d:'One week, one small scene a day, on one line.',
+    html:function(){
+      return '<p class="y-t y-o" id="work" data-off="0">'+nb('Seven projects, told as one week. It_took a_little longer.')+'</p>'+WEEK.map(day).join('')+
+        '<p class="y-t y-c" id="approach">'+nb('I stay on a_project until its Mondays are_boring.')+'</p>'+
+        '<section class="y-d y-z"><h2 class="y-n">The Monday <span>after.</span></h2><div class="y-st y-all" aria-hidden="true"><div class="y-cam"></div></div><p class="y-t y-e">Nothing to report.</p></section>'+
+        '<dl class="y-cr"><div><dt>These days</dt><dd>On-site at L&amp;T_Finance, for Utilitarian_Labs</dd></div><div><dt>Also won</dt><dd>Smart Agro Hackathon 2023, national as_well</dd></div><div><dt>Spoke at</dt><dd>Microsoft Season of_AI, twice</dd></div><div><dt>Hosted</dt><dd>Three international IEEE conferences, about 900_people</dd></div></dl>'.replace(/_/g,'&nbsp;');
+    },
+
+    init:function(R){
+      var quiet=Covers.quiet, scenes=[], U=1;
+      function all(s,r){ return [].slice.call((r||R).querySelectorAll(s)); }
+      function phone(){ return innerWidth<=760; }
+
+      // One scene: his orders in units, and a clock that stops when the page goes
+      function Scene(st,o){
+        var c={u:U,m:null,seen:false,dead:false,timers:[]};
+        function after(ms,f){ c.timers.push(setTimeout(function(){ if(!c.dead) f(); },ms)); }
+        // c.then(ms,f).then(ms,f): one after the other
+        function chain(at){ return {then:function(ms,f){ after(at+ms,f); return chain(at+ms); }}; }
+        c.then=function(ms,f){ return chain(0).then(ms,f); };
+        c.q=function(s){ return st.querySelector(s); };
+        c.live=function(k){ st.classList.add(k); };
+        c.look=function(x,y){ if(x==null) c.m.look(null); else c.m.look(x*c.u,y*c.u); };
+        c.pose=function(p,ms){ c.m.pose(POSE[p]||p,ms); return chain(0); };
+        c.turn=function(s,a,ms){ var e=c.q(s); if(e.animate) e.animate(a.map(function(d,i){ return {transform:'rotate('+d+'deg)',offset:[0,.72,1][i],easing:i?'ease-in-out':'cubic-bezier(.3,.1,.3,1)'}; }),{duration:ms}); };
+        // he draws the first box: the line goes where his pen goes
+        c.draw=function(done){
+          var a=c.q('.y-a'), L=a.getTotalLength(), t0=0, T=2300, big=TALL/100;
+          c.pose({lean:9,head:-4,arm:[60,40],arm2:[-6,20],leg:[-6,3],leg2:[10,5]},420);
+          c.then(420,function(){
+            (function go(n){
+              if(c.dead) return; t0=t0||n; var k=Math.min(1,(n-t0)/T), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, p=a.getPointAtLength(L*e);
+              a.style.strokeDashoffset=1-e;
+              c.m.reach({near:[(232+p.x-8*big)*c.u,(210+p.y+8.8*big)*c.u]});
+              if(k<1) c.raf=requestAnimationFrame(go); else { a.style.strokeDashoffset=0; c.then(260,function(){ c.m.reach(null); c.pose('stand',500); done(); }); }
+            })(performance.now());
+          });
+        };
+        c.play=function(){ if(c.played) return; c.played=true; if(o.play) o.play(c); };
+        c.see=function(is){ c.seen=is; st.classList.toggle('y-off',!is); if(is) c.play(); };
+        c.build=function(){
+          if(c.m) c.m.kill(); c.u=U; if(!window.Man||!Man.mount) return;
+          var p=c.played&&o.rest||o.man; if(quiet&&o.rest) p=o.rest;
+          c.m=Man.mount(c.q('.y-m'),{x:p.x*U,y:p.y*U,size:TALL*U,pose:POSE[o.man.pose]||o.man.pose}); if(o.man.prop) c.m.prop(o.man.prop);
+          if(o.id==='rag'){ var h=c.m.point('head'); c.q('.y-nap').setAttribute('transform','translate('+(h[0]/U).toFixed(1)+' '+(h[1]/U-6).toFixed(1)+')'); }
+        };
+        c.kill=function(){ c.dead=true; c.timers.forEach(clearTimeout); clearInterval(c.iv); cancelAnimationFrame(c.raf); if(c.m) c.m.kill(); };
+        if(o.keep&&!quiet){ var n=0; c.iv=setInterval(function(){ if(c.seen&&c.played&&!c.dead) o.keep[1](c,n++); },o.keep[0]); }
+        st._c=c; return c;
+      }
+
+      function unit(){ U=phone()?Math.min(1.14,(innerWidth-48)/342):Math.min(1.42,Math.max(1.1,innerHeight/640)); R.style.setProperty('--u',U); }
+      unit();
+      all('.y-st[data-i]').forEach(function(st){ var c=Scene(st,WEEK[+st.dataset.i]); scenes.push(c); c.build(); });
+
+      var io=null;
+      if(quiet||!window.IntersectionObserver) R.classList.add('y-still');
+      else {
+        io=new IntersectionObserver(function(l){ l.forEach(function(e){ e.target._c.see(e.isIntersecting); }); },{rootMargin:'-8% 0px -14% 0px',threshold:.45});
+        all('.y-st[data-i]').forEach(function(st){ io.observe(st); });
+      }
+      return {
+        size:function(){ var u=U; unit(); if(Math.abs(u-U)>.004) scenes.forEach(function(c){ c.build(); }); },
+        kill:function(){ if(io) io.disconnect(); scenes.forEach(function(c){ c.kill(); }); }
+      };
+    }
+  };
+})();
