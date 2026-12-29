@@ -62,7 +62,7 @@
       var H=R.querySelector('.uu'), rows=[].slice.call(R.querySelectorAll('.uu-r')), grip=R.querySelector('.uu-h'), quiet=Covers.quiet;
       var lines=[].slice.call(R.querySelectorAll('.uu-s')).map(function(e,i){ return {el:e,path:e.firstChild,row:rows[i]||null,d:0,v:0,load:0,at:0,drawn:-1}; });
       var W=0, S=72, s=.72, m=null, timers=[], order=0, raf=0, prev=0, rest=0;
-      var mode='on', on=0, busy=false, moving=false, touched=false, touchedDown=false, came=false, jolt=false, left=0;                          // on: the line he belongs to. busy: he is at work or on his way
+      var mode='on', on=0, busy=false, moving=false, touched=false, came=false, jolt=false, left=0;                          // on: the line he belongs to. busy: he is at work or on his way
       var cur=STAND.slice(), P={x:0,y:0,vx:0,vy:0}, A={a:0,v:0}, B={a:0,v:0}, F={x:0,y:0,ox:0,oy:0,tx:0,ty:0}, from=null, held=0, fuss=0, air=null, glued=0;
 
       function later(f,ms){ var t=setTimeout(function(){ timers.splice(timers.indexOf(t),1); f(); },ms); timers.push(t); return t; }
@@ -203,7 +203,7 @@
         m.pose(pose(r&&r<1?turned(cur,a.roll*r*r*(3-2*r)):cur,'hip'),0); m.place(a.x,a.y);
       }
       function land(i,x,v){
-        var l=lines[i]; mode='on'; on=i; touchedDown=true; l.at=x; weigh(i,2.4*s/.72,x); l.v+=clamp(v*.36,60,330);
+        var l=lines[i]; mode='on'; on=i; l.at=x; weigh(i,2.4*s/.72,x); l.v+=clamp(v*.36,60,330);
         m.pose(pose(cur),0); m.place(x,l.y+dip(l)); wake(i); go(); if(!came) see(i); else if(l.row&&!runs(i)){ jolt=true; later(function(){ start(i); },240); }
         then([function(){ return m.play('land',{into:90,ms:580}); },function(){ work(i); }]);
       }
@@ -241,7 +241,7 @@
           function(){ m.prop('laptop'); m.play('typing',{ms:220}); return 360; },
           function(){ start(i); return 2300; },
           function(){ m.prop(null); m.pose('sit',420); return 60; });
-        list.push(function(){ busy=false; wake(-1); idle(); if(left) follow(); return 0; });
+        list.push(function(){ busy=false; wake(-1); idle(); if(out(on)) follow(); return 0; });
         then(list);
       }
 
@@ -275,8 +275,8 @@
       function follow(){
         if(mode!=='on') return; if(!out(on)){ left=0; return; }
         var top=H.getBoundingClientRect().top, h=innerHeight, best=-1, b=1e9;
-        lines.forEach(function(l,i){ var y=top+l.y, c=Math.abs(y-h*.38)+(l.row&&runs(i)?h:0); if(y>150&&y<h*.84&&c<b){ b=c; best=i; } });
-        if(best<0) return; if(busy&&rows[on]&&!runs(on)&&touchedDown) start(on); come(best);
+        lines.forEach(function(l,i){ var y=top+l.y, c=Math.abs(y-h*.38)+(l.row&&runs(i)?h:0)-(l.row&&!runs(i)&&l.row.classList.contains('uu-w')&&y<h*.6?h*.2:0); if(y>150&&y<h*.84&&c<b){ b=c; best=i; } });
+        if(best<0) return; start(on); come(best);      // where he was, it runs
       }
 
       // ---------- nobody touches him: he waves, and holds up his arms
@@ -284,7 +284,7 @@
       function idle(){ clearTimeout(ask); if(touched||asks>2) return; ask=later(please,asks?4200:700); }
       function please(){
         if(touched||mode!=='on'||busy) return; if(out(on)) return idle(); asks++;
-        if(asks>2) return then([function(){ m.look(m.at.x,m.at.y-S); return m.pose('shrug',300); },function(){ return 800; },function(){ m.look(null); touchedDown=true; work(on); return 0; }]);      // then he starts by himself
+        if(asks>2) return then([function(){ m.look(m.at.x,m.at.y-S); return m.pose('shrug',300); },function(){ return 800; },function(){ m.look(null); work(on); return 0; }]);      // then he starts by himself
         then([function(){ m.look(m.at.x,m.at.y-S); if(asks>1) return 200; m.play('waving',{ms:260}); return 1500; },
           function(){ return m.pose(UP0,300); },function(){ return m.pose(UP,170); },function(){ return m.pose(UP0,170); },function(){ return m.pose(UP,170); },function(){ return m.pose(UP0,200); },
           function(){ return 700; },function(){ m.look(null); m.pose('stand',360); idle(); return 0; }]);

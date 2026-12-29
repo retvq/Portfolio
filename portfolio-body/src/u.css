@@ -45,8 +45,8 @@
 .uu-e h3{padding-bottom:26px}
 .uu-e li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid rgba(11,46,99,.14);white-space:nowrap}
 .uu-e li span+span{color:var(--mute)}
-.uu-z{padding:230px 0 34vh}
-.body-u .uu-all{top:176px;position:absolute;visibility:hidden;opacity:0;transition:opacity 1s ease}
+.uu-z{position:relative;padding:230px 0 34vh}
+.body-u .uu-all{position:absolute;top:100px;left:0;visibility:hidden;opacity:0;transition:opacity 1s ease}
 .body-u .uu-q{padding-top:40px}
 .all .uu-all{visibility:visible;opacity:1}
 
@@ -68,5 +68,6 @@
   .uu-h{width:112px;height:132px}
   .body-u .uu-b{padding:90px 0 260px}
   .uu-e li{padding:17px 0}
-  .uu-z{padding:260px 0 30vh}
+  .uu-z{padding:270px 0 30vh}
+  .body-u .uu-all{top:110px}
 }
