@@ -41,7 +41,7 @@
       var quiet=Covers.quiet, box=R.querySelector('.rr'), stage=R.querySelector('.rr-st'), mv=R.querySelector('.rr-mv'), ground=R.querySelector('.rr-g'), dot=R.querySelector('.rr-dot'), spot=R.querySelector('.rr-at');
       var words=[].slice.call(R.querySelectorAll('.rr-i:not(.rr-dot),.rr-win')).map(function(e){ return {e:e,win:e.classList.contains('rr-win'),j:e.getAttribute('data-j'),n:e.closest('.rr-n'),ink:null}; });
       var lines=[], path=[], total=1, long=1, cam=[], STEP=16, size=56, W=0, H=0, L=0, E=0, first=0, base=0, rise=0;
-      var u=0, seg=0, phase=0, pace=0, running=false, state='out', last=0, timer=0, since=0, here=null, ended=false, ends=[], dead=false, sagged=null;
+      var u=0, seg=0, hop=0, phase=0, pace=0, running=false, state='out', last=0, timer=0, since=0, here=null, ended=false, ends=[], dead=false, sagged=null;
       var man=Man.mount(mv,{x:-200,y:0,size:size,dir:1,pose:'stand'});
       function all(s){ return [].slice.call(R.querySelectorAll(s)); }
       function clamp(v,a,b){ return v<a?a:v>b?b:v; }
@@ -85,7 +85,7 @@
         words.forEach(function(w){ if(!w.win){ w.u0=at(w.l,w.x0); w.u1=at(w.l,w.x1); } });
         first=at(lines[0],lines[0].x0+size*.3);
         // the page: longer than the text, so that a finger's way is a walk and not a race
-        long=Math.round((lines[lines.length-1].f-lines[0].f)*1.62);
+        long=Math.round((lines[lines.length-1].f-lines[0].f)*1.55);
         if(quiet){ still(); return; }
         box.style.height=long+H+'px';
         spot.style.top=Math.round(scrollFor(words.filter(function(w){ return w.j==='sit'; })[0].u0+size))+'px';
@@ -155,6 +155,7 @@
           else if(p.k==='drop'){ man.place(q.x,q.y); man.scrub({lean:8,head:4,arm:[112-40*q.k,16],arm2:[126-40*q.k,14],leg:[18,22,-20],leg2:[-6,30,-20]}); }
           else { man.face(1); man.place(q.x,q.y); if(q.k<.3) man.scrub('sitdown',q.k/.3); else if(q.k>.75) man.scrub('standup',(q.k-.75)/.25); else if(man.at.pose!=='swing') man.play('swing'); }
         }
+        if(hop){ hop--; man.el.style.transform='translate3d('+(q.x-size)+'px,'+(y-1.2*size)+'px,0)'; }      // the page jumped: his own clock sleeps while he is out of sight, so his drawing is carried over
         if(W>=1000) man.el.style.opacity=clamp(Math.min(q.x-L,E-q.x)/(size*.6),0,1).toFixed(2);
       }
       function rest(q){                                       // the page stands still: he does too, looks at the word, and after a while sits down on it
@@ -199,9 +200,9 @@
         var dt=last&&n-last<90?Math.max(.004,(n-last)/1000):.016, top=box.getBoundingClientRect().top, s=clamp(-top,0,long); last=n;
         var c=s/STEP, i=Math.min(cam.length-1,c|0), y=cam[i]+((cam[i+1]==null?cam[i]:cam[i+1])-cam[i])*(c-i);
         if(y!==frame.y){ frame.y=y; mv.style.transform='translate3d(0,'+(-y).toFixed(2)+'px,0)'; }
-        if(state==='out'){ if(top+lines[0].f-y>innerHeight*.9) return false; state='go'; }      // he comes in when the first line does
+        if(state==='out'){ if(top+lines[0].f-y>innerHeight*.9) return false; state='go'; hop=4; }      // he comes in when the first line does
         var t=want(s), d=t-u, far=(E-L)*2.4;
-        if(Math.abs(d)>far){ u=t-(d>0?1:-1)*far*.5; d=t-u; }                                       // a jump of the page: he is already nearly there
+        if(Math.abs(d)>far){ u=t-(d>0?1:-1)*far*.5; d=t-u; hop=4; }                                       // a jump of the page: he is already nearly there
         if(state==='sit'&&Math.abs(d)>8){ state='rise'; since=n; man.look(null); man.play('standup',{ms:260}); }
         if(state==='rise'){ if(n-since<250) return true; state='go'; }
         if(Math.abs(d)<(state==='go'?.5:4)){ if(state==='go'){ u=t; var q0=place(u); go(q0,0,dt); ink(q0); floor(q0); rest(q0); } return false; }
