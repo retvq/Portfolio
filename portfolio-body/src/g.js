@@ -9,15 +9,15 @@
   // bar: the title of the window, one per state. Empty where a press does not change it.  smp: the numbers in it are made up
   // late: the sentence waits until the headline above it has gone.  wide: the painting runs over the edge of the page.  cover: the window is one of the quiet covers
   var LIST=[
-    {id:'meetingiq',sky:'white',late:1,what:'Sends everyone in the meeting their own minutes.',bar:['Teams transcript','The laptop, listening','Third in line','Last resort'],
-     then:['The Teams transcript went. The laptop listened instead.','The laptop went too. The third of four has it.','Down to the last one. Still listening.','That was all four. I’ve put them back for you.'],
+    {id:'meetingiq',sky:'white',late:1,what:'Same meeting, different minutes for each person.',bar:['Teams transcript','The laptop, listening','Third in line','Last resort'],
+     then:['The Teams transcript went. The laptop listened instead.','The laptop went too. The third of four has it.','Only the last one left. Still listening.','That was all four. I’ve put them back for you.'],
      // somebody is talking: nine bars that never stand quite still
      html:function(){ return '<div class="g-vo">'+[34,58,82,52,100,66,88,46,30].map(function(h,i){ return '<i><b style="height:'+h+'%;--t:'+(1.7+(i*37%11)/10)+'s;--d:-'+(i*53%17)/10+'s"></b></i>'; }).join('')+'</div>'; }},
 
     {id:'utilpulse',sky:'day',wide:1,cover:1,smp:1,what:'Knows work from a tea break.',bar:[''],
      then:['It’s up 99.95% of the time. That was the other 0.05.']},
 
-    {id:'utildraw',sky:'dawn',smp:1,what:'Say what you need, it draws the flowchart.',bar:['First version','Second version','Third version'],
+    {id:'utildraw',sky:'dawn',smp:1,what:'Tell it the steps, out comes a flowchart.',bar:['First version','Second version','Third version'],
      then:['The first version fell apart. It always draws three.','So did the second. This is the third.','And that was the third. Back to the first.'],
      // the same four blocks every time, only their places change (g.css)
      html:function(){ return ['M15 50H85','M15 50L50 22L85 50L50 78Z','M15 19V40H38V60H62V81H85'].map(function(d,i){ return '<svg class="g-ln n'+i+'" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+d+'" vector-effect="non-scaling-stroke"/></svg>'; }).join('')+
@@ -56,13 +56,13 @@
     html:function(){
       return '<section class="g-o" id="work" data-off="0"><h2 class="rv">Switch it off. <em class="sc">It gets back up.</em></h2></section>'+
         screen('meetingiq')+screen('utilpulse')+
-        '<section class="g-e"><p class="g-big rv">Right now I’m <span>on-site</span> at L&amp;T&nbsp;Finance, for Utilitarian&nbsp;Labs.</p><p class="g-l rv">'+'Too early for a switch.'+'</p></section>'+
+        '<section class="g-e"><p class="g-big rv">We’re building the next one <span>on-site</span> at L&amp;T&nbsp;Finance, for Utilitarian&nbsp;Labs.</p><p class="g-l rv">Too early for a switch.</p></section>'+
         screen('utildraw')+screen('rag')+screen('crm')+
         '<section class="g-h rv">'+Site.sky('night',0)+'<h2>These <em class="sc">stay on</em></h2>'+
           '<ul><li><button class="g-t" data-story="sih">Smart India Hackathon'+Site.ico.arr+'</button></li><li>Smart Agro Hackathon</li><li><button class="g-t" data-story="devhack">DevHack'+Site.ico.arr+'</button></li></ul>'+
           '<p>Two national wins, and a hackathon three of us started.</p></section>'+
-        '<section class="g-e"><p class="g-big rv">I also spoke at Microsoft Season of&nbsp;AI, twice, and hosted three international IEEE conferences.</p></section>'+
-        '<section class="g-z" id="approach" data-off="60"><h2 class="rv">I always leave <em class="sc">a way back</em></h2><div class="g-c rv">'+knob('Switch off the whole page')+'<p class="g-l" aria-live="polite">This one is for the whole page.</p></div></section>'+
+        '<section class="g-e"><p class="g-big rv">The microphone stayed on&nbsp;too.</p><p class="g-l rv">For two talks at Microsoft Season of&nbsp;AI, and three international IEEE conferences I&nbsp;hosted.</p></section>'+
+        '<section class="g-z" id="approach" data-off="60"><h2 class="rv">I build things <em class="sc">with a way back</em></h2><div class="g-c rv">'+knob('Switch off the whole page')+'<p class="g-l" aria-live="polite">This one is for the whole page.</p></div></section>'+
         '<div class="g-dk" aria-hidden="true"></div><div class="g-su" aria-hidden="true"><i></i><p class="sc">Sunday night</p></div>';
     },
 
@@ -163,6 +163,10 @@
           [3000,function(){ turn(s); R.classList.remove('sunday'); }],
           [4300,function(){ say(line,'Monday. Still here.'); }]]);
       }
+      // the header's pale mist looks like fog on the night of the hackathons, so it goes while that is behind the bar
+      var night=q(R,'.g-h'), clear=false;
+      function mist(){ var r=night.getBoundingClientRect(), on=r.top<104&&r.bottom>bar(); if(on!==clear) Site.clear(clear=on); }
+
       // The window answers too, not only the switch under it. Where there is no switch it opens the story.
       // While something is dark, any tap brings the light back
       function click(e){
@@ -177,7 +181,7 @@
       function size(){ z.setAttribute('data-off',Math.max(60,innerHeight-z.offsetHeight)); }
       size();
 
-      return {size:size,frame:leave,kill:function(){ run=null; timers.forEach(clearTimeout); timers=[]; if(io) io.disconnect(); if(low) low.disconnect(); im.onload=null; R.removeEventListener('click',click); }};
+      return {size:size,frame:function(){ leave(); mist(); },kill:function(){ run=null; Site.clear(false); timers.forEach(clearTimeout); timers=[]; if(io) io.disconnect(); if(low) low.disconnect(); im.onload=null; R.removeEventListener('click',click); }};
     }
   };
 })();
