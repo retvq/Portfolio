@@ -12,7 +12,7 @@
   var JOBS=[
     {id:'utilpulse',sky:'day',cover:'utilpulse-calm',n:'UtilPulse',t:'About a hundred people let it count their working&nbsp;day.'},
     {id:'meetingiq',sky:'dusk',cover:'meetingiq-calm-b',n:'MeetingIQ',t:'It takes the minutes. You can look out of the&nbsp;window.'},
-    {id:'crm',sky:'gold',cover:'crm-calm',n:'Real estate CRM',t:'A property firm asked if it could leave Salesforce. I&nbsp;built the&nbsp;exit.'},
+    {id:'crm',sky:'gold',cover:'crm-calm',n:'Real estate CRM',t:'A property firm asked if it could leave Salesforce. I&nbsp;built the answer and they took&nbsp;it.'},
     {id:'sih',sky:'night',cover:'sih-calm-b',n:'Smart India Hackathon',t:'Somebody fell ill, I filled in, and we won the national&nbsp;final.'}
   ];
   // the three that were done before you came
