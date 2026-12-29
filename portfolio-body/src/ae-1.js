@@ -11,7 +11,7 @@ AE.part(12,{name:'who',q:'And who are you?',
 AE.part(14,{name:'now',id:'work',q:'What are you working on?',
   a:'Loan documents, on-site at L&amp;T Finance for Utilitarian Labs. My part '+AE.tap('compares each field')+' and says how sure it is.',say:'These two agree.',
   act:async function(g,k){
-    g.look(g.x-90,g.y-20); if(!await g.wait(700)) return false;
-    g.look(g.x+90,g.y-20); if(!await g.wait(700)) return false;
+    g.look(g.x-g.h*1.1,g.y-g.h*.35); if(!await g.wait(700)) return false;
+    g.look(g.x+g.h*1.1,g.y-g.h*.35); if(!await g.wait(700)) return false;
     g.look('you'); if(!await g.play('yes',{rate:1.2})) return false;
     return true; }});
