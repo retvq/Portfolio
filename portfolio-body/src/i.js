@@ -109,7 +109,7 @@
       else if(v>STAGE){ k=v-STAGE; u=STAGE; lit=soft((k-.34)/.16); c=soft((k-.48)/.44); }
 
       pics.forEach(function(s){
-        var d=s.k-u, on=Math.abs(d)<.999;
+        var d=s.k-u, on=Math.abs(d)<.996;
         css(s.e,'p'+s.k+'v','visibility',on?'inherit':'hidden');
         if(on) css(s.e,'p'+s.k,'transform','translate3d(0,'+(d*100).toFixed(2)+'%,0)');
       });
@@ -199,7 +199,7 @@
       if(n-moved>170){ to=rest(); if(to!==home){ home=to; from=p; } } else to=follow();
       v+=(to-v)*(1-Math.exp(-dt/(n-moved>170?120:60)));
       w+=(v-w)*(1-Math.exp(-dt/250));
-      if(Math.abs(to-v)<.001) v=to;
+      if(Math.abs(to-v)<.004) v=to;                                                              // less than a pixel or two: arrived, or the edge of a dark picture stays in sight as a line
       if(Math.abs(v-w)<.002) w=v;
       put();
       return n-moved<=170||v!==to||w!==v;
