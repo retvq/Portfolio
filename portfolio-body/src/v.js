@@ -18,11 +18,12 @@
     {w:'meetingiq',t:'About two minutes after the call, you have your minutes.'},
     {w:'utilpulse',t:'It can tell a person from a script that fakes the clicks.',win:'utilpulse-calm'},
     {id:'approach',cls:'v-say',big:'I test the rope before I_promise anything.'},
-    {w:'sih',t:'I came in as a_substitute. We won the national finale.'},
+    {w:'sih',t:'I came in as a_substitute, and we won. My second national win, after Smart_Agro_Hackathon.'},
     {w:'utildraw',t:'Describe a flowchart, get three, keep the one you like.',win:'utildraw-calm'},
     {w:'devhack',t:'We had never seen a sponsor deck. Over 60 partners signed.'},
     {w:'rag',t:'Ask a PDF something. It shows you where the answer was.'},
-    {cls:'v-say',big:'These days I’m at L&amp;T Finance.',t:'On-site, for Utilitarian Labs.'},
+    {big:'These days I’m at L&amp;T_Finance.',t:'On-site, for Utilitarian_Labs.'},
+    {big:'Now and then I_hold a_microphone.',t:'Twice at Microsoft Season of_AI, and as host of three IEEE_conferences.'},
     {cls:'v-end',end:1,big:'That’s all the rope I_have.',t:'The rest is easier to talk about.'}
   ];
   function project(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
@@ -108,7 +109,7 @@
 
       // ---------- where he is: on the rope, off to a window, sitting there, back on the rope, falling, on the ground
       var man=window.Man&&Man.mount?Man.mount(st,{x:0,y:0,size:page.offsetWidth<761?74:98,dir:1,pose:'hang'}):null;
-      var mode='rope', lo=0, scr=0, tb=null, u=0, last=0, phase=0, ease1=0, rest=0, restTo=0, cosy=0, cosyTo=0, seat=null, left=null, t1=0, yl=0;
+      var mode='rope', lo=0, scr=0, tb=null, u=0, last=0, phase=0, ease1=0, rest=0, restTo=0, cosy=0, cosyTo=0, sip=0, sipTo=0, seat=null, left=null, t1=0, yl=0;
 
       function measure(){ scr=-page.getBoundingClientRect().top; lo=clamp(scr,-UP,LEN-H); }      // the only look at the layout in a frame
       function goal(){ return clamp(scr+HOME,TOP,END); }                                          // where his hands should be, in the page
@@ -125,7 +126,7 @@
         for(k=clamp(Math.round(dt*120),1,8),i=0;i<k;i++) step(1/120);
         if(mode==='rope'){ bumps(); u=tb+S.y; }
         act(n,dt); draw(); 
-        return !still()||mode==='on'||mode==='fall'||Math.abs(rest-restTo)>.004||Math.abs(cosy-cosyTo)>.004||Math.abs(aim-S.y)>.4;
+        return !still()||mode==='on'||mode==='fall'||Math.abs(rest-restTo)>.004||Math.abs(cosy-cosyTo)>.004||Math.abs(sip-sipTo)>.004||Math.abs(aim-S.y)>.4;
       }
 
       // a knot in the rope, and a word that is near enough for his feet
@@ -144,9 +145,9 @@
       function act(n,dt){
         var speed=Math.abs(v);
         if(speed>14||mode!=='rope'){ if(idle){ clearTimeout(t1); idle=0; } if(speed>14) moved=n; }
-        rest+=(restTo-rest)*(1-Math.exp(-dt*7)); cosy+=(cosyTo-cosy)*(1-Math.exp(-dt*5));
+        rest+=(restTo-rest)*(1-Math.exp(-dt*7)); cosy+=(cosyTo-cosy)*(1-Math.exp(-dt*5)); sip+=(sipTo-sip)*(1-Math.exp(-dt*6));
         if(mode==='rope'){
-          if(speed>14){ aim=0; if(restTo){ restTo=cosyTo=0; man.face(1); } man.look(RX-10,u-lo+(v>0?SZ*2.2:-SZ*2.2)); }
+          if(speed>14){ aim=0; if(restTo) wake(); man.look(RX-10,u-lo+(v>0?SZ*2.2:-SZ*2.2)); }
           else if(!idle&&n-moved>420){ idle=1; t1=later(settle,60); }
           // the upper edge of a window comes by at the height of his seat
           if(speed<460) seats.forEach(function(s){ if(mode==='rope'&&s!==left&&Math.abs(s.y-u-HIP)<18) off(s); });
@@ -167,12 +168,18 @@
         man.look(best.x,best.y-lo);
         if(near&&tb<END-1){ aim=near.y-HIP-tb; Site.kick(); return; }
         restTo=1; man.face(-1); Site.kick();
-        t1=later(function(){ if(mode!=='rope'||!restTo) return; cosyTo=1; Site.kick(); breeze(); },5200);
+        t1=later(tea,4600);
       }
-      function breeze(){ t1=later(function(){ if(mode!=='rope'||!restTo) return; kick(0,3.5*(Math.random()<.5?-1:1),.22); breeze(); },5200+Math.random()*3000); }
+      function wake(){ restTo=cosyTo=sipTo=0; clearTimeout(t1); man.prop(null); if(mode==='rope') man.face(1); }
+      function resting(){ return mode==='rope'&&restTo; }
+      function tea(){ if(!resting()) return; cosyTo=1; man.prop('tea'); man.look(null); Site.kick(); t1=later(drink,2600); }
+      function drink(){
+        if(!resting()) return; sipTo=1; Site.kick();
+        t1=later(function(){ if(!resting()) return; sipTo=0; kick(0,(Math.random()-.5)*8,.16); t1=later(drink,5200+Math.random()*4200); },1500);
+      }
 
       function off(s){                                                           // from the rope to the window: into the page, which carries him from now on
-        mode='seat'; seat=s; aim=0; S.y=S.yv=0; restTo=cosyTo=rest=cosy=0;
+        wake(); mode='seat'; seat=s; aim=0; S.y=S.yv=0; rest=cosy=sip=0;
         inn.appendChild(man.el); man.place(RX+S.x,u); man.reach(null); man.face(-1);
         man.pose('sit',620); man.place(s.x,s.y,560); kick(0,30,0);
         later(function(){ if(mode==='seat'&&seat===s) man.look(s.x-SZ*2.6,s.y-SZ*1.1); },900);
@@ -184,7 +191,7 @@
       }
       // the end of the rope: a look down, and he lets go
       var fell=0, fy=0;
-      function drop(){ mode='wait'; clearTimeout(t1); restTo=cosyTo=0; man.look(RX-SZ*.1,GY-lo); later(function(){
+      function drop(){ wake(); mode='wait'; man.face(-1); man.look(RX-SZ*.1,GY-lo); later(function(){
           if(mode!=='wait') return; if(goal()<END-1){ mode='rope'; return; }
           mode='fall'; fell=last; fy=u+SZ*.98; inn.appendChild(man.el); man.reach(null); man.look(null); man.place(RX-SZ*.05,fy); man.pose({lean:4,head:14,arm:[168,8],arm2:[150,16],leg:[16,26,-24],leg2:[-6,32,-24]},180); kick(0,16,0);
         },640); }
@@ -224,22 +231,21 @@
         var D=man.at.dir, k=S.k, r=rest*(1-k), z=cosy*r, A=S.a/RAD, ca=Math.cos(S.a), sa=Math.sin(S.a)*D, rel=(v+S.yv)/U, dt=1/60;
         phase+=clamp(rel/26,-2.2,2.2)*dt*(1-k)*(1-r);
         var c=Math.sin(phase*6.2832), b=Math.cos(phase*12.566)*1.3*(1-k)*(1-r)*Math.min(1,Math.abs(rel)/20);
-        var hx=mix(mix(-13,-3,k),mix(-1,-10,z),r), hh=mix(mix(44,51,k),mix(51.4,44,z),r)+b, lean0=mix(mix(5,1,k),mix(19,-20,z),r);
+        var hx=mix(mix(-13,-3,k),-1,r), hh=mix(mix(44,51,k),51.4,r)+b, lean0=mix(mix(5,1,k),mix(19,16,z),r);
         var hip=[hx*ca-hh*sa,hx*sa+hh*ca], lean=lean0+D*A, sx=hip[0]+28*Math.sin(lean*RAD), sy=hip[1]-28*Math.cos(lean*RAD);
         // his hands on the rope: one holds and goes up with it while the other reaches past
         function grip(p){ p=(p%1+1)%1; var q=(p-.6)/.4; return p<.6?[0,8-14*p/.6]:[-3*Math.sin(q*3.1416),-6+14*q*q*(3-2*q)]; }
         var g1=grip(phase), g2=grip(phase+.5), wide=mix(1,.42,k);
-        var n=[g1[0]*(1-k)*(1-r),mix(g1[1]*wide-3*k,0,r)], m=[g2[0]*(1-k)*(1-r),g2[1]*wide+3*k];
-        // the far hand lets go when he rests: it hangs beside him, or lies on his knee
-        var a2=mix(14,44,z), e2=mix(22,30,z), fx=sx+14*Math.sin(a2*RAD)+13*Math.sin((a2+e2)*RAD), fy_=sy+14*Math.cos(a2*RAD)+13*Math.cos((a2+e2)*RAD);
-        m[0]=mix(m[0],fx,r); m[1]=mix(m[1],fy_,r);
-        function on(p){ var y=hy+p[1]*U; return [RX+D*p[0]*U+curve(y)*1,y]; }
-        var w=Math.sin(clock*17)*up, legs=[mix(mix(60+9*c,2,k),mix(6,74,z),r),mix(mix(92+8*c,24+w*16,k),mix(18,104,z),r),mix(mix(44-9*c,-6,k),mix(-10,58,z),r),mix(mix(72-8*c,38-w*18,k),mix(34,66,z),r)];
+        var n=[g1[0]*(1-k),g1[1]*wide-3*k], m=[g2[0]*(1-k)*(1-r),mix(g2[1]*wide+3*k,0,r)];
+        // resting: the far arm holds, the near one hangs beside him. Later there is a cup of tea in it
+        var a1=mix(12,mix(20,40,sip),z), e1=mix(20,mix(78,114,sip),z), fx=sx+14*Math.sin(a1*RAD)+13*Math.sin((a1+e1)*RAD), fy_=sy+14*Math.cos(a1*RAD)+13*Math.cos((a1+e1)*RAD);
+        n[0]=mix(n[0],fx,r); n[1]=mix(n[1],fy_,r);
+        function on(p,free){ var y=hy+p[1]*U; return [RX+D*p[0]*U+mix(curve(y),S.x,free),y]; }
+        var w=Math.sin(clock*17)*up, legs=[mix(mix(60+9*c,2,k),mix(6,16,z),r),mix(mix(92+8*c,24+w*16,k),mix(18,44,z),r),mix(mix(44-9*c,-6,k),mix(-10,-3,z),r),mix(mix(72-8*c,38-w*18,k),mix(34,6,z),r)];
         man.place(RX+S.x,hy);
-        man.pose({hip:hip,lean:lean,head:mix(mix(-14,-26,k)-D*A*.25,mix(9,0,z),r),arm:bones(sx,sy,n[0],n[1]),arm2:bones(sx,sy,m[0],m[1]),
+        man.pose({hip:hip,lean:lean,head:mix(mix(-14,-26,k)-D*A*.25,mix(9,mix(6,-4,sip),z),r),arm:bones(sx,sy,n[0],n[1]),arm2:bones(sx,sy,m[0],m[1]),
           leg:[legs[0]-D*(A+S.l1/RAD),legs[1]],leg2:[legs[2]-D*(A+S.l2/RAD),legs[3]],sm:mix(.5,-.7,up)},0);
-        var far=on(m); if(r>.01) far=[RX+S.x+D*m[0]*U,hy+m[1]*U];
-        man.reach({near:on(n),far:far});
+        man.reach({near:on(n,r),far:on(m,0)});
       }
 
       // ---------- a touch on him, or on the rope: it swings
