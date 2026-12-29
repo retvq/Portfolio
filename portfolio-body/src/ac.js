@@ -31,7 +31,7 @@ window.AC=(function(){
   }
   function part(n,p){
     var play=p.play, out=p.out;
-    p.play=function(g,k){ k.s=shade(g,k,p.hour||'day'); if(play) return play(g,k,k.s); };
+    p.play=function(g,k){ k.s=shade(g,k,p.hour||'day'); if(k.there&&!Guy.quiet&&k.s.c.animate) k.s.c.animate([{opacity:0},{opacity:1}],{duration:300}); if(play) return play(g,k,k.s); };
     p.out=function(k){ (k.ss||[]).forEach(function(s){ s.kill(); }); k.ss=[]; k.s=null; if(out) out(k); };
     Hood.part('ac',n,p);
   }

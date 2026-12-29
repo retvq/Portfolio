@@ -5,10 +5,12 @@
   function big(k){ return k.W()>=760; }
   function at(k,p){ return k.W()*(big(k)?.21:p); }
   function pace(k){ return {speed:1.5}; }
+  // he waits near the left edge while nobody sees his place, so that he always comes from the left
+  function start(k){ return big(k)?k.W()*.07:50; }
   function line(k){ return k.box('.ac-line').t; }
 
   // nothing odd yet: two in perfect step
-  AC.part(10,{name:'out',hour:'dawn',from:'left',floor:line,
+  AC.part(10,{name:'out',hour:'dawn',from:'left',x:start,dir:'right',floor:line,
     html:function(){ return '<i class="ac-line"></i><div class="ac-low"><p class="ac-p">Morning.</p></div>'; },
     play:async function(g,k){
       if(!await g.walk(at(k,.35),pace(k))) return;
@@ -17,7 +19,7 @@
     }});
 
   // the shadow takes one step more than he does
-  AC.part(11,{name:'who',hour:'dawn',from:'left',floor:line,
+  AC.part(11,{name:'who',hour:'dawn',from:'left',x:start,dir:'right',floor:line,
     html:function(){ return '<h2 class="ac-big">I\'m Ritvik. I build AI tools people use at work.</h2>'+FLOOR+'<div class="ac-low"><p class="ac-p">AI developer in Bengaluru. I work on&#8209;site at L&amp;T Finance for Utilitarian Labs.</p></div>'; },
     play:async function(g,k,s){
       var X=at(k,.3), gone=s.overrun(X-18,X+28);
@@ -33,11 +35,12 @@
     }});
 
   // the surprise: he stops, his shadow does not
-  AC.part(12,{name:'alone',hour:[-55,.6],from:'left',floor:line,
+  AC.part(12,{name:'alone',hour:[-55,.6],from:'left',x:start,dir:'right',floor:line,
     html:function(){ return '<i class="ac-line"></i>'; },
     play:async function(g,k,s){
-      var W=k.W(), X=at(k,.25), to=big(k)?X+W*.3:W-g.h*1.02, gone;
+      var W=k.W(), X=at(k,.3), to=big(k)?X+W*.3:W-g.h*1.02, gone;
       if(k.told){ if(!await g.walk(X,pace(k))) return; if(await g.face(25)) g.look('you'); return; }
+      while(k.box('.ac-line').t+k.el.getBoundingClientRect().top>innerHeight*.8&&!Guy.quiet) if(!await g.wait(120)) return;      // not before it can be seen
       gone=s.overrun(X-18,to,{speed:big(k)?1.1:.85});
       if(!await g.walk(X,pace(k))) return;
       if(!await g.wait(450)) return;
