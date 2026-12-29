@@ -136,7 +136,7 @@
       // ---------- held: your finger, his hood, a pendulum
       function lift(e){
         if(mode==='held'||e.button) return; e.preventDefault(); grip.setPointerCapture(e.pointerId); H.classList.add('uu-up'); touched=true;
-        var p=m.point('shoulder'), d=m.at.dir, n=m.at.pose; order++; busy=false; moving=false; m.prop(null); m.reach(null);
+        var p=m.point('shoulder'), d=m.at.dir, n=m.at.pose; order++; busy=false; moving=false; m.prop(null); m.reach(null); m.look(null);
         P={x:p[0]-7*s*d,y:p[1]-38*s,vx:0,vy:0}; A={a:0,v:0}; B={a:0,v:0};
         cur=from=(mode==='air'||mode==='hang'?FALL:/sit|typ|swing/.test(n)?SIT:STAND).slice();
         F.id=e.pointerId; F.cx=e.clientX; F.cy=e.clientY; var r=H.getBoundingClientRect(); F.x=e.clientX-r.left; F.y=e.clientY-r.top;

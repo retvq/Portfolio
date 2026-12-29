@@ -93,7 +93,7 @@
 /* ---- a laptop: the same eight across the whole width. The top of a ledge is its line, the name stands above it */
 @media (min-width:1000px){
   .body-s{--u:min(calc(100vw/1440),1.16px);--h:250px;--f:60px}
-  .ss{width:calc(1440*var(--u));height:2500px;margin:0 auto;padding:0}
+  .ss{width:calc(1440*var(--u));height:2430px;margin:0 auto;padding:0}
   .ss-h{position:absolute;left:calc(100*var(--u));top:0;padding:148px 0 0}
   .body-s .ss-h h2,.body-s .ss-e{font-size:clamp(56px,5vw,76px);line-height:1.02}
   .ss-l{position:absolute;margin:0;left:calc(var(--x)*var(--u));width:calc(var(--w)*var(--u));top:var(--y)}

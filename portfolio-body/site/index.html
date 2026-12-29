@@ -4272,7 +4272,7 @@ background:linear-gradient(90deg,var(--c1) calc(var(--e) - 7px),var(--c0) calc(v
 @media (min-width:481px) and (max-width:999px){.body-s{--c:480px;--h:230px}.ss{width:480px;margin:0 auto}}
 @media (min-width:1000px){
 .body-s{--u:min(calc(100vw/1440),1.16px);--h:250px;--f:60px}
-.ss{width:calc(1440*var(--u));height:2500px;margin:0 auto;padding:0}
+.ss{width:calc(1440*var(--u));height:2430px;margin:0 auto;padding:0}
 .ss-h{position:absolute;left:calc(100*var(--u));top:0;padding:148px 0 0}
 .body-s .ss-h h2,.body-s .ss-e{font-size:clamp(56px,5vw,76px);line-height:1.02}
 .ss-l{position:absolute;margin:0;left:calc(var(--x)*var(--u));width:calc(var(--w)*var(--u));top:var(--y)}
@@ -12064,7 +12064,7 @@ BODIES.c=(function(){
       function unseen(){ var v=view(), y=m.at.y; return y<v.t+S*.15||y-S>v.b; }      // what nobody can see takes no time
       function look(ms){ return wait(unseen()?0:hurry?ms*.35:ms); }                 // a moment to think, shorter when there is a long way to go
       function tween(ms,f){
-        return step(new Promise(function(r){ var t0=0, g=gen; requestAnimationFrame(function go(n){ if(dead||g!==gen) return r(); t0=t0||n; var k=Math.min(1,(n-t0)/ms); f(k); if(k<1) requestAnimationFrame(go); else r(); }); }));
+        return step(new Promise(function(r){ var t0=0, g=gen; requestAnimationFrame(function go(n){ if(dead||g!==gen) return r(); t0=t0||n; var k=ms>0?Math.min(1,(n-t0)/ms):1; f(k); if(k<1) requestAnimationFrame(go); else r(); }); }));
       }
       function soft(k){ return k*k*(3-2*k); }
       function pin(name,x,y,feet){
@@ -12667,7 +12667,7 @@ line(M()+'h'+d*size*.5+'c'+[d*c*1.6,0,d*c*2.4,-c,d*c*2.4,-c*1.9].join(' ')+'c'+[
       function weigh(i,px,x){ lines.forEach(function(l,k){ l.load=k===i?px:0; if(k===i&&x!=null) l.at=x; }); go(); }
       function lift(e){
         if(mode==='held'||e.button) return; e.preventDefault(); grip.setPointerCapture(e.pointerId); H.classList.add('uu-up'); touched=true;
-        var p=m.point('shoulder'), d=m.at.dir, n=m.at.pose; order++; busy=false; moving=false; m.prop(null); m.reach(null);
+        var p=m.point('shoulder'), d=m.at.dir, n=m.at.pose; order++; busy=false; moving=false; m.prop(null); m.reach(null); m.look(null);
         P={x:p[0]-7*s*d,y:p[1]-38*s,vx:0,vy:0}; A={a:0,v:0}; B={a:0,v:0};
         cur=from=(mode==='air'||mode==='hang'?FALL:/sit|typ|swing/.test(n)?SIT:STAND).slice();
         F.id=e.pointerId; F.cx=e.clientX; F.cy=e.clientY; var r=H.getBoundingClientRect(); F.x=e.clientX-r.left; F.y=e.clientY-r.top;
@@ -13575,7 +13575,7 @@ line(M()+'h'+d*size*.5+'c'+[d*c*1.6,0,d*c*2.4,-c,d*c*2.4,-c*1.9].join(' ')+'c'+[
       }
       function eyes(S,r){
         var x=0, y=innerHeight*.5-(r.top+S.y-S.size*.5), t; if(mouse){ x=mouse[0]-(r.left+S.m.at.x); y=mouse[1]-(r.top+S.y-S.size*.86); }
-        t='translate('+(Math.max(-1,Math.min(1,x/260))*1.7).toFixed(2)+' '+(Math.max(-1,Math.min(1,y/260))*1.8).toFixed(2)+')'; S.eyes.forEach(function(e){ e.setAttribute('transform',t); });
+        t='translate('+(Math.max(-1,Math.min(1,x/260*S.m.at.dir))*1.7).toFixed(2)+' '+(Math.max(-1,Math.min(1,y/260))*1.8).toFixed(2)+')'; S.eyes.forEach(function(e){ e.setAttribute('transform',t); });
       }
       function point(e){ if(e.pointerType!=='mouse') return; mouse=[e.clientX,e.clientY]; scenes.forEach(function(S){ if(S.letter) eyes(S,S.el.getBoundingClientRect()); }); }
       function frame(){

@@ -252,7 +252,7 @@
       // he is a letter now and holds still. Only his eyes go with you: with the page, and on a laptop with the mouse
       function eyes(S,r){
         var x=0, y=innerHeight*.5-(r.top+S.y-S.size*.5), t; if(mouse){ x=mouse[0]-(r.left+S.m.at.x); y=mouse[1]-(r.top+S.y-S.size*.86); }
-        t='translate('+(Math.max(-1,Math.min(1,x/260))*1.7).toFixed(2)+' '+(Math.max(-1,Math.min(1,y/260))*1.8).toFixed(2)+')'; S.eyes.forEach(function(e){ e.setAttribute('transform',t); });
+        t='translate('+(Math.max(-1,Math.min(1,x/260*S.m.at.dir))*1.7).toFixed(2)+' '+(Math.max(-1,Math.min(1,y/260))*1.8).toFixed(2)+')'; S.eyes.forEach(function(e){ e.setAttribute('transform',t); });
       }
       function point(e){ if(e.pointerType!=='mouse') return; mouse=[e.clientX,e.clientY]; scenes.forEach(function(S){ if(S.letter) eyes(S,S.el.getBoundingClientRect()); }); }
       function frame(){

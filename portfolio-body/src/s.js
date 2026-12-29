@@ -83,7 +83,7 @@
       function unseen(){ var v=view(), y=m.at.y; return y<v.t+S*.15||y-S>v.b; }      // what nobody can see takes no time
       function look(ms){ return wait(unseen()?0:hurry?ms*.35:ms); }                 // a moment to think, shorter when there is a long way to go
       function tween(ms,f){
-        return step(new Promise(function(r){ var t0=0, g=gen; requestAnimationFrame(function go(n){ if(dead||g!==gen) return r(); t0=t0||n; var k=Math.min(1,(n-t0)/ms); f(k); if(k<1) requestAnimationFrame(go); else r(); }); }));
+        return step(new Promise(function(r){ var t0=0, g=gen; requestAnimationFrame(function go(n){ if(dead||g!==gen) return r(); t0=t0||n; var k=ms>0?Math.min(1,(n-t0)/ms):1; f(k); if(k<1) requestAnimationFrame(go); else r(); }); }));
       }
       function soft(k){ return k*k*(3-2*k); }
       // the same pose, but fixed to another point of the page: nothing is seen of it, and the next pose can start from there
