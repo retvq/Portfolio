@@ -153,7 +153,7 @@
           B.x=W+m+S*.42; B.hip=.86; B.lean=34; B.head=-20; B.len=.3; B.lift=.04; V.y=0; V.r=0;
           hands=function(){ var x=V.x+m/2, y=H-S*.6; return [[x+1,y],[x+1,y-S*.09]]; };
           X=B.x; f=X-(x0+m+S*.42);
-          yield walk(X-f,1.15,function(){ V.x=B.x-S*.42-m/2; },function(t){ var n=Math.max(2,Math.round(f/(S*.8))); return t-Math.sin(2*Math.PI*n*t)/(2*Math.PI*n)*.9; });
+          yield walk(X-f,2,function(){ V.x=B.x-S*.42-m/2; },function(t){ var n=Math.max(2,Math.round(f/(S*1.25))); return t-Math.sin(2*Math.PI*n*t)/(2*Math.PI*n)*.9; });
           V.x=x0+m/2;
           if(want!==cur) return;
           yield move(260,{lean:16,head:10,walk:0,hip:.92});
@@ -262,7 +262,7 @@
         return !(now&&now[2]==='wait')||Math.abs(V.vs)>.05||Math.abs(V.sw)>.01;
       }
       function ask(i,far){
-        want=(i+SHOW.length)%SHOW.length;
+        want=(i+SHOW.length)%SHOW.length; if(!begun) cur=want;
         if(quiet||!window.Man||!Man.mount){ if(want!==cur){ put(wins[cur]); cur=want; still(); } }
         last=performance.now(); Site.kick();
       }

@@ -54,5 +54,10 @@
   .body-z{--s:clamp(84px,13.6*var(--v),108px);--sw:min(100vw - 80px,1080px);--m:calc((100vw - min(100vw - 120px,860px))/2);--h:min(44*var(--v),400px);--w:calc(var(--h)*1.42);--z:clamp(54px,8.4*var(--v),76px)}
   .z-a{padding-top:78px}
   .z-st{width:var(--sw);margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);padding-bottom:40px;margin-bottom:-40px;box-sizing:content-box}
+  /* wide enough for two: the words under the window, and "Next, please" at the other end of the line */
+  .z-tx{padding-top:22px}
+  .z-tx .z-s{font-size:18px;max-width:none;min-height:1.5em}
+  .body-z .z-next{position:absolute;right:calc(var(--m) - 10px);bottom:auto;margin:0;font-size:20px;top:var(--nt,0)}
+  .z-l{display:grid;grid-template-columns:auto;width:max-content}
 }
 @media (hover:hover){.z-next:hover .ic{transform:translateX(5px)}.body-z .z-n:hover{text-decoration-color:currentColor}.body-z .z-l button:hover{color:#17649B}}
