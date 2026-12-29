@@ -150,15 +150,27 @@ window.Man=(function(){
     laptop:'<path d="M-6 -1.4L9 3.2" stroke="#0B2E63" stroke-width="3.4" stroke-linecap="round"/>'
   };
 
-  // ---------- the ground under a step. Asked the other way round (how far has he come, so where are his legs), the foot that is down never slips
-  function touch(r){ var T=r[7], F=r[9]; return THIGH*sin(T)+SHIN*sin(T-r[8])+(F<0?7.6*cos(F)-7.6:3-3*cos(F))+SOLE*sin(F); }      // where the near foot meets the ground
-  var SOIL={};
-  function soil(kind){
-    if(SOIL[kind]) return SOIL[kind];
-    var N=48, t=[0], i, a, L;
-    if(kind==='run'){ a=touch(running(-.03))-touch(running(.15)); L=Math.max(60,a/.18); return SOIL[kind]={half:L/2,mid:0,p:function(g){ return g/L; }}; }
-    a=touch(walking(0)); for(i=1;i<=N;i++) t.push(Math.max(t[i-1]+.05,a-touch(walking(i/N/2)))); L=t[N];
-    return SOIL[kind]={half:L,mid:t[N/2],p:function(g){ var h=Math.floor(g/L), r=g-h*L, i=1; while(i<N&&t[i]<r) i++; return h/2+(i-1+(r-t[i-1])/(t[i]-t[i-1]))/N/2; }};
+  // ---------- the ground under a step. The walk says how the legs swing; here the foot that is down stays on its spot, whatever they say
+  function sole(F){ return SOLE*cos(F)+Math.max(3*sin(F),-7.6*sin(F)); }                       // from the ankle down to the ground
+  function roll(F){ return SOLE*sin(F)+(F<0?7.6*cos(F)-7.6:3-3*cos(F)); }                      // and how far the ankle is from its flat place, over heel or toe
+  function touch(r){ return THIGH*sin(r[7])+SHIN*sin(r[7]-r[8])+roll(r[9]); }
+  function soil(kind){                                         // half: the ground of one step, mid: where the legs pass each other
+    if(kind==='run'){ var L=Math.max(80,(touch(running(-.03))-touch(running(.15)))/.18); return {half:L/2,mid:0,p:function(g){ return g/L; }}; }
+    return {half:STEP/2,mid:STEP/4,p:function(g){ return g/STEP; }};
+  }
+  var EDGE={};
+  function gait(p,a){                                          // a: how big the steps are, 1 is a full one
+    a=a||1; p=(p%1+1)%1;
+    function base(p){ return a===1?walking(p):blend(STAND,walking(p),a); }
+    function leg(r,i){ var F=r[i+2]; return {i:i,F:F,x:THIGH*sin(r[i])+SHIN*sin(r[i]-r[i+1]),y:THIGH*cos(r[i])+SHIN*cos(r[i]-r[i+1]),s:sole(F),r:roll(F)}; }
+    function low(r){ var m=leg(r,7), n=leg(r,10); return Math.max(m.y+m.s,n.y+n.s); }
+    var id=a.toFixed(3), E=EDGE[id], r=base(p), H=low(r);
+    if(!E){ var b=base(.25), m=leg(b,7), c=m.x+m.r, u=base(0), o=leg(u,7), v=base(.5), q5=leg(v,7); E=EDGE[id]={c:c,x0:c+STEP*a/4-o.r-o.x,y0:low(u)-o.s-o.y,x5:c-STEP*a/4-q5.r-q5.x,y5:low(v)-q5.s-q5.y}; }
+    var near=leg(r,7), far=leg(r,10), down=p<.5?near:far, up=p<.5?far:near, q=p%.5, k=soft(q*2);
+    down.x=E.c+(.25-q)*STEP*a-down.r; H=Math.min(H,Math.sqrt(Math.max(1,1756-down.x*down.x))+down.s); down.y=H-down.s;
+    up.x+=mix(E.x5,E.x0,k); up.y=Math.min(up.y+mix(E.y5,E.y0,k),H-up.s-1.4*Math.sin(q*2*Math.PI));
+    [down,up].forEach(function(l){ var d=Math.min(41.92,Math.hypot(l.x,l.y)), K=2*Math.acos(d/42)/R; r[l.i]=Math.atan2(l.x,l.y)/R+K/2; r[l.i+1]=K; });
+    return r;
   }
   var STAND=row(POSE.stand);
   // how far two rows are apart, at the joint that moves most: the time to get from one to the other
@@ -189,6 +201,8 @@ window.Man=(function(){
     var way=dir, ext=null, gone=0, amp=1, w=0, aim=null, grip={near:{k:0,ox:0,oy:0},far:{k:0,ox:0,oy:0}}, holds=false;
     var io=window.IntersectionObserver?new IntersectionObserver(function(l){ seen=l[l.length-1].isIntersecting; if(seen){ last=0; dirty=true; wake(); } },{rootMargin:'60px'}):null;
 
+    // most of him is the same from one frame to the next: what has not changed is not written again
+    [].forEach.call(svg.querySelectorAll('*'),function(e){ var was={}, set=e.setAttribute; e.setAttribute=function(k,b){ b=''+b; if(was[k]!==b){ was[k]=b; set.call(e,k,b); } }; });
     function touched(){ dirty=stale=true; wake(); }
     function answer(b){ if(done){ var d=done; done=null; d(b); } }
     // an order ends the one before it; the promise of that one says false
@@ -238,15 +252,15 @@ window.Man=(function(){
       run:function(x,q){ return go(x,(q&&q.speed)||size*3.1,'run',q); },
       stride:function(d){
         var S=soil('walk'), s=size/100, by;
-        if(name!=='stride'){ by=move&&(name==='walk'||name==='run'); begin(Math.max(120,Math.min(260,need(now,walking(S.p(S.mid)))))); name='stride'; if(!by) gone=S.mid; way=dir; ext=M._d=d; }
+        if(name!=='stride'){ by=move&&(name==='walk'||name==='run'); begin(Math.max(120,Math.min(260,need(now,gait(.25))))); name='stride'; if(!by) gone=S.mid; way=dir; ext=M._d=d; }
         by=d-M._d; M._d=d;
         if((d-ext)*way>0) ext=d; else if((ext-d)*way>size*.09){ way=-way; ext=d; }      // a small step back is only a step back
         if(dir!==way&&ext===d&&by) M.face(way);
-        by=by*dir/s; gone+=Math.abs(by)>S.half*.26?S.half*.26*(by>0?1:-1):by;                   // faster than legs can go: they do what they can
-        var r=walking(S.p(gone)); goal=function(){ return r; }; if(quiet) now=r; touched(); return M;
+        by=by*dir/s; gone+=Math.abs(by)>S.half*.5?S.half*.5*(by>0?1:-1):by;                   // faster than legs can go: they do what they can
+        var r=gait(S.p(gone)); goal=function(){ return r; }; if(quiet) now=r; touched(); return M;
       },
       scrub:function(c,k){
-        var r=ONCE[c]?at(ONCE[c],k):LOOP[c]?c==='walk'?walking(k):c==='run'?running(k):c==='climbing'?climbs(Math.sin(k*2*Math.PI)):LOOP[c](k):named(c);
+        var r=ONCE[c]?at(ONCE[c],k):LOOP[c]?c==='walk'?gait(k):c==='run'?running(k):c==='climbing'?climbs(Math.sin(k*2*Math.PI)):LOOP[c](k):named(c);
         if(name!=='scrub:'+c){ begin(Math.max(120,Math.min(360,need(now,r)))); name='scrub:'+c; }
         goal=function(){ return r; }; if(quiet) now=r; touched(); return M;
       },
@@ -288,7 +302,7 @@ window.Man=(function(){
       var D=Math.abs(x-X)/s, r0=kind==='run'?D:((S.mid-gone)%S.half+S.half)%S.half, r=kind==='run'?D:r0+Math.max(0,Math.round((D-r0)/S.half))*S.half;
       if(r<S.half*.5) r+=S.half; if(D/r>1.12) r+=S.half; amp=D/r;
       if(kind==='run') amp=1;
-      goal=function(){ var p=S.p(gone), g=kind==='run'?running(p):walking(p); return Math.abs(amp-1)<.01?g:blend(STAND,g,amp); };
+      goal=function(){ return kind==='run'?running(S.p(gone)):gait(S.p(gone),amp); };
       move=function(n,t,dt){                                 // gets going, slows down at the end
         var left=x-X, d; if(left*dir<0){ M.face(-dir); w=0; } left=Math.abs(left);
         if(turn*dir<.2){ w=0; return; }                       // first he turns round
