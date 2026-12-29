@@ -8,12 +8,12 @@
 (function(){
 
   // [project|words] is a name that opens its story, (project) a window, =sag= =sit= =toe= a word with something of its own
-  var TEXT='You scroll, I_walk. Two of_us built [utilpulse|UtilPulse]. It counts the (utilpulse) workday of about a_hundred people. '+
-    'The first version counted wrong, and they told_us. [meetingiq|MeetingIQ] was just_me. It_takes the minutes and knows who promised what. '+
-    'Ask [utildraw|UtilDraw] for a_flowchart and get three. [rag|Multi-modal RAG] reads PDFs, tables and_all. '+
+  var TEXT='You scroll, I_walk. Two of_us built [utilpulse|UtilPulse]. It counts the (utilpulse) hours of about a_hundred people. '+
+    'The first version counted wrong, and they told_us. [meetingiq|MeetingIQ] was just_me. It_remembers who promised what. '+
+    'If it was a_flowchart, [utildraw|UtilDraw] draws three. If nobody read the PDF, [rag|Multi-modal RAG] did. '+
     'One client was paying =sag=heavy fees for Salesforce. I_put a_[crm|real estate CRM] next to_it. (crm) They went with mine. '+
     'I_=sit=sit with people first. The code can wait. Three of_us started [devhack|DevHack], a_36-hour hackathon. '+
-    'I_won Smart Agro and then the [sih|Smart India Hackathon], both national. (sih) I_joined the second as a_last-minute substitute, for two months of late =toe=nights. '+
+    'I_have won two national ones, Smart_Agro and, as a_last-minute substitute, the [sih|Smart India Hackathon]. (sih) Late =toe=nights. '+
     'Now I_work at L&amp;T_Finance, on-site, for Utilitarian_Labs. I_like to finish things';
 
   function project(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
@@ -40,8 +40,8 @@
     init:function(R){
       var quiet=Covers.quiet, box=R.querySelector('.rr'), stage=R.querySelector('.rr-st'), mv=R.querySelector('.rr-mv'), ground=R.querySelector('.rr-g'), dot=R.querySelector('.rr-dot'), spot=R.querySelector('.rr-at');
       var words=[].slice.call(R.querySelectorAll('.rr-i:not(.rr-dot),.rr-win')).map(function(e){ return {e:e,win:e.classList.contains('rr-win'),j:e.getAttribute('data-j'),n:e.closest('.rr-n'),ink:null}; });
-      var lines=[], path=[], total=1, long=1, cam=[], STEP=16, size=56, W=0, H=0, L=0, E=0, first=0, base=0, rise=0;
-      var u=0, seg=0, phase=0, gone=0, pace=0, running=false, state='out', last=0, timer=0, since=0, here=null, ended=false, ends=[], dead=false, sagged=null;
+      var lines=[], path=[], total=1, long=1, tail=0, paid=false, sL=-1, sT=0, cam=[], STEP=16, size=56, W=0, H=0, L=0, E=0, first=0, base=0, rise=0;
+      var u=0, seg=0, phase=0, gone=0, pace=0, running=false, state='out', last=0, timer=0, since=0, here=null, ended=false, ends=[], dead=false, sagged=null, two=null;
       var man=Man.mount(mv,{x:-200,y:0,size:size,dir:1,pose:'stand'});
       function all(s){ return [].slice.call(R.querySelectorAll(s)); }
       function clamp(v,a,b){ return v<a?a:v>b?b:v; }
@@ -80,14 +80,17 @@
               x=w.x0+size*.06; walk(w.x1-2,w.top,w); add('drop',size*.9,{l:l,x0:w.x1-2,x1:w.x1+size*.2,y0:w.top,y1:l.f}); x=w.x1+size*.2; w.u1=total;
             } else if(w.j==='sit'){ walk(w.x0+(w.x1-w.x0)*.66,l.f); add('sit',size*3,{l:l,x:x,y:l.f}); }
           });
-          walk(end,l.f);
+          walk(end,l.f); l.u0=l.u0==null?0:l.u0; l.u1=total;
         });
-        words.forEach(function(w){ if(!w.win){ w.u0=at(w.l,w.x0); w.u1=at(w.l,w.x1); } });
-        first=at(lines[0],lines[0].x0+size*.3);
+        lines.forEach(function(l,i){ l.u0=i?lines[i-1].u1:0; });
+        var z=lines[lines.length-1], zx=z.x1-size*.34; tail=Math.max(size*.9,Math.min(size*1.35,W-size*.5-zx));
+        path.push({k:'walk',l:z,x0:zx,x1:zx+tail,y:z.f,end:true,u:total,len:tail});
+        words.forEach(function(w){ if(!w.win){ w.u0=at(w.l,w.x0); w.u1=Math.min(total,at(w.l,w.x1)); } });
+        first=at(lines[0],lines[0].x0+size*.12);
         // the page: longer than the text, so that a finger's way is a walk and not a race
-        long=Math.round(Math.min((lines[lines.length-1].f-lines[0].f)*1.5,H*7));
+        long=Math.round(Math.min((lines[lines.length-1].f-lines[0].f)*2.3,H*5.8));
         if(quiet){ still(); return; }
-        box.style.height=long+H+'px';
+        box.style.height=long+H*2+'px';     // a screen more at the end, where the text holds still for the last full stop
         spot.style.top=Math.round(scrollFor(words.filter(function(w){ return w.j==='sit'; })[0].u0+size))+'px';
         // the camera: his own height on the path, softened over a line or so. At first the text stands still and he walks down to the middle by himself
         var n=Math.ceil(long/STEP)+1, y=[], k, r=Math.round(long/lines.length*.95/STEP), sum=0, t=[];
@@ -98,11 +101,14 @@
         dotUp(!ended);
       }
       function at(l,x){                                       // a place in a line as a place on the path
-        for(var i=0,b=null;i<path.length;i++){ var p=path[i]; if(p.l!==l) continue; if(p.k==='walk'&&!p.top){ if(x<=p.x1) return p.u+Math.max(0,x-p.x0); b=p; } }
+        for(var i=0,b=null;i<path.length;i++){ var p=path[i]; if(p.l!==l) continue; if(p.k==='walk'&&!p.top&&!p.end){ if(x<=p.x1) return p.u+Math.max(0,x-p.x0); b=p; } }
         return b?b.u+b.len:0;
       }
       function want(s){ return first+(total-first)*clamp(s/long,0,1); }
       function scrollFor(v){ return clamp((v-first)/(total-first),0,1)*long; }
+      // when the page rests he does not stay beside it or in the air: back onto the last word, or in onto the first of the next line
+      function seen(v){ var q=place(v); return q.p.k==='climb'||q.p.k==='sit'||q.p.k==='walk'&&q.x>L+size*.95&&q.x<E-size*.95; }
+      function settle(v){ if(seen(v)) return v; for(var k=6;k<size*9;k+=6){ if(v-k>first&&seen(v-k)) return v-k; if(v+k<total&&seen(v+k)) return v+k; } return v; }
       function find(v){ seg=Math.min(seg,path.length-1); while(seg>0&&v<path[seg].u) seg--; while(seg<path.length-1&&v>=path[seg].u+path[seg].len) seg++; return path[seg]; }
       function place(v){
         var p=find(v), k=clamp((v-p.u)/p.len,0,1);
@@ -132,9 +138,9 @@
       }
       // beside the words there is nothing to stand on, so a thin line comes and goes with him
       function floor(q){
-        var l=q.p.l, on=q.p.k==='walk'&&!q.p.top, left=on&&q.x<l.x0+size*.1, right=on&&q.x>l.x1-size*.45&&l!==lines[lines.length-1], key=left?'l'+l.n:right?'r'+l.n:'';
+        var l=q.p.l, on=q.p.k==='walk'&&!q.p.top, left=on&&q.x<l.x0+size*.1, last=l===lines[lines.length-1], right=on&&(last?q.p.end&&q.x>l.x1-size*.3:q.x>l.x1-size*.45), key=left?'l'+l.n:right?'r'+l.n:'';
         if(key===floor.key) return; floor.key=key; ground.classList.toggle('on',!!key); if(!key) return;
-        var x0=left?Math.max(0,L-size*.2):l.x1+1, x1=left?l.x0-2:Math.min(W,E+size*.2);
+        var x0=left?Math.max(0,L-size*.2):last?dot.offsetLeft+dot.offsetWidth+3:l.x1+1, x1=left?l.x0-2:last?Math.min(W-6,q.p.x1+size*.62):Math.min(W,E+size*.2);
         ground.className='rr-g on'+(W<1000?'':left?' rr-gl':' rr-gr'); ground.style.width=Math.max(0,x1-x0)+'px'; ground.style.transform='translate3d('+x0+'px,'+(l.f-.5)+'px,0)';
       }
 
@@ -147,7 +153,7 @@
           y+=sag(w,q); man.place(q.x,y); man.look(null);
           var toe=w&&w.j==='toe'; gone+=d;
           if(!toe&&!running) man.stride(gone);                 // at a walk his feet never slip
-          else { if(d) man.face(d>0?1:-1); phase+=Math.min(Math.abs(d)/size/(toe?.6:1.4),dt*3); if(toe) man.scrub(toes(phase)); else man.scrub('run',phase%1); }
+          else { if(d) man.face(d>0?1:-1); phase+=Math.min(Math.abs(d)/size/(toe?.6:clamp(1.4+(v/size-4)*.2,1.4,2.6)),dt*4.5); if(toe) man.scrub(toes(phase)); else man.scrub('run',phase%1); }
         } else {
           sag(null);
           if(p.k==='climb'){ man.face(1); man.place(p.x,q.y+size*(-.62+.5*q.k)); man.scrub('climbing',(q.y*2.2/size)%1); }
@@ -161,7 +167,7 @@
         if(q.p.k!=='walk') return;
         var w=under(q); man.pose('stand',260);
         if(w) man.look(q.x+man.at.dir*size*.34,q.y+(w.win?size*.5:size*.1)); else man.look(null);
-        if(u>=total-1){ finish(); return; }
+        if(u>=total-1){ if(u<total+tail-1){ finish(); return; } man.look(dot.offsetLeft,lines[lines.length-1].y); ends.push(setTimeout(function(){ if(!dead&&paid&&state==='stand'){ state='sit'; man.look(null); man.play('sitdown'); } },420)); return; }
         if(q.x>L+size*.4&&q.x<E-size*.4) timer=setTimeout(function(){ if(dead||state!=='stand') return; state='sit'; man.look(null); man.play('sitdown'); },w&&w.win?600:2400);
       }
 
@@ -173,7 +179,7 @@
         dot.classList.toggle('up',on); dot.classList.toggle('on',!on);
       }
       function finish(){
-        if(ended) return; ended=true; dot.classList.add('on'); man.look(lines[lines.length-1].x1,lines[lines.length-1].y);
+        if(ended) return; ended=true; paid=false; dot.classList.add('on'); man.look(lines[lines.length-1].x1,lines[lines.length-1].y);
         ends.push(setTimeout(function(){
           if(dead||!ended) return; man.play('kick');
           ends.push(setTimeout(function(){
@@ -181,15 +187,15 @@
             dot.classList.remove('up');
             if(dot.animate) dot.animate([{transform:'translate('+x+'px,'+y+'px)',easing:'cubic-bezier(.2,.6,.5,1)'},{transform:'translate('+x*.45+'px,'+(y-size*.36)+'px)',offset:.34,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:'none',offset:.66,easing:'cubic-bezier(.2,.6,.5,1)'},{transform:'translate(0,'+(-size*.11)+'px)',offset:.83,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:'none'}],{duration:760});
           },300));
-          ends.push(setTimeout(function(){ if(!dead&&ended&&state==='stand') man.play('nod'); },1350));
-          ends.push(setTimeout(function(){ if(!dead&&ended&&state==='stand'){ state='sit'; man.look(null); man.play('sitdown'); } },3200));
+          ends.push(setTimeout(function(){ if(!dead&&ended&&state==='stand'){ paid=true; man.look(null); Site.kick(); } },1500));   // done: he steps over it and sits down beside it
         },420));
       }
 
       // no motion wanted: a plain paragraph in ink, and he sits on it
       function still(){
         words.forEach(function(w){ w.e.classList.add('on'); if(w.n) w.n.classList.add('on'); });
-        var l=lines[0]; man.place(l.x0+(l.x1-l.x0)*.72,l.f); man.pose('sit',0);
+        var l=lines[0]; man.place(l.x0+(l.x1-l.x0)*.72,l.f); man.pose('sit',0); dot.classList.add('on'); if(two) two.kill();
+        var z=lines[lines.length-1]; two=Man.mount(mv,{x:dot.offsetLeft+dot.offsetWidth+size*.55,y:z.f,size:size,dir:-1,pose:'stand'}); two.place(dot.offsetLeft+dot.offsetWidth+size*.55,z.y,0);
         spot.style.top=(words.filter(function(w){ return w.j==='sit'; })[0].l.y-H*.4)+'px';
       }
 
@@ -199,14 +205,20 @@
         var c=s/STEP, i=Math.min(cam.length-1,c|0), y=cam[i]+((cam[i+1]==null?cam[i]:cam[i+1])-cam[i])*(c-i);
         if(y!==frame.y){ frame.y=y; mv.style.transform='translate3d(0,'+(-y).toFixed(2)+'px,0)'; }
         if(state==='out'){ if(top+lines[0].f-y>innerHeight*.9) return false; state='go'; }      // he comes in when the first line does
-        var t=want(s), d=t-u, far=(E-L)*2.4;
-        if(Math.abs(d)>far){ u=t-(d>0?1:-1)*far*.5; d=t-u; }                                       // a jump of the page: he is already nearly there
+        if(s!==sL){ sL=s; sT=n; }
+        if(paid&&s<long-2) paid=false;
+        var t=paid?total+tail:want(s), idle=n-sT>140; if(idle&&!paid) t=settle(t);
+        var d=t-u, a=place(u), b=place(t), step=0;
         if(state==='sit'&&Math.abs(d)>8){ state='rise'; since=n; man.look(null); man.play('standup',{ms:260}); }
         if(state==='rise'){ if(n-since<250) return true; state='go'; }
-        if(Math.abs(d)<(state==='go'?.5:4)){ if(state==='go'){ u=t; var q0=place(u); go(q0,0,dt); ink(q0); floor(q0); rest(q0); } return false; }
+        if(Math.abs(d)<(state==='go'?.5:4)){ if(state==='go'){ u=t; var q0=place(u); go(q0,0,dt); ink(q0); floor(q0); rest(q0); } return !idle&&!seen(t); }
         if(state==='stand'){ clearTimeout(timer); state='go'; }
-        var m=d*(1-Math.exp(-dt/.13)), lim=(u<first?1.9:26)*size*dt; m=clamp(m,-lim,lim); if(Math.abs(m)<.25) m=d>0?Math.min(d,.25):Math.max(d,-.25);
-        u=clamp(u+m,0,total); if(ended&&u<total-size*.5){ ended=false; dotUp(true); }
+        var m=d*(1-Math.exp(-dt/.13)), lim=(u<first||u>total-1&&paid?1.5:10.5)*size*dt; m=clamp(m,-lim,lim); if(Math.abs(m)<.25) m=d>0?Math.min(d,.25):Math.max(d,-.25);
+        u+=m;
+        // more than a line behind: like a text cursor he leaves on the right and comes in again on the line where the page is now
+        var la=a.p.l, lb=b.p.l, up=a.y-y, lost=up<size+70||up>H+size;
+        if(lb.n>la.n&&(u>=la.u1||lost)&&u<lb.u0) u=lb.u0; else if(lb.n<la.n&&(u<=la.u0||lost)&&u>lb.u1) u=lb.u1-1;
+        u=clamp(u,0,total+tail); if(ended&&u<total-size*.5){ ended=false; dotUp(true); }
         var q=place(u); go(q,m,dt); ink(q); floor(q);
         return true;
       }
@@ -224,7 +236,7 @@
       return {frame:frame,size:again,
         mark:function(){ var r=box.getBoundingClientRect(); return !quiet&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5?{k:clamp(-r.top/long,-.2,1.2)}:null; },
         back:function(o){ window.scrollTo(0,box.getBoundingClientRect().top+scrollY+o.k*long); },
-        kill:function(){ dead=true; clearTimeout(timer); ends.forEach(clearTimeout); R.removeEventListener('focusin',focus); man.kill(); }};
+        kill:function(){ dead=true; clearTimeout(timer); ends.forEach(clearTimeout); R.removeEventListener('focusin',focus); man.kill(); if(two) two.kill(); }};
     }
   };
 })();
