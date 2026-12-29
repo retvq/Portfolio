@@ -17,6 +17,7 @@ Ten very plain pages, each around one tiny drawn man who does the work: bodies `
 - `src/man.js` and `src/man.css` are the figure: joints, poses, a walk, a climb. All ten pages share it.
 - `LITTLE.md` is the brief and the manual of the figure, `LITTLE-STATUS.md` says where each page stands.
 - `site/index.html#t2` opens body `t` with footer 2, and so on for every letter.
+- On a phone: https://htmlpreview.github.io/?https://github.com/retvq/Portfolio/blob/body-variants-little/portfolio-body/site/index.html (add `#t2` and so on for one page). The link further down belongs to the first five and stays as it is.
 
 ## On a phone, without hosting anything
 
