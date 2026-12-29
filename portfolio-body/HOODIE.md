@@ -73,3 +73,13 @@ There is no clip for clapping, cheering, shrugging or pointing at himself: use r
 - `export PYTHONDONTWRITEBYTECODE=1; python3 build.py`, then look. Everything that opens a browser goes through SCRATCH/bin/slot and stays under a minute. FILM him, a still proves nothing: `SCRATCH/bin/slot python3 tools/film.py aa SCRATCH/look/aa/walk.jpg y=900 n=16 every=100` (whole screens) or with `crop=guy` (large, around him), `tour=600` for the whole body, `tap=".aa-b"`, `scroll=40`, `page=index.html y=0` for the join with the header. Its clock is moved by hand, so the pictures are exact. Look at them with the Read tool.
 - `SCRATCH/bin/sync` in your worktree, with your work committed, brings in the latest figure.
 - The clock is real: `date -u` often. Commit early and often, plain short messages, NO co-author or tool lines, no push, no git config. Stop only processes you started.
+
+## Seen by the lead at 21:04, in the first joined versions (these count as serious points for the fixers)
+All five: strong start, calm, one thing per screen. Keep that. Faults:
+- He must be AT WORK within a second of arriving. Do not let him wait .5 s, look, wait again: cut waits by a third. Walking in from a side: speed 1.5.
+- He never stands or walks over words, not even at the edge of the screen on his way out. If the way out crosses text, give the part exit:'left' or 'right' to the free side.
+- aa: new in aa.js: a piece that has been in sight for .75 s lands by itself when he is not there, so no place stays empty. early:.3 is on: he is now mostly already there. UtilDraw: on his way in or out he crosses the text at the left edge. "2 national hackathons won": he walks through the big 2, let him come from the free side.
+- ab: he stands on the top edge of the windows, good. The window is a full width band with square corners: give it the page margin (16px) and round corners like the other versions, he stands on its top edge.
+- ac: the shadow is the best thing here. Nobody may miss the first split: after it, 1.5 s in which nothing else moves. The mail link is too small and too far right: large serif like the other versions, left column.
+- ad: UNDER HIM a thin white frame of the monitor shines through the paper of the strip (projects, when a window passes behind him). The strip must hide everything: find out why (z-index of the monitor or its border) and fix it. When he rests he should do something in every part, not only idle.
+- ae: very good. The first answer plays by itself; make sure that the underline is seen as something to tap (a very light yellow ground that breathes once when he looks at it).
