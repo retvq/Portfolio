@@ -10,6 +10,14 @@ Work in progress for the page below the illustrated header. Five different bodie
 - `http://localhost:8000/dev.html#b2` is the same without the header. It opens much faster, use it while working.
 - `http://localhost:8000/header-only.html` is the header page as approved, with the first sky and window display under it.
 
+## The little man (29 Dec 2026)
+
+Ten very plain pages, each around one tiny drawn man who does the work: bodies `p`, `r`, `s`, `t`, `u`, `v`, `w`, `x`, `y`, `z`. On this branch the page opens on them; the ten calmer ones (`f` to `o`) and the first five (`a` to `e`) are still in the switcher.
+
+- `src/man.js` and `src/man.css` are the figure: joints, poses, a walk, a climb. All ten pages share it.
+- `LITTLE.md` is the brief and the manual of the figure, `LITTLE-STATUS.md` says where each page stands.
+- `site/index.html#t2` opens body `t` with footer 2, and so on for every letter.
+
 ## On a phone, without hosting anything
 
 Open this link. It is a free page that shows a file straight from the public branch, so nothing is deployed and the live site is not involved:

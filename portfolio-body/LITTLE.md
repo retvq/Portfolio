@@ -105,3 +105,9 @@ All ten are on the right way. The standard now: every contact exact, him always 
 - `walk()` takes whole steps and arrives on the exact spot. The standing foot is held on the ground in `walk`, `stride` and `scrub('walk')`. Its default speed is brisk; about 0.7 x size a second is a stroll.
 - One round of `climbing` moves him 0.5 x his size: use that number on a rope or a ladder, or his hands slip.
 - `roll()` and `gait()` existed twice for ten minutes (two hands in one file). Mended at 19:58: run SCRATCH/bin/sync once more if you took the figure between 19:52 and 19:58.
+
+## Second look, on the real page with the header, 20:01
+- No hard cut anywhere any more: header and body are one sheet. Keep it.
+- t: the line that starts at the header's own button is the best entrance of all ten.
+- v: on a phone the rope starts beside the header's paragraph and nearly touches the word "Bengaluru", and it crosses the yellow arrow of the header's question field. Let it start (fade in) below the header's button, and give it `pointer-events:none` everywhere.
+- s: the count in the headline ("One is on.") is a lovely idea. Keep it honest at every number.
