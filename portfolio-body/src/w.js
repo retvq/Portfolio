@@ -125,7 +125,7 @@
         return grain=c;
       }
       function build(p){
-        p.bw=p.w; p.bh=p.h; p.d=-1; var w=p.w+2*PAD, im=p.img, k=Math.max(p.w/im.width,p.h/im.height), ix=(p.w-im.width*k)/2, iy=(p.h-im.height*k)*.4, j;
+        p.bw=p.w; p.bh=p.h; p.d=-1; var w=p.w+2*PAD, im=p.img, h=p.h+PAD+LOW, k=Math.max(w/im.width,h/im.height), ix=(p.w-im.width*k)/2, iy=-PAD+(h-im.height*k)*.4, j;
         p.c.width=Math.ceil(w*dpr); p.c.height=Math.ceil((p.h+PAD+LOW)*dpr); p.lanes=[]; p.drips=[];
         for(j=0;j<p.n;j++) p.lanes.push(stroke(p,j,w,k,ix,iy));
         // two slow drips: one that the next lane paints over, and one that stays below the window
@@ -167,7 +167,7 @@
       function swatch(c,i){
         var w=c.clientWidth, h=c.clientHeight, im=new Image(); if(!w||c.bw===w) return; c.bw=w;
         im.onload=function(){
-          if(dead) return; var W0=w-2*PAD, H0=h-2*OVER, k=Math.max(W0/im.width,H0/im.height), p={w:W0,h:H0,lane:H0,r0:3,r1:W0-3,run:W0-6,img:im,job:{id:DRY[i][0]},rough:1.5}, L=stroke(p,0,w,k,(W0-im.width*k)/2,(H0-im.height*k)*.34);
+          if(dead) return; var W0=w-2*PAD, H0=h-2*OVER, k=Math.max(w/im.width,h/im.height), p={w:W0,h:H0,lane:H0,r0:3,r1:W0-3,run:W0-6,img:im,job:{id:DRY[i][0]},rough:1.5}, L=stroke(p,0,w,k,(W0-im.width*k)/2,-OVER+(h-im.height*k)*.34);
           c.width=L.width; c.height=L.height; c.getContext('2d').drawImage(L,0,0);
         };
         im.src='sc/'+c.getAttribute('data-s')+'-w.webp';
@@ -191,7 +191,7 @@
             var x=PAD+(dir>0?p.r0+u:p.r1-u), a=dir>0?0:x, b=dir>0?x:w, sx=Math.round(a*dpr), sw=Math.round((b-a)*dpr); if(sw<1) continue;
             g.drawImage(L,sx,0,sw,L.height,sx/dpr,y,sw/dpr,L.height/dpr);
             // still wet: it shines behind the roller
-            g.save(); g.globalCompositeOperation='source-atop'; g.beginPath(); g.rect(a,y+OVER,b-a,p.lane); g.clip();
+            g.save(); g.globalCompositeOperation='source-atop'; g.beginPath(); g.rect(a,y+OVER-9.5,b-a,p.lane+19); g.clip();
             var lg=g.createLinearGradient(x,0,x-dir*Math.min(150,u+30),0); lg.addColorStop(0,'rgba(255,255,255,.30)'); lg.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=lg; g.fillRect(a,y,b-a,h); g.restore();
           }
           for(i=0;i<p.drips.length;i++){ var q=p.drips[i]; if(q.j!==j||q.l<1) continue; drip(g,PAD+q.x,PAD+q.y+1,q.l,q.w,q.c); }
