@@ -42,7 +42,7 @@
     s.join(500); if(!await g.play('interact',{back:true})) return; g.look('you');
   }});
 
-  proj(28,{id:'crm',sky:'gold',name:'CRM comparison',p:'Could Frappe replace Salesforce? I built both sides to find out.',play:async function(g,k,s){
+  proj(28,{id:'crm',sky:'gold',name:'CRM comparison',p:'Could Frappe replace Salesforce? I built the answer side by side.',play:async function(g,k,s){
     var W=k.W(), a=AC.extra(k,{h:g.h,x:W*.6,y:g.y,dir:30,pose:'idle',hour:'gold'});
     a.show(0,0); a.show(1,600);
     if(!await g.walk(W*.25)) return; if(!await g.wait(400)) return;
