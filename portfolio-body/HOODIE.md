@@ -58,6 +58,14 @@ There is only ONE of him: the part whose floor lies best on the screen has him, 
 A new order always replaces the old one softly from wherever he is. Never call place() while he is in sight.
 CLIPS, loops: idle, talk (hands), fold (arms folded), no (shakes his head), phone, lantern (holds something up), rail (leans on a rail), sit, sittalk, crouch, sneak, dance, push, carry, air, fly, float, swim, slide, walk, stroll, jog, sprint, wave.
 CLIPS, one shots (seconds): yes 2.5 (thumbs up and nod), sitdown 1.3, standup 1, fix 5.2 (kneels down, works, gets up), interact 2 (does something with his hand in front of him), pickup .8, jump 1.3, land 1.3, roll 1.5, getup 1.5 (from lying on his back to standing; from:0,to:.05 = lying), climb .7, throw 1.3 (overhand), plant 2.8 (bends down, sets something on the ground), water 3.8, open 1.4 (lifts a lid), eat 1.3 (hand to mouth), slidein .8 slideout .5 (a slide on the ground), hop hopland, railcall 2.5.
+HOW THEY LOOK (pictures: SCRATCH/guy/look2.jpg, c1.jpg, c2.jpg; large at the top, real size below):
+- embarrassed, hides his face with one hand: play('railcall',{from:.7,to:1.7}). Tired or thinking, hand at his head: phone. Hands on his knees, out of breath: rail.
+- sits on the floor, leaning back on one arm, legs out: slide (loop, best from the side, dir 76 or 40). Lies flat on his back: play('getup',{from:0,to:.05}) from slidein, then play('getup') gets him up. From standing to the floor: slidein, then slide.
+- explains with both hands: talk, sittalk. Offers something with an open hand: water (1 to 2). Raises a hand as if to knock or to hold: eat (.4 to .9), interact. Shows a thumb: yes (.8 to 1.6).
+- looks closely at something low: crouch, plant (.8 to 1.6). Works on something low: fix (1.2 to 4).
+- pushes with both arms, leaning in: push. Carries something heavy against his chest: carry. A big low swing of the arm: throw.
+- jumps: hop() (never the clip jump alone). A short happy bounce: dance, one or two rounds.
+Legs crossed while floating: float. For a face that is seen, turn him to 25 to 40 degrees, not 76, when he stands still.
 There is no clip for clapping, cheering, shrugging or pointing at himself: use reach() for arms (both hands up = g.reach({l:[..],r:[..]}) above his head), keep it simple.
 
 ## Working, and the clock
