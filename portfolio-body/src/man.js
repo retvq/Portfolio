@@ -120,10 +120,11 @@ window.Man=(function(){
   function wob(t,s,a){ return Math.sin(t*2*Math.PI/s)*a; }
   // sits and swings: a good push, it dies down, a rest, and he starts again. The legs have different clocks and never agree
   function push(t){ var u=t%9.4, d=function(x){ return .16+.84*Math.exp(-x/2.7); }; return u<8.6?d(u):mix(d(8.6),1,soft((u-8.6)/.8)); }
-  function swings(t){
-    var a=push(t), b=push(t+.5), l=80+wob(t+.1,1.62,3*a), m=73+wob(t+.9,1.81,3*b), s=wob(t,1.62,24*a), r=wob(t+.92,1.81,24*b);
-    return row(but('sit',{lean:3+wob(t+.5,3.6,1.1)-wob(t+.2,1.62,1.6*a),head:wob(t+.9,3.6,1)+wob(t,1.62,1.2*a),arm:[24-wob(t+.3,3.6,1.4),10+wob(t,1.62,2*a)],arm2:[34-wob(t+.3,3.6,1.2),12],
-      leg:[l,l-6-s,s-14+wob(t-.18,1.62,13*a)],leg2:[m,m-3-r,r-15+wob(t+.74,1.81,13*b)]}));
+  function swings(t){                                             // the near leg falls back first and the far one comes forward, the way climbon and sitdown leave them
+    var a=push(t), b=push(t+.5); function n(o){ return -wob(t+o,1.62,a); } function g(o){ return wob(t+o,1.81,b); }
+    var l=80+n(.1)*3, m=73+g(.04)*3, s=n(0)*24, r=g(0)*24;
+    return row(but('sit',{lean:3+wob(t+.5,3.6,1.1)-n(.2)*1.6,head:wob(t+.9,3.6,1)+n(0)*1.2,arm:[24-wob(t+.3,3.6,1.4),10+n(0)*2],arm2:[34-wob(t+.3,3.6,1.2),12],
+      leg:[l,l-6-s,s-14+n(-.18)*13],leg2:[m,m-5-r,r-15+g(-.18)*13]}));
   }
   // one hand over the other on a rope at his point; q = one round, both hands. He gains ROPE units a round, and the hand that holds does not slip
   var ROPE=50;
@@ -225,13 +226,13 @@ window.Man=(function(){
     [.71,{hip:[-9,-4],lean:39,head:-24,grip:[0,0],grip2:[-3.2,0],leg:[112,132,-12],leg2:[-14,34]}],
     [.79,{hip:[-5,-15],lean:16,head:-4,foot:[8,0,0],arm:[74,22],arm2:[-52,-14],leg2:[-6,18]}],
     [.85,{hip:[-3,-12],lean:-2,head:4,foot:[8,0,0],arm:[104,8],arm2:[-84,-8],leg2:[40,44]}],
-    [.92,{hip:[0,-4.8],lean:-13,head:8,arm:[-16,-2],arm2:[-6,6],leg:[98,52],leg2:[88,46]}],
+    [.92,{hip:[0,-4.8],lean:-13,head:8,arm:[-16,-2],arm2:[-6,6],leg:[98,52],leg2:[68,82]}],
     [1,'sit']]);
   clip('sitdown',900,[[0,'stand'],
     [.12,{hip:[1,-44.3],lean:-3,head:20,foot:[A1,0,0],foot2:[A2,0,0],arm:[4,14],arm2:[14,16]}],
     [.44,{hip:[-9,-22],lean:37,head:-8,foot:[A1,0,0],foot2:[A2,0,0],arm:[-34,14],arm2:[-22,14]}],
     [.62,{hip:[-3,-5.4],lean:20,head:-8,arm:[-34,2],arm2:[-20,4],leg:[112,112,0],leg2:[102,108,0]}],
-    [.8,{hip:[0,-4.8],lean:-9,head:6,arm:[2,12],arm2:[12,14],leg:[92,46],leg2:[82,60]}],[1,'sit']]);
+    [.8,{hip:[0,-4.8],lean:-9,head:6,arm:[2,12],arm2:[12,14],leg:[92,46],leg2:[74,84]}],[1,'sit']]);
   clip('standup',900,[[0,'sit'],
     [.16,{hip:[0,-4.8],lean:-11,head:6,arm:[8,14],arm2:[18,14],leg:[90,48],leg2:[82,52]}],
     [.36,{hip:[-5,-6],lean:26,head:-14,arm:[-34,4],arm2:[-22,6],leg:[124,132,0],leg2:[116,128,0]}],
