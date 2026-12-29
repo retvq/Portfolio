@@ -28,6 +28,7 @@
 .k-paper .l-cut::after{content:'';position:absolute;inset:0;background:url(grain.webp) 0 0/240px;opacity:.42;pointer-events:none}
 .l-mon{position:absolute}
 .l-mon .win{position:absolute;inset:0;box-shadow:0 0 0 1px rgba(var(--sh),.06),0 2px 6px rgba(var(--sh),.10),0 18px 40px -14px rgba(var(--sh),.42)}      /* a smaller shadow than elsewhere: it lies on paper */
+.l-mon :is(.q-hill,.q-door)>b{display:none}      /* the "7 h" and the "36 hours" of these pictures: here only one number speaks at a time */
 .body-l .win .bar b{line-height:1.4}      /* or the g of MeetingIQ loses its tail */
 
 /* what it counts, and the name that opens the story */
@@ -43,7 +44,7 @@
 .l-1{--shade:#7A4A20}
 .l-5{--shade:#4A2A5E;--tint:linear-gradient(rgba(64,140,206,.62) 24%,rgba(232,150,160,.58) 52%,rgba(240,196,104,.72) 74%)}
 .l-0{--tint:linear-gradient(rgba(31,127,192,0) 40%,rgba(31,127,192,.5) 75%)}
-.l-100{--e:2.8px;--tint:linear-gradient(rgba(48,144,212,.34) 24%,rgba(48,144,212,.10) 50%,rgba(31,127,192,.5) 75%)}
+.l-100{--e:2.8px;--tint:linear-gradient(rgba(48,144,212,.40) 24%,rgba(48,144,212,.26) 50%,rgba(31,127,192,.5) 75%)}
 .l-2{--tint:linear-gradient(rgba(31,127,192,0) 66%,rgba(31,127,192,.34) 82%)}
 
 .l-floors{fill:none;stroke:#EAF1F8;stroke-width:6}
@@ -80,7 +81,6 @@
   .l-60 .l-n{width:calc(var(--v)*84);padding-bottom:calc(var(--v)*17)}
   .l-60 .l-mon{left:42%;right:-4%;top:45%;bottom:0}
   .l-60 .l-t{margin-top:30px}
-  .l-60 .q-field{inset:-25%}      /* fewer dots, so that a small window can still say yes */
 
   .l-3 .l-n{display:flex;justify-content:center;gap:calc(var(--v)*5)}
   .l-pick .l-cut{height:calc(var(--v)*36)}
@@ -99,7 +99,7 @@
   .l-0 .l-t{margin-top:30px;text-align:center}
 
   .l-500{padding:0 10px}
-  .l-500 .l-n{height:38vh}
+  .l-500 .l-n{height:38vh;height:round(38vh,2px)}      /* whole pixels, or a sliver of night stays hanging below the edge */
   .l-us{transform:scale(1.5)}
   .l-stars{left:7%;width:86%;top:44%;transform:translateY(-50%)}
   .l-500 .l-t{padding:0 calc(var(--side) - 10px);margin-top:30px}
@@ -151,7 +151,7 @@
   .l-0 .l-n{width:calc(var(--u)*42);margin:0 auto}
   .l-0 .l-t{margin-top:calc(var(--u)*4);text-align:center}
 
-  .l-500 .l-n{height:56vh}
+  .l-500 .l-n{height:56vh;height:round(56vh,2px)}
   .l-500 .sky>i{background-image:url(sc/night-p.webp)!important;background-position:50% 0}      /* its stars stand above the clouds, not between them */
   .l-stars{left:50%;width:calc(var(--u)*84);top:44%;transform:translate(-50%,-50%)}
   .l-500 .l-t{margin-top:calc(var(--u)*5);text-align:center}

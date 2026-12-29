@@ -54,7 +54,7 @@
       '<svg class="l-paper"'+box+(o.lit||'')+
       '<path class="l-sheet" fill-rule="evenodd" d="M-300-300H'+(n.w+300)+'V'+(h+300)+'H-300z'+n.d+'"/>'+(o.on||'')+'</svg></div>';
   }
-  function mon(id){ return '<div class="l-mon" data-cover="'+id+'-calm"></div>'; }
+  function mon(id){ return '<div class="l-mon" data-cover="'+id+'-calm-b"></div>'; }
 
   // The 3 comes in three versions, like everything UtilDraw makes. The one you pick is painted, the others wait
   function pick(k,i){
@@ -94,7 +94,7 @@
 
     html:function(){
       return number('l-100',cut(['1','0','0'],'day')+script('about')+mon('utilpulse'),
-          say('About 100',['people use it every day:','a live view of the workday.'],'utilpulse','UtilPulse'))+
+          say('About 100',['people use it daily:','a live view of the workday.'],'utilpulse','UtilPulse'))+
         number('l-60',cut(['6','0','+'],'dusk')+mon('devhack'),
           say('60+',['companies backed our college hackathon.','I signed most of them.'],'devhack','DevHack'))+
         '<section class="l-s l-3"><div class="l-n" role="group" aria-label="Three ways to draw a 3">'+['3','lean','hand'].map(pick).join('')+'</div>'+
@@ -130,16 +130,20 @@
       // Behind the stencil the sky stays back a little while the page goes by, so a number reads as a window and not as a print
       var parts=all('.l-s'), now=null, cuts=all('.l-cut').map(function(e){ return {e:e,far:e.querySelector('.l-far'),sky:e.querySelector('.sky')}; });
       if(!quiet) parts.forEach(function(s){ s.classList.add('l-wait'); });
+      // The night is the one dark thing here: while it goes by behind the bar, the header's pale mist steps aside
+      var night=R.querySelector('.l-500 .l-n'), dark=false;
       function frame(){
+        var n=night.getBoundingClientRect(), is=n.top<104&&n.bottom>50;
+        if(is!==dark) Site.clear(dark=is);
         if(quiet) return false;
-        var H=innerHeight, m=H*.52, best=null, near=1e9, l=cuts.filter(function(c){ return !c.sky.classList.contains('off'); });
+        var H=innerHeight, m=H*(innerWidth>H?.46:.52), best=null, near=1e9, l=cuts.filter(function(c){ return !c.sky.classList.contains('off'); });
         parts.forEach(function(s){ var r=s.getBoundingClientRect(), d=Math.max(r.top-m,m-r.bottom,0); if(d<near){ near=d; best=s; } });
         l.forEach(function(c){ var r=c.e.getBoundingClientRect(); c.y=(r.top+r.height/2-H/2)*-.15; });
         if(best!==now){ if(now) now.classList.add('l-wait'); best.classList.remove('l-wait'); now=best; }
         l.forEach(function(c){ c.far.style.transform='translate3d(0,'+c.y.toFixed(1)+'px,0)'; });
         return false;
       }
-      return {frame:frame,kill:function(){ off.forEach(function(f){ f(); }); }};
+      return {frame:frame,kill:function(){ off.forEach(function(f){ f(); }); Site.clear(false); }};
     }
   };
 })();
