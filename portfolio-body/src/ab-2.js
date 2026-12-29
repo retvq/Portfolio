@@ -39,7 +39,7 @@
     var a=g.at('Head'); g.reach({r:[a[0]-g.h*.16,a[1]-g.h*.28]},300); if(!await g.wait(900)) return; g.reach(null); });
 
   // the surprise. phase: 0 reading, 1 he has turned back, 2 ready to dance, 3 dancing, 4 caught
-  function high(g,k){ var y=k.el.getBoundingClientRect().top+g.y; return y<innerHeight*(AB.wide()?.3:.5)&&y>40; }
+  function high(g,k){ var y=k.el.getBoundingClientRect().top+g.y; return y<innerHeight*(AB.wide()?.33:.5)&&y>40; }
   function hold(k,v){ var q=k.el.__q; if(q) q.going=v; }      // while he dances the director does not call him to the next part
   async function dance(g,k){
     k.ph=3; hold(k,true); g.reach(null); g.look(null); g.stop();
@@ -47,9 +47,9 @@
     if(!await g.wait(2000)||k.ph!==3) return;
     g.play('idle',{fade:.4}); hold(k,false); k.ph=5; }       // once is enough, until he is caught or comes back
   async function caught(g,k){      // he stops in the middle of the movement, exactly as he was
-    var t=0; g.L.forEach(function(a){ if(a.c==='dance') t=a.t; }); k.ph=4; hold(k,false); g.scrub(t?'dance':'idle',0); if(t) g.L[0].t=t; g.look('you');
+    var t=0; g.L.forEach(function(a){ if(a.c==='dance') t=a.t; }); k.ph=4; g.scrub(t?'dance':'idle',0); if(t) g.L[0].t=t; g.look('you');
     if(!await g.wait(900)) return; g.play('idle',{fade:.6}); if(!await g.wait(600)) return; g.look(null);
-    if(!await AB.hide(g,800)) return; if(!await g.face(28,400)) return; k.ph=2; }
+    if(!await AB.hide(g,800)) return; if(!await g.face(28,400)) return; k.ph=2; hold(k,false); }
   part(25,'sih','night','I joined as a substitute. We won the Grand Finale.','How that happened',async function(g,k){
     k.ph=0; if(!await come(g,k,.55)) return; if(!await g.face(20,350)) return;
     if(Guy.quiet){ var a=g.at('Head'); g.reach({r:[a[0]+g.h*.015,a[1]+g.h*.2]},0); return; }
@@ -64,7 +64,7 @@
   },{small:'Smart India Hackathon 2024. I led the AI work.',
     out:function(k){ k.ph=0; k.wait=0; },
     init:function(el,k){ return {frame:function(g){ if(!g||Guy.quiet) return;
-      if(k.ph===3){ if(AB.dir<0) caught(g,k); else if(k.el.getBoundingClientRect().top+g.y<30) hold(k,false); return; }
+      if(k.ph===3||k.ph===4){ if(k.ph===3&&AB.dir<0) caught(g,k); else if(k.el.getBoundingClientRect().top+g.y<30) hold(k,false); return; }
       if((k.ph===1||k.ph===2)&&AB.dir>0&&high(g,k)&&!k.wait){ k.wait=1; k.later(120,function(g){ k.wait=0; if((k.ph===1||k.ph===2)&&AB.dir>0&&high(g,k)) dance(g,k); }); } }}; }});
 
   part(26,'rag','white','Ask a PDF a question. The answer shows where it came from.','See how it checks',async function(g,k){
