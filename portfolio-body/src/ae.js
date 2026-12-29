@@ -37,8 +37,6 @@ window.AE=(function(){
       floor:function(k){ return k.box('.ae-mid').b-10; },
       play:async function(g,k){
         K=k; k.busy=false; k.ready=false; k.say=say; say('');
-        g.el.style.transform='translate3d('+g.x+'px,'+g.y+'px,0)';      // on his place before he is drawn for the first time
-        if(!k.box('.ae-mid').w){ AE.early=true; g.show(0,0); return; }
         if(Guy.quiet){ k.ready=true; return; }
         if(!k.there){ if(!await g.walk(k.startX,innerWidth<760?{speed:1.7}:{style:'jog',speed:.6})) return; }
         k.ready=true; if(wants()){ run(); return; }
@@ -59,11 +57,3 @@ window.AE=(function(){
   return {tap:tap,qa:qa,win:win,part:part,freeze:freeze,x:function(k){ var m=k.box('.ae-mid'); return m.r-(innerWidth<760?58:90); }};
 })();
 Hood.body('ae',{n:'The one who answers',d:'You ask, he answers with his whole body.',h:132,H:172});
-// while the header is still up the page can be without a size: he waits unseen, and starts again as soon as it has one
-(function(){
-  var b=BODIES.ae, init=b.init;
-  b.init=function(root){
-    var api=init(root), kill=api.kill, t=setInterval(function(){ if(AE.early&&root.clientWidth>0&&root.querySelector('.ae-mid').clientWidth>0){ AE.early=false; api.size(); } },80);
-    api.kill=function(){ clearInterval(t); kill(); }; return api;
-  };
-})();
