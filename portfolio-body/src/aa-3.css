@@ -19,6 +19,9 @@
 .body-aa .aa-mail{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;white-space:nowrap;font:400 clamp(26px,8.4vw,36px)/1.2 var(--se);letter-spacing:-.01em;color:#17629B;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .body-aa .aa-open{font-size:16px}
 @media (min-width:1000px){
+  .body-aa :is(.aa-wins,.aa-how,.aa-contact) .aa-col{max-width:none}
+  .aa-rows,.aa-wins .aa-t,.aa-contact .aa-t{max-width:560px}
+  .aa-wins .aa-num{margin-bottom:-.05em}
   .aa-wins .aa-foot{padding-right:calc(var(--m) + 40px)}
   .body-aa .aa-ways span{font-size:42px}
   .aa-ways li{padding:22px 0}

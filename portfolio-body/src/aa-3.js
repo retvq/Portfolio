@@ -11,7 +11,7 @@
     x:function(k){ return laptop()?k.box('.aa-num').l-150:k.W()*.26; },
     init:function(el,k){ AA.up(k,'.aa-num'); return {}; },
     play:async function(g,k){
-      if(!await AA.come(g,k)) return;
+      if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
       var b=k.box('.aa-num'), mx=b.l+b.w/2;
       g.look(mx,-160); if(!await g.wait(350)) return;
       await AA.drop(k,'.aa-num',{ms:640}); if(!k.here()||k.g!==g) return;
@@ -30,7 +30,7 @@
     x:function(k){ return laptop()?k.box('.aa-plank').r+150:k.W()*.86; },
     init:function(el,k){ AA.up(k,'.aa-board'); return {}; },
     play:async function(g,k){
-      if(!await AA.come(g,k)) return;
+      if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
       var e=k.one('.aa-board'), p=k.box('.aa-plank');
       g.look(p.l+p.w*.6,-120); if(!await g.wait(350)) return;
       await AA.drop(k,e,{ms:600,tilt:-7,end:e.__ok?0:-4}); if(!k.here()||k.g!==g) return;
@@ -58,7 +58,7 @@
       a.addEventListener('pointerenter',on); a.addEventListener('focus',on); a.addEventListener('pointerleave',no); a.addEventListener('blur',no); return {}; },
     play:async function(g,k){
       if(Guy.quiet){ g.play('fold'); return; }
-      if(!await AA.come(g,k)) return;
+      if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
       if(!await g.wait(400)) return;
       g.look(g.x,-160); if(!await g.wait(1100)) return;
       g.look('you'); if(!await g.wait(600)) return;
