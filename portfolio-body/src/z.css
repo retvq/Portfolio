@@ -19,7 +19,7 @@
 .z-m{position:absolute;left:10%;right:10%;top:17%;bottom:3px}
 .z-m .win{position:absolute;inset:0;border-radius:10px 10px 0 0}
 .body-z .win .bar b{line-height:1.5}
-.z-w u.z-glow{position:absolute;inset:-46%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,150,.78),rgba(255,238,170,.30) 52%,rgba(255,240,190,0));z-index:-1;pointer-events:none}
+.z-w u.z-glow{position:absolute;inset:-46%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,234,150,.62),rgba(255,238,176,.2) 56%,rgba(255,242,200,0));z-index:-1;pointer-events:none}
 .z-rope{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .z-rope path{fill:none;stroke:#0B2E63;stroke-width:1.6;stroke-linecap:round}
 

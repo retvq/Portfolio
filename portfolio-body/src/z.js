@@ -140,7 +140,7 @@
         back:{v:1.35,hip:.84,lean:48,head:-16,len:.3,lift:.045,sway:.9,hold:.655,dx:-.13},
         tip: {v:1.05,hip:.86,lean:2,head:4,len:.27,lift:.13,sway:.3,low:1.6},
         late:{v:3.3,hip:.9,lean:16,head:0,len:.36,lift:.12,sway:1.6,run:1},
-        arm: {v:1.5,hip:.97,lean:0,head:0,len:.34,lift:.05,sway:.5,hold:.45}
+        arm: {v:1.5,hip:.97,lean:0,head:0,len:.34,lift:.05,sway:.5,hold:.45,bow:32}
       };
       var REST=.3;                                       // so far from the window he stands when it is down
       function* come(){
@@ -194,7 +194,7 @@
         var slow=o.low||1, xl=V.x-m/2, y0=V.y, r0=V.r;
         yield move(130,{walk:0,hip:o.hip-.05},function(e){ V.y=hold(); V.r=r0*(1-e); });
         y0=V.y;
-        yield move(430*slow,{x:end,lean:(o.lean+6),hip:.92,head:0},function(e){ var x=xl+(x0-xl)*e; tilt(x,y0*(1-into(e)),Math.min(B.x-S*.1,x+m-3),hold()); });
+        yield move(430*slow,{x:end,lean:o.lean+(o.bow||6),hip:o.bow?.86:.92,head:0},function(e){ var x=xl+(x0-xl)*e; tilt(x,y0*(1-into(e)),Math.min(B.x-S*.1,x+m-3),hold()); });
         var y1=hold();
         yield move(400*slow,{lean:72,hip:.5,head:-34,sp:.13},function(e){ tilt(x0,0,x0+m-3,y1*(1-e)+1); },o.low?soft:function(k){ return k*k*(1.6-.6*k); });
         V.r=0; V.y=0; V.x=x0+m/2; if(slow===1) V.vs=-14;
