@@ -10858,7 +10858,7 @@ BODIES.c=(function(){
           await step(m.pose('crouch',q(280)));
           m.reach({near:[x,A.y],far:[x-d*5,A.y]}); await step(m.pose('hang',unseen()?0:hurry?360:560)); m.reach(null); await look(260);
         }
-        f={}; for(var q in P) f[q]=P[q]; f.on='feet';
+        f={}; for(var key in P) f[key]=P[key]; f.on='feet';
         y0=m.point('hip')[1]+low(P)*k; m.pose(f,0); m.place(x,y0);
         await tween(Math.sqrt((B.y-y0)/S)*250,function(t){ m.place(x,y0+(B.y-y0)*t*t); });
         await step(m.play('land',{ms:unseen()?60:hurry?330:640,into:unseen()?0:70}));
