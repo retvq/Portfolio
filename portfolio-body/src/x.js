@@ -160,8 +160,8 @@
           rest:function(S){ var w=S.sill[0], h=S.sill[1]; S.m.reach({near:[w*.68,h-S.u*24],far:[w*.2,h-S.u*22]}); S.m.look(w*.5,h+60); },
           enter:function(S,first){
             if(!first) return;
-            S.later(function(){ S.room.classList.add('x-lit'); },350);
-            S.later(function(){ S.m.walk(S.sill[0]*.42).then(function(ok){ if(ok&&S.live) PLAY.crm.rest(S); }); },800);
+            S.later(function(){ S.room.classList.add('x-lit'); },180);
+            S.later(function(){ S.m.walk(S.sill[0]*.42).then(function(ok){ if(ok&&S.live) PLAY.crm.rest(S); }); },260);
           },
           tap:function(S){ S.m.reach(null); S.m.pose('wave',240); S.later(function(){ S.m.pose('stand',500); PLAY.crm.rest(S); },1500); }
         },
@@ -175,7 +175,7 @@
               '<clipPath id="'+id+'"><path d="M-20 30H640V-150H425V-'+S.top+'H640V-540H-20Z"/></clipPath><clipPath id="'+id+'2"><rect x="425" y="-152" width="200" height="0"/></clipPath>'+
               '<g transform="scale(1 -1)"></g><path class="x-all" d="'+flip(W)+'"'+(been?'':' clip-path="url(#'+id+')"')+'/>'+(been?'':'<path d="'+flip(W)+'" clip-path="url(#'+id+'2)"/>')+'</svg></div>');
             S.rect=S.h.querySelector('rect'); S.all=S.h.querySelector('.x-all');
-            S.man(been?655:600,0,been?'stand':LOW,{dir:-1}); S.cup(); S.m.prop('pen'); if(!been) PLAY.utildraw.at(S,0);
+            S.man(been?655:600,0,been?'stand':LOW,{dir:-1}); if(big) S.cup(); S.m.prop('pen'); if(!been) PLAY.utildraw.at(S,0);
           },
           // the point of the pen when k of the stroke is done, and the ink up to it
           at:function(S,k){
@@ -213,7 +213,7 @@
           enter:function(S){
             if(S.m) return;
             S.later(function(){                                                  // on a phone from the left, on a laptop the short way, from the right
-              var home=S.at(113,0), b=S.h.getBoundingClientRect(), back=home[0]+S.size*(big?.1:-.19), out=big?innerWidth-b.left+S.size*.45:-b.left-S.size*.45;
+              var home=S.at(113,0), b=S.h.getBoundingClientRect(), back=home[0]+S.size*(big?.17:-.19), out=big?innerWidth-b.left+S.size*.45:-b.left-S.size*.45;
               S.put(out,home[1],'stand',{dir:big?-1:1});
               S.m.run(back,{speed:S.size*3.5}).then(function(ok){                // behind the letters, as one runs behind columns
                 if(!ok||!S.live) return;
@@ -266,7 +266,7 @@
             eyes(S,r); if(!came.sih){ if(y<vh*1.02&&y>vh*.16) came.sih=1; else{ S.off(); if(near) S.on(); return; } }
           }
           if(!near||S.seen) return;
-          if(y<vh*(late?.97:.92)&&y>vh*(late?.2:.08)) S.enter();
+          if(y<vh*.97&&y>vh*(late?.2:.08)) S.enter();
         });
         return false;
       }

@@ -28,7 +28,7 @@
 .body-x .x-f{font:400 var(--t)/1.22 var(--se);letter-spacing:-.003em;max-width:13.4em;text-wrap:balance}
 
 /* the Q is so large that its tail hangs into the text: the sentence makes room */
-.body-x .x-meetingiq .x-t{max-width:min(8.4em,.6*var(--w));margin-top:26px}
+.body-x .x-meetingiq .x-t{max-width:min(8.4em,.6*var(--w));margin-top:26px;text-wrap:balance}
 
 /* the window in the R, cut to the shape of its counter (x.js writes the path) */
 .x-room{position:absolute;background:linear-gradient(#FBF5BE,#F2E77E);opacity:0;transition:opacity .5s ease}
