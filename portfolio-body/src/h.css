@@ -4,11 +4,11 @@
    .hh-d    large words   .hh-n a name   .hh-t text
    From back to front: wall, light (0), grain of the wall (1), things (2). Only opacity and transform ever move. */
 
-.body-h .hh{position:relative;isolation:isolate;overflow-x:clip;--gap:17svh;--out:30svh;
+.body-h .hh{position:relative;isolation:isolate;overflow-x:clip;--gap:17svh;--out:40svh;
   background:linear-gradient(#EAF1F8 0,#C9D1E4 72svh,#CECDDB 46%,#C1C9E0 calc(100% - 170svh),#C3CBE1 calc(100% - var(--out)),#EAF1F8)}      /* the evening comes in under the header and stays until the footer */
 .body-h .hh::before{content:'';position:absolute;inset:0;z-index:1;background:url(grain.webp) 0 0/240px;opacity:.42;pointer-events:none}
 /* and the grain ends softly */
-.body-h .hh::after{content:'';position:absolute;left:0;right:0;bottom:0;height:200px;z-index:1;background:linear-gradient(rgba(234,241,248,0),#EAF1F8);pointer-events:none}
+.body-h .hh::after{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--out)*.6);z-index:1;background:linear-gradient(rgba(234,241,248,0),#EAF1F8);pointer-events:none}
 .body-h .hh-s{padding:var(--gap) 24px}
 .body-h .hh-w,.body-h .hh-f{position:relative}
 .body-h .hh-r,.body-h .hh-l,.body-h .hh-d,.body-h .hh-w>.hh-t,.body-h .hh-st ul{position:relative;z-index:2}
@@ -95,7 +95,7 @@
 /* the footer closes in over the last screen, so the last words get some wall below them and can be read first */
 .body-h .hh-end{padding-bottom:36svh}
 .body-h:has(+#ft .f1) .hh-end{padding-bottom:50svh}      /* footer 1 begins with large words of its own, on a pale ground */
-.body-h:has(+#ft .f1) .hh{--out:52svh}
+.body-h:has(+#ft .f1) .hh{--out:55svh}
 .body-h .hh-end .hh-t{margin:0 0 26px}
 
 /* the place where a picture is missing: the wall behind it never saw the sun */
@@ -115,7 +115,7 @@
   .body-h .hh-s{padding-left:12vw;padding-right:12vw}
   .body-h .hh-d{font-size:76px}
   .body-h .hh-t{font-size:17px}
-  .body-h .hh-l{width:290px}
+  .body-h .hh-l,.body-h .hh-sih .hh-l{width:290px}
   .body-h .hh-crm{--h:min(620px,50svh)}
   .body-h .hh-meetingiq{--h:min(420px,38svh)}
   .body-h .hh-meetingiq .hh-f{width:340px}
