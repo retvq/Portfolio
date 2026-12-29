@@ -170,7 +170,7 @@
         }
 
         // where the scroll has to be for each place: every floor in the middle of the screen, a little lower when he comes, a little higher when he leaves
-        var F0=.6*H, Y1=0;
+        var F0=.6*H, Y1=-1e9;
         function floor(from,first){                                         // segs from index `from` belong to the floor at y
           var c=0, i, cost=[]; for(i=from;i<segs.length;i++){ cost[i]=segs[i].len*(segs[i].t==='steps'?1.1:fc); c+=cost[i]; }
           var a=Math.max(Y1+20,first==null?y-c*.25:first), q=a; Y.push([a,segs[from].a]);
@@ -204,7 +204,7 @@
           flat(end-d*(wide?34:16),id); floor(from);
           t=lie(id,d);
         }
-        unit('utilpulse','slide',(head?Math.round(H*.34):base+(wide?300:330))-y);
+        unit('utilpulse','slide',(head?0:base)+(wide?440:Math.max(290,Math.round(H*.34)))-y);
         unit('meetingiq','pole',down(t,'meetingiq'));
         unit('crm','slide',down(t,'crm'));
         // the bridge
@@ -213,7 +213,7 @@
         unit('devhack','pole',down(t,'devhack'));
         unit('sih','slide',down(t,'sih'));
         // the gap
-        D=under+t.h+(wide?150:118); pole(D); from=segs.length; flat(wide?W*.56:W*.7); gap(1); flat(E-(wide?34:24)); floor(from); t=lie('wins',1);
+        D=under+t.h+(wide?150:118); pole(D); from=segs.length; flat(wide?W*.36:W*.7); gap(1); flat(E-(wide?34:24)); floor(from); t=lie('wins',1);
         unit('rag','slide',down(t,'rag'));
         D=under+t.h+(wide?170:130); pole(D); from=segs.length; flat(L+(wide?120:40)); steps(wide?6:4,1); flat(E-(wide?34:24)); floor(from); t=lie('now',1);
         D=Math.max(wide?420:330,under+t.h+(wide?170:130)); slide(D,W*.62); from=segs.length; flat(L+(wide?34:24)); floor(from); t=lie('stage',-1);
