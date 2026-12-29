@@ -13,3 +13,10 @@
  .body-ad .ad-pj .ad-mon{left:15%;right:15%;top:48px}
  .body-ad .ad-pt{order:1}
 }
+@media (max-width:999px) and (max-height:740px){
+ .body-ad .ad-pj{padding-top:66px}
+ .body-ad .ad-pj .ad-win{height:148px;margin-bottom:14px}
+ .body-ad .ad-pj .ad-mon{top:20px}
+ .body-ad .ad-pj .ad-h{font-size:34px;margin-bottom:6px}
+ .body-ad .ad-pj .ad-big{font-size:25px;line-height:1.2;margin-bottom:4px}
+}
