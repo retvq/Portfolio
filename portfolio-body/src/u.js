@@ -97,7 +97,7 @@
       function runs(i){ return rows[i]&&rows[i].classList.contains('on'); }
       function start(i){
         var r=rows[i]; if(!r||runs(i)) return;
-        var c=r.querySelector('.uu-c'); if(c){ c.setAttribute('data-cover',c.getAttribute('data-pic')); Site.wire(r); }
+        var c=r.querySelector('.uu-c'); if(c){ c.setAttribute('data-cover',c.getAttribute('data-pic')); Site.wire(r); if(ROWS[i].id==='sih'&&(c=c.querySelector('.bar b'))) c.textContent='Smart India'; }
         r.classList.add('on'); r.querySelector('.uu-n').removeAttribute('aria-expanded'); r.querySelector('.uu-n').setAttribute('aria-haspopup','dialog');
         if(rows.every(function(e){ return e.classList.contains('on'); })) H.classList.add('all');
       }
