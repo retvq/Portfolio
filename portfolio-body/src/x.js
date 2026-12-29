@@ -68,7 +68,7 @@
     d:'A few very big words, and he lives in them.',
     html:page,
     init:function(R){
-      var quiet=Covers.quiet, big=wide.matches, scenes=[], came={}, ready=false, dead=false;
+      var quiet=Covers.quiet, big=wide.matches, scenes=[], came={}, ready=false, dead=false, was='', mouse=null;
       function all(e,s){ return [].slice.call(e.querySelectorAll(s)); }
       function here(){ return !dead&&window.Man&&Man.mount; }
 
@@ -115,7 +115,7 @@
         utilpulse:{
           on:function(S){ S.man(232,44,BATH); S.m.prop('tea'); },
           enter:function(S){ (function sip(ms){ S.later(function(){ S.m.pose(BATHSIP,620); S.later(function(){ S.m.pose(BATH,700); sip(5400); },1900); },ms); })(350); },
-          tap:function(S){ S.m.pose(BATHSIP,320); }
+          tap:function(S){ S.m.pose(BATHSIP,320); S.later(function(){ S.m.pose(BATH,600); },1500); }
         },
         // he hears everything, and hands out one sheet after another
         meetingiq:{
@@ -150,7 +150,7 @@
             S.later(function(){ S.room.classList.add('x-lit'); },350);
             S.later(function(){ S.m.walk(S.sill[0]*.42).then(function(ok){ if(ok&&S.live) PLAY.crm.rest(S); }); },800);
           },
-          tap:function(S){ S.m.reach(null); S.m.pose('wave',260); }
+          tap:function(S){ S.m.reach(null); S.m.pose('wave',240); S.later(function(){ S.m.pose('stand',500); PLAY.crm.rest(S); },1500); }
         },
         // he finishes the last stroke of the w
         utildraw:{
@@ -186,7 +186,7 @@
         devhack:{
           on:function(S){ S.man(262,402,'type'); S.m.prop('laptop'); },
           enter:function(S){ (function night(){ S.m.play('typing'); S.later(function(){ S.m.play('snoring',{ms:900}); S.later(function(){ S.m.pose(plus(Man.poses.type,{lean:2,head:-10}),150); S.later(night,420); },2600); },4200); })(); },
-          tap:function(S){ S.m.pose(plus(Man.poses.type,{lean:0,head:-14}),180); }
+          tap:function(S){ S.m.pose(plus(Man.poses.type,{lean:0,head:-14}),180); S.later(function(){ S.m.play('typing'); },1500); }
         },
         // the one thing: the word misses a letter. He comes in late, and is the letter
         sih:{
@@ -213,9 +213,9 @@
         // he stands behind the A, his head in its opening, and keeps a finger on the line
         rag:{
           on:function(S,been){ S.man(208,0,been?'stand':'crouch'); if(been) PLAY.rag.hold(S); },
-          hold:function(S){ S.m.reach({near:S.at(258,290),far:S.at(160,290)}); },
+          hold:function(S){ S.m.reach({near:S.at(258,290),far:S.at(160,290)}); S.el.classList.add('x-held'); },
           enter:function(S,first){ if(first) S.later(function(){ PLAY.rag.hold(S); S.m.pose('stand',520); },500); },
-          tap:function(S){ S.m.pose('crouch',300); }
+          tap:function(S){ S.m.pose('crouch',280); S.later(function(){ S.m.pose('stand',500); },1100); }
         },
         end:{
           on:function(S){ var d=S.el.querySelector('.x-dot').getBoundingClientRect(), b=S.h.getBoundingClientRect(); S.put(d.left-b.left+d.width/2,d.top-b.top+1,'sit'); }
@@ -232,13 +232,19 @@
           S.measure(); var w=S.el.offsetWidth, x=Math.max(0,Math.min(S.x+20*S.u,w-t.offsetWidth)); S.el.style.setProperty('--at',Math.round(x)+'px');
         });
       }
+      // he is a letter now and holds still. Only his eyes go with you: with the page, and on a laptop with the mouse
+      function eyes(S,r){
+        var x=0, y=innerHeight*.5-(r.top+S.y-S.size*.5); if(mouse){ x=mouse[0]-(r.left+S.m.at.x); y=mouse[1]-(r.top+S.y-S.size*.86); }
+        S.m.look(S.m.at.x+Math.max(-1,Math.min(1,x/260))*S.size*.3,S.m.at.y-S.size*.868+Math.max(-1,Math.min(1,y/300))*S.size*.42);
+      }
+      function point(e){ if(e.pointerType!=='mouse') return; mouse=[e.clientX,e.clientY]; scenes.forEach(function(S){ if(S.letter) eyes(S,S.el.getBoundingClientRect()); }); }
       function frame(){
         if(!ready) return false;
         var vh=innerHeight;
         scenes.forEach(function(S){
           var r=S.el.getBoundingClientRect(), near=r.top<vh*1.5&&r.bottom>-vh*.5;
           if(near) S.on(); else if(S.live) S.off();
-          if(S.letter) S.m.look(S.m.at.x,S.m.at.y-S.size*.86+Math.max(-40,Math.min(40,(vh*.5-(r.top+S.y))*.16)));
+          if(S.letter) eyes(S,r);
           if(!near||S.seen) return;
           var y=r.top+(S.y==null?r.height*.5:S.y); if(y<vh*(S.id==='sih'?.76:.92)&&y>vh*.08) S.enter();
         });
@@ -251,14 +257,15 @@
         if(PLAY[id].tap) PLAY[id].tap(S); else S.m.play('nod');
         clearTimeout(click.t); click.t=setTimeout(function(){ if(!dead) Story.open(id,b); },620);
       }
-      function start(){ if(dead) return; R.querySelector('#approach').setAttribute('data-off',Math.round(innerHeight*.4)); scenes=all(R,'[data-w]').map(Scene); lay(); ready=true; Site.kick(); }
+      function start(){ if(dead) return; R.querySelector('#approach').setAttribute('data-off',Math.round(innerHeight*.4)); scenes=all(R,'[data-w]').map(Scene); lay(); was=key(); ready=true; Site.kick(); }
+      function key(){ return innerWidth+'/'+R.querySelector('.x-page').offsetWidth; }
       function stop(){ scenes.forEach(function(S){ S.off(); }); scenes=[]; }
-      R.addEventListener('click',click);
+      R.addEventListener('click',click); if(!quiet) window.addEventListener('pointermove',point,{passive:true});
       (document.fonts&&document.fonts.load?document.fonts.load('400 100px "Instrument Serif"'):Promise.resolve()).then(start,start);
 
       return {frame:frame,
-        size:function(){ stop(); if(big!==wide.matches){ big=wide.matches; R.innerHTML=page(); Site.wire(R); } start(); },
-        kill:function(){ dead=true; stop(); clearTimeout(click.t); R.removeEventListener('click',click); }};
+        size:function(){ if(key()===was&&big===wide.matches) return; stop(); if(big!==wide.matches){ big=wide.matches; R.innerHTML=page(); Site.wire(R); } start(); },
+        kill:function(){ dead=true; stop(); clearTimeout(click.t); R.removeEventListener('click',click); window.removeEventListener('pointermove',point); }};
     }
   };
 })();
