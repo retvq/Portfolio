@@ -1,0 +1,53 @@
+/* Body v, "Down with you". One column of large names, and a rope in the right margin that nothing else may touch.
+   --m  the left margin     --r  the rope's own margin on the right     --x  how far the rope hangs from the right edge
+   --z  the names           --t  the sentences: there are only these two sizes     --u  one hundredth of the screen's height */
+.body-v{--u:1vh;--m:26px;--r:62px;--x:31px;--z:clamp(44px,13.2vw,58px);--t:19px;--pen:cubic-bezier(.3,0,.12,1)}
+@supports (height:1svh){.body-v{--u:1svh}}
+
+.v-p{position:relative;isolation:isolate}
+.v-s{position:relative;padding:0 var(--r) calc(56*var(--u)) var(--m)}
+.body-v .v-s h2,.body-v .v-s h3{font:400 var(--z)/.98 var(--se);letter-spacing:-.018em;text-wrap:balance}
+.body-v .v-s p{font:400 var(--t)/1.42 var(--sa);color:var(--soft);max-width:15.5em;margin-top:16px;text-wrap:pretty}
+.v-top{padding-top:calc(17*var(--u));padding-bottom:calc(46*var(--u))}
+.v-pic{padding-bottom:calc(50*var(--u))}
+.v-say{padding-bottom:calc(60*var(--u))}
+.v-end{padding-bottom:0}
+
+/* a name opens its story. All of its block can be touched, the window too */
+.body-v .v-n{display:inline;text-align:left;letter-spacing:inherit;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.14em;transition:text-decoration-color .3s ease}
+.v-n::after{content:'';position:absolute;z-index:1;inset:-14px var(--r) calc(var(--gap,56*var(--u)) - 14px) 0}
+.v-pic .v-n::after{right:0}
+.body-v .v-n .ic{width:.46em;height:.46em;margin-left:.24em;vertical-align:.06em;color:var(--blue);stroke-width:1.7;transition:transform .4s var(--pen)}
+.v-nb{white-space:nowrap}
+@media (hover:hover){.v-n:hover{text-decoration-color:rgba(31,127,192,.55)}.v-n:hover .ic{transform:translateX(5px)}}
+.body-v .v-n:focus-visible{outline-offset:6px}
+
+/* a painted sky with one window in it. The rope passes in front of the sky, and he can reach the window's upper edge */
+.v-w{position:relative;height:min(74vw,40*var(--u));margin:30px calc(14px - var(--r)) 0 calc(14px - var(--m))}
+.v-w>.sky{border-radius:24px}
+.v-m{position:absolute;left:18px;right:64px;top:34%;bottom:0;overflow:hidden;border-radius:15px 15px 0 0}
+.v-m .win{position:absolute;inset:0;border-radius:15px 15px 0 0}
+
+/* ---- the rope's layer: as tall as the body, and in it a screen that sticks */
+.v-air{position:absolute;inset:calc(-100*var(--u)*var(--up,0)) 0 0;z-index:3;pointer-events:none}
+.v-st{position:sticky;top:0;height:100vh}
+.v-x{position:absolute;top:0;right:var(--x);width:0}
+.v-rope{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round}
+.v-r1{stroke:var(--ink);stroke-width:2.7}
+.v-r2{stroke:#C9D6E6;stroke-width:1.1;stroke-dasharray:2.6 3.4;stroke-linecap:butt}
+.v-k{fill:var(--pale);stroke:var(--ink);stroke-width:1.7}
+.v-him{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.v-in{position:absolute;inset:0;z-index:3;pointer-events:none}
+.v-push{display:inline-block;transition:transform .5s cubic-bezier(.3,1.7,.4,1)}
+
+/* ---- the ground */
+.v-ground{position:relative;height:1px;margin:calc(34*var(--u)) calc(14px - var(--r)) 0 0;background:linear-gradient(90deg,transparent,rgba(11,46,99,.42) 46%,rgba(11,46,99,.42))}
+.v-foot{height:calc(10*var(--u))}
+
+@media (min-width:761px){
+  .body-v{--w:min(1080px,100vw - 120px);--m:calc((100vw - var(--w))/2);--r:calc((100vw - var(--w))/2 + 130px);--x:calc((100vw - var(--w))/2 + 56px);--z:clamp(56px,6vw,92px);--t:22px}
+  .body-v .v-s p{margin-top:20px}
+  .v-w{height:min(500px,54*var(--u));margin:44px calc((100vw - var(--w))/2 - var(--r)) 0 0}
+  .v-m{left:20%;right:128px;top:26%}
+}
+@media (prefers-reduced-motion:reduce){.v-him{will-change:auto}}
