@@ -1,7 +1,7 @@
 // Wins, how I work, contact, the last picture before the footer.
 (function(){
   AD.part(40,{name:'wins',html:function(){ return '<h2 class="ad-h">Two national wins.</h2>'+
-    '<p class="ad-big">Smart India Hackathon, 2024. Smart Agro Hackathon, 2023.</p>'+
+    '<p class="ad-big"><span>Smart India Hackathon, 2024.</span> <span>Smart Agro Hackathon, 2023.</span></p>'+
     '<p class="ad-p ad-also">I have also spoken at Microsoft Season of AI, twice, and helped host three international IEEE conferences. About 900 people came.</p>'; },
     rest:async function(g,k){ if(!await g.face('you',350)) return; if(k.n===0&&!await g.play('yes',{back:true})) return; g.play('idle'); }});
   AD.part(41,{name:'how',id:'approach',html:function(){ return '<h2 class="ad-h">How I work.</h2><div class="ad-steps">'+
