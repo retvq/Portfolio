@@ -1,0 +1,52 @@
+/* Body p, "Hold that open". Thin lines, names, and air. Three sizes of type: the names (--n), the words (--w), the quiet word at the right.
+   --m  the margin      --h  how high a row is      --r  how high the little man reaches (set by p.js): the gap he holds      --p  how high a painting is */
+.body-p{--v:1vh;--m:max(24px,6.4vw);--n:clamp(24px,7.7vw,32px);--w:17px;--h:70px;--r:81px;--p:min(52vw,220px);--hair:#C6D2E0}
+@supports (height:1svh){.body-p{--v:1svh}}
+
+.p-w{position:relative;padding:0 var(--m);overflow-anchor:none}
+.p-one{padding-top:116px}
+.p-two{padding-top:calc(34*var(--v))}
+.p-end{padding:calc(40*var(--v)) 0 calc(30*var(--v))}
+.body-p .p-t{font:400 var(--w)/1.4 var(--sa);color:var(--soft);padding-bottom:70px}
+.p-end i{display:block;height:1px;background:var(--hair)}
+.body-p .p-end .p-t{padding:22px 0 0}
+
+/* ---- a row: its name, and under it the gap, which is nothing until he opens it */
+.p-r{position:relative;border-top:1px solid var(--hair);transition:border-color .3s ease}
+.p-l{border-bottom:1px solid var(--hair)}
+.body-p .p-r h3{font:inherit}
+.body-p .p-b{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;height:calc(var(--h) - 1px);text-align:left;-webkit-user-select:none;user-select:none}
+.p-n{font:400 var(--n)/1.1 var(--se);letter-spacing:-.008em;white-space:nowrap;transition:color .25s ease}
+.p-q{font:400 15px/1.2 var(--sa);color:var(--mute);white-space:nowrap;transition:opacity .25s ease}
+.p-r.hush .p-q,.p-r.open .p-q{opacity:0}
+@media (hover:hover){.p-b:hover .p-n{color:var(--blue)}}
+.body-p .p-b:focus-visible{outline-offset:-6px;border-radius:12px}
+
+.p-g{position:relative;height:0;overflow:hidden;visibility:hidden}
+.p-g.in{visibility:visible}
+.p-g::before{content:'';position:absolute;z-index:2;left:0;right:0;top:0;height:1px;background:#6F87A8}
+.p-r:has(+.p-r),.p-l{--on:0}
+.p-r.open+.p-r{border-top-color:#6F87A8}
+.body-p .p-s{position:absolute;left:0;top:0;right:92px;height:var(--r);display:flex;align-items:center;font:400 var(--w)/1.38 var(--sa);color:var(--ink);text-wrap:balance}
+
+/* what hangs under his feet: the painting with the monitor in it, and the way to the story */
+.p-u{position:absolute;left:0;right:0;top:0;will-change:transform}
+.p-v{position:relative;height:var(--p);border-radius:20px;overflow:hidden;cursor:pointer}
+.p-m{position:absolute;left:var(--l,14%);right:var(--e,14%);top:var(--t,21%);bottom:0}
+.p-m .win{position:absolute;inset:0;border-radius:14px 14px 0 0}
+.body-p .win .bar b{line-height:1.5}
+.body-p .p-a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:6px 0 10px;font:500 16px/1 var(--sa)}
+.p-a .ic{transition:transform .4s cubic-bezier(.3,0,.12,1)}
+@media (hover:hover){.p-a:hover .ic,.p-v:hover+.p-a .ic{transform:translateX(4px)}}
+
+/* ---- a laptop: one column in the middle. The words stand at the left, the painting at the right, and he stands on it */
+@media (min-width:761px){
+  .body-p{--m:max(60px,(100vw - 900px)/2);--n:clamp(36px,2.9vw,42px);--w:19px;--h:88px;--r:101px;--p:300px}
+  .p-one{padding-top:140px}
+  .body-p .p-t{padding-bottom:84px}
+  .p-q{font-size:17px}
+  .body-p .p-s{right:auto;width:42%}
+  .p-v{margin-left:44%}
+  .body-p .p-a{position:absolute;left:0;top:22px;margin:0;font-size:17px}
+  .p-u{padding-bottom:34px}
+}
