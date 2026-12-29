@@ -3,24 +3,24 @@
 // in the colours of its own sky. Touch it and its painting is let down under the paragraph, while the rest of the letter makes room.
 // Once the painting is out, the name, the painting and the line under it all lead to the whole story.
 // Most paintings come by themselves as you reach them, the first one right under the greeting. The air for those is already there,
-// so nothing has to move. One paragraph holds two names and waits to be touched.
+// so nothing has to move. One paragraph holds two names and waits to be touched: what waits still has its sky behind the word.
 // The beginning and the end are written by hand, the way people do it with a typed letter.
-// The paintings go through one day, from morning to night. The monitors in them show set B of covers-calm.js.
+// The paintings go through one day, from morning to night, and under the signature it is the next morning. The monitors in them show set B of covers-calm.js.
 (function(){
 
   // The letter itself. [project|words] is a name that opens, {a sentence} stays in one piece if it can,
   // _ keeps two words on one line. auto: the one that opens by itself. id: where the menu goes.
-  // hand: written by hand, above the words. bye and sign: the end of the letter, also above them.
+  // cls: more or less air below. hand: written by hand, above the words. bye and sign: the end of the letter, also above them.
   var LETTER=[
     {id:'work',hand:'Hello,',t:'I built [meetingiq|MeetingIQ] by_myself. {It writes the minutes,} so nobody has_to.',auto:'meetingiq'},
     {t:'Two of us built [utilpulse|UtilPulse]. {It counts the hours} of about_a_hundred people. {Correctly, by_now.}',auto:'utilpulse'},
-    {t:'[utildraw|UtilDraw] draws what you_describe. {[rag|Multi-modal RAG] reads} the PDF you_didn’t. {Please touch.}'},
-    {t:'One client sold homes with Salesforce. I_built [crm|a_CRM in_Frappe], and they went with_it.',auto:'crm'},
-    {id:'approach',t:'I start with the part that worries me most, and promise nothing until it_works.'},
+    {t:'[utildraw|UtilDraw] turns a_sentence into a_flowchart. {[rag|Multi-modal RAG] finds the_answer in a_PDF.} {Please touch.}'},
+    {t:'One client sold homes with Salesforce. I_rebuilt [crm|their sales screen] in_Frappe, and they chose_it.',auto:'crm'},
+    {id:'approach',cls:'n-long',t:'I start with the part that worries me most, and promise nothing until it_works.'},
     {t:'I co-founded a_hackathon, [devhack|DevHack]. Over_200_people came, both_times.',auto:'devhack'},
     {t:'I’ve won two national hackathons. [sih|Smart_India] had over 500_proposals. Ours could read hospital_registers.',auto:'sih'},
-    {t:'I work for Utilitarian_Labs. {These days my_desk is at L&amp;T_Finance.}'},
-    {bye:'See you Monday,',sign:'Ritvik',t:'P.S. We may have met. I_spoke twice at Microsoft Season of_AI and hosted three IEEE_conferences.'}
+    {cls:'n-short',t:'I work for Utilitarian_Labs {and sit at L&amp;T_Finance.}'},
+    {bye:'See you Monday,',sign:'Ritvik',t:'P.S. If I look familiar, Microsoft Season of_AI had_me speak twice, {and three IEEE_conferences had me_host.}'}
   ];
 
   function project(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
@@ -40,7 +40,7 @@
   function hand(tag,w){ return '<'+tag+' class="n-h rvw"><span><span>'+w+'</span></span></'+tag+'>'; }
   function paragraph(p){
     var ids=[], t=p.t.replace(/_/g,'&nbsp;').replace(/\{/g,'<span class="n-one">').replace(/\}/g,'</span>').replace(/\[(\w+)\|([^\]]+)\]([.,]?)/g,function(m,id,words,after){ ids.push(id); return name(m,id,words,after); });
-    return '<section class="n-p'+(p.hand?' n-top':'')+(p.sign?' n-end':'')+(p.auto?' n-room':'')+'"'+(p.id?' id="'+p.id+'" data-off="0"':'')+(p.auto?' data-auto="'+p.auto+'"':'')+'>'+
+    return '<section class="n-p'+(p.hand?' n-top':'')+(p.sign?' n-end':'')+(p.auto?' n-room':'')+(p.cls?' '+p.cls:'')+'"'+(p.id?' id="'+p.id+'" data-off="0"':'')+(p.auto?' data-auto="'+p.auto+'"':'')+'>'+
       (p.hand?hand('h2',p.hand):'')+
       (p.sign?'<p class="n-t n-bye rv">'+p.bye+'</p>'+hand('p',p.sign):'')+
       '<p class="n-t rv">'+t+'</p>'+
