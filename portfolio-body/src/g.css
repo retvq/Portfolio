@@ -45,7 +45,7 @@
 /* while a picture arrives, WebKit leaves the outermost row without its mask, and it stands there as a hairline. So nothing is painted that far out */
 .body-g .g-w .sky{background:none}
 .body-g .g-w .sky>i{inset:5% -4%}
-.body-g .g-w .g-ni{padding:4px;background-clip:content-box}
+.body-g .g-w .g-ni{padding:4px 0;background-clip:content-box}
 
 /* ---------- the switch. Porcelain, a dial with a grip, a small lamp ---------- */
 .body-g .g-s{position:relative;display:block;width:clamp(88px,8.8vw,128px);aspect-ratio:1;margin:0 auto;border-radius:50%;transition:opacity .8s ease,transform .4s cubic-bezier(.2,.8,.2,1);
