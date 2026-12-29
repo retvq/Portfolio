@@ -1,0 +1,62 @@
+/* Body x, "In the letters". Three kinds of type and no more: the word, the sentence, the small link.
+   --w  how wide a word is     --k  the width of a line of letters, in em, so that its ink runs exactly from margin to margin
+   --b  the white before its first letter, in em     --t  the sentence     --m  the margin     --air  what lies between two things
+   A line of letters is as tall as its capitals: line-height .72, and its foot is the baseline.
+   .x-h is where the little man lives: behind the letters, or before them (x-on) */
+.body-x{--v:1vh;--m:24px;--w:calc(100vw - 2*var(--m));--t:25px;--air:calc(30*var(--v));--gap:22px;overflow:hidden}
+@supports (height:1svh){.body-x{--v:1svh}}
+.x-page{width:var(--w);margin:0 auto;padding-top:max(96px,15*var(--v))}
+
+.x-w,.body-x .x-f{margin-bottom:var(--air)}
+.x-w{position:relative}
+.body-x .x-n{font:400 16px/1 var(--se)}
+.body-x .x-b{display:block;position:relative;z-index:1;width:100%;font:inherit;color:var(--ink);text-align:left;letter-spacing:0;font-kerning:normal;font-feature-settings:"kern";user-select:none;-webkit-user-select:none}
+.x-l{display:block;white-space:nowrap;line-height:.72;font-size:calc(var(--w)/var(--k));margin-left:calc(-1em*var(--b))}
+.x-l+.x-l{margin-top:var(--gap)}
+.x-l>i{display:inline-block;width:0;height:0}
+.x-h{position:absolute;inset:0;z-index:0;pointer-events:none}
+.x-h.x-on{z-index:2}
+.x-gone{color:transparent}
+
+.body-x .x-t{position:relative;z-index:1;font:400 var(--t)/1.22 var(--se);letter-spacing:-.003em;margin-top:30px;max-width:13.4em;text-wrap:pretty}
+.body-x .x-s{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font:500 16px/1 var(--sa)}
+.x-s .ic{transition:transform .4s cubic-bezier(.3,0,.12,1)}
+@media (hover:hover){.x-s:hover .ic{transform:translateX(4px)}}
+.body-x .x-f{font:400 var(--t)/1.22 var(--se);letter-spacing:-.003em;max-width:13.4em;text-wrap:pretty}
+
+/* the Q is so large that its tail hangs into the text: the sentence makes room */
+.x-meetingiq .x-t{max-width:min(8.4em,58vw);margin-top:26px}
+
+/* the window in the R, cut to the shape of its counter (x.js writes the path) */
+.x-room{position:absolute;background:linear-gradient(#FBF5BE,#F2E77E);opacity:0;transition:opacity .5s ease}
+.x-room.x-lit{opacity:1}
+.x-room>div{position:absolute;inset:0}
+
+/* the w of UtilDraw: the letter itself, in two pieces. The second one is let up from below */
+.x-ink{position:absolute;overflow:hidden}
+.x-ink>div{position:absolute;inset:0}
+.x-ink svg{position:absolute;display:block;overflow:visible;fill:var(--ink)}
+.x-cup{position:absolute;display:block}
+
+/* the sheets that leave the Q */
+.x-sheet{position:absolute;left:0;top:0;width:15px;height:19px;margin:-15px 0 0 -4px;border-radius:1.5px;border:1.2px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) 3px 5px/7px 1px no-repeat,linear-gradient(var(--ink),var(--ink)) 3px 8px/6px 1px no-repeat,linear-gradient(var(--sun),var(--sun)) 3px 11px/4px 3px no-repeat,#FBFDFF}
+
+/* the finger on the line */
+.x-line{white-space:nowrap;background:linear-gradient(var(--sun),var(--sun)) 0 92%/100% .34em no-repeat}
+
+/* the end of the last sentence */
+.x-end{position:relative;height:calc(150px + 10*var(--v))}
+.x-dot{position:absolute;left:0;bottom:calc(10*var(--v));width:64px;height:64px;border-radius:50%;background:var(--ink)}
+
+/* ---- a laptop: every word is one line, as wide as the page is meant to be. The sentence stands under the letter he lives in (--at) */
+@media (min-width:761px) and (min-aspect-ratio:9/10){
+  .body-x{--w:min(100vw - 160px,1240px,150*var(--v));--t:32px;--air:calc(36*var(--v));--gap:30px}
+  .x-page{padding-top:max(130px,18*var(--v))}
+  .body-x .x-t,.body-x .x-f{max-width:15.5em}
+  .body-x .x-t{margin-top:40px;margin-left:var(--at,0px)}
+  .body-x .x-s{margin-left:var(--at,0px);margin-top:10px;font-size:17px}
+  .x-meetingiq .x-t{max-width:15.5em;margin-top:40px}
+  .x-f:nth-of-type(odd){margin-left:auto}
+  .x-dot{width:92px;height:92px}
+  .x-sheet{width:18px;height:23px}
+}
