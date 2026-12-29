@@ -91,12 +91,12 @@
         up=soft(500,3000,fall);
         // up and down: a spring that never pulls harder than an arm, so from far away he comes at a steady speed
         if(held){ S.yv+=(-70*clamp(S.y-aim,-60,60)-5.4*S.yv)*h; S.y+=S.yv*h; }
-        pull('x',0,2.7,.13,h); xa=(S.xv-xa)/h;
+        S.xv-=(S.x>3&&W<761?(S.x-3)*170+S.xv*7:0)*h; pull('x',0,2.7,.13,h); xa=(S.xv-xa)/h;
         pull('b1',S.x,4.6,.2,h); pull('b2',S.b1,3.7,.17,h);
         // his body: a pendulum under his hands. The wind lifts it to the left, over the page. On the right a phone has its edge
-        var to=up*1.6-soft(400,2600,-fall)*.12, g=S.a<-.14&&W<761?95:32-15*up;
-        S.av+=(-g*(S.a-to)+xa/SZ*1.2-(1.5+2.3*up)*S.av+up*Math.sin(clock*23)*6)*h; S.a+=S.av*h;
-        pull('l1',S.av*-.10+up*.25,9,.22,h); pull('l2',S.av*-.16-up*.2,7,.2,h);
+        var to=up*1.6-soft(400,2600,-fall)*.12, edge=W<761&&S.a<-.1, g=edge?170:32-15*up;
+        S.av+=(-g*(S.a-to)+xa/SZ*1.2-(edge?9:1.6+2.3*up)*S.av+up*Math.sin(clock*23)*6)*h; S.a+=S.av*h;
+        pull('l1',S.av*-.10+up*.25,9,.22,h); pull('l2',S.av*-.11-up*.2,7.4,.3,h);
         pull('k',Math.max(soft(260,900,Math.abs(fall)),soft(.12,.6,Math.abs(S.a))),9,.8,h);
       }
       function still(){
@@ -108,7 +108,7 @@
 
       // ---------- where he is: on the rope, off to a window, sitting there, back on the rope, falling, on the ground
       var man=window.Man&&Man.mount?Man.mount(st,{x:0,y:0,size:page.offsetWidth<761?74:98,dir:1,pose:'hang'}):null;
-      var mode='rope', lo=0, scr=0, tb=null, u=0, last=0, phase=0, ease1=0, rest=0, restTo=0, cosy=0, cosyTo=0, seat=null, left=null, t1=0;
+      var mode='rope', lo=0, scr=0, tb=null, u=0, last=0, phase=0, ease1=0, rest=0, restTo=0, cosy=0, cosyTo=0, seat=null, left=null, t1=0, yl=0;
 
       function measure(){ scr=-page.getBoundingClientRect().top; lo=clamp(scr,-UP,LEN-H); }      // the only look at the layout in a frame
       function goal(){ return clamp(scr+HOME,TOP,END); }                                          // where his hands should be, in the page
@@ -154,7 +154,7 @@
           if(tb>=END-1&&speed<14&&Math.abs(S.y)<8&&GY-scr<H*.96&&!idle.f) { if(n-moved>620) drop(); }
         }
         else if(mode==='seat'){ var y=seat.y-scr; if(y<H*.2||y>H*.8||speed>1000) on(); }
-        else if(mode==='on'){ var k=(n-ease1)/300; if(k>=1){ mode='rope'; S.y=u-tb; S.yv=0; was=null; kick(0,-26,.6); } }
+        else if(mode==='on'){ u=yl+lo; if(n-ease1>300){ mode='rope'; S.y=u-tb; S.yv=0; was=null; kick(0,-26,.6); } }
         else if(mode==='ground'){ if(GY-scr>H*.97) on(); }
         else if(mode==='fall') falling(n);
       }
@@ -179,7 +179,7 @@
       }
       function on(){                                                             // back: into the screen that sticks, and to the rope
         var a=man.at, y=clamp(a.y-lo-(mode==='ground'?SZ*1.05:HIP),SZ*.4,Math.min(H-SZ*.6,END-lo));
-        man.place(a.x,a.y-lo); st.appendChild(man.el); left=seat; mode='on'; ease1=last; u=y+lo; aim=0;
+        man.place(a.x,a.y-lo); st.appendChild(man.el); left=seat; mode='on'; ease1=last; yl=y; aim=0;
         man.look(null); man.face(1); man.pose({hip:[-6,46],lean:4,head:-10,arm:[166,12],arm2:[150,24],leg:[30,52],leg2:[4,40]},290); man.place(RX,y,290); Site.kick();
       }
       // the end of the rope: a look down, and he lets go
@@ -224,10 +224,10 @@
         var D=man.at.dir, k=S.k, r=rest*(1-k), z=cosy*r, A=S.a/RAD, ca=Math.cos(S.a), sa=Math.sin(S.a)*D, rel=(v+S.yv)/U, dt=1/60;
         phase+=clamp(rel/26,-2.2,2.2)*dt*(1-k)*(1-r);
         var c=Math.sin(phase*6.2832), b=Math.cos(phase*12.566)*1.3*(1-k)*(1-r)*Math.min(1,Math.abs(rel)/20);
-        var hx=mix(mix(-8,-2,k),mix(-1.5,-9,z),r), hh=mix(mix(45,51.5,k),mix(53.6,44,z),r)+b, lean0=mix(mix(5,1,k),mix(3,-20,z),r);
+        var hx=mix(mix(-13,-3,k),mix(-1,-10,z),r), hh=mix(mix(44,51,k),mix(51.4,44,z),r)+b, lean0=mix(mix(5,1,k),mix(19,-20,z),r);
         var hip=[hx*ca-hh*sa,hx*sa+hh*ca], lean=lean0+D*A, sx=hip[0]+28*Math.sin(lean*RAD), sy=hip[1]-28*Math.cos(lean*RAD);
         // his hands on the rope: one holds and goes up with it while the other reaches past
-        function grip(p){ p=(p%1+1)%1; var q=(p-.6)/.4; return p<.6?[0,8-16*p/.6]:[-3.4*Math.sin(q*3.1416),-8+16*q*q*(3-2*q)]; }
+        function grip(p){ p=(p%1+1)%1; var q=(p-.6)/.4; return p<.6?[0,8-14*p/.6]:[-3*Math.sin(q*3.1416),-6+14*q*q*(3-2*q)]; }
         var g1=grip(phase), g2=grip(phase+.5), wide=mix(1,.42,k);
         var n=[g1[0]*(1-k)*(1-r),mix(g1[1]*wide-3*k,0,r)], m=[g2[0]*(1-k)*(1-r),g2[1]*wide+3*k];
         // the far hand lets go when he rests: it hangs beside him, or lies on his knee
@@ -236,7 +236,7 @@
         function on(p){ var y=hy+p[1]*U; return [RX+D*p[0]*U+curve(y)*1,y]; }
         var w=Math.sin(clock*17)*up, legs=[mix(mix(60+9*c,2,k),mix(6,74,z),r),mix(mix(92+8*c,24+w*16,k),mix(18,104,z),r),mix(mix(44-9*c,-6,k),mix(-10,58,z),r),mix(mix(72-8*c,38-w*18,k),mix(34,66,z),r)];
         man.place(RX+S.x,hy);
-        man.pose({hip:hip,lean:lean,head:mix(mix(-14,-26,k)-D*A*.25,-4,r),arm:bones(sx,sy,n[0],n[1]),arm2:bones(sx,sy,m[0],m[1]),
+        man.pose({hip:hip,lean:lean,head:mix(mix(-14,-26,k)-D*A*.25,mix(9,0,z),r),arm:bones(sx,sy,n[0],n[1]),arm2:bones(sx,sy,m[0],m[1]),
           leg:[legs[0]-D*(A+S.l1/RAD),legs[1]],leg2:[legs[2]-D*(A+S.l2/RAD),legs[3]],sm:mix(.5,-.7,up)},0);
         var far=on(m); if(r>.01) far=[RX+S.x+D*m[0]*U,hy+m[1]*U];
         man.reach({near:on(n),far:far});

@@ -27,6 +27,7 @@
 .v-w>.sky{border-radius:24px}
 .v-m{position:absolute;left:18px;right:42px;top:34%;bottom:0;overflow:hidden;border-radius:15px 15px 0 0}
 .v-m .win{position:absolute;inset:0;border-radius:15px 15px 0 0}
+.body-v .v-m .bar small{margin-right:62px}                                      /* his legs hang there */
 
 /* ---- the rope's layer: as tall as the body, and in it a screen that sticks */
 .v-air{position:absolute;inset:calc(-100*var(--u)*var(--up,0)) 0 0;z-index:3;pointer-events:none}
