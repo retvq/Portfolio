@@ -108,14 +108,13 @@
     return '<section class="y-d"><h2 class="y-n">'+o.d+'</h2><div class="y-st" data-i="'+i+'" aria-hidden="true"><div class="y-box">'+win(o.win,o.sky)+svg('y-back',o.back)+'<div class="y-m"></div>'+svg('y-front',o.front)+'</div></div>'+
       '<div class="y-x"><p class="y-t">'+o.t+'</p><button class="y-l" data-story="'+o.id+'">'+o.n+Site.ico.arr+'</button></div></section>';
   }
-  function nb(t){ return t.replace(/_/g,'&nbsp;'); }
 
   BODIES.y={
     n:'The Monday after',
     d:'One week, one small scene a day, on one line.',
     html:function(){
-      return '<p class="y-t y-o" id="work" data-off="0">'+nb('Seven projects, told as one week. It_took a_little longer.')+'</p>'+WEEK.map(day).join('')+
-        '<p class="y-t y-c" id="approach">'+nb('I stay on a_project until its Mondays are_boring.')+'</p>'+
+      return '<p class="y-t y-o" id="work" data-off="0">'+'Seven projects, told as one week.<br>It took a little longer.'+'</p>'+WEEK.map(day).join('')+
+        '<p class="y-t y-c" id="approach">'+'I stay on a project until<br>its Mondays are boring.'+'</p>'+
         '<section class="y-d y-z"><h2 class="y-n">The Monday <span>after.</span></h2><div class="y-st y-all" aria-hidden="true"><div class="y-cam"></div></div><p class="y-t y-e">Nothing to report.</p></section>'+
         '<dl class="y-cr"><div><dt>These days</dt><dd>On-site at L&amp;T_Finance, for Utilitarian_Labs</dd></div><div><dt>Also won</dt><dd>Smart Agro Hackathon 2023, national as_well</dd></div><div><dt>Spoke at</dt><dd>Microsoft Season of_AI, twice</dd></div><div><dt>Hosted</dt><dd>Three international IEEE conferences, about 900_people</dd></div></dl>'.replace(/_/g,'&nbsp;');
     },
