@@ -31,12 +31,12 @@
 
 /* ---- the rope's layer: as tall as the body, and in it a screen that sticks */
 .v-air{position:absolute;inset:calc(-1*var(--up,0px)) 0 0;z-index:3;pointer-events:none}
+.v-back{z-index:-1}                                                             /* the rope passes behind windows and words, he in front of them */
 .v-st{position:sticky;top:0;height:100vh}
 .v-x{position:absolute;top:0;right:var(--x);width:0}
 .v-rope{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round}
-.v-r1{stroke:var(--ink);stroke-width:2.6}
-.v-r2{stroke:#A9BDD8;stroke-width:1.1;stroke-dasharray:2.4 3.6;stroke-linecap:butt}
-.v-pin{fill:var(--ink)}
+.v-r1{stroke-width:2.6}
+.v-r2{stroke-width:1.1;stroke-dasharray:2.4 3.6;stroke-linecap:butt}
 .v-grab{position:absolute;right:calc(var(--x) - 26px);top:36vh;width:60px;height:128px;pointer-events:auto}
 .v-k{fill:var(--pale);stroke:var(--ink);stroke-width:1.7}
 .v-in{position:absolute;inset:0;z-index:3;pointer-events:none}
