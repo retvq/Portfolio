@@ -17,7 +17,7 @@
     {id:'devhack',ic:'flag',phone:'lr',wide:'rl',t:'Our college had no real hackathon, so three of us made one.'},
     {id:'crm',win:1,phone:'rr',wide:'rr',t:'I sat with their team first, then rebuilt the screen they sell with.'},
     {id:'rag',n:'Multi-modal<br>RAG',ic:'page',phone:'rl',wide:'lr',t:'Ask a PDF. It answers and shows you where it read that.'},
-    {id:'sih',n:'Smart India<br>Hackathon',win:1,phone:'ll',wide:'ll',t:'I came as a substitute and we won. Smart Agro, 2023, was the first.'},
+    {id:'sih',n:'Smart India<br>Hackathon',win:1,phone:'ll',wide:'ll',t:'I came as a substitute and we won. Smart Agro Hackathon 2023 was my first.'},
     {id:'',n:'L&amp;T Finance',ic:'check',phone:'ll',wide:'rr',t:'I’m on-site here now, for Utilitarian Labs. I like to sit next to the problem.'}
   ];
   var ON=['Nothing is on yet.','One is on.','Two are on.','Three are on.','Four are on.','Five are on.','Six are on.','Seven are on.','All eight are on.'];
@@ -50,12 +50,12 @@
 
     html:function(){
       return '<div class="ss"><header class="ss-h" id="work" data-off="0"><h2><span class="ss-c">Nothing is on yet.</span> <span>Tap where you want me.</span></h2></header>'+PLACES.map(ledge).join('')+
-        '<div class="ss-end"><p class="ss-e" aria-live="polite"></p><p class="ss-x">Also seen speaking at Microsoft Season of AI, twice, and hosting three IEEE conferences.</p></div><i class="ss-rope"></i></div>';
+        '<div class="ss-end"><p class="ss-x">Also seen speaking at Microsoft Season of AI, twice, and hosting three IEEE conferences.</p><p class="ss-e" aria-live="polite"></p></div><i class="ss-rope"></i></div>';
     },
 
     init:function(R){
       var box=R.querySelector('.ss'), L=[].slice.call(R.querySelectorAll('.ss-l')), rope=R.querySelector('.ss-rope'), quiet=Man.quiet, LAST=PLACES.length-1;
-      var G=[], here=0, goal=null, busy=false, dead=false, gen=0, sight=[], rested=0, scrolled=0, met=false, S=big()?90:66, Z=1, m, clock=0, wide=innerWidth;
+      var G=[], here=0, goal=null, busy=false, dead=false, gen=0, sight=[], rested=0, scrolled=0, met=false, hurry=false, S=big()?90:66, Z=1, m, clock=0, wide=innerWidth;
       function big(){ return innerWidth>=1000; }
       function s(){ return S/100; }
 
@@ -80,6 +80,7 @@
       var STOP={};
       async function step(p){ var g=gen, r=await p; if(dead||g!==gen) throw STOP; return r; }
       function wait(ms){ return step(new Promise(function(r){ setTimeout(r,ms); })); }
+      function look(ms){ return wait(hurry?ms*.35:ms); }                 // a moment to think, shorter when there is a long way to go
       function tween(ms,f){
         return step(new Promise(function(r){ var t0=0, g=gen; requestAnimationFrame(function go(n){ if(dead||g!==gen) return r(); t0=t0||n; var k=Math.min(1,(n-t0)/ms); f(k); if(k<1) requestAnimationFrame(go); else r(); }); }));
       }
@@ -89,7 +90,7 @@
         var q={}, k, p=Man.poses[name], h=m.point('hip'), d=m.at.dir; for(k in p) q[k]=p[k];
         delete q.on; q.hip=[(h[0]-x)/s()*d,(h[1]-y)/s()]; m.pose(q,0); m.place(x,y);
       }
-      function walk(x){ var d=Math.abs(x-m.at.x); return d<2?Promise.resolve():step(d>120?m.run(x):m.walk(x,{speed:S*1.25})); }
+      function walk(x){ var d=Math.abs(x-m.at.x); return d<2?Promise.resolve():step(d>120||hurry&&d>50?m.run(x):m.walk(x,{speed:S*1.25})); }
       function up(){ return m.at.pose==='sit'?step(m.play('standup',{ms:620})):Promise.resolve(); }
 
       // the rope is one straight line. It drops or flies up out of his hand, and goes when he has let go
@@ -125,13 +126,13 @@
         var k=s(), y0=A.y+16*k, y1=B.y-72*k;
         if(hidden){ throwRope(x,A.y,B.y,true); m.face(d); y0=Math.max(y0,v.t-S); m.pose('climb',0); m.place(x,y0); }
         else {
-          m.face(-d); m.look(x-d*20,B.y); await wait(360);
+          m.face(-d); m.look(x-d*20,B.y); await look(360);
           m.pose('crouch',240); await wait(170);
           throwRope(x,A.y,B.y,true,400); await wait(360);
           m.look(null); m.face(d); await wait(170);
           m.reach({near:[x,A.y+2],far:[x,A.y+2]}); m.pose('climb',430); m.place(x,y0,430); await wait(440);
         }
-        await tween(Math.max(500,(y1-y0)/S*235),function(t){
+        await tween(Math.max(500,(y1-y0)/S*(hurry?170:235)),function(t){
           var e=t<.2?t*t*2.2:t<.88?.088+(t-.2)*1.18:.8904+(1-Math.pow(1-(t-.88)/.12,2))*.1096, y=y0+(y1-y0)*Math.min(1,e);
           m.place(x,y); m.reach({near:[x,y-15*k],far:[x,y-3*k]});
         });
@@ -142,9 +143,9 @@
       // not so deep: down on his hands, and let go
       async function letDown(A,B,x,d){
         var k=s(), P=Man.poses.hang, f, y0;
-        m.face(-d); m.look(x-d*16,B.y); await wait(420); m.look(null); m.face(d); await wait(120);
+        m.face(-d); m.look(x-d*16,B.y); await look(420); m.look(null); m.face(d); await wait(120);
         await step(m.pose('crouch',280));
-        m.reach({near:[x,A.y],far:[x-d*5,A.y]}); await step(m.pose('hang',560)); m.reach(null); await wait(260);
+        m.reach({near:[x,A.y],far:[x-d*5,A.y]}); await step(m.pose('hang',560)); m.reach(null); await look(260);
         // from now on he is measured at his feet
         f={}; for(var q in P) f[q]=P[q]; f.on='feet';
         y0=m.point('hip')[1]+low(P)*k; m.pose(f,0); m.place(x,y0);
@@ -156,11 +157,11 @@
       // up: a rope, hand over hand, and the last bit is a pull
       async function climb(A,B,x,d){
         var k=s(), y0=A.y-72*k, y1=B.y+24*k, D=13*k;
-        m.face(d); m.look(x,B.y); await wait(260);
+        m.face(d); m.look(x,B.y); await look(260);
         m.pose('pointup',260); await wait(200); throwRope(x,B.y,A.y,false,360); await wait(330);
         m.look(null); m.pose('climb',300); m.place(x,y0,300); await wait(310);
         m.play('climbing',{ms:200});
-        await tween((y0-y1)/S*430,function(t){
+        await tween((y0-y1)/S*(hurry?330:430),function(t){
           var y=y0+(y1-y0)*t, u=(y0-y)/(2*D);
           function hand(o){ var c=u+o, n=Math.floor(c), q=c-n; return y0-6*k-2*D*(n-o+(q<.5?0:soft((q-.5)*2))); }
           m.place(x,y); m.reach({near:[x,Math.max(B.y,hand(0)-9*k)],far:[x,Math.max(B.y,hand(.5)-9*k)]});
@@ -173,7 +174,7 @@
       // nearly level: a jump
       async function leap(A,B,x0,x1,hidden){
         if(hidden) m.place(x0,A.y); else await walk(x0);
-        m.face(x1>x0?1:-1); m.look(x1,B.y); await wait(280); m.look(null);
+        m.face(x1>x0?1:-1); m.look(x1,B.y); await look(280); m.look(null);
         var h=Math.max(6,(A.y-B.y)*.5+10), p=m.play('jump',{ms:900,into:90});
         await wait(210);
         await tween(450,function(t){ m.place(x0+(x1-x0)*t,A.y+(B.y-A.y)*t*t-h*4*t*(1-t)); });
@@ -213,9 +214,9 @@
         if(busy||dead) return; busy=true; var g=gen;
         try{
           while(goal!=null){
-            if(goal!==here){ shortCut(); await hop(here,here+(goal>here?1:-1)); continue; }
-            var i=goal; goal=null;
-            if(!lit(i)){ await up(); await start(i); } else { await up(); await walk(G[i].spot); }
+            if(goal!==here){ shortCut(); hurry=Math.abs(goal-here)>1; await hop(here,here+(goal>here?1:-1)); continue; }
+            var i=goal, home=Math.abs(m.at.x-G[i].spot)<2; goal=null; hurry=false; await up();
+            if(!lit(i)) await start(i); else if(home) await step(m.play('nod')); else await walk(G[i].spot);      // it runs already, so he only says yes
           }
           m.face(-G[here].in); await wait(200); await step(m.play('sitdown'));
         } catch(x){ if(x!==STOP) throw x; }

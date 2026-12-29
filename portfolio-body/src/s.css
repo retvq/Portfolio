@@ -93,7 +93,7 @@
 /* ---- a laptop: the same eight across the whole width. The top of a ledge is its line, the name stands above it */
 @media (min-width:1000px){
   .body-s{--u:min(calc(100vw/1440),1.16px);--h:250px;--f:60px}
-  .ss{width:calc(1440*var(--u));height:2330px;margin:0 auto;padding:0}
+  .ss{width:calc(1440*var(--u));height:2660px;margin:0 auto;padding:0}
   .ss-h{position:absolute;left:calc(100*var(--u));top:0;padding:148px 0 0}
   .body-s .ss-h h2,.body-s .ss-e{font-size:clamp(56px,5vw,76px);line-height:1.02}
   .ss-l{position:absolute;margin:0;left:calc(var(--x)*var(--u));width:calc(var(--w)*var(--u));top:var(--y)}
@@ -106,15 +106,15 @@
   .ss-fl.ss-sm .ss-on{padding-left:140px}.ss-fl.ss-sm .ss-t{padding-left:78px}
   .body-s .ss-t p{font-size:17px}.body-s .ss-s{font-size:16px}
   .ss-1{--x:100;--w:490;--y:470px}.ss-2{--x:670;--w:320;--y:540px}.ss-3{--x:951;--w:389;--y:760px}.ss-4{--x:520;--w:470;--y:1000px;margin-right:0}
-  .ss-5{--x:100;--w:450;--y:1220px}.ss-6{--x:630;--w:360;--y:1290px}.ss-7{--x:951;--w:389;--y:1530px}.ss-8{--x:590;--w:400;--y:1800px}
+  .ss-5{--x:100;--w:450;--y:1220px}.ss-6{--x:630;--w:360;--y:1290px}.ss-7{--x:951;--w:389;--y:1530px}.ss-8{--x:590;--w:400;--y:1900px}
   .ss-end{position:absolute;left:calc(100*var(--u));bottom:0;padding:0 0 30vh}
-  .body-s .ss-x{font-size:17px;max-width:24em}
+  .body-s .ss-x{font-size:17px;max-width:25em;margin-bottom:110px}
 }
 
 /* ---- the end */
 @media (max-width:999px){.ss-end{padding:96px 24px 36vh}}
 .body-s .ss-e{font:400 clamp(36px,10.4vw,46px)/1.06 var(--se);letter-spacing:-.012em;color:var(--off);transition:color 1s ease}
 .ss-all .ss-e{color:var(--ink)}
-.body-s .ss-x{margin-top:16px;font-size:16px;line-height:1.45;color:var(--soft);max-width:19em}
+.body-s .ss-x{margin-bottom:92px;font-size:16px;line-height:1.45;color:var(--soft);max-width:19em}
 
 @media (prefers-reduced-motion:reduce){.ss-dot,.ss-t1,.ss-t2,.ss-t3{opacity:1}}
