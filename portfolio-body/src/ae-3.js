@@ -9,7 +9,7 @@ AE.part(42,{name:'stage',q:'Do you talk on stage too?',
 
 AE.part(44,{name:'approach',id:'approach',q:'How do you work?',
   a:'I talk to the people first and '+AE.tap('test the hardest part')+' before I promise anything. You see something working within days.',say:'It holds.',
-  act:async function(g,k){ if(!await g.hop(g.x,g.y,{high:34})) return false; if(!await g.wait(300)) return false; k.say('It holds.'); g.play('fold'); if(!await g.wait(1500)) return false; return true; }});
+  act:async function(g,k){ if(!await g.hop(g.x,g.y,{high:22})) return false; if(!await g.wait(300)) return false; k.say('It holds.'); g.play('fold'); if(!await g.wait(1500)) return false; return true; }});
 
 // the address is the phrase here: it opens the mail and he waves
 AE.part(46,{name:'contact',id:'contact',q:'How do I reach you?',a:'Write me a line. I answer.',
