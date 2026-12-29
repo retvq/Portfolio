@@ -65,9 +65,10 @@
         var above=page.getBoundingClientRect().top+scrollY, whole=above>innerHeight*1.5;      // whole: the header is there
         W=page.offsetWidth; H=innerHeight; LEN=page.offsetHeight; RX=q('.v-x').offsetLeft; SZ=W<761?74:98; U=SZ/100; HIP=47*U;
         HOME=W<761?H*.4:H*.38;
-        UP=whole?Math.round(W<760?H*1.04+66:H*1.1+98):0; page.style.setProperty('--up',UP+'px'); TOP=whole?-H*.34:H*.1;      // under the header the rope begins at the edge of its torn paper
+        UP=whole?Math.round(W<760?H*1.04+66:H*1.1+98):0; TOP=whole?-H*.34:H*.1;          // under the header the rope begins at the edge of its torn paper
+        page.style.setProperty('--up',UP+'px'); st.style.height=H+'px';
         GY=at(q('.v-ground'))[1]; END=GY-SZ*1.62;
-        seats=all('.v-m').map(function(m){ var p=at(m); return {x:p[0]+m.offsetWidth-SZ*.36,y:p[1]}; });
+        seats=all('.v-m').map(function(m,i){ var p=at(m); return {i:i,x:p[0]+m.offsetWidth-SZ*.36,y:p[1]}; });
         var S_=all('.v-s'); knots=[2,6,9].map(function(i){ return at(S_[i])[1]-H*.12; }).concat(END+9);
         shoves=all('.v-nb').map(function(e){ var p=at(e); return {e:e.lastChild,x:p[0]+e.offsetWidth,y:p[1]+e.offsetHeight*.55}; }).filter(function(w){ return w.x>RX-SZ*.75; });
         names=all('h2,h3').map(function(e){ var p=at(e); return {x:p[0]+Math.min(e.offsetWidth,SZ*3),y:p[1]+e.offsetHeight*.5,test:!!e.closest('#approach')}; });
@@ -125,7 +126,7 @@
         S.yv-=230*Math.tanh(d*.19/230); S.xv-=34*Math.tanh(d*.028/34);
         for(k=clamp(Math.round(dt*120),1,8),i=0;i<k;i++) step(1/120);
         if(mode==='rope'){ bumps(); u=tb+S.y; }
-        act(n,dt); draw(); 
+        act(n,dt); draw();
         return !still()||mode==='on'||mode==='fall'||Math.abs(rest-restTo)>.004||Math.abs(cosy-cosyTo)>.004||Math.abs(sip-sipTo)>.004||aim!==aimTo;
       }
 
@@ -152,11 +153,11 @@
         if(mode==='rope'){
           if(speed>14){ aim=aimTo=0; if(restTo) wake(); man.look(RX-10,u-lo+(v>0?SZ*2.2:-SZ*2.2)); }
           else if(aim!==aimTo) aim+=clamp(aimTo-aim,-130*dt,130*dt);              // on his way to a window, hand over hand
-          else if(!idle&&n-moved>420){ idle=1; t1=later(settle,60); }
+          else if(!idle&&n-moved>420&&tb<END-1){ idle=1; t1=later(settle,60); }
           // the upper edge of a window comes by at the height of his seat
-          if(speed<460) seats.forEach(function(s){ if(mode==='rope'&&s!==left&&Math.abs(s.y-u-HIP)<18) off(s); });
-          if(left&&Math.abs(left.y-u-HIP)>SZ*1.3) left=null;
-          if(tb>=END-1&&speed<14&&Math.abs(S.y)<8&&GY-scr<H*.96&&!idle.f) { if(n-moved>620) drop(); }
+          if(speed<460) seats.forEach(function(s){ if(mode==='rope'&&s.i!==left&&Math.abs(s.y-u-HIP)<18) off(s); });
+          if(left!==null&&Math.abs(seats[left].y-u-HIP)>SZ*1.3) left=null;
+          if(tb>=END-1&&speed<14&&Math.abs(S.y)<8&&GY-scr<H*.96&&n-moved>450) drop();
         }
         else if(mode==='seat'){ var y=seat.y-scr; if(y<H*.2||y>H*.8||speed>1000) on(); }
         else if(mode==='on'){ u=yl+lo; if(n-ease1>300){ mode='rope'; S.y=u-tb; S.yv=0; was=null; kick(0,-26,.6); } }
@@ -168,7 +169,7 @@
       function settle(){
         if(mode!=='rope') return;
         var mid=scr+H*.42, best=names.reduce(function(a,b){ return Math.abs(b.y-mid)<Math.abs(a.y-mid)?b:a; });
-        var near=seats.filter(function(s){ var y=s.y-scr; return s!==left&&y>H*.24&&y<H*.74&&Math.abs(s.y-u-HIP)<H*.34; })[0];
+        var near=seats.filter(function(s){ var y=s.y-scr; return s.i!==left&&y>H*.24&&y<H*.74&&Math.abs(s.y-u-HIP)<H*.34; })[0];
         man.look(best.x,best.y-lo);
         if(near&&tb<END-1){ aimTo=near.y-HIP-tb; Site.kick(); return; }
         if(best.test&&!tested){ tested=true; tug(); return; }
@@ -193,13 +194,13 @@
       }
       function on(){                                                             // back: into the screen that sticks, and to the rope
         var a=man.at, y=clamp(a.y-lo-(mode==='ground'?SZ*1.05:HIP),SZ*.4,Math.min(H-SZ*.6,END-lo));
-        man.place(a.x,a.y-lo); st.appendChild(man.el); left=seat; mode='on'; ease1=last; yl=y; aim=aimTo=0;
+        man.place(a.x,a.y-lo); st.appendChild(man.el); left=mode==='seat'?seat.i:null; mode='on'; ease1=last; yl=y; aim=aimTo=0;
         man.look(null); man.face(1); man.pose({hip:[-6,46],lean:4,head:-10,arm:[166,12],arm2:[150,24],leg:[30,52],leg2:[4,40]},290); man.place(RX,y,290); Site.kick();
       }
       // the end of the rope: a look down, and he lets go
       var fell=0, fy=0;
       function drop(){ wake(); mode='wait'; man.face(-1); man.look(RX-SZ*.1,GY-lo); later(function(){
-          if(mode!=='wait') return; if(goal()<END-1){ mode='rope'; return; }
+          if(mode!=='wait') return; if(goal()<END-1){ mode='rope'; S.y=u-tb; was=null; Site.kick(); return; }
           mode='fall'; fell=last; fy=u+SZ*.98; inn.appendChild(man.el); man.reach(null); man.look(null); own.hip=[own.hip[0],own.hip[1]-98]; man.pose(own,0); man.place(RX-SZ*.05,fy); man.pose({lean:4,head:14,arm:[168,8],arm2:[150,16],leg:[16,26,-24],leg2:[-6,32,-24]},180); kick(0,16,0);
         },640); }
       function falling(n){
@@ -215,7 +216,7 @@
 
       // ---------- drawing
       function draw(){
-        var held=mode==='rope'||mode==='wait', a=Math.max(-UP-lo,-H*.6), hy=(held?u:tb)-lo, e=Math.min(END+9-lo,H+50), far=Math.max(e-hy,20), i, s, p, w, h;
+        var held=mode==='rope'||mode==='wait', a=Math.max(-UP-lo,-H*.6), hy=(held?u:tb)-lo, e=Math.min(END+9-lo,H+150), far=Math.max(e-hy,20), i, s, p, w, h;
         N[0]=[a,0,0]; N[1]=[hy,S.x,0]; N[2]=[hy+far*.46,S.x+(S.b1-S.x)*Math.min(1,far/200),0]; N[3]=[hy+far,S.x+(S.b2-S.x)*Math.min(1,far/200),0];
         N[0][2]=S.x/(hy-a)*(held?1:.5)-S.xv*.0002; N[1][2]=(S.x/(hy-a)+(N[2][1]-S.x)/(far*.46))*.5; N[2][2]=(N[3][1]-S.x)/far; N[3][2]=(N[3][1]-N[2][1])/(far*.54);
         for(s='M'+f(RX)+' '+f(a),i=0;i<3;i++){
@@ -264,8 +265,9 @@
       var timers=[]; function later(g,ms){ var t=setTimeout(g,ms); timers.push(t); return t; }
 
       size(); measure(); tb=u=goal(); if(!man) mode='none'; if(quiet&&man) calm(); else { S.y=-H*.26; u=tb+S.y; draw(); Site.kick(); }      // he comes down into the picture
-      return {frame:frame,size:function(){ size(); tb=null; was=null; if(man&&(mode==='seat')) man.place(seat.x,seat.y); },
-        kill:function(){ timers.forEach(clearTimeout); if(man) man.kill(); },S:S,kick:kick,see:function(){ return {mode:mode,v:v,u:u,lo:lo,tb:tb,rest:rest,cosy:cosy,aim:aim}; }};
+      return {frame:frame,size:function(){ if(page.offsetWidth===W&&page.offsetHeight===LEN) return;      // only a phone's address bar
+          size(); tb=null; was=null; if(mode==='seat'){ seat=seats[seat.i]; man.place(seat.x,seat.y); } if(mode==='ground') man.place(RX-SZ*.05,GY); },
+        kill:function(){ timers.forEach(clearTimeout); if(man) man.kill(); }};
     }
   };
 })();
