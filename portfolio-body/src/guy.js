@@ -119,7 +119,7 @@ window.Guy=(function(){
       if(quiet){ this.x=x; this.y=y; this.dirty=true; wake(); return Promise.resolve(true); }
       if(Math.abs(x-this.x)<3) return Promise.resolve(true);
       if(!o.moon) this.face(s>0?'right':'left');
-      return new Promise(function(r){ me.mv={x:x,x0:me.x,y0:me.y,y:y,g:o.ground,st:st,s:s,v:me.v||0,top:META.clips[st].v*me.k*(o.speed||1),go:false,through:o.through,done:r}; wake(); });
+      return new Promise(function(r){ me.mv={x:x,x0:me.x,y0:me.y,y:y,g:o.ground,st:st,s:s,v:Math.abs(me.v||0),top:META.clips[st].v*me.k*(o.speed||1),go:false,through:o.through,done:r}; wake(); });
     },
     // goes at a speed in px a second until told otherwise (drive(0) stops him). He picks walk, jog or sprint himself
     drive:function(v,o){ if(!this.dr){ this.halt(); this.sat=null; } this.dr={v:v||0,hold:!!(o&&o.hold)}; wake(); return this; },
@@ -191,7 +191,7 @@ window.Guy=(function(){
         }
       } else if(!this.dr){ this.v=0; this.gs=null; }
       // ---- flights, pushes, the climb
-      if(this.fl){ var f=this.fl; f.k=Math.min(1,f.k+ms/f.ms); var tt=f.k*f.ms/1000; this.x=f.x0+f.dx*f.k; this.y=f.y0-(Math.sqrt(2*f.top*f.g)*tt-f.g*tt*tt/2); this.lift=1; live=true; if(f.k>=1){ this.fl=null; this.x=f.x0+f.dx; this.y=f.y0+f.dy; this.lift=0; f.done(true); } }
+      if(this.fl){ var f=this.fl; f.k=Math.min(1,f.k+ms/f.ms); var tt=f.k*f.ms/1000; this.x=f.x0+f.dx*f.k; this.y=f.y0-(Math.sqrt(2*f.top*f.g)*tt-f.g*tt*tt/2); this.lift=1; live=true; if(f.k>.26&&!f.a&&f.ms>380){ f.a=1; this.L.push({c:'air',t:.3,k:0,f:1000/(f.ms*.34),r:1,loop:1}); } if(f.k>=1){ this.fl=null; this.x=f.x0+f.dx; this.y=f.y0+f.dy; this.lift=0; f.done(true); } }
       if(this.sl&&this.sl.length){ live=true; this.sl=this.sl.filter(function(s){ if(s.late>0){ s.late-=ms; return true; } var p=ease(s.k); s.k=Math.min(1,s.k+ms/s.ms); var n=ease(s.k)-p; me.x+=s.x*n; me.y+=s.y*n; if(s.k>=1) s.done(true); return s.k<1; }); }
       // ---- the layers of movement
       for(i=0;i<this.L.length;i++){ a=this.L[i]; var c=META.clips[a.c]; a.t+=dt*a.r*this.rate; if(a.k<1) a.k=Math.min(1,a.k+dt*a.f); if(a.r) live=true;
