@@ -14,7 +14,7 @@
       say:'It hears the whole meeting and writes each person their own minutes.'},
     {f:'First I sit with the people who’ll use_it. Then_I_build.',id:'approach'},
     {id:'crm',n:'Real estate CRM',p:[['Real estate',3518,19],['CRM',1604,40]],l:[['Real estate CRM',5357,19]],
-      say:'I built it in Frappe, next door to their Salesforce. They chose it.'},
+      say:'A client had Salesforce. I built this next door, and they chose it.'},
     {id:'utildraw',n:'UtilDraw',p:[['Util',1206,22],['Draw',1860,19]],l:[['UtilDraw',3130,22]],
       say:'You describe a flowchart. It draws three, and you pick one.'},
     {f:'Why the visitor card? I work on-site at L&amp;T Finance, for Utilitarian Labs.'},
@@ -25,7 +25,7 @@
     {f:'That was 2024. In 2023 I won another national one, Smart Agro Hackathon.'},
     {id:'rag',n:'RAG',p:[['RAG',1368,19]],l:[['Multi-modal RAG',5966,14]],
       say:'Ask a PDF a question. It answers with a finger on <span class="x-line">the line.</span>'},
-    {f:'I’ve also spoken at Microsoft Season of AI, twice, and hosted three international IEEE conferences.',last:1}
+    {end:['I’ve also spoken at','Microsoft Season of AI, twice,','and hosted three','international IEEE conferences']}      // its full stop is as big as he is
   ];
   var wide=matchMedia('(min-width:761px) and (min-aspect-ratio:9/10)');
 
@@ -40,12 +40,13 @@
   }
   function word(w){
     var rows=wide.matches?w.l:w.p;
-    return '<section class="x-w x-'+w.id+'" data-w="'+w.id+'"><h2 class="x-n"><button class="x-b" data-go="'+w.id+'" aria-label="'+w.n+', the whole story" aria-haspopup="dialog">'+
+    return '<section class="x-w x-'+w.id+'" data-w="'+w.id+'"><h2 class="x-n"><button class="x-b" data-go="'+w.id+'" aria-label="'+w.n+', the story" aria-haspopup="dialog">'+
       rows.map(function(r){ return '<span class="x-l" style="--k:'+r[1]/1000+';--b:'+r[2]/1000+'">'+letters(w.id,r[0])+'<i></i></span>'; }).join(' ')+'</button></h2><div class="x-h" aria-hidden="true"></div>'+
-      '<p class="x-t">'+w.say+'</p><button class="x-s" data-story="'+w.id+'" aria-label="The whole story of '+w.n+'">The whole story'+Site.ico.arr+'</button></section>';
+      '<p class="x-t">'+w.say+'</p><button class="x-s" data-story="'+w.id+'" aria-label="The story of '+w.n+'">The story'+Site.ico.arr+'</button></section>';
   }
   function fact(w){ return '<p class="x-f"'+(w.id?' id="'+w.id+'"':'')+'>'+w.f.replace(/_/g,'&nbsp;')+'</p>'; }
-  function page(){ return '<div class="x-page" id="work" data-off="0">'+WORDS.map(function(w){ return w.f?fact(w):word(w); }).join('')+'<div class="x-end" data-w="end" aria-hidden="true"><i class="x-dot"></i><div class="x-h x-on"></div></div></div>'; }
+  function end(w){ return '<div class="x-end" data-w="end"><p class="x-f">'+w.end.join('<br>')+'<i class="x-dot"></i></p><div class="x-h x-on" aria-hidden="true"></div></div>'; }
+  function page(){ return '<div class="x-page" id="work" data-off="0">'+WORDS.map(function(w){ return w.f?fact(w):w.end?end(w):word(w); }).join('')+'</div>'; }
 
   // ---------- where he lives: the letter (counted without the spaces) and how tall he is there, on a phone and on a laptop.
   // Under 1 it is a share of the letters' size: there he has to fit the letter
@@ -191,7 +192,7 @@
         // the one thing: the word misses a letter. He comes in late, and is the letter
         sih:{
           on:function(S,been){ if(been) PLAY.sih.be(S); },
-          be:function(S){ if(!S.m) S.man(113,0,LETTER); S.m.alive(false); S.letter=true; },
+          be:function(S){ if(!S.m) S.man(113,0,LETTER); S.letter=true; },                     // a pose of his own: he only blinks
           enter:function(S,first){
             if(S.m) return;
             S.later(function(){

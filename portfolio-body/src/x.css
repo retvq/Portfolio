@@ -3,7 +3,7 @@
    --b  the white before its first letter, in em     --t  the sentence     --m  the margin     --air  what lies between two things
    A line of letters is as tall as its capitals: line-height .72, and its foot is the baseline.
    .x-h is where the little man lives: behind the letters, or before them (x-on) */
-.body-x{--v:1vh;--m:24px;--w:min(100vw - 2*var(--m),62*var(--v));--t:25px;--air:calc(28*var(--v));--gap:22px;overflow:hidden}
+.body-x{--v:1vh;--m:24px;--w:min(100vw - 2*var(--m),62*var(--v));--t:min(25px,6.9vw);--dot:min(64px,16vw);--air:calc(28*var(--v));--gap:22px;overflow:hidden}
 @supports (height:1svh){.body-x{--v:1svh}}
 .x-page{width:var(--w);margin:0 auto;padding-top:max(96px,15*var(--v))}
 
@@ -46,13 +46,14 @@
 .x-line::before{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:.06em;height:.36em;background:var(--sun);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.4,0,.2,1) .45s}
 .x-held .x-line::before{transform:none}
 
-/* the end of the last sentence */
-.x-end{position:relative;height:calc(150px + 10*var(--v))}
-.x-dot{position:absolute;left:0;bottom:calc(10*var(--v));width:64px;height:64px;border-radius:50%;background:var(--ink)}
+/* the full stop of the last sentence. It stands on the line and does not push it down */
+.x-end{position:relative;padding-top:60px;margin-bottom:calc(24*var(--v))}
+.body-x .x-end .x-f{white-space:nowrap;max-width:none;margin:0}
+.x-dot{display:inline-block;width:var(--dot);height:var(--dot);margin:calc(-1*var(--dot)) 0 0 5px;border-radius:50%;background:var(--ink)}
 
 /* ---- a laptop: every word is one line, as wide as the page is meant to be. The sentence stands under the letter he lives in (--at) */
 @media (min-width:761px) and (min-aspect-ratio:9/10){
-  .body-x{--w:min(100vw - 160px,1240px,150*var(--v));--t:32px;--air:calc(36*var(--v));--gap:30px}
+  .body-x{--w:min(100vw - 160px,1240px,150*var(--v));--t:32px;--dot:88px;--air:calc(36*var(--v));--gap:30px}
   .x-page{padding-top:max(130px,18*var(--v))}
   .body-x .x-t,.body-x .x-f{max-width:15.5em}
   .body-x .x-t{margin-top:40px;margin-left:var(--at,0px)}
@@ -60,6 +61,6 @@
   .body-x .x-t{width:fit-content}
   .body-x .x-meetingiq .x-t{max-width:15.5em;margin-top:calc(.0615*var(--w) + 30px)}
   .x-f:nth-of-type(odd){margin-left:auto}
-  .x-dot{width:92px;height:92px}
+  .x-end{padding-top:90px}
   .x-sheet{width:18px;height:23px}
 }
