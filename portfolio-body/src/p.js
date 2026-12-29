@@ -58,6 +58,16 @@
       function line(i){ return up(rows[i].gap); }                              // the line under a name
       function lane(){ return W.clientWidth-parseFloat(getComputedStyle(W).paddingRight)-size*.44; }      // where he stands when he works: at the right end
 
+      // where he waits: the free middle of a line. His back stays clear of the name and the small word over it, his legs of those under it
+      function middle(i,j){
+        var b=W.getBoundingClientRect(), lo=0, hi=1e9;
+        [[rows[i],.17,.19],[rows[j],.36,.05]].forEach(function(q){
+          if(!q[0]) return; var n=q[0].b.querySelector('.p-n').getBoundingClientRect().right-b.left, w=q[0].b.querySelector('.p-q').getBoundingClientRect().left-b.left;
+          lo=Math.max(lo,n+q[1]*size); hi=Math.min(hi,w-q[2]*size);
+        });
+        return lo<hi?(lo+hi)/2:hi;
+      }
+
       // ---------- the gap. g: from the line in his hands to his feet. w: what hangs under his feet
       function set(i,g,w){
         var r=rows[i]; if(Math.abs(r.g-g)+Math.abs(r.w-w)<.02) return; r.g=g; r.w=w; r.gap.style.height=(g+w).toFixed(2)+'px';
@@ -72,7 +82,8 @@
       }
       function picture(w){ return 'sc/'+w.sky+(matchMedia('(max-aspect-ratio:9/10)').matches?'-p':'-w')+'.webp'; }
       function tell(i,is){ var r=rows[i]; r.b.setAttribute('aria-expanded',is); r.li.classList.toggle('open',is); if(is) r.gap.classList.add('in'); }
-      function hush(i,j){ rows.forEach(function(r,n){ r.li.classList.toggle('hush',n===i||n===j); }); }      // a quiet word makes room for him
+      function hush(i){ rows.forEach(function(r,n){ r.li.classList.toggle('hush',n===i); }); }
+      function ends(i){ return !rows[i].li.nextElementSibling; }                 // the last one of its list      // a quiet word makes room for him
 
       // ---------- time. f gets 0 to 1. The promise says false when something newer has begun
       function run(ms,f,still){
@@ -104,7 +115,7 @@
 
       // The lift: [the gap, hip x, hip above the feet, lean, head, near hand x, far hand x], in hundredths of his height. Down at the
       // line, up to the chest, a dip to get under it, and out. His arms follow by themselves, because his hands are on the line
-      var LIFT=[[0,-13,17,74,-46,9,3],[18,-12,26,58,-36,9,3],[38,-7,36,36,-22,8,3],[54,-4,40.5,14,-6,2,8],[64,-3,35,5,-2,-11,12],[78,-1,34,3,0,-14,14],[93,0,43,0,8,-14,15]];
+      var LIFT=[[0,-13,17,74,-46,9,3],[18,-12,26,58,-36,9,3],[38,-7,36,36,-22,8,3],[54,-4,40.5,14,-6,2,8],[64,-3,35,5,-2,-13,14],[78,-1,34,3,0,-17,16],[93,0,43,0,8,-17,17]];
       // the posture for a gap of g px under the line at y, his feet on the lower one. sag: how far his knees give. foot: one foot is off the ground
       function lift(x,y,g,o){
         o=o||{};
@@ -198,7 +209,7 @@
         rows.forEach(function(r,n){ if(n!==i&&(r.g||r.w||n===prev)){ tell(n,false); if(m||n===prev||r.g) shut(n); } });
         if(prev===i){                                                            // the same one again: he lets go
           open=-1; tell(i,false); var y=line(i); shut(i);
-          if(m){ hush(i,i+1); if(await leap(lane(),y,still)) await settle(y,still); }
+          if(m){ var x=middle(i,ends(i)?-1:i+1); hush(); if(await leap(x,y,still)) await settle(y,still,x); }
           return;
         }
         if(m) m.look(null);
@@ -221,12 +232,17 @@
       }
 
       // ---------- company. He sits where you can see him: when you have scrolled away and stand still, he comes after you.
-      // From above he drops in, from below he climbs up. If he is holding something open for you, he stays there and holds it
+      // From above he drops in, from below he climbs up. What he holds open he holds for as long as you can see any of it
       function follow(){
-        if(!m||quiet||!here||open>=0||dead||P) return;
-        var top=W.getBoundingClientRect().top, y=m.at.y+top, l;
-        if(y>90&&y<innerHeight-40) return;
-        l=lines().filter(function(e){ var v=e.y+top; return v>150&&v<innerHeight-120; }); if(!l.length) return;
+        if(!m||quiet||!here||dead||(open<0&&P)) return;
+        var top=W.getBoundingClientRect().top, y=m.at.y+top, bar=innerWidth<760?60:78, l, i=open;
+        if(i>=0){
+          var g=rows[i].gap.getBoundingClientRect(); if(g.bottom>bar+40&&g.top<innerHeight-60) return;
+          job++; open=-1; tell(i,false); y=g.top; P=null; if(!lines().some(function(e){ var v=e.y+top; return v>150&&v<innerHeight-90&&e.i!==i; })) { open=i; tell(i,true); pickAgain(); return; }
+          shut(i); top=W.getBoundingClientRect().top; m.reach(null);
+        }
+        else if(y>bar+size*.75&&y<innerHeight-30) return;
+        l=lines().filter(function(e){ var v=e.y+top; return v>150&&v<innerHeight-90; }); if(!l.length) return;
         l=l.filter(function(e){ return e.top; })[0]||l[0];
         if(y>=innerHeight-40) climb(l); else drop(l,-top);
       }
@@ -234,8 +250,8 @@
         return tops.map(function(e){ return {y:up(e),top:1,e:e}; }).concat(rows.map(function(r,i){ return {y:line(i),i:i}; }));
       }
       async function drop(l,screen){
-        var me=++job, still=function(){ return me===job&&!dead; }, x=l.top?seat(l.e):lane();
-        m.look(null); P=loose(x,screen-60,FALL); hush(l.top?rows.findIndex(function(r){ return l.e.contains(r.li); }):l.i+1);
+        var me=++job, still=function(){ return me===job&&!dead; }, x=place(l);
+        m.look(null); P=loose(x,screen-60,FALL); hush();
         if(await leap(x,l.y,still)) await settle(l.y,still,x);
       }
 
@@ -248,12 +264,13 @@
       window.addEventListener('click',menu,true);
 
       // ---------- arriving. Two hands on the line, then hair and eyes, a look round, and up. Until his legs come over he is behind the paper
-      function seat(e){ return e===tops[0]?W.clientWidth*(innerWidth<760?.555:.6):e===tops[1]?W.clientWidth*.62:W.clientWidth*.5; }
+      function seat(e){ return e===tops[0]?W.clientWidth*(innerWidth<760?.555:.6):e===tops[1]?W.clientWidth*.66:W.clientWidth*.5; }
+      function place(l){ return l.top?seat(l.e):middle(l.i,ends(l.i)?-1:l.i+1); }
       async function climb(l){
-        var me=++job, still=function(){ return me===job&&!dead; }, y=l.y, x=l.top?seat(l.e):lane(), e=m.el, cut=null;
+        var me=++job, still=function(){ return me===job&&!dead; }, y=l.y, x=place(l), e=m.el, cut=null;
         function hide(k){ cut=k; e.style.clipPath=k>=1?'':'inset(-50% -50% '+((1-k)*40).toFixed(1)+'% -50%)'; }
         P=null; m.reach(null); m.look(null); turnTo(1); m.place(x,y); m.pose('hang',0); hide(0); e.style.opacity='1';
-        hush(l.top?rows.findIndex(function(r){ return l.e.contains(r.li); }):l.i+1);
+        hush();
         var W1=[[0,0],[.1,.02],[.3,.46],[.62,.47],[.86,.8],[1,1]];                // when he is how far in the clip
         await run(2500,function(k){
           var i=1; while(k>W1[i][0]) i++; var c=mix(W1[i-1][1],W1[i][1],soft((k-W1[i-1][0])/(W1[i][0]-W1[i-1][0])));
@@ -279,7 +296,7 @@
       if(quiet){ rows.forEach(function(r,i){ build(i); tell(i,true); set(i,full,under(i)); }); if(m) m.pose('sit',0); }
 
       return {
-        frame:function(){ arrive(); if(scrollY!==frame.y){ frame.y=scrollY; clearTimeout(later); later=setTimeout(follow,420); } return false; },
+        frame:function(){ arrive(); if(scrollY!==frame.y){ frame.y=scrollY; clearTimeout(later); later=setTimeout(follow,300); } return false; },
         size:function(){ measure(); if(open>=0){ job++; pickAgain(); } },
         kill:function(){ dead=true; job++; clearTimeout(later); clearTimeout(menu.t); window.removeEventListener('click',menu,true); if(m) m.kill(); }
       };
