@@ -4,17 +4,18 @@
    .hh-d    large words   .hh-n a name   .hh-t text
    From back to front: wall, light (0), grain of the wall (1), things (2). Only opacity and transform ever move. */
 
-.body-h .hh{position:relative;isolation:isolate;overflow-x:clip;--gap:17svh;
-  background:linear-gradient(#EAF1F8 0,#D6DBE6 150svh,#DDDADE 50%,#CFD5E3 calc(100% - 240svh),#EAF1F8 calc(100% - 90svh))}      /* the evening goes on while you walk */
+.body-h .hh{position:relative;isolation:isolate;overflow-x:clip;--gap:17svh;--out:30svh;
+  background:linear-gradient(#EAF1F8 0,#C9D1E4 72svh,#CECDDB 46%,#C1C9E0 calc(100% - 170svh),#C3CBE1 calc(100% - var(--out)),#EAF1F8)}      /* the evening comes in under the header and stays until the footer */
 .body-h .hh::before{content:'';position:absolute;inset:0;z-index:1;background:url(grain.webp) 0 0/240px;opacity:.42;pointer-events:none}
+/* and the grain ends softly */
+.body-h .hh::after{content:'';position:absolute;left:0;right:0;bottom:0;height:200px;z-index:1;background:linear-gradient(rgba(234,241,248,0),#EAF1F8);pointer-events:none}
 .body-h .hh-s{padding:var(--gap) 24px}
 .body-h .hh-w,.body-h .hh-f{position:relative}
 .body-h .hh-r,.body-h .hh-l,.body-h .hh-d,.body-h .hh-w>.hh-t,.body-h .hh-st ul{position:relative;z-index:2}
 
 /* ---------- words: three sizes */
 .body-h .hh-d{font:400 50px/1 var(--se);letter-spacing:-.012em;text-wrap:balance}
-.body-h .hh-d em.sc{color:#1466A2;letter-spacing:0}
-.body-h .hh-o em.sc,.body-h .hh-end em.sc{display:block;padding-left:.12em}
+.body-h .hh-d em.sc{display:block;padding-left:.12em;color:#145E98;letter-spacing:0}
 .body-h .hh-n{font:400 26px/1.1 var(--se)}
 .body-h button.hh-b{font:inherit}
 .body-h .hh-t{font:400 16px/1.45 var(--sa);color:var(--soft);text-wrap:balance}
@@ -24,11 +25,11 @@
   background:url(sc/h-light.webp) center/100% 100% no-repeat,radial-gradient(50% 42% at 50% 42%,rgba(255,240,208,.75),rgba(255,240,208,0));opacity:0;transition:opacity 1.7s cubic-bezier(.4,0,.3,1)}
 .body-h .hh-p.on .hh-f::before,.body-h .on:not(.hh-p)>.hh-w::before{opacity:1;transition-duration:.95s}
 
-/* out of the light, words and labels step back too, as far as they can still be read easily */
-.body-h .hh-d,.body-h .hh-n,.body-h .hh-t{opacity:.74;transition:opacity 1.5s ease}
-.body-h .hh-d{opacity:.82}
-.body-h .hh-t{opacity:.95}
-.body-h .on .hh-d,.body-h .on .hh-n,.body-h .on .hh-t{opacity:1}
+/* out of the light, large words and names step back too, as far as they can still be read easily */
+.body-h .hh-d,.body-h .hh-n{opacity:.74;transition:opacity 1.5s ease}
+.body-h .hh-d{opacity:.6}
+.body-h .hh-o .hh-d,.body-h .hh-end .hh-d{opacity:.82}      /* their script is a lighter blue already */
+.body-h .on .hh-d,.body-h .on .hh-n{opacity:1}
 
 /* ---------- a painting */
 .body-h .hh-f{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -49,9 +50,15 @@
 .body-h .hh-m{position:absolute;z-index:1}
 .body-h .hh-m .win{position:absolute;inset:0}
 .body-h .hh-m .bar b{display:none}      /* the label next to it says the name */
+/* the tower of the first painting, after hours: everybody has gone home, one window is still lit. The picture itself is a tower by day (covers-calm.js) */
+.body-h .hh-crm .q-tow rect{fill:#4A639B}
+.body-h .hh-crm .q-tow polygon{fill:#354C82}
+.body-h .hh-crm .q-tow rect[fill^=url]{fill:#566FA8}
+.body-h .hh-crm .q-tow rect[fill="#B4CFE7"]{fill:#7288BC}
+.body-h .hh-crm .q-tow rect[fill="#F6FAFE"]{fill:#3B528A}
 
 /* ---------- the label next to it */
-.body-h .hh-l{width:268px;padding:14px 16px 16px;background:#DFE4ED;border-radius:2px;box-shadow:0 1px 1px rgba(24,44,86,.16)}
+.body-h .hh-l{width:268px;padding:14px 16px 16px;background:#D6DCE8;border-radius:2px;box-shadow:0 1px 1px rgba(24,44,86,.16)}
 .body-h .hh-l::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#FFFEFB;box-shadow:0 1px 1px rgba(24,44,86,.14),0 5px 10px -3px rgba(24,44,86,.24);opacity:0;transition:opacity 1.5s ease}
 .body-h .on .hh-l::before{opacity:1}
 .body-h .hh-l .hh-t{margin-top:5px}
@@ -69,25 +76,26 @@
 .body-h .hh-p .hh-l{margin-top:26px}
 .body-h .hh-s:not(.hh-p){--lw:150vw;--lh:max(230%,72svh);--lt:-16svh}
 
-.body-h .hh-utilpulse{--h:min(430px,52svh)}
-.body-h .hh-utilpulse .hh-m{left:8%;right:8%;top:33%;bottom:9%}
+.body-h .hh-crm{--h:min(430px,52svh)}
+.body-h .hh-crm .hh-m{left:9%;right:9%;top:34%;bottom:-4%}
 
 .body-h .hh-meetingiq{--h:min(290px,36svh);--lw:270%;--lh:230%;--lt:-52%}
 .body-h .hh-meetingiq .hh-f{width:240px;margin-left:auto}
 .body-h .hh-meetingiq .hh-m{left:9%;right:9%;top:20%;bottom:20%}
 
-.body-h .hh-crm{--h:232px;--lh:280%;--lt:-66%}
-.body-h .hh-crm .hh-m{left:14%;right:14%;top:17%;bottom:-6%}
-.body-h .hh-crm .hh-l{margin-left:auto}
+.body-h .hh-utilpulse{--h:232px;--lh:280%;--lt:-66%}
+.body-h .hh-utilpulse .hh-m{left:14%;right:14%;top:17%;bottom:13%}
+.body-h .hh-utilpulse .hh-l{margin-left:auto}
 
 .body-h .hh-sih{--h:min(500px,57svh);--lw:250%;--lh:175%;--lt:-32%}
-.body-h .hh-sih .hh-f{width:276px}
+.body-h .hh-sih .hh-f,.body-h .hh-sih .hh-l{width:276px}
 .body-h .hh-sih .hh-m{left:9%;right:9%;top:50%;bottom:11%}
 
 .body-h .hh-q .hh-t{margin-top:22px;max-width:19em}
 /* the footer closes in over the last screen, so the last words get some wall below them and can be read first */
 .body-h .hh-end{padding-bottom:36svh}
-.body-h:has(+#ft .f1) .hh-end{padding-bottom:50svh}      /* footer 1 begins with large words of its own */
+.body-h:has(+#ft .f1) .hh-end{padding-bottom:50svh}      /* footer 1 begins with large words of its own, on a pale ground */
+.body-h:has(+#ft .f1) .hh{--out:52svh}
 .body-h .hh-end .hh-t{margin:0 0 26px}
 
 /* the place where a picture is missing: the wall behind it never saw the sun */
@@ -98,8 +106,7 @@
 .body-h .hh-g .hh-w i+i{left:auto;right:22%}
 
 /* the three names that are left */
-.body-h .hh-st{padding-top:32svh;padding-bottom:34svh}
-.body-h .hh-st .hh-t{margin-top:22px}
+.body-h .hh-st{padding-top:32svh;padding-bottom:24svh}
 .body-h .hh-st ul{margin-top:26px}
 .body-h .hh-st .hh-b{display:flex;align-items:center;min-height:56px}
 
@@ -109,11 +116,11 @@
   .body-h .hh-d{font-size:76px}
   .body-h .hh-t{font-size:17px}
   .body-h .hh-l{width:290px}
-  .body-h .hh-utilpulse{--h:min(620px,50svh)}
+  .body-h .hh-crm{--h:min(620px,50svh)}
   .body-h .hh-meetingiq{--h:min(420px,38svh)}
   .body-h .hh-meetingiq .hh-f{width:340px}
   .body-h .hh-meetingiq .hh-l{margin-left:calc(100% - 340px - 60px)}
-  .body-h .hh-crm{--h:340px}
+  .body-h .hh-utilpulse{--h:340px}
   .body-h .hh-sih{--h:min(660px,56svh)}
   .body-h .hh-sih .hh-f{width:380px}
   .body-h .hh-s:not(.hh-p){--lw:110vw}
@@ -138,8 +145,8 @@
   .body-h .hh-o .hh-w{padding-left:12%;--lx:34%}
   .body-h .hh-o .hh-t{margin-top:30px}
 
-  .body-h .hh-utilpulse{--h:min(590px,64svh);--w:min(calc(var(--h)*1.42),calc(100vw - 2*var(--m) - 322px))}
-  .body-h .hh-utilpulse .hh-m{left:15%;right:15%;top:27%;bottom:10%}
+  .body-h .hh-crm{--h:min(590px,64svh);--w:min(calc(var(--h)*1.42),calc(100vw - 2*var(--m) - 322px))}
+  .body-h .hh-crm .hh-m{left:17%;right:17%;top:26%;bottom:-3%}
 
   .body-h .hh-meetingiq{--h:min(430px,48svh);--w:calc(var(--h)*.86);--lw:280%;--lh:215%;--lt:-42%}
   .body-h .hh-meetingiq .hh-w{flex-direction:row-reverse;margin-right:9%}
@@ -148,10 +155,10 @@
   .body-h .hh-how .hh-w{padding-left:20%}
   .body-h .hh-q .hh-t{margin-top:30px}
 
-  .body-h .hh-crm{--h:min(420px,46svh);--w:min(100%,calc(var(--h)*2.3));--lw:150%;--lh:215%;--lt:-42%}
-  .body-h .hh-crm .hh-w{flex-direction:column;align-items:flex-end;gap:30px}
-  .body-h .hh-crm .hh-l{align-self:flex-start;margin-left:calc(100% - var(--w))}
-  .body-h .hh-crm .hh-m{left:24%;right:24%;top:16%;bottom:-6%}
+  .body-h .hh-utilpulse{--h:min(420px,46svh);--w:min(100%,calc(var(--h)*2.3));--lw:150%;--lh:215%;--lt:-42%}
+  .body-h .hh-utilpulse .hh-w{flex-direction:column;align-items:flex-end;gap:30px}
+  .body-h .hh-utilpulse .hh-l{align-self:flex-start;margin-left:calc(100% - var(--w))}
+  .body-h .hh-utilpulse .hh-m{left:26%;right:26%;top:15%;bottom:13%}
 
   .body-h .hh-g .hh-l{width:290px}
   .body-h .hh-g .hh-w{width:min(390px,46svh);min-width:330px;height:min(470px,54svh);margin:0 0 0 14%;--lw:800px}
@@ -160,9 +167,8 @@
   .body-h .hh-sih .hh-w{margin-left:min(36%,calc(100% - var(--w) - 350px))}
   .body-h .hh-sih .hh-l{width:318px}
 
-  .body-h .hh-st{padding-top:32svh;padding-bottom:42svh}
+  .body-h .hh-st{padding-top:32svh;padding-bottom:27svh}
   .body-h .hh-st .hh-w{padding-left:8%;--lx:40%}
-  .body-h .hh-st .hh-t{margin-top:30px}
   .body-h .hh-st ul{margin-top:34px;display:flex;gap:64px}
 
   .body-h .hh-end{padding-bottom:40svh}
