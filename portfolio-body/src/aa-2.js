@@ -3,7 +3,7 @@
   function beside(o){ // the window stands on a line, he on the same line in the free third. side 1: he is right, -1: left
     var r=o.side>0;
     return {name:o.name,
-      html:function(){ return '<div class="aa-out">'+AA.win(o.id,o.sky,o.set,r?'aa-wl':'aa-wr')+'</div><div class="aa-line"></div><div class="aa-col aa-under"><h2 class="aa-h">'+o.h+'</h2><p class="aa-t">'+o.t+'</p>'+AA.more(o.id,o.b)+'</div>'; },
+      html:function(){ return '<div class="aa-out"><div class="aa-slot '+(r?'aa-wl':'aa-wr')+'">'+AA.win(o.id,o.sky,o.set)+'</div></div><div class="aa-line"></div><div class="aa-col aa-under"><h2 class="aa-h">'+o.h+'</h2><p class="aa-t">'+o.t+'</p>'+AA.more(o.id,o.b)+'</div>'; },
       floor:function(k){ return k.box('.aa-line').t; }, from:'there', dir:'you',
       x:o.x||function(k){ return spot(k,o.side); },
       init:function(el,k){ AA.up(k,'.aa-win'); return {}; }, play:o.play};
@@ -11,18 +11,19 @@
   function spot(k,s){ if(k.W()<1000) return k.W()*(s>0?.84:.16); var b=k.box('.aa-out'); return s>0?b.l+560+130:b.r-560-130; }
   function on(g,k){ return k.here()&&k.g===g; }
   function up(g){ g.look(g.x,-120); }
+  function drop(k,o){ if(!Guy.quiet&&!k.one('.aa-win').__down) k.later(500,function(){ AA.puff(k,k.one('.aa-slot')); }); o.dust=false; return AA.drop(k,'.aa-win',o); }      // the dust lies at the foot of its place
   function mid(k){ var b=k.box('.aa-line'), w=k.W(); return [w*.5,b.t-70]; }
 
   Hood.part('aa',20,beside({name:'utilpulse',id:'utilpulse',sky:'day',side:1,h:'UtilPulse',
     t:'Two of us built it from zero. It shows how a workday really goes, and about 100 people use it every day.',b:'How we counted the hours',
     play:async function(g,k){ if(!await AA.come(g,k)) return; up(g); if(!await g.wait(300)) return;
-      await AA.drop(k,'.aa-win',{}); if(!on(g,k)) return;
+      await drop(k,{}); if(!on(g,k)) return;
       if(!await g.wait(400)) return; g.look.apply(g,mid(k)); if(!await g.wait(800)) return; g.look('you'); }}));
 
   Hood.part('aa',22,beside({name:'meetingiq',id:'meetingiq',sky:'white',side:-1,h:'MeetingIQ',
     t:'It writes the minutes and sends each person their own tasks, about two minutes after an hour-long call. I built it by myself.',b:'Why it has four backups',
     play:async function(g,k){ if(!await AA.come(g,k)) return; up(g); if(!await g.wait(300)) return;
-      await AA.drop(k,'.aa-win',{}); if(!on(g,k)) return; g.look('you');
+      await drop(k,{}); if(!on(g,k)) return; g.look('you');
       if(!await g.wait(300)) return; await g.play('yes',{back:true}); }}));
 
   Hood.part('aa',24,beside({name:'crm',id:'crm',sky:'gold',side:1,h:'Real estate CRM',
@@ -69,7 +70,7 @@
     play:async function(g,k){ if(!await AA.come(g,k)) return; var e=k.one('.aa-win');
       if(e.__down){ e.style.transform='none'; g.look('you'); return; }
       up(g); if(!await g.wait(300)) return;
-      await AA.drop(k,'.aa-win',{end:-4}); if(!on(g,k)){ e.style.transform='none'; return; }
+      await drop(k,{end:-4}); if(!on(g,k)){ e.style.transform='none'; return; }
       k.later(1700,function(){ e.style.transition='transform .5s ease'; e.style.transform='none'; });
       if(!await g.wait(400)) return; g.look.apply(g,mid(k)); g.face(-50); g.play('crouch'); if(!await g.wait(2100)) return;
       g.play('idle'); g.look(null); if(!await g.wait(350)) return; if(!await g.face('you')) return; g.look('you'); }}));
