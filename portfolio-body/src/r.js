@@ -13,7 +13,7 @@
     'If it was a_flowchart, [utildraw|UtilDraw] draws three. If nobody read the PDF, [rag|Multi-modal RAG] did. '+
     'One client was paying =sag=heavy fees for Salesforce. I_put a_[crm|real estate CRM] next to_it. (crm) They went with mine. '+
     'I_=sit=sit with people first. The code can wait. Three of_us started [devhack|DevHack], a_36-hour hackathon. '+
-    'I_have won two national ones, Smart_Agro and the [sih|Smart India Hackathon]. (sih) I_joined the second as a_last-minute substitute. Late =toe=nights. '+
+    'I_have won two national ones, Smart_Agro and, as a_last-minute substitute, the [sih|Smart India Hackathon]. (sih) Late =toe=nights. '+
     'Now I_work at L&amp;T_Finance, on-site, for Utilitarian_Labs. I_like to finish things';
 
   function project(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
@@ -88,9 +88,9 @@
         words.forEach(function(w){ if(!w.win){ w.u0=at(w.l,w.x0); w.u1=Math.min(total,at(w.l,w.x1)); } });
         first=at(lines[0],lines[0].x0+size*.12);
         // the page: longer than the text, so that a finger's way is a walk and not a race
-        long=Math.round(Math.min((lines[lines.length-1].f-lines[0].f)*2.3,H*6.4));
+        long=Math.round(Math.min((lines[lines.length-1].f-lines[0].f)*2.3,H*5.8));
         if(quiet){ still(); return; }
-        box.style.height=long+Math.round(H*.55)+H+'px';     // half a screen more at the end, where the text holds still for the last full stop
+        box.style.height=long+H*2+'px';     // a screen more at the end, where the text holds still for the last full stop
         spot.style.top=Math.round(scrollFor(words.filter(function(w){ return w.j==='sit'; })[0].u0+size))+'px';
         // the camera: his own height on the path, softened over a line or so. At first the text stands still and he walks down to the middle by himself
         var n=Math.ceil(long/STEP)+1, y=[], k, r=Math.round(long/lines.length*.95/STEP), sum=0, t=[];
