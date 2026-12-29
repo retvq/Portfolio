@@ -1,6 +1,7 @@
 /* Body w, "Wet paint". Empty windows on paper, a cradle on two ropes, and the skies that are rolled in. Three sizes of type: --h --n and the text.
    --m the margin    --k how tall a window is    --t where it waits under the bar while it is being painted    --x how much longer than itself it waits there */
-.body-w{--v:1vh;--m:24px;--k:clamp(330px,52*var(--v),470px);--t:92px;--x:calc(29*var(--v));--h:clamp(46px,13.4vw,58px);--n:34px;--p:17px;--gap:calc(20*var(--v))}
+.body-w{--v:1vh;--m:24px;--k:clamp(320px,48*var(--v),440px);--t:92px;--x:calc(37*var(--v));--h:clamp(46px,13.4vw,58px);--n:34px;--p:17px;--gap:calc(16*var(--v))}
+.w-utilpulse{--x:calc(46*var(--v))}
 @supports (height:1svh){.body-w{--v:1svh}}
 .w{position:relative;padding:0 var(--m)}
 .body-w .w-h{font:400 var(--h)/1.02 var(--se);letter-spacing:-.012em;text-wrap:balance}
@@ -9,7 +10,7 @@
 .body-w .w-n button{min-height:44px;text-align:left;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.16em;transition:text-decoration-color .3s ease}
 @media (hover:hover){.body-w .w-n button:hover{text-decoration-color:currentColor}}
 
-.w-open{padding:max(96px,13*var(--v)) 0 44px}
+.w-open{padding:max(96px,14*var(--v)) 0 56px}
 .w-open .w-p{margin-top:14px}
 .w-job{padding-bottom:var(--gap)}
 .w-t{padding-top:36px}
@@ -24,7 +25,7 @@
 .w-on .w-m{opacity:1;transform:none;transition:transform .55s cubic-bezier(.2,.75,.2,1) .16s,opacity .08s linear}
 .w-m .win{position:absolute;inset:0;border-radius:12px}
 .w-m .win .bar>*,.w-m .win .scr{opacity:0;transition:opacity .15s ease}
-.w-on .w-m .win .bar>*,.w-on .w-m .win .scr{opacity:1;transition:opacity .7s ease .6s}
+.w-on .w-m .win .bar>*,.w-on .w-m .win .scr{opacity:1;transition:opacity .3s ease .1s}
 
 /* ---- the cradle: two ropes over the edge, a plank, a roller as long as a lane, and him */
 .w-cr{position:absolute;left:0;top:0;width:100%;height:0;z-index:5;pointer-events:none}
@@ -48,18 +49,19 @@
 
 /* ---- between the windows */
 .w-seat{position:relative;height:calc(17*var(--v))}
-.w-say{padding:0 0 calc(34*var(--v))}
+.w-say{padding:0 0 calc(19*var(--v))}
 .w-say .w-h{margin-top:56px}
 .w-say .w-p{margin-top:14px}
-.w-dry{padding:calc(6*var(--v)) 0 calc(24*var(--v))}
+.w-dry{padding:0 0 calc(14*var(--v))}
+.w-dry .w-h{margin-top:48px}
 .w-dry ul{margin-top:26px}
 .w-dry li+li{margin-top:16px}
 .body-w .w-dry button{display:flex;align-items:center;gap:0;min-height:64px;text-decoration:none}
 .w-s{flex:none;width:140px;height:76px;margin:-6px -2px -6px -18px}
-.w-now{padding-bottom:calc(36*var(--v))}
+.w-now{padding-bottom:calc(17*var(--v))}
 .w-now .w-n{margin-top:52px}
 .w-now .w-p,.w-end .w-p{margin-top:8px}
-.w-last{height:calc(26*var(--v))}
+.w-last{height:calc(17*var(--v))}
 .body-w .w-sign{position:relative;font:400 28px/1.1 var(--se);text-align:center;width:max-content;margin:30px auto calc(17*var(--v));padding:11px 20px 13px;border:1.5px solid var(--ink);border-radius:3px;background:#FBFDFF;
   transform-origin:50% -30px;opacity:0;transform:translate3d(0,-22px,0) rotate(-5deg);transition:opacity .2s ease}
 .w-sign::before,.w-sign::after{content:'';position:absolute;top:-30px;height:29px;width:1.5px;background:var(--ink);opacity:.75;left:18px}
@@ -70,7 +72,8 @@
 @media (max-width:375px){.body-w{--n:31px}.w-s{width:116px}}
 
 @media (min-width:761px){
-  .body-w{--w:min(1000px,100vw - 160px);--m:calc((100vw - var(--w))/2);--k:clamp(380px,56*var(--v),560px);--t:118px;--x:calc(52*var(--v));--h:clamp(60px,5.6vw,84px);--n:44px;--p:19px;--gap:calc(24*var(--v))}
+  .body-w{--w:min(1000px,100vw - 160px);--m:calc((100vw - var(--w))/2);--k:clamp(380px,56*var(--v),560px);--t:118px;--x:calc(58*var(--v));--h:clamp(60px,5.6vw,84px);--n:44px;--p:19px;--gap:calc(18*var(--v))}
+  .w-utilpulse{--x:calc(62*var(--v))}
   .w-m{left:27%;right:27%;top:19%;bottom:15%}
   .w-t{padding-top:44px}
   .w-dry ul{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}

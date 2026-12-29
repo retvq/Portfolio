@@ -37,7 +37,7 @@
         job(JOBS[0],0)+job(JOBS[1],1)+
         '<section class="w-say" id="approach"><div class="w-seat" data-does="tea"></div><h2 class="w-h">I start with the worst&nbsp;wall.</h2><p class="w-p">Whatever is most likely to go wrong goes first, while there is time to fix&nbsp;it.</p></section>'+
         job(JOBS[2],2)+job(JOBS[3],3)+
-        '<section class="w-dry"><h2 class="w-h">Already dry.</h2><ul>'+DRY.map(function(d){ return '<li class="w-n"><button data-story="'+d[0]+'"><canvas class="w-s" data-s="'+d[2]+'" aria-hidden="true"></canvas><span>'+d[1]+'</span></button></li>'; }).join('')+'</ul></section>'+
+        '<section class="w-dry"><div class="w-seat"></div><h2 class="w-h">Already dry.</h2><ul>'+DRY.map(function(d){ return '<li class="w-n"><button data-story="'+d[0]+'"><canvas class="w-s" data-s="'+d[2]+'" aria-hidden="true"></canvas><span>'+d[1]+'</span></button></li>'; }).join('')+'</ul></section>'+
         '<section class="w-now"><div class="w-seat" data-does="type"></div><h3 class="w-n">My day job is at L&amp;T&nbsp;Finance</h3><p class="w-p">On-site, for Utilitarian&nbsp;Labs.</p></section>'+
         '<section class="w-end"><h3 class="w-n">Two national wins so&nbsp;far</h3><p class="w-p">Smart Agro came first, in&nbsp;2023. I’ve also spoken twice at Microsoft Season of&nbsp;AI and hosted three IEEE&nbsp;conferences.</p>'+
           '<div class="w-seat w-last"></div><p class="w-sign">Dry by Monday.</p></section>'+
@@ -49,7 +49,7 @@
       var quiet=Covers.quiet, box=root.querySelector('.w'), cr=root.querySelector('.w-cr'), deck=root.querySelector('.w-deck'), roll=root.querySelector('.w-roll');
       function all(q,r){ return [].slice.call((r||root).querySelectorAll(q)); }
       var ropes=all('.w-r'), hooks=all('.w-hook'), arm=roll.querySelector('.w-arm'), nap=roll.querySelector('.w-nap'), sign=root.querySelector('.w-sign');
-      var dpr=Math.min(2,window.devicePixelRatio||1), size=72, OM=40, RIDE=460, SPEED=560, dead=false, timers=[];
+      var dpr=Math.min(2,window.devicePixelRatio||1), size=72, OM=40, RIDE=460, SPEED=560, FIN=.46, dead=false, timers=[];
       var met=0, way=[], s=0, to=0, v=0, prev=0, host=null, hung=null, mood='', since=0, naps=0, wake=0;
       function clamp(k,a,b){ return k<a?a:k>b?b:k; }
       function soft(k){ k=clamp(k,0,1); return k*k*(3-2*k); }
@@ -61,14 +61,14 @@
         way.push(f?{e:e,f:f,c:f.querySelector('canvas'),job:JOBS[way.filter(function(p){ return p.f; }).length],lanes:null,d:-1,drips:[]}:{e:e,f:null,does:e.getAttribute('data-does')});
       });
       function measure(){
-        var small=innerWidth<761, p, i; size=small?72:96; OM=Math.round(size*.54); RIDE=size*6.4; SPEED=size*9;
+        var small=innerWidth<761, p, i; size=small?72:96; OM=Math.round(size*.54); RIDE=size*6.4; SPEED=size*8; FIN=small?.46:.6;
         var side=1, at=0;                                    // the side he starts from: where he ended before
         for(i=0;i<way.length;i++){
           p=way[i]; p.s0=at; p.side=side;
           p.w=p.e.clientWidth; p.r0=9; p.r1=p.w-9;
           if(p.f){
-            p.h=p.f.offsetHeight; p.n=Math.max(3,Math.round(p.h/(size*1.24))); p.lane=p.h/p.n; p.t=parseFloat(getComputedStyle(p.f).top)||0; p.extra=p.e.offsetHeight-p.h;
-            p.run=p.r1-p.r0; p.low=size*1.15; p.len=p.n*p.run+(p.n-1)*p.low; if(p.n%2) side=-side;
+            p.h=p.f.offsetHeight; p.n=3; p.lane=p.h/p.n; p.t=parseFloat(getComputedStyle(p.f).top)||0; p.extra=p.e.offsetHeight-p.h;
+            p.run=p.r1-p.r0; p.low=p.lane*.8; p.len=p.n*p.run+(p.n-1)*p.low; if(p.n%2) side=-side;
             if(!p.img) load(p); else if(p.bw!==p.w||p.bh!==p.h) build(p);
           } else { p.h=p.e.offsetHeight; p.len=0; }
           at=p.s1=p.s0+p.len; at+=RIDE;
@@ -106,9 +106,10 @@
       // ---------- where the page says he should be
       function aim(){
         var H=innerHeight, k=0, i, t=way.map(function(p){ return p.e.getBoundingClientRect().top; });
-        for(i=1;i<way.length;i++) if(t[i]<H*(way[i].f?.7:.74)) k=i;
+        function foot(q,i){ return q.f?q.f.getBoundingClientRect().bottom:t[i]+q.h; }
+        for(i=1;i<way.length;i++) if(t[i]<H*(way[i].f?.7:.74)||(k===i-1&&foot(way[k],k)<165&&t[i]+(way[i].f?way[i].lane:way[i].h)<H*.97)) k=i;
         var p=way[k]; if(!p.f) return p.s0;
-        var a=Math.min(H*.47,way[0].e.offsetTop); return p.s0+clamp((a-t[k])/((a-p.t+p.extra)*.88),0,1)*p.len;
+        var a=k?H*.55:Math.min(H*.47,way[0].e.offsetTop); return p.s0+clamp((a-t[k])/(a-p.t+p.extra*FIN),0,1)*p.len;
       }
 
       // ---------- the paint
@@ -137,7 +138,7 @@
       function stroke(p,j,w,k,ix,iy){
         var h=p.lane+2*OVER, c=sheet(w,h), g=c.g, r=Covers.rnd(31+j*17+p.job.id.length*131), y, i;
         var rough=p.rough||1; function noise(n,a){ a*=rough; var l=[]; for(var q=0;q<=n+1;q++) l.push((r()-.5)*2*a); return function(t){ var f=t*n, b=Math.floor(f), e=f-b; e=e*e*(3-2*e); return l[b]+(l[b+1]-l[b])*e; }; }
-        var a1=noise(5,5), a2=noise(26,2.6), a3=noise(44,1), b1=noise(5,5), b2=noise(26,2.6), b3=noise(44,1), t1=noise(8,1.7), t2=noise(90,.7), u1=noise(8,1.7), u2=noise(90,.7);
+        var a1=noise(5,5), a2=noise(26,2.6), a3=noise(44,1), b1=noise(5,5), b2=noise(26,2.6), b3=noise(44,1), t1=noise(8,3.2), t2=noise(90,.7), u1=noise(8,3.2), u2=noise(90,.7);
         g.fillStyle='#000';
         // the body, its two long edges a little uneven
         g.beginPath(); g.moveTo(PAD+p.r0+10,h/2);
@@ -160,7 +161,7 @@
         g.globalAlpha=1; g.globalCompositeOperation='source-in';
         g.drawImage(p.img,PAD+ix,OVER-j*p.lane+iy,p.img.width*k,p.img.height*k);
         // where two lanes lie on each other there is a little more paint
-        if(j){ g.globalCompositeOperation='source-atop'; var lg=g.createLinearGradient(0,OVER-6,0,OVER+7); lg.addColorStop(0,'rgba(11,46,99,.10)'); lg.addColorStop(1,'rgba(11,46,99,0)'); g.fillStyle=lg; g.fillRect(0,OVER-8,w,16); }
+        if(j){ g.globalCompositeOperation='source-atop'; var lg=g.createLinearGradient(0,OVER-6,0,OVER+7); lg.addColorStop(0,'rgba(11,46,99,.05)'); lg.addColorStop(1,'rgba(11,46,99,0)'); g.fillStyle=lg; g.fillRect(0,OVER-8,w,16); }
         return c;
       }
       // the small dry ones: one pass each
@@ -209,7 +210,7 @@
       function hold(o,dt){
         var f, a, b;
         if(!grip){ var p=m.hand(), q=m.hand(true); grip={k:0,a:[p[0]-o.M,p[1]],b:[q[0]-o.M,q[1]]}; }
-        grip.k=Math.min(1,grip.k+dt*5.5); var k=soft(grip.k); arm.classList.remove('w-idle'); f=turnArm(o,k); a=[f*size*.17,hy]; b=[f*size*.25,hy];
+        grip.k=Math.min(1,grip.k+dt*7.5); var k=soft(grip.k); arm.classList.remove('w-idle'); f=turnArm(o,k); a=[f*size*.17,hy]; b=[f*size*.25,hy];
         m.reach({near:[o.M+grip.a[0]+(a[0]-grip.a[0])*k,grip.a[1]+(a[1]-grip.a[1])*k],far:[o.M+grip.b[0]+(b[0]-grip.b[0])*k,grip.b[1]+(b[1]-grip.b[1])*k]});
         return grip.k<1;
       }
@@ -218,19 +219,19 @@
       var idle=0;
       function quietly(o){
         clearTimeout(idle); mood='look'; strike('stand',260);
-        var p=o.p, end=!p.f||s>=p.s1-1; m.face(end?o.side:o.face);
+        var p=o.p, end=!p.f||s>=p.s1-1; if(end) drop(o); m.face(end?o.side:o.R>o.M?1:-1);
         if(end&&p.f) m.look(p.w/2,-p.h*.4); else m.look(o.M-o.face*60,-size*1.7);
         idle=later(function(){
           if(end||naps%2){ mood='sit'; pose='sit'; drop(o); if(end) m.face(o.side); m.play('sitdown'); if(p.does==='type') idle=later(function(){ pose='typing'; m.look(null); m.prop('laptop'); m.play('typing'); },1000);
             if(p.does==='tea') idle=later(function cup(){ var drink=pose!=='cup'; if(pose==='sit') m.prop('tea'); pose=drink?'cup':'held'; m.pose(drink?CUP:HELD,520); m.look(null); idle=later(cup,drink?1500:3000); },1500); }
           else { mood='tea'; drop(o); m.look(null); m.prop('tea'); strike('sip',420); idle=later(function sip(){ if(mood!=='tea') return; strike(pose==='sip'?'stand':'sip',420); idle=later(sip,pose==='sip'?1500:2300); },1700); }
           naps++;
-        },end?1100:1900);
+        },end?620:1700);
       }
       // he is called back to work: up first, then on
       function up(){
         clearTimeout(idle); m.look(null); m.prop(null);
-        if(mood==='sit'){ m.play('standup',{ms:300,into:60}); pose='stand'; wake=performance.now()+240; }
+        if(mood==='sit'){ m.play('standup',{ms:300,into:60}); pose='stand'; wake=performance.now()+210; }
         mood='';
       }
 
@@ -238,14 +239,15 @@
         var p=o.p, y=o.y, a=0, h=p.f||p.e;
         if(o.q){                                             // between two places: from the foot of one to the first lane of the next
           var q=o.q, off=q.e.getBoundingClientRect().top-(p.f?p.e.getBoundingClientRect().bottom-p.h:p.e.getBoundingClientRect().top), y1=off+(q.f?q.lane:q.h);
-          y=p.h+(y1-p.h)*o.e; a=0;
-          if(o.ride>.86){ h=q.f||q.e; y-=off; a=-off*(1-soft((o.ride-.86)/.14)); }      // he has arrived: the ropes are taken after him
+          y=p.h+(y1-p.h)*o.e; a=y-size*1.3;                    // on the way only a short end of rope shows above the plank: never a rope through words
+          a=o.ride<.5?a*soft(o.ride/.14):a+(off-a)*soft((o.ride-.86)/.14);
+          if(o.ride>.86){ h=q.f||q.e; y-=off; a-=off; }
         }
         if(h!==host){ host=h; h.appendChild(cr); }
         deck.style.transform='translate3d(0,'+y.toFixed(2)+'px,0)';
         ropes.forEach(function(r){ r.style.transform='translate3d(0,'+a.toFixed(1)+'px,0) scaleY('+((y-a)/1000).toFixed(4)+')'; });
         hooks.forEach(function(k){ k.style.transform='translate3d(0,'+a.toFixed(1)+'px,0)'; });
-        cr.classList.toggle('w-free',!!(!p.f||(o.q&&!o.q.f&&o.ride>.86)));      // no edge up there to hang a hook on
+        cr.classList.toggle('w-free',!!(!p.f||(o.q&&o.ride>.02&&!(o.q.f&&o.ride>.95))));      // no edge up there to hang a hook on
         sign.classList.toggle('w-in',quiet||(o.q||p)===way[way.length-1]&&(!o.q||o.ride>.94));
         roll.style.transform='translate3d('+o.R.toFixed(2)+'px,0,0)';
         var c=o.q&&o.ride>.5?o.i+1:o.i; while(c&&!way[c].job) c--; var col=way[c].job; if(col!==hung){ hung=col; nap.style.fill=WET[col.sky]; }
@@ -283,7 +285,9 @@
         if(met===2){ met=3; if(mood==='sit'&&s<1) up(); }
         var lag=to-s, far=Math.abs(lag), go=far>1.2, d0=s;
         if(go&&(mood==='sit'||mood==='tea'||mood==='look')) up();
+        var ready=grip&&grip.k>=1;
         if(n<wake){ v*=.8; more=true; }
+        else if(go&&!ready){ v=0; more=true; }                // he takes the handle first, then the roller moves
         else {
           var want=Math.min(far*5.5,SPEED+Math.max(0,far-SPEED*1.1)*5)*(lag<0?-1:1); v+=(want-v)*Math.min(1,dt*11);
           if(!go&&Math.abs(v)<SPEED*.05){ s=to; v=0; } else { s+=v*dt; if((to-s)*lag<0){ s=to; v=0; } }
@@ -291,6 +295,7 @@
         var o=where(s); show(o,dt);
         way.forEach(function(p){ if(!p.f||!p.lanes) return; var d=clamp(s-p.s0,0,p.len); if(draw(p,d,dt)) more=true; lamp(p); });
         if(Math.abs(s-d0)>.02){ act(o,s>=d0?1:-1,dt); since=0; more=true; }
+        else if(n>=wake&&go&&!ready){ m.place(o.M,0); strike('stand',120); m.face(o.R>o.M?1:-1); hold(o,dt); since=0; }
         else if(n>=wake&&!mood){ if(act(o,1,dt)) since=0; since+=dt; if(since>.22) quietly(o); else more=true; }
         return more||go;
       }
