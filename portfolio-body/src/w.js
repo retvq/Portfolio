@@ -127,33 +127,34 @@
         p.c.width=Math.ceil(w*dpr); p.c.height=Math.ceil((p.h+PAD+LOW)*dpr); p.lanes=[]; p.drips=[];
         for(j=0;j<p.n;j++) p.lanes.push(stroke(p,j,w,k,ix,iy));
         // two slow drips: one that the next lane paints over, and one that stays below the window
-        [[Math.max(0,p.n-3),.3,20],[p.n-1,.71,30],[p.n-1,.36,15]].forEach(function(a,i){
+        [[Math.max(0,p.n-3),.3,22],[p.n-1,.78,29],[p.n-1,.62,13]].forEach(function(a,i){
           var x=p.r0+(p.run)*a[1], y=(a[0]+1)*p.lane, px=[74,155,216]; try{ px=p.lanes[a[0]].g.getImageData(Math.round((x+PAD)*dpr),Math.round((p.lane+OVER-8)*dpr),1,1).data; }catch(e){}
-          p.drips.push({j:a[0],x:x,y:y,max:a[2],l:quiet?a[2]:0,w:i===1?3.4:2.6,c:'rgb('+px[0]+','+px[1]+','+px[2]+')'});
+          p.drips.push({j:a[0],x:x,y:y,max:a[2],l:quiet?a[2]:0,w:i===1?3.4:2.6,c:'rgb('+Math.round(px[0]*.93)+','+Math.round(px[1]*.95)+','+Math.round(px[2]*.97)+')'});
         });
       }
       function stroke(p,j,w,k,ix,iy){
         var h=p.lane+2*OVER, c=sheet(w,h), g=c.g, r=Covers.rnd(31+j*17+p.job.id.length*131), y, i;
         function noise(n,a){ var l=[]; for(var q=0;q<=n+1;q++) l.push((r()-.5)*2*a); return function(t){ var f=t*n, b=Math.floor(f), e=f-b; e=e*e*(3-2*e); return l[b]+(l[b+1]-l[b])*e; }; }
-        var a1=noise(5,5), a2=noise(34,3.6), b1=noise(5,5), b2=noise(34,3.6), t1=noise(9,1.8), t2=noise(60,1), u1=noise(9,1.8), u2=noise(60,1);
+        var a1=noise(5,5), a2=noise(26,2.6), a3=noise(44,1), b1=noise(5,5), b2=noise(26,2.6), b3=noise(44,1), t1=noise(8,1.7), t2=noise(90,.7), u1=noise(8,1.7), u2=noise(90,.7);
         g.fillStyle='#000';
-        // the body: row by row, each with ends of its own
-        g.fillRect(PAD+p.r0+12,OVER-5,p.run-24,h-2*OVER+10);
-        for(y=OVER-5;y<h-OVER+5;y+=1){
-          var t=y/h, l=PAD+p.r0-4+a1(t)+a2(t)-(r()>.9?r()*13:0), e=PAD+p.r1+4+b1(t)+b2(t)+(r()>.9?r()*13:0);
-          g.fillRect(l,y,PAD+p.r0+13-l,1.6); g.fillRect(PAD+p.r1-13,y,e-PAD-p.r1+13,1.6);
+        // the body, its two long edges a little uneven
+        g.beginPath(); g.moveTo(PAD+p.r0+10,h/2);
+        for(i=0;i<=130;i++) g.lineTo(PAD+p.r0+10+i/130*(p.run-20),OVER-7.4-t1(i/130)-t2(i/130));
+        for(i=130;i>=0;i--) g.lineTo(PAD+p.r0+10+i/130*(p.run-20),h-OVER+7.4+u1(i/130)+u2(i/130));
+        g.fill();
+        // its two ends, hair by hair: here and there a few hairs go on after the others have run dry
+        for(y=OVER-7;y<h-OVER+7;y+=1){
+          var t=y/h, z=Math.min(1,Math.min(y-OVER+7,h-OVER+7-y)/9), l=3+a1(t)+a2(t)+r()*2.4+Math.max(0,a3(t)-.45)*20*r()-(1-z)*9, e=3+b1(t)+b2(t)+r()*2.4+Math.max(0,b3(t)-.45)*20*r()-(1-z)*9;
+          g.fillRect(PAD+p.r0-l,y,l+14,1.5); g.fillRect(PAD+p.r1-14,y,e+14,1.5);
         }
-        // its long edges are not ruled: thin pieces above and below
-        for(i=0;i<w;i+=3){
-          var q=i/w; if(i<PAD+p.r0+3||i>PAD+p.r1-6) continue;
-          var up=2.4+t1(q)+t2(q)+(r()>.94?2.5:0), dn=2.4+u1(q)+u2(q)+(r()>.94?2.5:0); g.fillRect(i,OVER-5-up,3.4,up+1); g.fillRect(i,h-OVER+4,3.4,dn+1);
-        }
+        // and a few loose threads of paint along the edges
+        for(i=0;i<16;i++) g.fillRect(PAD+p.r0+r()*p.run*.9,(i%2?OVER-9.6-r()*2:h-OVER+8.6+r()*2),10+r()*46,.6+r()*.7);
         // the grain of the roller, thicker where a stroke begins and ends
         g.globalCompositeOperation='destination-out'; var pt=g.createPattern(nubs(),'repeat');
-        g.fillStyle=pt; g.globalAlpha=.3; g.fillRect(0,0,w,h);
-        [[0,1],[w,-1]].forEach(function(s){ for(i=0;i<5;i++){ g.globalAlpha=.34; g.fillRect(s[1]>0?0:w-PAD-14-i*11,0,PAD+14+i*11,h); } });
+        g.fillStyle=pt; g.globalAlpha=.17; g.fillRect(0,0,w,h);
+        [[0,1],[w,-1]].forEach(function(s){ for(i=0;i<5;i++){ g.globalAlpha=.24; g.fillRect(s[1]>0?0:w-PAD-14-i*11,0,PAD+14+i*11,h); } });
         g.fillStyle='#000';
-        for(i=0;i<22;i++){ g.globalAlpha=.05+r()*.13; g.fillRect(PAD+r()*p.w,OVER+r()*(h-2*OVER),30+r()*p.w*.5,.6+r()*.9); }
+        for(i=0;i<22;i++){ g.globalAlpha=.04+r()*.11; g.fillRect(PAD+r()*p.w,OVER+r()*(h-2*OVER),30+r()*p.w*.5,.6+r()*.9); }
         g.globalAlpha=1; g.globalCompositeOperation='source-in';
         g.drawImage(p.img,PAD+ix,OVER-j*p.lane+iy,p.img.width*k,p.img.height*k);
         // where two lanes lie on each other there is a little more paint
@@ -164,7 +165,7 @@
       function draw(p,d,dt){
         var g=p.c.getContext('2d'), w=p.w+2*PAD, h=p.lane+2*OVER, unit=p.run+p.low, j, runs=false, i, u;
         p.drips.forEach(function(q){
-          var j0=q.j, dir=p.side*(j0%2?-1:1), past=d-j0*unit-(dir>0?q.x-p.r0:p.r1-q.x)-26, want=past>0?q.max*Math.min(1,past/150):0;
+          var j0=q.j, dir=p.side*(j0%2?-1:1), past=d-j0*unit-(dir>0?q.x-p.r0:p.r1-q.x)-26, want=past>0?q.max*Math.min(1,past/40):0;
           if(quiet) want=d>0?q.max:0;
           if(q.l<want){ q.l=Math.min(want,q.l+dt*(3+(want-q.l)*.7)); runs=true; } else if(q.l>want) q.l=want;
         });
@@ -209,7 +210,7 @@
         var p=o.p, end=!p.f||s>=p.s1-1; m.face(end?o.side:o.face);
         if(end&&p.f) m.look(p.w/2,-p.h*.4); else m.look(o.M-o.face*60,-size*1.7);
         idle=later(function(){
-          if(end||naps%2){ mood='sit'; pose='sit'; drop(); m.play('sitdown'); if(!p.f) later(function(){ if(mood==='sit') m.look(null); },1200); }
+          if(end||naps%2){ mood='sit'; pose='sit'; drop(); if(end) m.face(-o.side); m.play('sitdown'); if(!p.f) later(function(){ if(mood==='sit') m.look(null); },1200); }
           else { mood='tea'; drop(); m.look(null); m.prop('tea'); strike('sip',420); idle=later(function sip(){ if(mood!=='tea') return; strike(pose==='sip'?'stand':'sip',420); idle=later(sip,pose==='sip'?1500:2300); },1700); }
           naps++;
         },end?1100:1900);
