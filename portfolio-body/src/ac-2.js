@@ -8,7 +8,7 @@
   function down(g,s){ g.look(s.x+g.h*.5,g.y); }      // his eyes go to the floor where the shadow lies
 
   proj(20,{id:'utildraw',sky:'dawn',name:'UtilDraw',p:'Describe a flowchart. Get three versions and pick one.',play:async function(g,k,s){
-    var W=k.W(), a=AC.extra(k,{h:g.h,x:W*.5,y:g.y,dir:20,pose:'fold',hour:'dawn'}), b=AC.extra(k,{h:g.h,x:W*.72,y:g.y,dir:20,pose:'phone',hour:'dawn'});
+    var W=k.W(), a=AC.extra(k,{h:g.h,x:W*(W<600?.44:.5),y:g.y,dir:20,pose:'fold',hour:'dawn'}), b=AC.extra(k,{h:g.h,x:W*(W<600?.62:.72),y:g.y,dir:20,pose:'phone',hour:'dawn'});
     a.show(0,0); b.show(0,0); a.show(1,700); b.show(1,900);
     if(!await g.walk(W*.25)) return; if(!await g.face(30)) return; if(!await g.wait(400)) return;
     g.look(b.x,g.y); if(!await g.wait(1100)) return;
@@ -51,17 +51,17 @@
   }});
 
   proj(30,{id:'devhack',sky:'dusk',name:'DevHack',p:'Our college had no real hackathon, so three of us built one.',play:async function(g,k,s){
-    var W=k.W(), at=W<600?[.56,.82]:[.5,.62,.74,.86];
+    var W=k.W(), at=W<600?[.46,.66]:[.5,.62,.74,.86];
     if(!await g.walk(W*.25)) return; if(!await g.face(40)) return; if(!await g.wait(400)) return;
-    var last=null, L=at.map(function(a,i){ var c=AC.extra(k,{h:g.h,x:W+g.h*(.6+i*.45),y:g.y,dir:'left',hour:'dusk'}); last=c.walk(W*a,{speed:1.15+i*.03}); return c; });
+    var last=null, L=at.map(function(a,i){ var c=AC.extra(k,{h:g.h,x:W+g.h*(.6+i*.45),y:g.y,dir:'left',hour:'dusk'}); last=c.walk(W*a,{speed:1.2+i*.03}).then(function(v){ return v&&c.face([25,-20,35,10][i]); }); return c; });
     if(!await g.wait(500)) return; g.look(W*.8,g.y);
-    if(!await last) return; if(!await g.wait(300)) return; if(!await g.wave(1400)) return; g.look(L[0].x,g.y);
+    if(!await last) return; if(!await g.wait(300)) return; g.look('you'); if(!await g.wave(1400)) return; g.look('you');
   }});
 
   proj(32,{id:'sih',sky:'night',name:'Smart India Hackathon',p:'I joined as a last-minute substitute. We won the Grand Finale.',play:async function(g,k,s){
     if(!await g.walk(k.W()*.35)) return; if(!await g.face(25)) return; if(!await g.wait(500)) return;
     if(Guy.quiet) return;
-    s.split(); s.play('jump',{back:true}); if(!await g.wait(500)) return;
+    s.split(); s.hop(g.x,g.y,{high:44}); if(!await g.wait(650)) return;
     down(g,s); if(!await g.wait(1500)) return;
     s.join(400); g.look('you'); if(!await g.wait(450)) return;
     if(!await g.hop(g.x,g.y,{high:40})) return;
