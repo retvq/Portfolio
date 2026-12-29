@@ -21,11 +21,13 @@
     // he draws the first box (y-a). The rest draws itself
     board:'<path d="M-42-32L-50 0M42-32L50 0"/><rect x="-64" y="-114" width="128" height="82" rx="2" fill="'+WHITE+'"/><path class="y-dr y-a" pathLength="1" d="M-52-61H-36V-47H-52Z"/>'+
       '<path class="y-dr y-b" pathLength="1" d="M-36-54H-6V-97H18M-6-75H18M-6-54H18"/><g class="y-pk"><rect x="18" y="-82" width="30" height="14"/></g><path class="y-dr y-c" pathLength="1" d="M18-104H48V-90H18ZM18-82H48V-68H18ZM18-61H48V-47H18Z"/>',
-    tent:'<path d="M0-104L-34 0H34Z" class="y-lt"/><path d="M-72 0L5-118M72 0L-5-118"/><path d="M0-108C-3-66-18-30-40 0M0-108C3-66 18-30 40 0"/>',
+    tent:'<path class="y-no" d="M0-110L-72 0H72Z" fill="'+WHITE+'"/><path class="y-lt" d="M0-106C-3-66-18-30-40 0H40C18-30 3-66 0-106Z"/><path d="M-72 0L5-118M72 0L-5-118"/><path d="M0-108C-3-66-18-30-40 0M0-108C3-66 18-30 40 0"/>',
     podium:'<rect x="-26" y="-30" width="52" height="30" fill="'+WHITE+'"/><path d="M-4-19L1-23V-7"/><path d="M19-30V-98"/><g transform="translate(19 -98)"><path class="y-fg" d="M0 1L27 9L0 18Z" fill="'+WHITE+'"/></g>',
     // a reading lamp that reads
-    lamp:'<path d="M-18 0H0M-9 0V-22"/><rect x="-25" y="-64" width="32" height="42" rx="1" fill="'+WHITE+'"/><path class="y-fl" d="M-19-55H1M-19-48H1M-19-41H1M-19-34H-7"/><path class="y-rd" d="M-19-55h6"/>'+
-      '<path d="M32 0H52M42 0L52-46L30-84"/><circle cx="52" cy="-46" r="1.6" fill="'+INK+'"/><g transform="translate(30 -84)"><g class="y-hd"><path class="y-be" d="M-9 9L-54 26L-28 56Z"/><path d="M2-4L-13 3L-4 16L5 3Z" fill="'+WHITE+'"/></g></g>',
+    lamp:'<path d="M-18 0H0M-9 0V-22"/><rect x="-25" y="-64" width="32" height="42" rx="1" fill="'+WHITE+'"/><g transform="translate(30 -84)"><g class="y-hd"><path class="y-be" d="M-9 9L-54 24L-30 54Z"/></g></g>'+
+      '<path class="y-fl" d="M-19-55H1M-19-48H1M-19-41H1M-19-34H-7"/><path class="y-rd" d="M-19-55h6"/>'+
+      '<path d="M32 0H52M42 0L52-46L30-84"/><circle cx="52" cy="-46" r="1.6" fill="'+INK+'"/><g transform="translate(30 -84)"><g class="y-hd"><path d="M2-4L-13 3L-4 16L5 3Z" fill="'+WHITE+'"/></g></g>',
+    bench:'<path d="M-46-16H46M-39-16V0M39-16V0"/>',
     chair:'<path d="M-12-23H9M-11-23L-27-60M-9-23L-13 0M7-23L10 0"/>',
     crate:'<path d="M-9-20H9M-6-20L-8 0M6-20L8 0"/>'
   };
@@ -40,8 +42,8 @@
     sip:mix(LEGS,{lean:-9,head:-12,arm:[70,140],arm2:[26,16]}),
     night:mix(OUT,{lean:9,head:18,arm:[26,62],arm2:[32,58]}),
     night2:mix(OUT,{lean:9,head:16,arm:[30,58],arm2:[28,62]}),
-    lie:{on:'seat',lean:-86,head:62,arm:[-150,-110],arm2:[-140,-110],leg:[130,88,0],leg2:[97,12,50]},
-    lie2:{on:'seat',lean:-85,head:60,arm:[-150,-110],arm2:[-140,-110],leg:[127,81,0],leg2:[97,12,50]},
+    lie:{on:'seat',lean:-86,head:-34,arm:[-150,-110],arm2:[-140,-110],leg:[130,88,0],leg2:[97,12,50]},
+    lie2:{on:'seat',lean:-84,head:-34,arm:[-150,-110],arm2:[-140,-110],leg:[127,81,0],leg2:[97,12,50]},
     rest:{on:'seat',lean:-26,head:10,arm:[34,86],arm2:[264,-98],leg:[98,10,64],leg2:[92,4,58]},
     rest2:{on:'seat',lean:-24,head:4,arm:[66,142],arm2:[264,-98],leg:[98,10,64],leg2:[92,4,58]}
   };
@@ -86,15 +88,15 @@
       }},
 
     {d:'Sunday',id:'rag',n:'Multi-modal RAG',t:'It reads the whole document, tables and figures too. I sleep.',
-      sky:'day',win:[26,8,78,104],back:thing('lamp',242),front:'<g class="y-nap"><path d="M-10 2L-1-6L9 1" fill="'+WHITE+'"/></g>',man:{x:122,y:210,pose:'lie'},
+      sky:'day',win:[26,8,78,104],back:thing('bench',116)+thing('lamp',242),front:'<g class="y-nap"><g><path d="M-12 3L-1-3L11 2L9 4.6L-1 .2L-10 5.6Z" fill="'+WHITE+'"/></g></g>',man:{x:122,y:194,pose:'lie'},
       play:function(c){ c.live('y-go'); },
       keep:[1900,function(c,n){ c.pose(n%2?'lie':'lie2',1800); }]}
   ];
 
   // ---------- the last picture: everybody on one line. [thing, where, how large], for a phone 390 wide and for a laptop 1440 wide
   var ALL={
-    phone:{w:390,man:[180,64],set:[['table',38,.42],['clock',84,.46],['tower',124,.47],['board',258,.37],['tent',306,.33],['podium',346,.4],['lamp',372,.4]]},
-    wide:{w:1440,man:[690,96],set:[['table',170,1],['clock',310,.95],['tower',450,.95],['board',880,.95],['tent',1040,.9],['podium',1170,.95],['lamp',1290,.95]]}
+    phone:{w:390,man:[166,64],win:[-10,204,1],set:[['table',35,.42],['clock',77,.46],['tower',114,.47],['board',243,.37],['tent',291,.33],['podium',327,.4],['lamp',356,.4]]},
+    wide:{w:1440,man:[690,96],win:[-40,330,1.5],set:[['table',170,1],['clock',310,.95],['tower',450,.95],['board',880,.95],['tent',1040,.9],['podium',1170,.95],['lamp',1290,.95]]}
   };
 
   function win(w,sky){ return '<div class="y-w" style="--wx:'+w[0]+';--wy:'+w[1]+';--ww:'+w[2]+';--wh:'+w[3]+'"><div class="y-p">'+Site.sky(sky,1)+'</div></div>'; }
@@ -116,7 +118,7 @@
     },
 
     init:function(R){
-      var quiet=Covers.quiet, scenes=[], U=1;
+      var quiet=Covers.quiet, scenes=[], U=1, wide=innerWidth;
       function all(s,r){ return [].slice.call((r||R).querySelectorAll(s)); }
       function phone(){ return innerWidth<=760; }
 
@@ -151,7 +153,7 @@
           if(c.m) c.m.kill(); c.u=U; if(!window.Man||!Man.mount) return;
           var p=c.played&&o.rest||o.man; if(quiet&&o.rest) p=o.rest;
           c.m=Man.mount(c.q('.y-m'),{x:p.x*U,y:p.y*U,size:TALL*U,pose:POSE[o.man.pose]||o.man.pose}); if(o.man.prop) c.m.prop(o.man.prop);
-          if(o.id==='rag'){ var h=c.m.point('head'); c.q('.y-nap').setAttribute('transform','translate('+(h[0]/U).toFixed(1)+' '+(h[1]/U-6).toFixed(1)+')'); }
+          if(o.id==='rag'){ var h=c.m.point('head'); c.q('.y-nap').setAttribute('transform','translate('+(h[0]/U).toFixed(1)+' '+(h[1]/U-7.4).toFixed(1)+')'); }
         };
         c.kill=function(){ c.dead=true; c.timers.forEach(clearTimeout); clearInterval(c.iv); cancelAnimationFrame(c.raf); if(c.m) c.m.kill(); };
         if(o.keep&&!quiet){ var n=0; c.iv=setInterval(function(){ if(c.seen&&c.played&&!c.dead) o.keep[1](c,n++); },o.keep[0]); }
@@ -162,14 +164,49 @@
       unit();
       all('.y-st[data-i]').forEach(function(st){ var c=Scene(st,WEEK[+st.dataset.i]); scenes.push(c); c.build(); });
 
+      // The Monday after. He sits alone, then the view gets wider: he and the wall get smaller, and from both sides
+      // the seven come back in, each one still doing what it did
+      function Last(st){
+        var c={m:null,seen:false,dead:false,timers:[]}, W=0, cam=st.querySelector('.y-cam');
+        function after(ms,f){ c.timers.push(setTimeout(function(){ if(!c.dead) f(); },ms)); }
+        c.build=function(){
+          if(c.m) c.m.kill(); W=innerWidth; var a=W<900?ALL.phone:ALL.wide, z=W/a.w, x=a.man[0]*z, big=a.man[1]*z, k=big/TALL, H=st.offsetHeight;
+          cam.style.transformOrigin=x+'px 100%';
+          function put(n,x,s,cls){ return '<g class="y-mv '+(cls||'')+'" data-x="'+x+'"><g transform="translate('+x.toFixed(1)+' '+H+') scale('+s.toFixed(3)+')">'+THING[n]+'</g></g>'; }
+          cam.innerHTML='<div class="y-w" style="--wx:'+(x+a.win[0]*z)+';--wy:'+(H-a.win[1]*z)+';--ww:'+78*a.win[2]*z+';--wh:'+104*a.win[2]*z+';--u:1"><div class="y-p">'+Site.sky('dawn',1)+'</div></div>'+
+            '<svg class="y-s y-back" viewBox="0 0 '+W+' '+H+'">'+a.set.map(function(t){ return put(t[0],t[1]*z,t[2]*z); }).join('')+'<g transform="translate('+x+' '+H+') scale('+k+')">'+THING.chair+'<g transform="translate(43 0)">'+THING.crate+'</g></g></svg>'+
+            '<div class="y-m"></div><svg class="y-s y-front" viewBox="0 0 '+W+' '+H+'"><g class="y-tea"><path class="y-1" d="M0 0q-3-4 0-8t0-8"/><path class="y-2" d="M5 1q-3-4 0-8t0-8"/></g></svg>';
+          c.x=x;
+          if(window.Man&&Man.mount){
+            c.m=Man.mount(cam.querySelector('.y-m'),{x:x,y:H-23*k,size:big,pose:POSE.rest}); c.m.prop('tea');
+            var h=c.m.hand(); cam.querySelector('.y-tea').setAttribute('transform','translate('+(h[0]+2.4*k)+' '+(h[1]-6*k)+') scale('+k*.8+')');
+          }
+          Site.wire(st);
+        };
+        c.play=function(){
+          if(c.played) return; c.played=true; st.classList.add('y-go');
+          var T=3600, how={duration:T,delay:1500,easing:'cubic-bezier(.5,0,.14,1)',fill:'backwards'};
+          if(cam.animate){
+            cam.animate([{transform:'scale(1.3)'},{transform:'none'}],how);
+            all('.y-mv',cam).forEach(function(g){ g.animate([{transform:'translate('+(g.dataset.x-c.x)*2.6+'px,0)'},{transform:'translate(0,0)'}],how); });
+          }
+          after(5400,function(){ R.classList.add('y-end'); });
+        };
+        c.see=function(is){ c.seen=is; st.classList.toggle('y-off',!is); if(is) c.play(); };
+        c.kill=function(){ c.dead=true; c.timers.forEach(clearTimeout); clearInterval(c.iv); if(c.m) c.m.kill(); };
+        if(!quiet) c.iv=setInterval(function(){ if(!c.seen||!c.m) return; c.m.pose(POSE.rest2,800); after(1700,function(){ c.m.pose(POSE.rest,900); }); },8800);
+        st._c=c; return c;
+      }
+      var last=Last(R.querySelector('.y-all')); scenes.push(last); last.build();
+
       var io=null;
       if(quiet||!window.IntersectionObserver) R.classList.add('y-still');
       else {
         io=new IntersectionObserver(function(l){ l.forEach(function(e){ e.target._c.see(e.isIntersecting); }); },{rootMargin:'-8% 0px -14% 0px',threshold:.45});
-        all('.y-st[data-i]').forEach(function(st){ io.observe(st); });
+        all('.y-st').forEach(function(st){ io.observe(st); });
       }
       return {
-        size:function(){ var u=U; unit(); if(Math.abs(u-U)>.004) scenes.forEach(function(c){ c.build(); }); },
+        size:function(){ var u=U, w=wide; unit(); wide=innerWidth; if(Math.abs(u-U)>.004||w!==wide) scenes.forEach(function(c){ c.build(); }); },
         kill:function(){ if(io) io.disconnect(); scenes.forEach(function(c){ c.kill(); }); }
       };
     }
