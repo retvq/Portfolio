@@ -29,9 +29,9 @@
   ];
   var wide=matchMedia('(min-width:761px) and (min-aspect-ratio:9/10)');
 
-  // the outlines that are needed as a shape: the opening of the R, and the w
-  var OPEN={R:'M227 371Q295 371 330 416.5Q365 462 365 538Q365 612 324.5 653.5Q284 695 213 695Q160 695 160 655V426Q160 371 227 371Z'};
-  var W='M187 -9Q174 -9 169 11L48 443Q41 467 34.5 474.0Q28 481 14 484L-1 487Q-14 490 -14 500Q-14 510 0 510H162Q176 510 176 500Q176 489 163 487L147 485Q123 482 117.0 473.5Q111 465 117 443L196 152Q199 142 205.5 142.0Q212 142 215 152L283 411Q285 419 285.5 427.0Q286 435 283 444Q276 468 269.5 474.5Q263 481 249 484L234 487Q221 490 221 500Q221 510 235 510H397Q411 510 411 500Q411 489 398 487L382 485Q358 482 353.0 473.5Q348 465 352 443L416 154Q418 144 424.5 144.0Q431 144 434 154L510 425Q518 452 514.5 465.5Q511 479 486 483L465 487Q452 490 452 500Q452 510 466 510H591Q605 510 605 499Q605 489 593 485L584 482Q569 477 558.0 464.0Q547 451 538 419L424 11Q419 -9 405 -9Q393 -9 388 11L310 331Q307 342 300.5 342.5Q294 343 291 331L205 11Q200 -9 187 -9Z';
+  // the outlines that are needed as a shape, as points x y all the way: the opening of the R, and the w
+  var OPEN={R:'M227 371Q295 371 330 416.5Q365 462 365 538Q365 612 324.5 653.5Q284 695 213 695Q160 695 160 655L160 426Q160 371 227 371Z'};
+  var W='M187 -9Q174 -9 169 11L48 443Q41 467 34.5 474Q28 481 14 484L-1 487Q-14 490 -14 500Q-14 510 0 510L162 510Q176 510 176 500Q176 489 163 487L147 485Q123 482 117 473.5Q111 465 117 443L196 152Q199 142 205.5 142Q212 142 215 152L283 411Q285 419 285.5 427Q286 435 283 444Q276 468 269.5 474.5Q263 481 249 484L234 487Q221 490 221 500Q221 510 235 510L397 510Q411 510 411 500Q411 489 398 487L382 485Q358 482 353 473.5Q348 465 352 443L416 154Q418 144 424.5 144Q431 144 434 154L510 425Q518 452 514.5 465.5Q511 479 486 483L465 487Q452 490 452 500Q452 510 466 510L591 510Q605 510 605 499Q605 489 593 485L584 482Q569 477 558 464Q547 451 538 419L424 11Q419 -9 405 -9Q393 -9 388 11L310 331Q307 342 300.5 342.5Q294 343 291 331L205 11Q200 -9 187 -9Z';
 
   function letters(id,t){                                                        // the i he will be, and the w he finishes, keep their place but not their ink
     if(id==='sih') return t.replace(/i(?=a)/,'<span class="x-gone">i</span>');
@@ -47,9 +47,17 @@
   function fact(w){ return '<p class="x-f"'+(w.id?' id="'+w.id+'"':'')+'>'+w.f+'</p>'; }
   function page(){ return '<div class="x-page">'+WORDS.map(function(w){ return w.f?fact(w):word(w); }).join('')+'<div class="x-end" data-w="end" aria-hidden="true"><i class="x-dot"></i><div class="x-h x-on"></div></div></div>'; }
 
-  // ---------- where he lives: the letter (counted without the spaces) and how tall he is there, on a phone and on a laptop
-  var HOME={utilpulse:[0,68,96],meetingiq:[8,78,96],crm:[11,84,96],utildraw:[7,78,110],devhack:[3,68,100],sih:[8,0,0],rag:[1,92,88]};
-  var LETTER={on:'feet',lean:0,head:0,arm:[0,0],arm2:[0,0],leg:[0,0,0],leg2:[0,0,0]};      // straight up, arms close: an i
+  // ---------- where he lives: the letter (counted without the spaces) and how tall he is there, on a phone and on a laptop.
+  // Under 1 it is a share of the letters' size: there he has to fit the letter
+  var HOME={utilpulse:[0,68,96],meetingiq:[8,78,96],crm:[11,84,92],utildraw:[7,84,110],devhack:[3,68,100],sih:[8,.705,.705],rag:[1,.372,.372]};
+  // poses of his own for this page
+  var LETTER={on:'feet',lean:0,head:0,yaw:0,arm:[0,0],arm2:[0,0],leg:[0,0,0],leg2:[0,0,0],sm:.7},       // straight up, arms close: an i
+      SPENT={on:'feet',lean:44,head:-26,arm:[4,16],arm2:[14,14],leg:[30,42,0],leg2:[20,34,0],sm:0},     // just arrived, hands on his knees
+      BATH={on:'seat',lean:-20,head:10,arm:[44,46],arm2:[20,30],leg:[126,100,0],leg2:[108,88,0]},       // in the bowl of the U, his back against the wall
+      BATHSIP={on:'seat',lean:-18,head:-4,arm:[46,104],arm2:[20,30],leg:[126,100,0],leg2:[108,88,0]},
+      GIVE={on:'seat',lean:4,head:-4,arm:[58,30],arm2:[-24,-6],leg:[128,104,0],leg2:[112,94,0]},        // in the Q
+      THROW={on:'seat',lean:12,head:-6,arm:[104,16],arm2:[-34,-6],leg:[128,104,0],leg2:[112,94,0]};
+  function plus(p,o){ var q={}, k; for(k in p) q[k]=p[k]; for(k in o) q[k]=o[k]; return q; }
 
   BODIES.x={
     n:'In the letters',
@@ -64,7 +72,7 @@
       function Scene(el){
         var S={id:el.getAttribute('data-w'),el:el,h:el.querySelector('.x-h'),timers:[],m:null,seen:false}, H=HOME[S.id];
         S.size=H?H[big?2:1]:big?96:72;
-        S.later=function(f,ms){ var t=setTimeout(function(){ if(S.m) f(); },ms); S.timers.push(t); return t; };
+        S.later=function(f,ms){ var t=setTimeout(function(){ if(S.live&&!dead) f(); },ms); S.timers.push(t); return t; };
         // where the letter starts, where it stands, and how large one thousandth of it is
         S.measure=function(){
           if(!H) return;
@@ -74,6 +82,7 @@
             while((t=w.nextNode())) for(var i=0;i<t.length;i++) if(t.data[i]!==' '&&n--===0){
               g.setStart(t,i); g.setEnd(t,i+1);
               S.x=g.getBoundingClientRect().left-b.left; S.y=L[l].lastChild.getBoundingClientRect().bottom-b.top; S.u=parseFloat(getComputedStyle(L[l]).fontSize)/1000;
+              if(H[big?2:1]<1) S.size=H[big?2:1]*S.u*1000;
               return;
             }
           }
@@ -83,10 +92,10 @@
         S.put=function(x,y,pose,o){
           o=o||{}; S.m=Man.mount(o.host||S.h,{x:x,y:y,size:o.size||S.size,dir:o.dir||1,pose:pose}); if(quiet) S.m.alive(false); return S.m;
         };
-        S.on=function(){ if(S.m||!here()) return; S.measure(); PLAY[S.id].on(S,came[S.id]||quiet); };
+        S.on=function(){ if(S.live||!here()) return; S.live=true; S.measure(); PLAY[S.id].on(S,came[S.id]||quiet); };
         S.off=function(){
-          S.timers.forEach(clearTimeout); S.timers=[]; S.seen=false; cancelAnimationFrame(S.raf||0);
-          if(S.m){ S.m.kill(); S.m=null; } S.h.innerHTML=''; if(S.clear) S.clear();
+          S.live=S.seen=S.letter=false; S.timers.forEach(clearTimeout); S.timers=[]; cancelAnimationFrame(S.raf||0);
+          if(S.m){ S.m.kill(); S.m=null; } S.h.innerHTML='';
         };
         S.enter=function(){ var first=!came[S.id]; came[S.id]=1; S.seen=true; if(!quiet&&PLAY[S.id].enter) PLAY[S.id].enter(S,first); };
         return S;
@@ -95,28 +104,27 @@
       var PLAY={
         // tea, while the rest of the word is at work
         utilpulse:{
-          on:function(S,been){ S.man(240,41,'sitfloor'); S.m.prop('tea'); },
-          enter:function(S){
-            (function sip(ms){ S.later(function(){ S.m.pose('sip',500); S.later(function(){ S.m.pose('sitfloor',600); sip(5200); },1500); },ms); })(500);
-          },
-          tap:function(S){ S.m.pose('sip',260); }
+          on:function(S){ S.man(232,44,BATH); S.m.prop('tea'); },
+          enter:function(S){ (function sip(ms){ S.later(function(){ S.m.pose(BATHSIP,620); S.later(function(){ S.m.pose(BATH,700); sip(5400); },1900); },ms); })(350); },
+          tap:function(S){ S.m.pose(BATHSIP,320); }
         },
-        // he hears everything and hands out one sheet after another
+        // he hears everything, and hands out one sheet after another
         meetingiq:{
-          on:function(S){ S.man(236,28,'sitfloor'); S.m.prop('paper'); },
-          enter:function(S){ (function next(ms){ S.later(function(){ PLAY.meetingiq.hand(S); next(3400); },ms); })(600); },
-          hand:function(S){
-            var m=S.m, h=m.hand(), z=S.size;
-            m.reach({near:[h[0]+z*.1,h[1]-z*.3]}); 
+          on:function(S){ S.man(232,30,GIVE); S.m.prop('paper'); },
+          enter:function(S){ (function next(ms){ S.later(function(){ PLAY.meetingiq.tap(S); next(3600); },ms); })(450); },
+          tap:function(S){
+            var m=S.m, z=S.size; if(S.busy) return; S.busy=true; S.later(function(){ S.busy=false; },2400);
+            m.pose(plus(GIVE,{lean:-6,arm:[30,64]}),240);
+            S.later(function(){ m.pose(THROW,200); },240);
             S.later(function(){
-              var p=m.hand(), e=document.createElement('i'); m.prop(null); e.className='x-sheet'; S.h.appendChild(e);
-              var out=innerWidth-S.h.getBoundingClientRect().left-p[0]+40, k=function(x,y,r,o){ return {transform:'translate3d('+(p[0]+x)+'px,'+(p[1]+y)+'px,0) rotate('+r+'deg)',opacity:o}; };
-              if(e.animate) e.animate([k(0,0,0,1),k(out*.3,-z*.55,14,1),k(out*.62,-z*.3,-10,1),k(out,-z*.75,12,1)],{duration:2300,easing:'cubic-bezier(.3,.1,.5,1)',fill:'forwards'}).onfinish=function(){ e.remove(); };
-              m.reach(null);
-            },320);
+              var p=m.hand(), e=document.createElement('i'), out=innerWidth-S.h.getBoundingClientRect().left-p[0]+30;
+              m.prop(null); e.className='x-sheet'; S.h.appendChild(e);
+              function at(x,y,r){ return {transform:'translate3d('+(p[0]+x)+'px,'+(p[1]+y)+'px,0) rotate('+r+'deg)'}; }
+              if(e.animate) e.animate([at(0,0,8),at(out*.34,-z*.62,-8),at(out*.68,-z*.42,14),at(out,-z*.86,-4)],{duration:2100,easing:'cubic-bezier(.25,.4,.55,1)',fill:'forwards'}).onfinish=function(){ e.remove(); };
+            },420);
+            S.later(function(){ m.pose(GIVE,520); },900);
             S.later(function(){ m.prop('paper'); },1500);
-          },
-          tap:function(S){ PLAY.meetingiq.hand(S); }
+          }
         },
         // a light is on, and he is at home
         crm:{
@@ -124,34 +132,83 @@
             var a=S.at(160,695), r=document.createElement('div'), w=205*S.u, h=324*S.u;
             r.className='x-room'+(been?' x-lit':''); r.style.cssText='left:'+a[0]+'px;top:'+a[1]+'px;width:'+w+'px;height:'+h+'px';
             r.style.clipPath=r.style.webkitClipPath='path("'+shape(OPEN.R,S.u,-160,695)+'")'; r.innerHTML='<div></div>'; S.h.appendChild(r); S.room=r;
-            S.put(w*.5,h+S.size*.42,'stand',{host:r.firstChild});
+            S.put(been?w*.47:-S.size*.3,h+S.size*.46,'stand',{host:r.firstChild}); S.sill=[w,h];
+            if(been) PLAY.crm.rest(S);
           },
-          enter:function(S){ S.later(function(){ S.room.classList.add('x-lit'); },400); },
-          tap:function(S){ S.m.pose('wave',260); }
+          rest:function(S){ var w=S.sill[0], h=S.sill[1]; S.m.reach({near:[w*.76,h-S.u*10],far:[w*.5,h-S.u*6]}); },
+          enter:function(S,first){
+            if(!first) return;
+            S.later(function(){ S.room.classList.add('x-lit'); },350);
+            S.later(function(){ S.m.walk(S.sill[0]*.47).then(function(ok){ if(ok&&S.live) PLAY.crm.rest(S); }); },800);
+          },
+          tap:function(S){ S.m.reach(null); S.m.pose('wave',260); }
         },
+        // he finishes the last stroke of the w
         utildraw:{
-          on:function(S){ S.man(640,0,'stand',{dir:-1}); }
-        },
-        // through the night
-        devhack:{
-          on:function(S){ S.man(262,402,'type'); S.m.prop('laptop'); if(!quiet) S.m.play('typing',{loop:true}); }
-        },
-        // the one thing
-        sih:{
           on:function(S,been){
-            S.size=(big?710:710)*S.u; S.home=S.at(113,0);
-            if(been) S.man(113,0,LETTER);
+            // the pen goes from 150 up to where he can reach. What is higher than that is there from the start
+            var top=Math.min(520,(S.size*1.09)/S.u); S.top=top; if(top>480) S.top=520;
+            var o=S.at(0,0), v=S.u, id='x-cut';
+            S.h.insertAdjacentHTML('beforeend','<div class="x-ink" style="left:'+(o[0]-14*v)+'px;top:'+(o[1]-520*v)+'px;width:'+640*v+'px;height:'+540*v+'px;overflow:visible"><svg viewBox="-14 -520 640 540" width="'+640*v+'" height="'+540*v+'">'+
+              '<clipPath id="'+id+'"><path d="M-20 30H640V-150H425V-'+S.top+'H640V-540H-20Z"/></clipPath><clipPath id="'+id+'2"><rect x="425" y="-152" width="200" height="0"/></clipPath>'+
+              '<g transform="scale(1 -1)"></g><path class="x-all" d="'+flip(W)+'"'+(been?'':' clip-path="url(#'+id+')"')+'/>'+(been?'':'<path d="'+flip(W)+'" clip-path="url(#'+id+'2)"/>')+'</svg></div>');
+            S.rect=S.h.querySelector('rect'); S.all=S.h.querySelector('.x-all');
+            S.man(been?640:576,0,been?'stand':'crouch',{dir:-1}); S.m.prop('pen'); if(!been) PLAY.utildraw.at(S,0);
           },
-          enter:function(S,first){ if(!S.m) PLAY.sih.come(S); }
+          // the point of the pen when k of the stroke is done, and the ink up to it
+          at:function(S,k){
+            var y=150+(S.top-150)*k, x=y<420?448+(y-150)*.278:523+(y-420)*.09, t=S.at(x,Math.min(y,500)), z=S.size/100, e=S.at(576+44*k,0);
+            S.rect.setAttribute('y',-y); S.rect.setAttribute('height',y-150+2);
+            S.m.place(e[0],e[1]); S.m.reach({near:[t[0]+8*z,t[1]+8.8*z]});
+          },
+          enter:function(S,first){ if(first) S.later(function(){ PLAY.utildraw.draw(S); },500); },
+          draw:function(S){
+            var t0=0, T=2300; S.m.pose('tiptoe',T);
+            (function step(n){
+              if(!S.live||!S.m) return; if(!t0) t0=n||0; var k=n?Math.min(1,(n-t0)/T):0; k=k*k*(3-2*k);
+              PLAY.utildraw.at(S,k);
+              if(k<1){ S.raf=requestAnimationFrame(step); return; }
+              S.all.removeAttribute('clip-path');
+              S.later(function(){ S.m.reach(null); S.m.pose('stand',500); },260);
+            })(0);
+          }
         },
+        // through the night: he types, nods off, wakes up and goes on
+        devhack:{
+          on:function(S){ S.man(262,402,'type'); S.m.prop('laptop'); },
+          enter:function(S){ (function night(){ S.m.play('typing'); S.later(function(){ S.m.play('snoring',{ms:900}); S.later(function(){ S.m.pose(plus(Man.poses.type,{lean:2,head:-10}),150); S.later(night,420); },2600); },4200); })(); },
+          tap:function(S){ S.m.pose(plus(Man.poses.type,{lean:0,head:-14}),180); }
+        },
+        // the one thing: the word misses a letter. He comes in late, and is the letter
+        sih:{
+          on:function(S,been){ if(been) PLAY.sih.be(S); },
+          be:function(S){ if(!S.m) S.man(113,0,LETTER); S.m.alive(false); S.letter=true; },
+          enter:function(S,first){
+            if(S.m) return;
+            S.later(function(){
+              var home=S.at(113,0), out=-S.h.getBoundingClientRect().left-S.size*.45;
+              S.put(out,home[1],'stand');
+              S.m.run(home[0]).then(function(ok){
+                if(!ok||!S.live) return;
+                S.m.pose(SPENT,190);
+                S.later(function(){ S.m.pose(LETTER,230); S.later(function(){ PLAY.sih.be(S); Site.kick(); },260); },760);
+              });
+            },750);
+          },
+          tap:function(S){ if(S.letter){ S.m.pose(plus(LETTER,{head:16}),170); S.later(function(){ S.m.pose(LETTER,200); },230); } }
+        },
+        // he stands behind the A, his head in its opening, and keeps a finger on the line
         rag:{
-          on:function(S){ S.man(208,0,'stand'); }
+          on:function(S,been){ S.man(208,0,been?'stand':'crouch'); if(been) PLAY.rag.hold(S); },
+          hold:function(S){ S.m.reach({near:S.at(258,290),far:S.at(160,290)}); },
+          enter:function(S,first){ if(first) S.later(function(){ PLAY.rag.hold(S); S.m.pose('stand',520); },500); },
+          tap:function(S){ S.m.pose('crouch',300); }
         },
         end:{
-          on:function(S){ var d=el(S,'.x-dot'), b=S.h.getBoundingClientRect(); d=d.getBoundingClientRect(); S.put(d.left-b.left+d.width/2,d.top-b.top,'sit'); if(!quiet) S.m.play('swing',{loop:true}); }
+          on:function(S){ var d=S.el.querySelector('.x-dot').getBoundingClientRect(), b=S.h.getBoundingClientRect(); S.put(d.left-b.left+d.width/2,d.top-b.top+1,'sit'); }
         }
       };
-      function el(S,s){ return S.el.querySelector(s); }
+      function flip(d){ var i=0; return d.replace(/-?\d+(\.\d+)?/g,function(n){ return i++%2?-n:n; }); }      // the font counts upwards, a picture downwards
       // an outline of the font, in px
       function shape(d,u,dx,top){ var i=0; return d.replace(/-?\d+(\.\d+)?/g,function(n){ return ((i++%2?top-n:+n+dx)*u).toFixed(2)+' '; }); }
 
@@ -167,7 +224,8 @@
         var vh=innerHeight;
         scenes.forEach(function(S){
           var r=S.el.getBoundingClientRect(), near=r.top<vh*1.5&&r.bottom>-vh*.5;
-          if(near) S.on(); else if(S.m||S.seen) S.off();
+          if(near) S.on(); else if(S.live) S.off();
+          if(S.letter) S.m.look(S.m.at.x,S.m.at.y-S.size*.86+Math.max(-40,Math.min(40,(vh*.5-(r.top+S.y))*.16)));
           if(!near||S.seen) return;
           var y=r.top+(S.y==null?r.height*.5:S.y); if(y<vh*.93&&y>vh*.1) S.enter();
         });
@@ -176,7 +234,7 @@
       function click(e){
         var b=e.target.closest('[data-go]'); if(!b) return;
         var id=b.getAttribute('data-go'), S=scenes.filter(function(s){ return s.id===id; })[0];
-        if(quiet||!S||!S.m){ Story.open(id,b); return; }
+        if(quiet||!S||!S.m||!S.seen){ Story.open(id,b); return; }
         if(PLAY[id].tap) PLAY[id].tap(S); else S.m.play('nod');
         clearTimeout(click.t); click.t=setTimeout(function(){ if(!dead) Story.open(id,b); },620);
       }
