@@ -22,7 +22,7 @@
 @media (hover:hover){.p-b:hover .p-n{color:var(--blue)}}
 .body-p .p-b:focus-visible{outline-offset:-6px;border-radius:12px}
 
-.p-g{position:relative;height:0;overflow:hidden;visibility:hidden}
+.p-g{position:relative;height:0;overflow:hidden;overflow:clip;visibility:hidden}      /* clip: the keyboard cannot scroll inside it while it opens */
 .p-g.in{visibility:visible}
 .p-g::before{content:'';position:absolute;z-index:2;left:0;right:0;top:0;height:1px;background:#6F87A8}
 .p-r.open+.p-r{border-top-color:#6F87A8}
