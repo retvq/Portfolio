@@ -48,9 +48,6 @@
 .body-i .i-pic .win::after,.body-i .i-pic .win .bar{display:none}
 .body-i .i-pic .win .scr{inset:0;content-visibility:visible}
 .body-i .i-pic .win.far .cv{visibility:inherit}
-/* the day needs no hours: the word and the mouse say it */
-.body-i .i-pic .q-day small{display:none}
-.body-i .i-pic .c-utilpulse-calm{--h:38}
 .i-tap{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* the same window with nothing in it: its shade, its shade when it is closed, pane, lower edge, bar */

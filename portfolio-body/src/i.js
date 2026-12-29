@@ -14,20 +14,21 @@
   // light: light letters, for the night
   var STOPS=[
     {at:'far',h:'Just the one <em class="sc">window</em>',s:'My work passes through it as you scroll.'},
-    {id:'utilpulse',l:'<b>UtilPulse</b> shows how a workday really went, breaks included.'},
+    {id:'utildraw',l:'Say what you need, and <b>UtilDraw</b> draws it three ways.'},
     {id:'meetingiq',l:'<b>MeetingIQ</b> sends your tasks about two minutes after the call.'},
     {id:'crm',l:'Could Frappe replace Salesforce? The <b>CRM</b> I built says yes.'},
-    {id:'utildraw',l:'Say what you need, and <b>UtilDraw</b> draws it three ways.'},
+    {id:'utilpulse',l:'<b>UtilPulse</b> shows how a workday really went, breaks included.'},
     {at:'in',h:'I build the scary part <em class="sc">first</em>',s:'If it holds, I say yes.'},
-    {id:'rag',l:'Most document chats skip tables. My open source <b>RAG</b> reads them.'},
+    {id:'rag',l:'The answer is in there somewhere. My open source <b>RAG</b> points to it.'},
     {id:'devhack',l:'Our college had no real hackathon, so three of us built <b>DevHack</b>.'},
-    {id:'sih',light:1,l:'I was the substitute. We won <b>Smart India Hackathon 2024</b> anyway.',s:'My second national win, after Smart Agro.'},
+    {id:'sih',light:1,l:'I came in for a sick teammate. We&nbsp;won <b>Smart India Hackathon</b>.',s:'My other national win: Smart Agro, 2023.'},
     {at:'mid',light:1,h:'Some work needs <em class="sc">a stage</em>',s:'I spoke twice at Microsoft Season of AI and hosted three international IEEE conferences.'},
     {at:'low',h:'Not this one <em class="sc">yet</em>',s:'I’m helping to build it on-site at L&amp;T Finance, for Utilitarian Labs.'}
   ];
   // The skies: the painting and the stops it stands behind. The same clouds come back in another light: day turns into dusk and night
   // into morning without anything else changing (i.css puts them on one height). The first two are mirrored and so another place
   var SKIES=[['white',0],['day',1],['white',2],['gold',3],['dawn',4,5],['day',6],['dusk',7],['night',8,9],['b-dawn',10]];
+  var SET='-calm-b';                  // which of the two sets of quiet pictures (covers-calm.js)
   var LAST=STOPS.length-1, NEAR=5, DARK=8, STAGE=9;     // where the window comes close, where the letters turn light, where the lights go down
   var FAR=.36;                        // the size of the window at the start
   var LIFT=.3;                        // how far above its sill it rests when it is closed (also in i.css)
@@ -39,7 +40,7 @@
   function html(){
     var dots='<s></s><s></s><s></s>';
     // the name of a project is in the line under the window, so the bar only says when the data in it is made up
-    function sample(p,k){ return p.id&&Covers.D[p.id+'-calm'].smp?'<small data-k="'+k+'">sample data</small>':''; }
+    function sample(p,k){ return p.id&&Covers.D[p.id+SET].smp?'<small data-k="'+k+'">sample data</small>':''; }
     return '<section class="i-track" id="work" data-off="0" style="--step:'+STEP*100+';--steps:'+LAST+'">'+
       '<div class="i-stage">'+
         '<div class="i-skies">'+SKIES.map(function(s,k){ return '<div class="i-sky'+(k<2?' i-turn':'')+'" data-n="'+s[0]+'">'+Site.sky(s[0],0)+'</div>'; }).join('')+'</div>'+
@@ -47,7 +48,7 @@
         '<div class="i-room">'+
           '<div class="i-hold i-box">'+
             '<div class="win i-win"><div class="bar">'+dots+'<div class="i-note">'+STOPS.map(sample).join('')+'</div></div>'+
-              '<div class="i-pane">'+STOPS.map(function(p,k){ return p.id?'<div class="i-pic" data-k="'+k+'" data-cover="'+p.id+'-calm"></div>':''; }).join('')+'</div></div>'+
+              '<div class="i-pane">'+STOPS.map(function(p,k){ return p.id?'<div class="i-pic" data-k="'+k+'" data-cover="'+p.id+SET+'"></div>':''; }).join('')+'</div></div>'+
           '</div>'+
           '<div class="i-big i-box" aria-hidden="true"><i></i><i></i><i><u></u></i><i></i><i>'+dots+'<b>Loan documents</b></i></div>'+
           STOPS.map(function(p,k){
@@ -94,6 +95,9 @@
     var home=0, from=0;
     function css(e,key,prop,val){ if(last[key]!==val){ last[key]=val; e.style[prop]=val; } }
     function fade(e,key,o){ css(e,key+'o','opacity',o.toFixed(3)); css(e,key+'v','visibility',o<.004?'hidden':'inherit'); }
+
+    var misty=true;
+    function mist(on){ if(on!==misty) Site.clear(!(misty=on)); }
 
     function put(){
       var u=Math.max(1,v), g=0, c=0, lit=1, near=quiet?(v>=1?1:0):soft(v/.94), k;
@@ -155,6 +159,9 @@
       // a quick page leaves before the last sky is there. The mist is there in time all the same, or the sky would end in a hard edge
       css(end,'end','opacity',Math.max(soft(w-LAST+1),clamp((page-LAST+.1)/.3)).toFixed(3));
 
+      // the header's pale mist behind the bar belongs to the page above and below. Over a deep blue or the night it looks like fog
+      mist(w<.5||w>LAST-.5);
+
       // what can be pressed
       var n=Math.round(v); if(n!==now){
         now=n;
@@ -184,7 +191,7 @@
     function frame(n){
       n=n||performance.now();
       var r=track.getBoundingClientRect(), dt=Math.min(64,n-then||16), to; then=n;
-      if(r.bottom<-sv||r.top>sv*1.5) return false;
+      if(r.bottom<-sv||r.top>sv*1.5){ mist(true); return false; }
       var old=p; page=-r.top/step; p=Math.max(0,Math.min(LAST,page));
       if(y0===null||Math.abs(p-old)>1.5){ home=v=w=Math.round(p); from=p; }                       // the beginning, or a jump that no finger makes: be there at once
       if(r.top!==y0){ y0=r.top; moved=n; }
@@ -219,7 +226,7 @@
     return {frame:frame,size:size,
       mark:function(){ var t=-track.getBoundingClientRect().top/step; return t>=0&&t<=LAST?{p:t,k:rest()}:null; },
       back:function(m){ home=m.k; p=from=m.p; window.scrollTo(0,place(m.p)); },
-      kill:function(){ R.removeEventListener('focusin',focus); document.removeEventListener('keydown',key,true); }};
+      kill:function(){ mist(true); R.removeEventListener('focusin',focus); document.removeEventListener('keydown',key,true); }};
   }
 
   BODIES.i={n:'One window',d:'It stands still. The work passes through it.',html:html,init:init};
