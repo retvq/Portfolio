@@ -39,7 +39,7 @@
     var a=g.at('Head'); g.reach({r:[a[0]-g.h*.16,a[1]-g.h*.28]},300); if(!await g.wait(900)) return; g.reach(null); });
 
   // the surprise. phase: 0 reading, 1 he has turned back, 2 ready to dance, 3 dancing, 4 caught
-  function high(g,k){ var y=k.el.getBoundingClientRect().top+g.y; return y<innerHeight*.5&&y>40; }
+  function high(g,k){ var y=k.el.getBoundingClientRect().top+g.y; return y<innerHeight*(AB.wide()?.3:.5)&&y>40; }
   function hold(k,v){ var q=k.el.__q; if(q) q.going=v; }      // while he dances the director does not call him to the next part
   async function dance(g,k){
     k.ph=3; hold(k,true); g.reach(null); g.look(null); g.stop();
