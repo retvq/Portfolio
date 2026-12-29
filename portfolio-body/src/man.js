@@ -17,7 +17,7 @@ window.Man=(function(){
     stand:{lean:1,arm:[-4,12],arm2:[8,14],leg:[-3,2],leg2:[6,3]},
     sit:{on:'seat',lean:4,arm:[24,10],arm2:[34,12],leg:[80,76],leg2:[72,66]},
     sitback:{on:'seat',lean:-20,head:-6,arm:[-46,-4],arm2:[-38,-4],leg:[82,64],leg2:[74,76]},
-    sitfloor:{on:'seat',lean:-8,arm:[38,30],arm2:[44,30],leg:[128,104,0],leg2:[116,96,0]},
+    sitfloor:{on:'seat',lean:-8,arm:[38,30],arm2:[44,30],leg:[138,106,0],leg2:[130,88,0]},
     crouch:{lean:34,head:-16,arm:[30,20],arm2:[42,20],leg:[98,122,0],leg2:[84,126,-16]},
     hang:{on:'hands',lean:3,head:-12,arm:[172,5],arm2:[184,-6],leg:[4,12],leg2:[-6,16]},
     hang1:{on:'hands',lean:8,head:-10,arm:[176,2],arm2:[14,30],leg:[10,20],leg2:[-10,28]},
@@ -28,21 +28,23 @@ window.Man=(function(){
     point:{lean:2,arm:[86,4],arm2:[-6,16],leg:[-4,2],leg2:[7,4]},
     pointup:{lean:-4,head:-20,arm:[146,6],arm2:[-6,16],leg:[-4,2],leg2:[7,4]},
     pointdown:{lean:10,head:20,arm:[42,4],arm2:[-10,20],leg:[-4,4],leg2:[8,6]},
-    wave:{lean:-2,head:-6,arm:[138,34],arm2:[4,12],leg:[-4,2],leg2:[7,4]},
+    wave:{lean:-2,head:-6,arm:[116,44],arm2:[4,12],leg:[-4,2],leg2:[7,4]},
     lean:{lean:-10,arm:[14,70],arm2:[22,76],leg:[14,2],leg2:[24,30,-30]},
     type:{on:'seat',lean:14,head:16,arm:[30,58],arm2:[36,54],leg:[84,80],leg2:[80,74]},
     sip:{lean:0,head:-6,arm:[38,112],arm2:[2,14],leg:[-3,2],leg2:[6,3]},
     sleep:{on:'seat',lean:20,head:44,arm:[24,34],arm2:[32,34],leg:[80,78],leg2:[74,74]},
-    lie:{on:'seat',lean:-86,head:62,arm:[-150,-110],arm2:[-140,-110],leg:[128,104,0],leg2:[98,18]},
+    lie:{on:'seat',lean:-86,head:62,arm:[-150,-110],arm2:[-140,-110],leg:[138,106,0],leg2:[98,18]},
     read:{lean:2,head:18,arm:[34,72],arm2:[40,66],leg:[-3,2],leg2:[6,3]},
-    cheer:{lean:-6,head:-14,arm:[158,10],arm2:[196,-8],leg:[8,4],leg2:[-10,4],sm:1},
+    cheer:{lean:-6,head:-14,arm:[130,10],arm2:[-130,-10],leg:[8,4],leg2:[-10,4],sm:1},
     shrug:{lean:-2,head:8,arm:[26,84],arm2:[-26,-84],leg:[-3,2],leg2:[6,3]},
     think:{lean:2,head:10,arm:[42,126],arm2:[34,66],leg:[-3,2],leg2:[6,3]},
     peek:{on:'hands',lean:6,head:0,arm:[58,112],arm2:[50,120],leg:[12,24],leg2:[-6,20]},
-    climb:{hip:[-9,34],lean:4,head:-18,arm:[158,14],arm2:[112,56],leg:[64,96,-10],leg2:[42,66,-10]},
+    climb:{hip:[-9,34],lean:4,head:-18,arm:[158,14],arm2:[96,111],leg:[64,96,-10],leg2:[42,66,-10]},
     paint:{lean:-3,head:-14,arm:[122,14],arm2:[2,16],leg:[8,4],leg2:[-10,3]},
     tiptoe:{lean:10,head:4,arm:[44,70],arm2:[52,66],leg:[12,20,-34],leg2:[-12,12,-34]},
-    slide:{on:'seat',lean:-26,head:10,arm:[120,12],arm2:[-60,-10],leg:[78,8],leg2:[70,14]}
+    slide:{on:'seat',lean:-26,head:10,arm:[120,12],arm2:[-60,-10],leg:[78,8],leg2:[70,14]},
+    balance:{one:1,lean:-3,head:2,arm:[96,8],arm2:[-94,-8],leg:[56,74,-8],leg2:[1,3]},
+    bow:{lean:56,head:12,arm:[12,-100],arm2:[-84,-8],leg:[-14,2],leg2:[-7,4]}
   };
   function row(p){
     if(p.length) return p;
@@ -58,7 +60,8 @@ window.Man=(function(){
 
   // ---------- the walk. p goes from 0 to 1 for two steps; one round takes STEP units of ground.
   // The foot is planned on the ground and the knee follows from it, so it cannot slip: it lands on the heel, lies flat, rolls off over the toes
-  var STEP=70, RUN=140;
+  // (the pages count on 66 and 118 when they move him themselves)
+  var STEP=66, RUN=118;
   // one smooth curve through points [when, value]: it only stops where the values turn or stay
   function curve(l,p){
     var n=l.length, i=1; if(p<=l[0][0]) return l[0][1]; if(p>=l[n-1][0]) return l[n-1][1]; while(p>l[i][0]) i++;
@@ -75,8 +78,10 @@ window.Man=(function(){
   function armTo(x,y){ var q=two(x,y,UP,FORE); return [q[0]-q[1],q[2]]; }
   function sole(f){ return SOLE*cos(f)+Math.max(3*sin(f),-7.6*sin(f)); }                      // how high the ankle is when the shoe, tilted by f, touches the ground
   function roll(f){ return f>0?3*cos(f)-3-SOLE*sin(f):7.6-7.6*cos(f)-SOLE*sin(f); }           // how far it has moved on since the shoe lay flat
-  var WALK={len:STEP,at:15.5,on:.6,hip:43.2,bob:.72,low:.02,lift:3,early:.8,foot:[[0,22],[.09,0],[.32,0],[.46,-17],[.6,-56],[.7,-54],[.88,6],[1,22]]};
-  var SPRINT={len:RUN,at:13,on:.3,hip:40.4,bob:2.7,low:.15,lift:17,early:.72,foot:[[0,10],[.06,0],[.12,0],[.22,-24],[.3,-54],[.42,-66],[.62,-46],[.88,0],[1,10]]};
+  var WALK={len:STEP,at:14.6,on:.6,hip:43.3,bob:.62,low:.02,lift:3,early:.8,foot:[[0,22],[.09,0],[.32,0],[.46,-17],[.6,-56],[.7,-54],[.88,6],[1,22]]};
+  var SPRINT={len:RUN,at:12,on:.32,hip:40.8,bob:2.7,low:.15,lift:17,early:.72,foot:[[0,10],[.06,0],[.13,0],[.23,-24],[.32,-54],[.43,-66],[.63,-46],[.88,0],[1,10]]};
+  var SHOVE={len:50,at:7,on:.62,hip:41.2,bob:.8,low:.02,lift:2,early:.8,foot:[[0,8],[.08,0],[.24,0],[.4,-18],[.62,-52],[.72,-46],[.9,2],[1,8]]};
+  var SNEAK={len:46,at:14,on:.64,hip:40.6,bob:1.3,low:.04,lift:13,early:1,foot:[[0,-30],[.1,-24],[.4,-26],[.64,-44],[.8,-30],[1,-30]]};
   function pace(q,G){                                             // one foot, q counted from its landing: ankle before the hip, clearance, tilt
     q=(q%1+1)%1; var f=curve(G.foot,q), x=G.at-G.len*q+roll(f); if(q<=G.on) return [x,0,f];
     var k=(q-G.on)/(1-G.on), v=-G.len*(1-G.on), a=G.at-G.len*G.on+roll(curve(G.foot,G.on)), b=G.at+roll(G.foot[0][1]);
@@ -86,10 +91,25 @@ window.Man=(function(){
     var a=pace(p,G), b=pace(p+.5,G), h=G.hip-G.bob*Math.cos((p-G.low)*4*Math.PI);
     o.leg=legTo(a[0],h-sole(a[2])-a[1]).concat(a[2]); o.leg2=legTo(b[0],h-sole(b[2])-b[1]).concat(b[2]); o.up=Math.min(a[1],b[1]); return o;
   }
+  // on two feet both of them touch. The higher one comes down to the line where it is, or lifts its heel, or else the other knee gives
+  Object.keys(POSE).forEach(function(n){
+    var p=POSE[n]; if(p.on||p.hip||p.one) return; var r=row(p), a=foot(7,'leg'), b=foot(10,'leg2'), d, f;
+    function foot(i,k){ var x=THIGH*sin(r[i])+SHIN*sin(r[i]-r[i+1]), y=THIGH*cos(r[i])+SHIN*cos(r[i]-r[i+1]); return {k:k,x:x,y:y,f:r[i+2],low:y+sole(r[i+2])}; }
+    if(a.low>b.low){ d=a; a=b; b=d; } d=b.low-a.low; if(d<.02) return;                          // a is the higher one
+    if(Math.hypot(a.x,a.y+d)<THIGH+SHIN-.02) p[a.k]=legTo(a.x,a.y+d).concat(a.f);
+    else if(a.x<0&&a.f<=0&&d<2.4){ for(f=a.f;sole(f)-sole(a.f)<d&&f>-60;) f-=.25; p[a.k]=[p[a.k][0],p[a.k][1],f]; }
+    else p[b.k]=legTo(b.x,b.y-d).concat(b.f);
+  });
+  // a pose with the shoes where they are and the hip moved by x,y
+  function moved(n,x,y,o){
+    var p=but(n,o||{}), r=row(POSE[n]), h=Math.max(THIGH*cos(r[7])+SHIN*cos(r[7]-r[8])+sole(r[9]),THIGH*cos(r[10])+SHIN*cos(r[10]-r[11])+sole(r[12]));
+    function to(i){ return legTo(THIGH*sin(r[i])+SHIN*sin(r[i]-r[i+1])-x,h-y-sole(r[i+2])).concat(r[i+2]); }
+    p.on='feet'; p.hip=[x,0]; p.leg=to(7); p.leg2=to(10); p=row(p); p[16]=1; return p;
+  }
   function wave1(p,late){ return Math.cos((p-late)*2*Math.PI); }
   function walking(p,o){                                          // the arms go against the legs, a little late, the forearm later still
     var w=o||{}, q=p+.13, c=wave1(q,.05), d=wave1(q,.13), s=Math.cos((q-.1)*4*Math.PI);
-    return row(gait(q,WALK,{lean:(w.lean==null?4:w.lean)+s*1.1,head:-s*.9,arm:w.arm||[-23*c+2,18-12*d],arm2:w.arm2||[23*c+2,18+12*d]}));
+    return row(gait(q,w.gait||WALK,{lean:(w.lean==null?4:w.lean)+s*1.1,head:-s*.9,arm:w.arm||[-23*c+2,18-12*d],arm2:w.arm2||[23*c+2,18+12*d]}));
   }
   function running(p){
     var q=p+.03, c=wave1(q,.03), d=wave1(q,.09), s=Math.cos((q-.12)*4*Math.PI);
@@ -100,22 +120,23 @@ window.Man=(function(){
   function wob(t,s,a){ return Math.sin(t*2*Math.PI/s)*a; }
   // sits and swings: a good push, it dies down, a rest, and he starts again. The legs have different clocks and never agree
   function push(t){ var u=t%9.4, d=function(x){ return .16+.84*Math.exp(-x/2.7); }; return u<8.6?d(u):mix(d(8.6),1,soft((u-8.6)/.8)); }
-  function swings(t){
-    var a=push(t), b=push(t+.5), l=80+wob(t+.1,1.62,3*a), m=73+wob(t+.9,1.81,3*b), s=wob(t,1.62,24*a), r=wob(t+.92,1.81,24*b);
-    return row(but('sit',{lean:3+wob(t+.5,3.6,1.1)-wob(t+.2,1.62,1.6*a),head:wob(t+.9,3.6,1)+wob(t,1.62,1.2*a),arm:[24-wob(t+.3,3.6,1.4),10+wob(t,1.62,2*a)],arm2:[34-wob(t+.3,3.6,1.2),12],
-      leg:[l,l-6-s,s-14+wob(t-.18,1.62,13*a)],leg2:[m,m-3-r,r-15+wob(t+.74,1.81,13*b)]}));
+  function swings(t){                                             // the near leg falls back first and the far one comes forward, the way climbon and sitdown leave them
+    var a=push(t), b=push(t+.5); function n(o){ return -wob(t+o,1.62,a); } function g(o){ return wob(t+o,1.81,b); }
+    var l=80+n(.1)*3, m=73+g(.04)*3, s=n(0)*24, r=g(0)*24;
+    return row(but('sit',{lean:3+wob(t+.5,3.6,1.1)-n(.2)*1.6,head:wob(t+.9,3.6,1)+n(0)*1.2,arm:[24-wob(t+.3,3.6,1.4),10+n(0)*2],arm2:[34-wob(t+.3,3.6,1.2),12],
+      leg:[l,l-6-s,s-14+n(-.18)*13],leg2:[m,m-5-r,r-15+g(-.18)*13]}));
   }
   // one hand over the other on a rope at his point; q = one round, both hands. He gains ROPE units a round, and the hand that holds does not slip
-  var ROPE=40;
-  function grips(q){ q=(q%1+1)%1; return q<.6?[0,-23+ROPE*q]:(q=(q-.6)/.4,[8*Math.sin(Math.PI*q),mix(-23+ROPE*.6,-23,soft(q))]); }
+  var ROPE=50;
+  function grips(q){ q=(q%1+1)%1; return q<.56?[0,-19+ROPE*q]:(q=(q-.56)/.44,[7*Math.sin(Math.PI*q),mix(-19+ROPE*.56,-19,soft(q))]); }
   function rope(q){
     var a=grips(q), b=grips(q+.5), s=Math.sin((q-.12)*4*Math.PI), c=Math.sin((q-.05)*2*Math.PI), h=[-9,34], l=3+c*3, S=[h[0]+TORSO*sin(l),h[1]-TORSO*cos(l)];
     var m=(1+s)/2, f=[-1+c,h[1]+24+7*m], g=[1+c,h[1]+27+7*m];
     return row({hip:h,lean:l,head:-17+c*4,arm:armTo(a[0]-S[0],a[1]-S[1]),arm2:armTo(b[0]-S[0],b[1]-S[1]),leg:legTo(f[0]-h[0]+2,f[1]-h[1]).concat(-16),leg2:legTo(g[0]-h[0]-1,g[1]-h[1]).concat(-16)});
   }
-  function climbs(a){                                             // the same for a number from -1 to 1: the near hand up at 1, the far one at -1
-    var h=[-9,34-Math.abs(a)*2], l=3+a*3, S=[h[0]+TORSO*sin(l),h[1]-TORSO*cos(l)];
-    return row({hip:h,lean:l,head:-17+a*4,arm:armTo(-S[0],-11-a*11-S[1]),arm2:armTo(1-S[0],-11+a*11-S[1]),leg:[62+a*9,92+a*13,-12],leg2:[52-a*9,80-a*13,-12]});
+  function climbs(a){                                             // the same for a number that goes like a sine: the near hand up at 1, the far one at -1. Even speed, ROPE units a round here too
+    var e=Math.asin(Math.max(-1,Math.min(1,a)))/R/90, h=[-9,34-Math.abs(e)*1.4], l=3+a*3, S=[h[0]+TORSO*sin(l),h[1]-TORSO*cos(l)], m=(1+a)/2;
+    return row({hip:h,lean:l,head:-17+a*4,arm:armTo(-S[0],ROPE/8-19-e*ROPE/4-S[1]+ROPE/8),arm2:armTo(1-S[0],ROPE/8-19+e*ROPE/4-S[1]+ROPE/8),leg:legTo(10,24+7*m).concat(-14),leg2:legTo(7,27+7*(1-m)).concat(-14)});
   }
   function onfeet(x,y,o){                                         // stands: the shoes stay where they are, the hip goes where it likes
     o.on='feet'; o.hip=[x,0]; o.leg=legTo(-2.9-x,-sole(0)-y).concat(0); o.leg2=legTo(3.3-x,-sole(0)-y).concat(0); o=row(o); o[16]=1; return o;
@@ -123,7 +144,7 @@ window.Man=(function(){
   var LOOP={
     idle:function(t){                                             // breathes, and now and then the weight goes over to the other leg
       var w=curve([[0,0],[.3,0],[.42,1],[.72,1],[.86,0],[1,0]],(t%11)/11), b=wob(t,3.7,1);
-      return onfeet(w*1.9,-44.1+b*.22+w*.3,{lean:1-w*2.4+b*.5,head:w*2-b*.8,arm:[-4+b*1.5+w*3,12+w*2],arm2:[8+wob(t-.3,3.7,1.5)+w*2,14]});
+      return onfeet(w*1.9,-44.44+b*.04+w*.34,{lean:1-w*2.4+b*.5,head:w*2-b*.8,arm:[-4+b*1.5+w*3,12+w*2],arm2:[8+wob(t-.3,3.7,1.5)+w*2,14]});
     },
     swing:swings,
     walk:function(t){ return walking(t*62.7/STEP); },
@@ -131,20 +152,23 @@ window.Man=(function(){
     climbing:function(t){ return rope(t/1.25); },
     painting:function(t){                                         // up quickly, down slowly, with the whole back
       var q=t%1.7/1.7, a=q<.42?mix(-1,1,ease(q/.42)):mix(1,-1,soft((q-.42)/.58)), b=Math.sin((q-.13)*2*Math.PI);
-      return row(but('paint',{lean:-2-a*4,head:-14-a*5,arm:[121+a*24,16-a*10],arm2:[4-a*9,18+a*5],leg:[8,4],leg2:[-10,3]}));
+      return moved('paint',-a*.8,.7-a*.5,{lean:-2-a*4,head:-14-a*5,arm:[121+a*24,16-a*10],arm2:[4-a*9,18+a*5]});
     },
     typing:function(t){ var g=Math.sin(t*1.3)>-.55?1:0; return row(but('type',{arm:[30+wob(t,.31,2.4)*g,58],arm2:[36+wob(t+.1,.27,2.4)*g,54],head:16+wob(t,4,2)})); },
-    waving:function(t){ return row(but('wave',{lean:-2+wob(t,1.24,1),arm:[140+wob(t,.62,7),34+wob(t-.07,.62,24)]})); },
+    waving:function(t){ return row(but('wave',{lean:-2+wob(t,1.24,1),arm:[116+wob(t,.62,7),44+wob(t-.07,.62,24)]})); },
     snoring:function(t){ var q=t%4.2/4.2, a=q<.4?soft(q/.4):1-soft((q-.4)/.6); return row(but('sleep',{lean:22-a*5,head:46-a*7,arm:[24+a*2,34],arm2:[32+a*2,34]})); },
     pulling:function(t){                                          // a heave, a held breath, and back for the next one
       var q=t%1.7/1.7, a=curve([[0,-.6],[.3,1],[.4,.92],[.56,.98],[.86,-.7],[1,-.6]],q), b=q>.3&&q<.6?wob(t,.12,.6):0;
-      return row(but('pull',{lean:-21-a*9+b,head:10+a*7,arm:[64-a*4,20+a*13],arm2:[78-a*4,14+a*13],leg:[34+a*3,12-a*5,10],leg2:[2+a*5,38+a*10]}));
+      return moved('pull',-1-a*3,1.4+a*1.6,{lean:-21-a*9+b,head:10+a*7,arm:[64-a*4,20+a*13],arm2:[78-a*4,14+a*13]});
     },
-    pushing:function(t){ var q=t*46.2/STEP, w=walking(q,{lean:27,arm:[74,18],arm2:[84,14]}); w[1]=-15; return w; },
+    pushing:function(t){ var w=walking(t*46.2/50,{lean:27,arm:[74,18],arm2:[84,14],gait:SHOVE}); w[1]=-15; return w; },
+    carrying:function(t){ var q=t*44/STEP, s=Math.sin((q+.02)*4*Math.PI); return walking(q,{lean:3,arm:[150-s*1.5,30+s*3],arm2:[176-s*1.5,12+s*3]}); },
+    sneaking:function(t){ var q=t*27/46, s=Math.sin(q*4*Math.PI); return walking(q,{lean:15,arm:[50+s*5,78+s*6],arm2:[60-s*5,72-s*6],gait:SNEAK}); },
+    balancing:function(t){ var a=wob(t,1.9,1)*.7+wob(t,1.13,.5), b=wob(t-.16,1.9,1)*.7+wob(t-.16,1.13,.5); return moved('stand',-a*1.4,.5+Math.abs(a)*1.2,{lean:a*7,head:-a*9,arm:[92-b*24,8+b*8],arm2:[-92-b*24,-8+b*8]}); },
     dangling:function(t){ return row(but('hang',{lean:3+wob(t,2.3,6),head:-12+wob(t-.2,2.3,4),leg:[4+wob(t-.18,2.3,13),14+wob(t-.4,2.3,9)],leg2:[-6+wob(t-.3,2.3,13),20+wob(t-.52,2.3,9)]})); },
     trembling:function(t){                                        // it gets heavy: the knees give, he gets it up again, and the shaking grows
       var q=t%2.6/2.6, d=curve([[0,0],[.62,1],[.7,1],[.82,-.15],[.92,0],[1,0]],q), a=wob(t,.13,.5+d), b=wob(t+.05,.11,.4+d*.8);
-      return row(but('hold',{lean:1+a*.7+d*4,head:4+a*.8+d*9,arm:[156+a*1.4-d*4,22+a+d*10],arm2:[196-b*1.4+d*4,-20-b-d*10],leg:[16+b*.8+d*11,16+d*25],leg2:[-15-a*.6-d*3,10+d*22]}));
+      return moved('hold',b*.25,.5+d*4.6+a*.25,{lean:1+a*.7+d*4,head:4+a*.8+d*9,arm:[156+a*1.4-d*4,22+a+d*10],arm2:[196-b*1.4+d*4,-20-b-d*10]});
     }
   };
 
@@ -202,13 +226,13 @@ window.Man=(function(){
     [.71,{hip:[-9,-4],lean:39,head:-24,grip:[0,0],grip2:[-3.2,0],leg:[112,132,-12],leg2:[-14,34]}],
     [.79,{hip:[-5,-15],lean:16,head:-4,foot:[8,0,0],arm:[74,22],arm2:[-52,-14],leg2:[-6,18]}],
     [.85,{hip:[-3,-12],lean:-2,head:4,foot:[8,0,0],arm:[104,8],arm2:[-84,-8],leg2:[40,44]}],
-    [.92,{hip:[0,-4.8],lean:-13,head:8,arm:[-16,-2],arm2:[-6,6],leg:[98,52],leg2:[88,46]}],
+    [.92,{hip:[0,-4.8],lean:-13,head:8,arm:[-16,-2],arm2:[-6,6],leg:[98,52],leg2:[68,82]}],
     [1,'sit']]);
   clip('sitdown',900,[[0,'stand'],
     [.12,{hip:[1,-44.3],lean:-3,head:20,foot:[A1,0,0],foot2:[A2,0,0],arm:[4,14],arm2:[14,16]}],
     [.44,{hip:[-9,-22],lean:37,head:-8,foot:[A1,0,0],foot2:[A2,0,0],arm:[-34,14],arm2:[-22,14]}],
     [.62,{hip:[-3,-5.4],lean:20,head:-8,arm:[-34,2],arm2:[-20,4],leg:[112,112,0],leg2:[102,108,0]}],
-    [.8,{hip:[0,-4.8],lean:-9,head:6,arm:[2,12],arm2:[12,14],leg:[92,46],leg2:[82,60]}],[1,'sit']]);
+    [.8,{hip:[0,-4.8],lean:-9,head:6,arm:[2,12],arm2:[12,14],leg:[92,46],leg2:[74,84]}],[1,'sit']]);
   clip('standup',900,[[0,'sit'],
     [.16,{hip:[0,-4.8],lean:-11,head:6,arm:[8,14],arm2:[18,14],leg:[90,48],leg2:[82,52]}],
     [.36,{hip:[-5,-6],lean:26,head:-14,arm:[-34,4],arm2:[-22,6],leg:[124,132,0],leg2:[116,128,0]}],
@@ -227,17 +251,18 @@ window.Man=(function(){
     [.8,{hip:[.8,-44.3],lean:-3,head:4,arm:[-10,10],arm2:[2,12],foot:[A1,0,0],foot2:[A2,0,0]}],[1,'stand']]);
   clip('hop',500,[[0,'stand'],
     [.24,{hip:[-3,-35],lean:15,head:-6,arm:[-26,12],arm2:[-18,12],foot:[A1,0,0],foot2:[A2,0,0]}],
-    [.5,{hip:[0,-57],lean:3,head:-4,arm:[46,20],arm2:[56,20],foot:[A1,11,-30],foot2:[A2,9,-30]}],
+    [.36,{hip:[.5,-46.6],lean:5,head:-6,arm:[14,16],arm2:[24,16],foot:[A1,0,-32],foot2:[A2,0,-32]}],
+    [.53,{hip:[0,-58],lean:3,head:-4,arm:[50,20],arm2:[60,20],foot:[A1,12,-34],foot2:[A2,9.5,-30]}],
     [.7,{hip:[0,-43],lean:5,head:4,arm:[26,18],arm2:[36,18],foot:[A1,0,-6],foot2:[A2,0,-6]}],
     [.82,{hip:[-3,-37],lean:13,head:-4,arm:[2,14],arm2:[12,14],foot:[A1,0,0],foot2:[A2,0,0]}],[1,'stand']]);
   clip('nod',700,[[0,'stand'],[.12,but('stand',{head:-5,lean:0})],[.32,but('stand',{head:21,lean:3})],[.5,but('stand',{head:2,lean:1})],[.68,but('stand',{head:15,lean:2})],[1,'stand']]);
   clip('kick',760,[[0,'stand'],
-    [.3,{hip:[3,-43],lean:15,head:-4,arm:[44,22],arm2:[-40,12],leg:[-38,74,-34],foot2:[A2,0,0]}],
-    [.4,{hip:[3.4,-42.6],lean:16,head:-2,arm:[48,24],arm2:[-44,12],leg:[-42,80,-34],foot2:[A2,0,0]}],
-    [.46,{hip:[4,-43.4],lean:0,head:8,arm:[4,20],arm2:[4,16],leg:[14,58,-14],foot2:[A2,0,0]}],
-    [.52,{hip:[4,-43.6],lean:-13,head:14,arm:[-40,14],arm2:[52,18],leg:[62,3,16],foot2:[A2,0,0]}],
-    [.62,{hip:[3.6,-43.8],lean:-16,head:16,arm:[-44,12],arm2:[58,20],leg:[74,8,20],foot2:[A2,0,0]}],
-    [.86,{hip:[1,-44],lean:3,head:4,arm:[2,16],arm2:[4,16],foot:[A1+3,.6,6],foot2:[A2,0,0]}],[1,'stand']]);
+    [.24,{hip:[3,-43],lean:15,head:-4,arm:[44,22],arm2:[-40,12],leg:[-38,74,-34],foot2:[A2,0,0]}],
+    [.33,{hip:[3.4,-42.6],lean:16,head:-2,arm:[48,24],arm2:[-44,12],leg:[-42,80,-34],foot2:[A2,0,0]}],
+    [.385,{hip:[4,-43.4],lean:0,head:8,arm:[4,20],arm2:[4,16],leg:[14,58,-14],foot2:[A2,0,0]}],
+    [.44,{hip:[4,-43.6],lean:-13,head:14,arm:[-40,14],arm2:[52,18],leg:[62,3,16],foot2:[A2,0,0]}],
+    [.55,{hip:[3.6,-43.8],lean:-16,head:16,arm:[-44,12],arm2:[58,20],leg:[74,8,20],foot2:[A2,0,0]}],
+    [.82,{hip:[1,-44],lean:3,head:4,arm:[2,16],arm2:[4,16],foot:[A1+3,.6,6],foot2:[A2,0,0]}],[1,'stand']]);
   clip('dust',1250,[[0,'read'],[.1,{lean:4,head:17,arm:[42,60],arm2:[34,74]}],
     [.2,{lean:6,head:18,arm:[56,40],arm2:[20,96]}],[.3,{lean:3,head:17,arm:[22,94],arm2:[56,44]}],[.41,{lean:6,head:18,arm:[56,40],arm2:[20,96]}],[.52,{lean:3,head:16,arm:[24,90],arm2:[54,46]}],
     [.62,{lean:4,head:12,arm:[40,66],arm2:[40,66]}],[.72,{lean:-3,head:-6,arm:[34,60],arm2:[-6,34],sm:1}],[1,'stand']]);
@@ -246,6 +271,21 @@ window.Man=(function(){
     [.58,{hip:[1.6,-47.6],lean:-13,head:-27,arm:[172,3],arm2:[192,-4],foot:[A1,0,-31],foot2:[A2,0,-31]}],
     [.7,{hip:[1,-45.4],lean:-6,head:-12,arm:[128,16],arm2:[212,-16],foot:[A1,0,-8],foot2:[A2,0,-8]}],
     [.84,{hip:[-1.4,-42.4],lean:9,head:12,arm:[14,26],arm2:[24,22],foot:[A1,0,0],foot2:[A2,0,0]}],[1,'stand']]);
+  // looks back over his shoulder: the eyes go first, the body gives a little
+  clip('turnlook',1700,[[0,'stand'],[.14,{hip:[.4,-44.3],lean:0,head:-3,yaw:-.2,foot:[A1,0,0],foot2:[A2,0,0],arm:[-3,12],arm2:[9,14]}],
+    [.3,{hip:[-1.6,-43.8],lean:-6,head:-2,yaw:-1,foot:[A1,0,0],foot2:[A2,0,0],arm:[-14,18],arm2:[20,18]}],[.66,{hip:[-1.8,-43.7],lean:-6.5,head:0,yaw:-1,foot:[A1,0,0],foot2:[A2,0,0],arm:[-15,18],arm2:[20,18]}],
+    [.86,{hip:[.6,-44.3],lean:2.5,head:3,yaw:.9,foot:[A1,0,0],foot2:[A2,0,0],arm:[2,12],arm2:[6,13]}],[1,'stand']]);
+  // the back of his hand over his forehead, and shakes it off
+  clip('wipe',1500,[[0,'stand'],[.24,{hip:[-.6,-43.8],lean:-4,head:2,foot:[A1,0,0],foot2:[A2,0,0],arm:[104,92],arm2:[4,14]}],
+    [.5,{hip:[-1,-43.6],lean:-6,head:-6,foot:[A1,0,0],foot2:[A2,0,0],arm:[128,100],arm2:[2,14]}],[.64,{hip:[.6,-43.4],lean:6,head:12,foot:[A1,0,0],foot2:[A2,0,0],arm:[44,6],arm2:[10,16]}],
+    [.74,{hip:[.4,-43.6],lean:5,head:10,foot:[A1,0,0],foot2:[A2,0,0],arm:[20,30],arm2:[9,14]}],[1,'stand']]);
+  // down to a point on the ground in front of him, 17 units from his feet, and up again
+  function stoop(name,ms,a,b){ clip(name,ms,[[0,'stand'],[.12,{hip:[.6,-44.2],lean:3,head:18,foot:[A1,0,0],foot2:[A2,0,0],arm:[6,14],arm2:[8,14]}],
+    [a,{hip:[-9,-18],lean:62,head:-16,foot:[A1,0,0],foot2:[A2,0,0],grip:[17,-4],arm2:[-18,16]}],[b,{hip:[-9,-17.6],lean:62,head:-12,foot:[A1,0,0],foot2:[A2,0,0],grip:[17,-4],arm2:[-22,16]}],
+    [.88,{hip:[.9,-44.3],lean:-3,head:4,foot:[A1,0,0],foot2:[A2,0,0],arm:[8,22],arm2:[2,12]}],[1,'stand']]); }
+  stoop('pickup',1300,.4,.5); stoop('putdown',1500,.5,.62);
+  clip('bow',1700,[[0,'stand'],[.12,{hip:[.6,-44.3],lean:-4,head:-4,foot:[A1,0,0],foot2:[A2,0,0],arm:[8,-30],arm2:[-6,10]}],[.4,{hip:[-7,-43],lean:58,head:14,foot:[A1,0,0],foot2:[A2,0,0],arm:[12,-100],arm2:[-80,-8]}],
+    [.6,{hip:[-7,-43],lean:60,head:16,foot:[A1,0,0],foot2:[A2,0,0],arm:[13,-101],arm2:[-88,-8]}],[.88,{hip:[.6,-44.3],lean:-3,head:-3,foot:[A1,0,0],foot2:[A2,0,0],arm:[4,20],arm2:[4,14]}],[1,'stand']]);
   function at(c,k){
     var l=c.length; k=Math.max(0,Math.min(1,k));
     for(var i=2;i<l;i++) if(k<=c[i][0]) return blend(named(c[i-1][1]),named(c[i][1]),soft((k-c[i-1][0])/(c[i][0]-c[i-1][0])));
