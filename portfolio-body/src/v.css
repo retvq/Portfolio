@@ -22,10 +22,10 @@
 @media (hover:hover){.v-n:hover{text-decoration-color:rgba(31,127,192,.55)}.v-n:hover .ic{transform:translateX(5px)}}
 .body-v .v-n:focus-visible{outline-offset:6px}
 
-/* a painted sky with one window in it. The rope passes in front of the sky, and he can reach the window's upper edge */
-.v-w{position:relative;height:min(74vw,40*var(--u));margin:30px calc(14px - var(--r)) 0 calc(14px - var(--m))}
+/* a painted sky with one window in it. Both end left of the rope, near enough for him to reach the window's upper edge */
+.v-w{position:relative;height:min(74vw,40*var(--u));margin:30px calc(var(--x) + 12px - var(--r)) 0 calc(14px - var(--m))}
 .v-w>.sky{border-radius:24px}
-.v-m{position:absolute;left:18px;right:42px;top:34%;bottom:0;overflow:hidden;border-radius:15px 15px 0 0}
+.v-m{position:absolute;left:18px;right:18px;top:34%;bottom:0;overflow:hidden;border-radius:15px 15px 0 0}
 .v-m .win{position:absolute;inset:0;border-radius:15px 15px 0 0}
 .body-v .v-m .bar small{margin-right:62px}                                      /* his legs hang there */
 
@@ -48,8 +48,8 @@
 @media (min-width:761px){
   .body-v{--w:min(1120px,100vw - 100px);--m:calc((100vw - var(--w))/2);--r:calc((100vw - var(--w))/2 + 130px);--x:calc((100vw - var(--w))/2 + 56px);--z:clamp(54px,5.3vw,80px);--t:21px}
   .body-v .v-s p{margin-top:20px}
-  .v-w{height:min(470px,54*var(--u));margin:40px calc((100vw - var(--w))/2 - var(--r)) 0 0}
-  .v-m{left:10%;right:102px;top:27%}
+  .v-w{height:min(470px,54*var(--u));margin:40px calc(var(--x) + 22px - var(--r)) 0 0}
+  .v-m{left:11%;right:26px;top:27%}
   .v-grab{height:170px;width:80px;right:calc(var(--x) - 36px);top:34vh}
   .v-ground{margin-right:calc((100vw - var(--w))/2 - var(--r))}
 }
