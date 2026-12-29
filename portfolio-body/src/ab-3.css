@@ -1,16 +1,16 @@
 /* wins, people, how I work, contact, goodbye */
 .body-ab .ab-mail{display:flex;align-items:center;min-height:44px;width:max-content;max-width:100%;margin-top:18px;font:400 clamp(24px,7.7vw,30px)/1.2 var(--se);color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-/* the sentence at the top, his ground at the foot of the screen, air between them */
-.body-ab :is(.ab-wins,.ab-people,.ab-how,.ab-contact,.ab-bye){display:flex;flex-direction:column;min-height:85svh}
-:is(.ab-wins,.ab-people,.ab-how,.ab-contact,.ab-bye) .ab-room{margin-top:auto}
-.body-ab .ab-how{min-height:100svh}
-.body-ab .ab-bye{min-height:65svh}
+/* the sentence and him close together, so that both fit on a small phone. The air comes after them */
+.body-ab :is(.ab-wins,.ab-people,.ab-how,.ab-contact,.ab-bye){display:flex;flex-direction:column;min-height:68svh}
+:is(.ab-wins,.ab-people,.ab-how,.ab-contact,.ab-bye) .ab-room{margin-top:20px;margin-bottom:0}
+.body-ab .ab-how{min-height:75svh}
+.body-ab .ab-bye{min-height:0}
 .ab-people .ab-room{height:calc(var(--guy) + 40px)}
-.body-ab .ab-how,.body-ab .ab-contact{padding-top:90px}
+.body-ab .ab-how,.body-ab .ab-contact{padding-top:76px}
 .body-ab .ab-bye{padding-bottom:24px}
 @media (min-width:1000px){
-  :is(.ab-wins,.ab-people,.ab-how,.ab-contact,.ab-bye) .ab-room{margin-left:45%}
-  .body-ab .ab-how{min-height:min(100vh,900px)}
+  :is(.ab-wins,.ab-people,.ab-how,.ab-contact,.ab-bye) .ab-room{margin:auto 0 30px 45%}
+  .body-ab .ab-how{min-height:calc(80vh + 215px)}
   .body-ab :is(.ab-wins,.ab-people,.ab-contact){min-height:min(88vh,800px)}
   .body-ab .ab-bye{min-height:min(75vh,680px)}
   .body-ab .ab-mail{font-size:44px;margin-top:24px}
