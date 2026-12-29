@@ -1,31 +1,35 @@
 // Body m, "The tall sky".
 // The whole body is one sky. It is clear and blue at the top, and the further down you go the later it gets: pale, gold, dusk, night.
 // A few windows hang in it, some near and large, some far and small, each with one line of text that has the project's name in it.
-// The line and its window are one button. It opens the story.
+// The line and its window are one button. It opens the story. One project has no window, only its line.
 //
-// Nothing in this sky moves by the clock. The cloud, the windows and the small plane move only while you scroll:
+// Four things in this sky are painted: a cloud where it begins, a bank of clouds in the last light (m-dusk) and one in the morning, over the ground (m-dawn). m-stars is the night between the two.
+// m-brush is one tile of strokes, light ones and dark ones, so that they show on the gold and on the night alike. m-dust only keeps the colours from showing bands.
+//
+// Nothing in this sky moves by the clock. The first cloud, the windows and the small plane move only while you scroll:
 // near things a little quicker than the page, far things a little slower.
 (function(){
   var V=window.innerHeight, runs=[], T=1000;
 
   // How tall each part is, in screens
-  var TALL={open:1.15,meetingiq:.95,utilpulse:.88,crm:.95,approach:1.1,utildraw:.8,sih:.92,devhack:.86,rag:.74,stage:.54,ground:.84};
+  // From the top of one thing to the end of the next it is nearly a screen or more, so two of them never stand on one screen together
+  var TALL={open:1.2,meetingiq:.84,utilpulse:.8,crm:.93,approach:1,utildraw:.8,sih:.92,devhack:.98,rag:.78,stage:.74,ground:1.04};
   var FROM={}, ALL=0;
   Object.keys(TALL).forEach(function(k){ FROM[k]=ALL; ALL+=TALL[k]; });
 
   // The light: in which part, how many screens below its top, which colour. A part that grows takes its light along.
   // The sky starts and ends in the colour of the page. White letters need the deep blue and the dusk, navy letters the pale and the gold
   var LIGHT=[
-    ['open',0,'#EAF1F8'],['open',.1,'#DDEAF6'],['open',.32,'#6BABDB'],['open',.52,'#1F74B9'],['open',.8,'#0F5CA3'],
-    ['meetingiq',.35,'#1160A6'],['meetingiq',.76,'#1D72B8'],
-    ['utilpulse',.05,'#5FA6DA'],['utilpulse',.38,'#A4CFEC'],
+    ['open',0,'#EAF1F8'],['open',.07,'#DDEAF6'],['open',.2,'#5EA3D7'],['open',.36,'#1F74B9'],['open',.62,'#0F5CA3'],
+    ['meetingiq',.35,'#1160A6'],['meetingiq',.7,'#1D72B8'],
+    ['utilpulse',0,'#5FA6DA'],['utilpulse',.3,'#A4CFEC'],
     ['crm',.15,'#D3E7F4'],['crm',.68,'#EFF0E8'],
-    ['approach',.2,'#FAEBC4'],['approach',.6,'#F6D793'],['approach',1,'#F8DBAA'],
+    ['approach',.12,'#FAE9BE'],['approach',.42,'#F3CE86'],['approach',.86,'#F8DBAA'],
     ['utildraw',.2,'#F5CDB9'],['utildraw',.5,'#E2AEC0'],
     ['sih',0,'#AC85BA'],['sih',.2,'#7462AD'],['sih',.5,'#554E9D'],
-    ['devhack',.2,'#3C4188'],['rag',.1,'#253373'],['rag',.55,'#17255F'],['stage',.25,'#0F1B4B'],
-    // the last light stands over the ground
-    ['ground',.05,'#122559'],['ground',.35,'#1D437F'],['ground',.6,'#2A60A3'],['ground',.7,'#8DBCE2'],['ground',.77,'#D3E4F3'],['ground',.84,'#EAF1F8']
+    ['devhack',.25,'#46459A'],['devhack',.9,'#2A3680'],['rag',.5,'#17255F'],['stage',.3,'#0F1B4B'],
+    // the morning stands over the ground
+    ['ground',.05,'#122559'],['ground',.35,'#1D437F'],['ground',.62,'#2A60A3'],['ground',.82,'#6CA3D6'],['ground',.95,'#DCE9F5'],['ground',1.04,'#EAF1F8']
   ].map(function(l){ return [FROM[l[0]]+l[1],l[2]]; });
 
   function rgb(h){ return [1,3,5].map(function(i){ return Math.pow(parseInt(h.substr(i,2),16)/255,2.2); }); }
@@ -55,20 +59,15 @@
     while(b>a&&pale(b)) b-=.02;
     return [a,b];
   }
-  // three stars, in the darkest part: across in per cent, in which part, how many screens below its top
-  var STARS=[[17,'rag',.14],[46,'rag',.54],[86,'stage',.42]];
-  function stars(){
-    return STARS.map(function(s){ return 'radial-gradient(circle,#FFFDF2 1.4px,rgba(255,246,214,.3) 2.3px,rgba(255,246,214,.09) 5.5px,rgba(255,246,214,0) 11px) '+s[0]+'% '+(100*(FROM[s[1]]+s[2])/ALL).toFixed(2)+'%/24px 24px no-repeat'; }).join(',');
-  }
-
   function part(id,cls,inside,attr){ return '<section class="m-s m-'+cls+'" style="--k:'+TALL[id]+'"'+(attr||'')+'>'+inside+'</section>'; }
   // z: how far it moves on its own while it crosses the screen, in pixels. Minus is near, plus is far
   function hang(id,z,say){
     return '<button class="m-go" data-story="'+id+'" data-y="'+z+'" aria-haspopup="dialog"><span class="m-win" data-cover="'+id+'-calm" aria-hidden="true"></span><span class="m-say">'+say+'</span></button>';
   }
 
-  // the plane's trail: bumpy at first, then calm. Across and down in per cent of its box
-  function bump(x){ var a=Math.max(0,1-Math.abs(x-22)/19); a=a*a*(3-2*a); return 26+x*.4+a*(17*Math.sin(x*.52+.8)+4*Math.sin(x*1.2)); }
+  // the plane's trail: bumpy at first, then calm and a little up. Across and down in per cent of its box
+  function rise(t){ t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); }
+  function bump(x){ return 61-28*rise((x-34)/66)+rise(1-Math.abs(x-22)/19)*(17*Math.sin(x*.46+1.6)+2.5*Math.sin(x*.95)); }
   function trail(){
     var d='M', x; for(x=0;x<=100;x+=.25) d+=(x?'L':'')+x+' '+bump(x).toFixed(2);
     return '<div class="m-trail" aria-hidden="true"><div class="m-cut"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+d+'"/></svg></div>'+
@@ -100,29 +99,26 @@
 
   BODIES.m={n:'The tall sky',d:'One sky from high blue down to night, with a few small windows in it.',
     html:function(){
-      return '<div class="m-sky" aria-hidden="true" style="background:'+stars()+',url(sc/m-dust.webp),url(sc/m-brush.webp) 0 0/var(--brush),'+sky()+'"></div>'+
-        part('open','open m-dark','<img class="m-cl" src="sc/m-cloud.webp" width="1440" height="839" alt="" loading="lazy" decoding="async" data-x="5"><h2 class="m-big">From up here<br>it all looks <em class="sc">easy</em></h2><p class="m-small">Open a window for the bumpy version.</p>',' id="work"')+
-        part('meetingiq','near m-dark',hang('meetingiq',-26,'<b>MeetingIQ</b> turns a call into your task list. If one way fails, it takes another.'))+
+      return '<div class="m-sky" aria-hidden="true" style="background:url(sc/m-dust.webp),url(sc/m-brush.webp) 0 0/var(--brush),'+sky()+'"></div>'+
+        part('open','open m-dark','<img class="m-cl" src="sc/m-cloud.webp" width="1000" height="1034" alt="" loading="lazy" decoding="async" data-x="5"><h2 class="m-big">From up here<br>it all looks <em class="sc">easy</em></h2><p class="m-small">Open a window for the bumpy version.</p>',' id="work"')+
+        part('meetingiq','near m-dark',hang('meetingiq',-26,'<b>MeetingIQ</b> turns a call into your task list.'))+
         part('utilpulse','far m-pulse',hang('utilpulse',26,'<b>UtilPulse</b> counted the workday wrong at first. Now about 100 people use it daily.'))+
-        part('crm','near m-crm',hang('crm',-26,'A client asked if Frappe could replace Salesforce. <b>This CRM</b> was my answer.'))+
-        part('approach','app','<h2 class="m-big">My approach:<br>the bumpy part <em class="sc">first</em></h2><p class="m-small">Before I promise anything, I test the one thing that could bring it down.</p>'+trail(),' id="approach"')+
-        part('utildraw','mid m-ud',hang('utildraw',14,'Tell <b>UtilDraw</b> about a process. It draws three flowcharts and you keep one.'))+
-        part('sih','near m-dark',hang('sih',-26,'Two national wins:<br><b>Smart&nbsp;India Hackathon</b> in&nbsp;2024 and Smart&nbsp;Agro&nbsp;in&nbsp;2023.'))+
-        part('devhack','far m-dev m-dark',hang('devhack',20,'Three of us started <b>DevHack</b>, a 36-hour hackathon. 60+ companies said yes.'))+
-        part('rag','far m-rag m-dark',hang('rag',30,'<b>Multi-modal RAG</b> answers questions about a PDF and shows where it looked.'))+
-        part('stage','stage m-dark','<p class="m-say">Two talks at Microsoft Season of AI. Three international IEEE conferences hosted, for about 900 people.</p>')+
+        part('crm','near m-crm',hang('crm',-26,'A real estate client asked if Frappe could replace Salesforce. <b>This CRM</b> was my answer.'))+
+        part('approach','app','<h2 class="m-big">The bumpy part <em class="sc">first</em></h2><p class="m-small">Before I promise anything, I test the one thing that could bring it down.</p>'+trail(),' id="approach"')+
+        part('utildraw','mid m-ud',hang('utildraw',14,'Talk <b>UtilDraw</b> through a process and a flowchart comes out.'))+
+        part('sih','near m-dark',hang('sih',-26,'Two national hackathon wins:<br><b>Smart India</b> in&nbsp;2024 and Smart&nbsp;Agro&nbsp;in&nbsp;2023.'))+
+        part('devhack','far m-dev m-dark',hang('devhack',20,'We asked 500+ companies to back <b>DevHack</b>, our hackathon. 60+&nbsp;said&nbsp;yes.'))+
+        part('rag','rag m-dark','<button class="m-go m-say" data-story="rag" aria-haspopup="dialog"><span>Ask <b>Multi-modal RAG</b> about a PDF and it shows you where it looked.</span></button>')+
+        part('stage','stage m-dark','<p class="m-say">Someone keeps handing me a microphone.</p><p class="m-small">Two talks at Microsoft Season of AI, and three international IEEE conferences as a host.</p>')+
         part('ground','ground m-dark','<h2 class="m-big">Meanwhile,<br><em class="sc">on the ground</em></h2><p class="m-small">My desk is at L&amp;T&nbsp;Finance, for Utilitarian Labs. We’re building AI that helps check loan documents.</p>');
     },
     init:function(root){
       var work=root.querySelector('#work'), appr=root.querySelector('#approach'), quiet=Covers.quiet, deep=blue(), clear=false;
       function box(e){ return e.getBoundingClientRect(); }
-      // the menu's words stop where the headline and what belongs to it stand in the middle of the screen, clear of the top bar
+      // "See the work" stops at the very top, where the sky opens. "Approach" stops where the headline and what belongs to it stand in the middle of the screen, clear of the top bar
       function size(){
-        V=window.innerHeight; var bar=window.innerWidth<760?84:104;
-        [work,appr].forEach(function(e){
-          var top=box(e.querySelector('h2')).top, h=box(e.querySelector('p')).bottom-top;
-          e.setAttribute('data-off',Math.round(Math.max(bar,(V-h)*.46)-(top-box(e).top)));
-        });
+        V=window.innerHeight; var bar=window.innerWidth<760?84:104, top=box(appr.querySelector('h2')).top, h=box(appr.querySelector('.m-trail')).bottom-top;
+        work.setAttribute('data-off',0); appr.setAttribute('data-off',Math.round(Math.max(bar,(V-h)*.46)-(top-box(appr).top)));
       }
       function frame(){
         // the header's pale mist is away for as long as there is blue, gold or night behind the bar (its lower edge is about 100px down)
