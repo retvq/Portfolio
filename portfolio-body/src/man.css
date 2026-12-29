@@ -1,1 +1,2 @@
-/* the little man: see man.js */
+/* the little man (man.js): one small drawing that moves about on its own */
+.man{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:3;will-change:transform;display:block}
