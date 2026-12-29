@@ -31,7 +31,7 @@ window.AD=(function(){
     }
     async function sleep(){ ++run; mode='sleep'; clear(); if(!await g.face(35,400)) return; g.play('crouch',{fade:700}); if(!await g.wait(900)) return; g.play('getup',{from:0,to:.05,fade:900}); }
     async function wake(){ var r=++run; mode='wake'; idle=0; if(!await g.play('getup',{rate:1.5,fade:80})) return; if(!await g.face('you',250)) return; g.play('idle'); if(!await g.wait(500)) return; if(r===run) settle(); }
-    function come(){ if(g) g.kill(); dir=1; mode='in'; ++run; st.classList.add('on'); g=new Guy(st,{h:h(),x:Guy.quiet?home():-h()*.7,y:fy(),dir:'right',z:2}); if(Guy.quiet){ settle(); return; } var me=g, r=run; g.walk(home(),{speed:1.5}).then(function(ok){ if(ok&&me===g&&r===run) settle(); }); }
+    function come(){ if(g) g.kill(); dir=1; mode='in'; ++run; st.classList.add('on'); g=new Guy(st,{h:h(),x:Guy.quiet?home():-h()*.7,y:fy(),dir:'right',z:2}); if(Guy.quiet){ settle(); return; } var me=g, r=run; g.walk(home(),{speed:1.5}).then(function(ok){ if(ok&&me===g&&r===run){ if(still<.3){ mode='go'; peak=0; } else settle(); } }); }
     function go(){ mode='leave'; ++run; st.classList.remove('on'); clear(); g.undrive(); var me=g, r=run; if(Guy.quiet){ g.kill(); g=null; mode='out'; return; } g.walk(g.x<innerWidth/2?-h():innerWidth+h(),{style:'jog',speed:.6,through:1}).then(function(){ if(me===g&&r===run){ g.kill(); g=null; mode='out'; } }); }
     function tick(t){
       raf=0; if(dead) return; var dt=Math.min(.05,Math.max(.001,(t-last)/1000)); last=t; var y=scrollY, raw=(y-y0)/dt; y0=y; v+=(raw-v)*(1-Math.exp(-dt/.28)); var a=Math.abs(v), ins=inside();
@@ -47,7 +47,7 @@ window.AD=(function(){
             var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, to=peak>3600?(dir>0?-h()*.8:innerWidth+h()*.8):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>3600?.35:1.1)));
             g.x+=step; g.drive(dir*s,{hold:true}); }
         } else if(mode==='go'){ g.drive(0,{hold:true}); if(still>.22){ if(g.x<0||g.x>innerWidth) late(); else settle(); } }
-        else if(mode==='rest'&&idle>30) sleep();
+        else if(mode==='rest'&&idle>AD.nap) sleep();
       } else if(ins&&g&&still>.2&&here().dataset.part!==cur) settle();
       if(a>4||still<.6||mode==='go') raf=requestAnimationFrame(tick);
     }
@@ -59,5 +59,5 @@ window.AD=(function(){
       kill:function(){ dead=true; ++run; clearInterval(tm); cancelAnimationFrame(raf); removeEventListener('scroll',kick); removeEventListener('pointerdown',touch); removeEventListener('keydown',touch); if(g) g.kill(); }};
   }
   Hood.body('ad',{n:'Walks beside you',d:'He goes at your speed, and stops when you stop.',h:132,H:168,after:'<div class="ad-strip" aria-hidden="true"></div>',init:init});
-  return {part:part,win:win,open:open};
+  return {part:part,win:win,open:open,nap:30};      // nap: seconds without a touch until he lies down
 })();
