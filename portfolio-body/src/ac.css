@@ -1,0 +1,25 @@
+/* Body ac, "The bold shadow". A part: the sky or bare paper on top, an empty floor (.ac-floor, his feet are on its line .ac-line), small words below */
+.body-ac{--m:26px;overflow:hidden}
+.ac-part{padding:0 var(--m);min-height:92vh;min-height:92svh;box-sizing:border-box}
+.body-ac .ac-big{font:400 clamp(38px,11vw,46px)/1.06 var(--se);letter-spacing:-.012em;color:var(--navy,#0B2E63);text-wrap:balance;margin:0}
+.body-ac .ac-name{font:400 34px/1.1 var(--se);color:var(--navy,#0B2E63);margin:0 0 8px}
+.body-ac .ac-p{font-size:17px;line-height:1.5;color:var(--soft);margin:0;max-width:30em;text-wrap:pretty}
+.ac-low{margin-left:16%}
+.ac-floor{position:relative;height:250px}
+.ac-line{position:absolute;left:0;right:0;bottom:44px;height:0}
+.ac-win{position:relative;height:270px;border-radius:14px;overflow:hidden}
+.ac-win .sky{position:absolute;inset:0}
+.ac-mon{position:absolute;left:12%;right:12%;top:22%;bottom:0}
+.ac-mon .win{position:absolute;inset:0;border-radius:15px 15px 0 0}
+.body-ac .ac-open{display:inline-flex;align-items:center;min-height:44px;padding:0;margin-top:6px;border:0;background:none;color:var(--blue,#1F7FC0);font:500 17px/1.2 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;cursor:pointer}
+.ac-shade{-webkit-mask:linear-gradient(to top,#000 20%,rgba(0,0,0,.45) 95%);mask:linear-gradient(to top,#000 20%,rgba(0,0,0,.45) 95%)}
+@media (min-width:1000px){
+  .body-ac{--m:max(64px,calc(50vw - 540px))}
+  .body-ac .ac-big{font-size:72px}
+  .body-ac .ac-name{font-size:48px}
+  .body-ac .ac-p,.body-ac .ac-open{font-size:18px}
+  .ac-low{margin-left:52%}
+  .ac-floor{height:320px}
+  .ac-win{height:400px}
+  .ac-mon{left:26%;right:26%}
+}
