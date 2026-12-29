@@ -76,7 +76,7 @@
       // ---------- one word and everything that happens in it
       function Scene(el){
         var S={id:el.getAttribute('data-w'),el:el,h:el.querySelector('.x-h'),timers:[],m:null,seen:false}, H=HOME[S.id];
-        S.size=H?H[big?2:1]:big?96:72;
+        S.size=(H?H[big?2:1]:big?96:72)*(big?1:Math.max(1,Math.min(1.45,R.querySelector('.x-page').offsetWidth/342)));      // on a tablet the letters grow, and he a little with them
         S.later=function(f,ms){ var t=setTimeout(function(){ if(S.live&&!dead) f(); },ms); S.timers.push(t); return t; };
         // where the letter starts, where it stands, and how large one thousandth of it is
         S.measure=function(c){
