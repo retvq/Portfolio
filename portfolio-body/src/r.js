@@ -12,7 +12,7 @@
     'The first version counted wrong, and they told_us. [meetingiq|MeetingIQ] was just_me. It_takes the minutes and knows who promised what. '+
     'Ask [utildraw|UtilDraw] for a_flowchart and get three. [rag|Multi-modal RAG] reads PDFs, tables and_all. '+
     'One client was paying =sag=heavy fees for Salesforce. I_put a_[crm|real estate CRM] next to_it. (crm) They went with mine. '+
-    'I_=sit=sit with people first. The code can wait. Three of_us started [devhack|DevHack]. '+
+    'I_=sit=sit with people first. The code can wait. Three of_us started [devhack|DevHack], a_36-hour hackathon. '+
     'I_won Smart Agro and then the [sih|Smart India Hackathon], both national. (sih) I_joined the second as a_last-minute substitute, for two months of late =toe=nights. '+
     'Now I_work at L&amp;T_Finance, on-site, for Utilitarian_Labs. I_like to finish things';
 
@@ -85,7 +85,7 @@
         words.forEach(function(w){ if(!w.win){ w.u0=at(w.l,w.x0); w.u1=at(w.l,w.x1); } });
         first=at(lines[0],lines[0].x0+size*.3);
         // the page: longer than the text, so that a finger's way is a walk and not a race
-        long=Math.round((lines[lines.length-1].f-lines[0].f)*1.55);
+        long=Math.round((lines[lines.length-1].f-lines[0].f)*1.5);
         if(quiet){ still(); return; }
         box.style.height=long+H+'px';
         spot.style.top=Math.round(scrollFor(words.filter(function(w){ return w.j==='sit'; })[0].u0+size))+'px';
