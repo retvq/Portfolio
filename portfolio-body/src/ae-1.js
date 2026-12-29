@@ -5,7 +5,7 @@ AE.part(10,{name:'hello',from:'right',auto:1,q:'So, who answers here?',
 AE.part(12,{name:'who',q:'And who are you?',
   a:'Ritvik Vasundh, AI developer in Bengaluru. I like to start where the problem is '+AE.tap('messy')+'.',say:'Found the problem.',
   act:async function(g,k){
-    g.play('no'); if(!await g.wait(1100)) return false;
+    g.look(null); g.play('no'); if(!await g.wait(1100)) return false;
     if(!await g.play('fix',{rate:1.3})) return false;
     return true; }});
 AE.part(14,{name:'now',id:'work',q:'What are you working on?',
