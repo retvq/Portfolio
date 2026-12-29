@@ -107,9 +107,9 @@
       function aim(){
         var H=innerHeight, k=0, i, t=way.map(function(p){ return p.e.getBoundingClientRect().top; });
         function foot(q,i){ return q.f?q.f.getBoundingClientRect().bottom:t[i]+q.h; }
-        for(i=1;i<way.length;i++) if(t[i]<H*(way[i].f?.7:.74)||(k===i-1&&foot(way[k],k)<165&&t[i]+(way[i].f?way[i].lane:way[i].h)<H*.97)) k=i;
+        for(i=1;i<way.length;i++) if(t[i]<H*(way[i].f?.63:.69)||(k===i-1&&foot(way[k],k)<165&&t[i]+(way[i].f?way[i].lane:way[i].h)<H*.97)) k=i;
         var p=way[k]; if(!p.f) return p.s0;
-        var a=k?H*.55:Math.min(H*.47,way[0].e.offsetTop); return p.s0+clamp((a-t[k])/(a-p.t+p.extra*FIN),0,1)*p.len;
+        var a=k?H*.54:Math.min(H*.47,way[0].e.offsetTop); return p.s0+clamp((a-t[k])/(a-p.t+p.extra*FIN),0,1)*p.len;
       }
 
       // ---------- the paint
@@ -294,7 +294,7 @@
         }
         var o=where(s); show(o,dt);
         way.forEach(function(p){ if(!p.f||!p.lanes) return; var d=clamp(s-p.s0,0,p.len); if(draw(p,d,dt)) more=true; lamp(p); });
-        if(Math.abs(s-d0)>.02){ act(o,s>=d0?1:-1,dt); since=0; more=true; }
+        if(Math.abs(s-d0)>.02){ act(o,s>=d0?1:-1,dt); since=0; more=true; if(film==null&&m._tick) m._tick(n,1); }      // drawn now: he and the roller are never a frame apart
         else if(n>=wake&&go&&!ready){ m.place(o.M,0); strike('stand',120); m.face(o.R>o.M?1:-1); hold(o,dt); since=0; }
         else if(n>=wake&&!mood){ if(act(o,1,dt)) since=0; since+=dt; if(since>.22) quietly(o); else more=true; }
         return more||go;
