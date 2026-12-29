@@ -9,8 +9,9 @@
     act:async function(g,k){
       if(!await g.face('you',200)) return false;
       g.play('wave',{fade:.25}); if(!await g.wait(950)) return false;
-      k.el.classList.add('stone');                 // in the middle of a wave everything stops, the monitor too
-      var ok=await AE.freeze(g,2200); k.el.classList.remove('stone'); if(!ok) return false;
+      var run=k.el.getAnimations?k.el.getAnimations({subtree:true}).filter(function(a){ return a.playState==='running'; }):[];
+      run.forEach(function(a){ a.pause(); });      // in the middle of a wave everything stops, the monitor too
+      var ok=await AE.freeze(g,2200); run.forEach(function(a){ if(a.playState==='paused') a.play(); }); if(!ok) return false;
       return g.wait(900);                          // and the wave goes on as if nothing had been
     }});
 

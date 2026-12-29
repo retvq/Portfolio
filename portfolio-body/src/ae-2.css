@@ -3,7 +3,5 @@
 .body-ae .ae-rag .ae-tap.lit{background-color:#F2E77E}
 /* a little less air here, so that he is never out of sight for long between two projects */
 .body-ae .ae-utilpulse,.body-ae .ae-meetingiq,.body-ae .ae-crm,.body-ae .ae-utildraw,.body-ae .ae-devhack,.body-ae .ae-sih{padding-bottom:12vh}
-/* the world stops with him */
-.body-ae .ae-utilpulse.stone *{animation-play-state:paused!important}
 .body-ae .ae-open{font-size:17px}
 .body-ae .ae-open::after{content:'\2192';margin-left:.45em}
