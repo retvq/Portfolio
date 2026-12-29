@@ -9,7 +9,7 @@
   // mostly he already stands there. If his ground was in sight too early he comes in from the free side, a short way
   async function come(g,k,f,o){ var x=at(k,f); if(Guy.quiet){ g.place(x,g.y,20); return true; }
     if(Math.abs(g.x-x)>4&&!await g.walk(x,o||{speed:1.5})) return false;
-    while(k.el.getBoundingClientRect().top+g.y>innerHeight*.97){ if(!await g.wait(90)) return false; }      // his work begins when he is seen
+    while(k.el.getBoundingClientRect().top+g.y>innerHeight*.995){ if(!await g.wait(90)) return false; }      // his work begins when he is seen
     return true; }
   part(20,'utilpulse','day','UtilPulse has held 99.95% uptime. At first it counted people’s time wrong.','How we fixed the clock',async function(g,k){
     if(!await come(g,k,.75)) return; var p=low(k,g); g.look(p[0],p[1]); g.play('crouch',{fade:.4}); if(k.n||Guy.quiet) return;
