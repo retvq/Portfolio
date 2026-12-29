@@ -1,0 +1,9 @@
+.body-ad .ad-wins{min-height:95vh;min-height:95svh}
+.body-ad .ad-how{min-height:110vh;min-height:110svh}
+.body-ad .ad-contact,.body-ad .ad-end{min-height:80vh;min-height:80svh}
+.body-ad .ad-also{margin-top:36px}
+.body-ad .ad-steps{padding-top:14px}
+.body-ad .ad-how .ad-big{margin:0 0 34px}
+.body-ad .ad-contact .ad-link{font-size:20px;margin:6px 0 18px;overflow-wrap:anywhere}
+@media (min-width:1000px){.body-ad .ad-contact .ad-link{font-size:24px}}
+.body-ad .ad-wins,.body-ad .ad-how,.body-ad .ad-contact,.body-ad .ad-end{padding-top:18vh;padding-top:18svh}
