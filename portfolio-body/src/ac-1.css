@@ -1,12 +1,12 @@
 /* Body ac, first parts */
 .ac-out{min-height:75vh;min-height:75svh}
-.ac-out .ac-line{bottom:auto;top:60%}
-.ac-out .ac-low{position:absolute;left:var(--m);right:var(--m);top:calc(60% + 26px)}
+.ac-out .ac-line{bottom:auto;top:50%}
+.ac-out .ac-low{position:absolute;left:var(--m);right:var(--m);top:calc(50% + 26px)}
 .body-ac .ac-out .ac-p{font:400 38px/1.1 var(--se);letter-spacing:-.01em;color:var(--navy,#0B2E63)}
 .ac-who,.ac-work{display:flex;flex-direction:column;justify-content:center}
 .ac-who .ac-low,.ac-work .ac-low{margin-top:8px}
-.ac-alone{min-height:90vh;min-height:90svh}
-.ac-alone .ac-line{bottom:auto;top:62%}
+.ac-alone{min-height:96vh;min-height:96svh}
+.ac-alone .ac-line{bottom:auto;top:56%}
 @media (min-width:1000px){
   .ac-out .ac-low,.ac-who .ac-low,.ac-work .ac-low{margin-left:36%}
   .ac-who .ac-low,.ac-work .ac-low{margin-top:0}
