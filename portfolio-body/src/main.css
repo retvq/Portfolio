@@ -7,7 +7,7 @@
 .nav:not(#top .nav) [role=link]:focus-visible{outline-color:#FFF8E6}      /* over the blue of the opening */
 
 /* ---------- no pale mist behind the bar while a body shows a dark sky there (Site.clear) ---------- */
-.clear-top #top.past~#veil{opacity:0}
+.clear-top #top.bar::before{opacity:0}
 
 /* ---------- the preview switcher ----------
    #sw.on     shown       #sw.full   opened to a bar       #sw.open   the list is up

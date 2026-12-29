@@ -54,3 +54,24 @@ Readable code, short comments, real line breaks.
 - Before you finish, all of these pass: `tools/calm.py <letter>`, `tools/check.py <letter>`, `tools/ui.py <letter> phone` and `laptop`. Also look at 360x682, 768x1024, 1366x650.
 - Commit in your worktree, plain short messages. Identity is already set: do not touch git config, add NO co-author or tool lines (a hook rejects them; that rule is the owner's). Do NOT push and do not merge into other branches.
 - Kill only processes you started.
+
+## The ten as a set (added 29 Dec)
+He will flip through all ten with the switcher on his phone. Seen one after the other they must not look alike, and the first window is what he sees first. Until now seven of them opened with the same UtilPulse window (a blue bar and the word "working"). So:
+
+| Body | First project | Pictures |
+| --- | --- | --- |
+| f | MeetingIQ, its four plugs | its own |
+| g | MeetingIQ, its voice bars | its own |
+| h | Real estate CRM: a tower with one lit window, after hours | set A |
+| i | UtilDraw | set B |
+| j | UtilPulse | set B |
+| k | UtilPulse | set A |
+| l | UtilPulse, the 100 | set B |
+| m | MeetingIQ, a line of light in the high blue | set A |
+| n | MeetingIQ ("I built it by myself") | set B |
+| o | MeetingIQ, the painted note | its own |
+
+- Set A is `data-cover="<id>-calm"`, set B `data-cover="<id>-calm-b"`: the same projects, drawn as quite different pictures. A body uses its own set everywhere, unless a picture of the other set clearly suits a place better.
+- The order of the other projects is free. Two bodies must not share a sentence.
+- A dark sky that fills the screen gets fog from the header's pale mist behind the bar. `Site.clear(true)` takes that mist away while the dark is behind the bar, `Site.clear(false)` puts it back. Call it from `frame()` only when it changes; `kill()` puts it back too. Never touch the header itself.
+- The page is only true with the header above it: `index.html#x2`, not only `dev.html`. Some faults show only there.
