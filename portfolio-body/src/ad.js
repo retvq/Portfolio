@@ -24,10 +24,10 @@ window.AD=(function(){
       var r=++run; mode='late'; clear(); g.undrive(); x=home();
       if(!await g.walk(x,{style:'sprint',speed:.75})) return;
       if(!await g.face(dir>0?35:-35,260)) return;
-      g.play('crouch',{fade:380}); if(!await g.wait(1700)) return;
-      g.play('idle',{fade:500}); if(!await g.wait(350)) return;
-      g.reach({r:[g.x-g.h*.3,g.y-g.h*.86]},420); if(!await g.wait(1300)) return;
-      g.reach(null); if(!await g.wait(500)) return; if(r===run) settle();
+      g.look(null); g.play('rail',{fade:.38}); if(!await g.wait(1700)) return;
+      g.look('you'); g.play('idle',{fade:.5}); if(!await g.wait(300)) return;
+      g.upper('wave',{from:.6,rate:.02,fade:.36}); if(!await g.wait(1350)) return;
+      g.upper(null); if(!await g.wait(500)) return; if(r===run) settle();
     }
     var low=1;      // how far up he is: 1 standing, 0 flat on his back
     async function sleep(){      // half a minute without you: he lets himself down onto the ground, which is getting up, backwards and slowly
@@ -50,10 +50,10 @@ window.AD=(function(){
       else if(!Guy.quiet){
         if(mode==='sleep'){ if(a>20) wake(); }
         else if(mode==='wake'){ }
-        else if(a>60&&(still<.1||mode==='go')){
+        else if(mode==='go'?a>(still>.12?60:14):a>40&&still<.1){
           if(mode!=='go'&&mode!=='in'){ ++run; clear(); mode='go'; peak=0; x=g.x; }
           if(mode==='go'){ peak=Math.max(peak,a); dir=v>0?1:-1;
-            var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, to=peak>2800?(dir>0?-h()*.8:innerWidth+h()*.8):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>2800?.35:1.1)));
+            var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, to=peak>2400?(dir>0?-h()*.8:innerWidth+h()*.8):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>2400?.35:1.1)));
             g.x+=step; g.drive(dir*s,{hold:true}); }
         } else if(mode==='go'){ g.drive(0,{hold:true}); if(still>.22){ if(g.x<0||g.x>innerWidth) late(); else settle(); } }
         else if(mode==='rest'&&idle>AD.nap) sleep();
