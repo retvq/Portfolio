@@ -63,7 +63,7 @@
         for(i=0;i<=last;i++){
           d=i-k; if(now>=0&&(d<-1.3||d>1.3)) continue;                                  // the first time, all of them
           if(!quiet) skies[i].style.transform='translate3d('+(-d*slack).toFixed(1)+'px,0,0)';
-          caps[i].style.opacity=Math.max(0,1-Math.abs(d)*2.6).toFixed(2);
+          caps[i].style.opacity=Math.max(quiet?.25:0,1-Math.abs(d)*2.6).toFixed(2);              // without motion the neighbour's words stay, faint
         }
         mark.style.transform='translate3d('+(Math.max(0,Math.min(last,k))*dot).toFixed(1)+'px,0,0)';
         settle(Math.max(0,Math.min(last,Math.round(k))));

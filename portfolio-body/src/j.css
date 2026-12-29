@@ -1,7 +1,7 @@
 /* Body j, "Sideways". Three sizes of type: --big for what a screen says, --mid for what a picture says, 16 to 17px for the links. */
 .body-j{--m:24px;--gap:24px;--peek:28px;--top:76px;--big:clamp(50px,14.9vw,60px);--mid:clamp(21px,6.6vw,30px);
-  --ph:clamp(250px,calc(100vh - 272px),436px);padding-bottom:52vh}
-@supports (height:1svh){.body-j{--ph:clamp(250px,calc(100svh - 272px),436px)}}
+  --ph:clamp(250px,calc(100vh - 272px),412px);padding-bottom:52vh}
+@supports (height:1svh){.body-j{--ph:clamp(250px,calc(100svh - 272px),412px)}}
 .body-j .j-h{font:400 var(--big)/.98 var(--se);letter-spacing:-.02em;text-wrap:balance}
 .body-j .j-h em.sc{color:var(--blue);margin-right:.05em}
 
@@ -72,7 +72,7 @@
 .j-room span span{display:inline-block}                      /* the line breaks before it or not at all */
 .j-hang{margin:44px 0 40px;transform:rotate(-5.5deg);transform-origin:50% 0;transition:transform .5s ease-out}
 .j-hang.j-ok{transform:none;transition:transform 2.2s cubic-bezier(.35,1.55,.5,1)}
-.j-hang .j-fr{height:clamp(200px,34vh,236px)}
+.j-hang .j-fr{height:clamp(190px,31vh,212px)}
 /* its window is a spirit level, and the bubble finds the middle when the picture does */
 .j-lv.win{--v:clamp(26px,2.1vw,38px);position:absolute;left:7%;right:7%;bottom:9%;height:calc(var(--v)*2.3);border-radius:10px}
 .j-lv u{position:absolute;left:50%;top:50%;width:calc(var(--v)*5.6);height:var(--v);margin:calc(var(--v)*-.5) 0 0 calc(var(--v)*-2.8);border-radius:5px;overflow:hidden;
@@ -134,4 +134,4 @@
 /* a phone on its side: the photograph fills the screen */
 @media (max-height:500px){.body-j{--top:88px;--ph:calc(100vh - 112px)}}
 
-@media (prefers-reduced-motion:reduce){.body-j .rv{transform:none}}
+@media (prefers-reduced-motion:reduce){.body-j .rv{transform:none}.j-go[inert]{visibility:hidden}}
