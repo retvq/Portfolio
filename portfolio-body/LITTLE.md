@@ -97,3 +97,11 @@ All ten are on the right way. The standard now: every contact exact, him always 
 - x: the missing letter is the joke of the page. Nothing else may be louder.
 - y: wonderful scenes. The last screen must be the largest moment: ALL seven small scenes on one long line, all still running, and him with his feet up in the middle. If they do not fit side by side on a phone, let the line wrap into three quiet floors, or show them tiny.
 - z: the carrying is the show: knees, back, a short pause before he lifts, the window swinging after his steps. On a phone he stands at the right edge beside the window: give him 60px of floor there.
+
+## The figure as it is now, 19:59 (after its three specialists)
+- New poses: `balance` (one leg, arms out), `bow`. New one-shots: `turnlook`, `wipe` (his brow), `pickup`, `putdown`, `bow`. New loops: `sneaking`, `balancing`, `dangling`, `carrying`, `pushing`, `pulling`. Everything that was there is still there under the same name.
+- One-shots now last (ms): climbon 2400, sitdown and standup 900, jump 860, land 700, hop 500, nod 700, kick 760 (strikes at about 330), dust 1250, stretch 2000. Wait for the promise, no fixed timers.
+- A newer order answers the old promise with `false`. A repeated order does not restart. After `kill()` every order answers `false`.
+- `walk()` takes whole steps and arrives on the exact spot. The standing foot is held on the ground in `walk`, `stride` and `scrub('walk')`. Its default speed is brisk; about 0.7 x size a second is a stroll.
+- One round of `climbing` moves him 0.5 x his size: use that number on a rope or a ladder, or his hands slip.
+- `roll()` and `gait()` existed twice for ten minutes (two hands in one file). Mended at 19:58: run SCRATCH/bin/sync once more if you took the figure between 19:52 and 19:58.

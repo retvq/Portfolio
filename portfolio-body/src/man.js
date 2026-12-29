@@ -355,8 +355,7 @@ window.Man=(function(){
   };
 
   // ---------- the ground under a step. The walk says how the legs swing; here the foot that is down stays on its spot, whatever they say
-  function sole(F){ return SOLE*cos(F)+Math.max(3*sin(F),-7.6*sin(F)); }                       // from the ankle down to the ground
-  function roll(F){ return SOLE*sin(F)+(F<0?7.6*cos(F)-7.6:3-3*cos(F)); }                      // and how far the ankle is from its flat place, over heel or toe
+  function toHeel(F){ return SOLE*sin(F)+(F<0?7.6*cos(F)-7.6:3-3*cos(F)); }                      // how far the ankle is from its flat place, over heel or toe
   function soil(kind){                                         // half: the ground of one step, mid: where the legs pass each other
     var L=kind==='run'?RUN:STEP; return {half:L/2,mid:kind==='run'?0:L/4,p:function(g){ return g/L; }};
   }
@@ -364,7 +363,7 @@ window.Man=(function(){
   function paced(p,a){                                          // a: how big the steps are, 1 is a full one
     a=a||1; p=(p%1+1)%1;
     function base(p){ return a===1?walking(p):blend(STAND,walking(p),a); }
-    function leg(r,i){ var F=r[i+2]; return {i:i,F:F,x:THIGH*sin(r[i])+SHIN*sin(r[i]-r[i+1]),y:THIGH*cos(r[i])+SHIN*cos(r[i]-r[i+1]),s:sole(F),r:roll(F)}; }
+    function leg(r,i){ var F=r[i+2]; return {i:i,F:F,x:THIGH*sin(r[i])+SHIN*sin(r[i]-r[i+1]),y:THIGH*cos(r[i])+SHIN*cos(r[i]-r[i+1]),s:sole(F),r:toHeel(F)}; }
     function low(r){ var m=leg(r,7), n=leg(r,10); return Math.max(m.y+m.s,n.y+n.s); }
     var id=a.toFixed(3), E=EDGE[id], r=base(p), H=low(r);
     if(!E){ var b=base(.25), m=leg(b,7), c=m.x+m.r, u=base(0), o=leg(u,7), v=base(.5), q5=leg(v,7); E=EDGE[id]={c:c,x0:c+STEP*a/4-o.r-o.x,y0:low(u)-o.s-o.y,x5:c-STEP*a/4-q5.r-q5.x,y5:low(v)-q5.s-q5.y}; }
