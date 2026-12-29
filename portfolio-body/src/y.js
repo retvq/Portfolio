@@ -29,7 +29,7 @@
       '<path d="M32 0H52M42 0L52-46L30-84"/><circle cx="52" cy="-46" r="1.6" fill="'+INK+'"/><g transform="translate(30 -84)"><g class="y-hd"><path d="M2-4L-13 3L-4 16L5 3Z" fill="'+WHITE+'"/></g></g>',
     bench:'<path d="M-46-16H46M-39-16V0M39-16V0"/>',
     chair:'<path d="M-12-23H9M-11-23L-27-60M-9-23L-13 0M7-23L10 0"/>',
-    crate:'<path d="M-9-20H9M-6-20L-8 0M6-20L8 0"/>'
+    crate:'<path d="M-10-24.6H9M-7-24.6L-9 0M6-24.6L8 0"/>'
   };
   function thing(n,x,s,c){ return '<g class="y-g '+(c||'')+'" transform="translate('+x+' 210)'+(s?' scale('+s+')':'')+'">'+THING[n]+'</g>'; }
 
@@ -44,8 +44,8 @@
     night2:mix(OUT,{lean:9,head:16,arm:[30,58],arm2:[28,62]}),
     lie:{on:'seat',lean:-86,head:-34,arm:[-150,-110],arm2:[-140,-110],leg:[130,88,0],leg2:[97,12,50]},
     lie2:{on:'seat',lean:-84,head:-34,arm:[-150,-110],arm2:[-140,-110],leg:[127,81,0],leg2:[97,12,50]},
-    rest:{on:'seat',lean:-26,head:10,arm:[34,86],arm2:[264,-98],leg:[98,10,64],leg2:[92,4,58]},
-    rest2:{on:'seat',lean:-24,head:4,arm:[66,142],arm2:[264,-98],leg:[98,10,64],leg2:[92,4,58]}
+    rest:{on:'seat',lean:-26,head:10,arm:[34,86],arm2:[264,-98],leg:[98,10,64],leg2:[95,7,58]},
+    rest2:{on:'seat',lean:-24,head:4,arm:[66,142],arm2:[264,-98],leg:[98,10,64],leg2:[95,7,58]}
   };
 
   // Only the pose called sleep closes his eyes, so he takes this one under that name
@@ -83,7 +83,7 @@
       play:function(c){ c.live('y-go'); },
       keep:[300,function(c,n){ if(n%14<10) c.pose(n%2?'night2':'night',150); }]},
 
-    {d:'Saturday',id:'sih',n:'Smart India Hackathon',t:'A teammate fell ill and I was called in. We won the national finale.',
+    {d:'Saturday',id:'sih',n:'Smart India Hackathon 2024',t:'A teammate fell ill and I was called in. We won the national finale.',
       sky:'dawn',win:[22,8,78,104],back:thing('podium',254),man:{x:-40,y:210,pose:'stand'},rest:{x:247,y:180},
       play:function(c){
         c.live('y-go');
@@ -149,7 +149,7 @@
             })(performance.now());
           });
         };
-        c.play=function(){ if(c.played) return; c.played=true; if(o.play) o.play(c); };
+        c.play=function(){ if(c.played||!c.m) return; c.played=true; if(o.play) o.play(c); };
         c.see=function(is){ c.seen=is; st.classList.toggle('y-off',!is); if(is) c.play(); };
         c.build=function(){
           if(c.m) c.m.kill(); c.u=U; if(!window.Man||!Man.mount) return;
@@ -158,7 +158,7 @@
           if(o.id==='rag'){ asleep(c.m,POSE.lie,0); var h=c.m.point('head'); c.q('.y-nap').setAttribute('transform','translate('+(h[0]/U).toFixed(1)+' '+(h[1]/U-7.4).toFixed(1)+')'); }
         };
         c.kill=function(){ c.dead=true; c.timers.forEach(clearTimeout); clearInterval(c.iv); cancelAnimationFrame(c.raf); if(c.m) c.m.kill(); };
-        if(o.keep&&!quiet){ var n=0; c.iv=setInterval(function(){ if(c.seen&&c.played&&!c.dead) o.keep[1](c,n++); },o.keep[0]); }
+        if(o.keep&&!quiet&&window.Man&&Man.mount){ var n=0; c.iv=setInterval(function(){ if(c.seen&&c.played&&!c.dead) o.keep[1](c,n++); },o.keep[0]); }
         st._c=c; return c;
       }
 
@@ -176,7 +176,7 @@
           cam.style.transformOrigin=x+'px 100%';
           function put(n,x,s,cls){ return '<g class="y-mv '+(cls||'')+'" data-x="'+x+'"><g transform="translate('+x.toFixed(1)+' '+H+') scale('+s.toFixed(3)+')">'+THING[n]+'</g></g>'; }
           cam.innerHTML='<div class="y-w" style="--wx:'+(x+a.win[0]*z)+';--wy:'+(H-a.win[1]*z)+';--ww:'+78*a.win[2]*z+';--wh:'+104*a.win[2]*z+';--u:1"><div class="y-p">'+Site.sky('dawn',1)+'</div></div>'+
-            '<svg class="y-s y-back" viewBox="0 0 '+W+' '+H+'">'+a.set.map(function(t){ return put(t[0],t[1]*z,t[2]*z); }).join('')+'<g transform="translate('+x+' '+H+') scale('+k+')">'+THING.chair+'<g transform="translate(43 0)">'+THING.crate+'</g></g></svg>'+
+            '<svg class="y-s y-back" viewBox="0 0 '+W+' '+H+'">'+a.set.map(function(t){ return put(t[0],t[1]*z,t[2]*z); }).join('')+'<g transform="translate('+x+' '+H+') scale('+k+')">'+THING.chair+'<g transform="translate(35 0)">'+THING.crate+'</g></g></svg>'+
             '<div class="y-m"></div><svg class="y-s y-front" viewBox="0 0 '+W+' '+H+'"><g class="y-tea"><path class="y-1" d="M0 0q-3-4 0-8t0-8"/><path class="y-2" d="M5 1q-3-4 0-8t0-8"/></g></svg>';
           c.x=x;
           if(window.Man&&Man.mount){
