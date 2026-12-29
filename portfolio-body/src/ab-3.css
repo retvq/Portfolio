@@ -9,6 +9,7 @@
 .body-ab .ab-how,.body-ab .ab-contact{padding-top:90px}
 .body-ab .ab-bye{padding-bottom:24px}
 @media (min-width:1000px){
+  :is(.ab-wins,.ab-people,.ab-how,.ab-contact,.ab-bye) .ab-room{margin-left:45%}
   .body-ab .ab-how{min-height:min(100vh,900px)}
   .body-ab :is(.ab-wins,.ab-people,.ab-contact){min-height:min(88vh,800px)}
   .body-ab .ab-bye{min-height:min(75vh,680px)}
