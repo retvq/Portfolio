@@ -1,6 +1,7 @@
 /* Body aa, parts 40 to 44: the two wins, how I work, contact */
 .aa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .body-aa .aa-wins{min-height:calc(92*var(--v));padding-top:calc(20*var(--v))}
+.aa-wins .aa-num{margin-bottom:-11px}
 .aa-wins .aa-foot{display:flex;justify-content:flex-end;padding:0 calc(var(--m) + 6px)}
 .aa-wins .aa-h{margin-top:30px}
 .aa-rows{margin-top:18px;border-top:1px solid rgba(11,46,99,.14)}
