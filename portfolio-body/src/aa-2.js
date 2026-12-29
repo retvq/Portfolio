@@ -70,7 +70,7 @@
     play:async function(g,k){ if(!await AA.come(g,k)) return; var e=k.one('.aa-win');
       if(e.__down){ e.style.transform='none'; g.look('you'); return; }
       up(g); if(!await g.wait(300)) return;
-      await drop(k,{end:-4}); if(!on(g,k)){ e.style.transform='none'; return; }
+      await drop(k,{end:-3}); if(!on(g,k)){ e.style.transform='none'; return; }
       k.later(1700,function(){ e.style.transition='transform .5s ease'; e.style.transform='none'; });
       if(!await g.wait(400)) return; g.look.apply(g,mid(k)); g.face(-50); g.play('crouch'); if(!await g.wait(2100)) return;
       g.play('idle'); g.look(null); if(!await g.wait(350)) return; if(!await g.face('you')) return; g.look('you'); }}));
