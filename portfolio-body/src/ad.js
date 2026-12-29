@@ -51,7 +51,7 @@ window.AD=(function(){
         if(mode==='sleep'){ if(a>20) wake(); }
         else if(mode==='wake'){ }
         else if(mode==='go'?a>(still>.12?60:14):a>40&&still<.1){
-          if(mode!=='go'&&mode!=='in'){ ++run; clear(); mode='go'; peak=0; x=g.x; }
+          if(mode!=='go'&&(mode!=='in'||(a>650&&g.x>20))){ ++run; clear(); mode='go'; peak=0; x=g.x; }
           if(mode==='go'){ peak=Math.max(peak,a); dir=v>0?1:-1;
             var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, to=peak>2400?(dir>0?-h()*.8:innerWidth+h()*.8):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>2400?.35:1.1)));
             g.x+=step; g.drive(dir*s,{hold:true}); }
