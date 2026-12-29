@@ -14,5 +14,10 @@
     '<p class="ad-p">I\u2019m open to forward deployed and applied AI roles, and freelance work.</p>'; },
     rest:async function(g,k){ if(!await g.face('you',300)) return; if(k.n===0){ if(!await g.wave(1500)) return; } else k.up('.ad-link'); g.play('idle'); }});
   AD.part(43,{name:'end',html:function(){ return '<p class="ad-big">Thanks for walking along.</p>'; },
-    rest:async function(g,k){ if(!await g.face(30,400)) return; k.up('.ad-big'); if(!await g.wait(700)) return; g.look('you'); if(!await g.wave(1300)) return; g.play('idle'); }});
+    rest:async function(g,k){      // sits down on the ground with his back to us, room beside him
+      if(!await g.face(150,500)) return;
+      if(Guy.quiet){ g.play('slide'); return; }
+      g.play('getup',{from:1.45,fade:.25}); if(!await g.wait(250)) return; k.down(.6);
+      for(var i=1;i<=36;i++){ var q=i/36; g.scrub('getup',.96-.36*q*q*(3-2*q)); if(!await g.wait(24)) return; }
+      g.play('slide',{fade:.45,rate:.2}); }});
 })();
