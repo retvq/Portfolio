@@ -241,7 +241,7 @@ window.Guy=(function(){
   function seen(g){ var r=g.host.getBoundingClientRect(), y=r.top+g.y; return y>-60&&y-g.h*1.35<innerHeight+40&&g.alpha>0&&r.width>0; }
   function tick(n){
     raf=0; var dt=Math.min(.05,(n-(last||n))/1000); last=n; var any=false;
-    for(var i=0;i<all.length;i++){ var g=all[i], v=g.step(dt), s=seen(g); any=any||v; if(s&&(v||g.dirty||g.lk||g.rw||g.bl)){ g.el.style.transform='translate3d('+g.x.toFixed(2)+'px,'+g.y.toFixed(2)+'px,0)'; g.draw(); g.dirty=false; } else if(!s) g.dirty=true; }
+    for(var i=0;i<all.length;i++){ var g=all[i], v=g.step(dt), s=seen(g); any=any||v; if(s&&(v||g.dirty||g.lk||g.rw||g.bl)){ g.el.style.transform='translate3d('+g.x.toFixed(2)+'px,'+g.y.toFixed(2)+'px,0)'; if(G.film) g.solve(); else g.draw(); g.dirty=false; } else if(!s) g.dirty=true; }
     if(all.length&&!quiet) raf=requestAnimationFrame(tick); else last=0;
   }
   function wake(){ if(!raf) raf=requestAnimationFrame(tick); }
