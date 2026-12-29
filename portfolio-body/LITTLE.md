@@ -111,3 +111,7 @@ All ten are on the right way. The standard now: every contact exact, him always 
 - t: the line that starts at the header's own button is the best entrance of all ten.
 - v: on a phone the rope starts beside the header's paragraph and nearly touches the word "Bengaluru", and it crosses the yellow arrow of the header's question field. Let it start (fade in) below the header's button, and give it `pointer-events:none` everywhere.
 - s: the count in the headline ("One is on.") is a lovely idea. Keep it honest at every number.
+
+## Third look, 20:11 (for whoever fixes p and z)
+- p: the best answer to the wish so far: plain, and nobody has seen it before. One thing is missing. Who only scrolls and never taps does not learn that a painted sky with a running picture hangs under every line. ONCE, when he has sat on the first line for about 5 seconds, nobody has touched anything and the page stands still: he gets down to the UtilPulse line, lifts it to his chest (about 40px, his own `lift` with a small g and a narrow strip of the sky under it), looks at you, lets it down again and sits. Any touch, key or scroll stops it at once. Never a second time, never without motion. If there is no time to do this cleanly, leave it out.
+- z: after the stage he is gone for four screens. He belongs on the list ("Or ask for one by name."): let him come along and stand or sit on the thin line there, and again at the last sentences.
