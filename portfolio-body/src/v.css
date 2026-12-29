@@ -47,8 +47,18 @@
 .v-foot{height:calc(26*var(--u))}
 
 @media (min-width:761px){
-  .body-v{--w:min(1080px,100vw - 120px);--m:calc((100vw - var(--w))/2);--r:calc((100vw - var(--w))/2 + 130px);--x:calc((100vw - var(--w))/2 + 56px);--z:clamp(56px,6vw,92px);--t:22px}
+  .body-v{--w:min(1120px,100vw - 100px);--m:calc((100vw - var(--w))/2);--r:calc((100vw - var(--w))/2 + 130px);--x:calc((100vw - var(--w))/2 + 56px);--z:clamp(54px,5.3vw,80px);--t:21px}
   .body-v .v-s p{margin-top:20px}
-  .v-w{height:min(500px,54*var(--u));margin:44px calc((100vw - var(--w))/2 - var(--r)) 0 0}
-  .v-m{left:20%;right:128px;top:26%}
+  .v-w{height:min(470px,54*var(--u));margin:40px calc((100vw - var(--w))/2 - var(--r)) 0 0}
+  .v-m{left:10%;right:102px;top:27%}
+  .v-grab{height:170px;width:80px;right:calc(var(--x) - 36px);top:34vh}
+  .v-ground{margin-right:calc((100vw - var(--w))/2 - var(--r))}
+}
+/* a laptop has two columns: a window stands beside its name, and what has no window stands in the second one, nearer to him */
+@media (min-width:1000px){
+  .body-v{--c:390px;--gap:calc(35*var(--u))}
+  .v-s{padding-left:calc(var(--m) + var(--c))}
+  .v-pic{--gap:calc(32*var(--u));padding-left:var(--m);display:grid;grid-template-columns:var(--c) minmax(0,1fr);align-items:center}
+  .body-v .v-pic p{max-width:14.5em}
+  .v-pic .v-w{margin-top:0}
 }

@@ -196,7 +196,7 @@
       var fell=0, fy=0;
       function drop(){ wake(); mode='wait'; man.face(-1); man.look(RX-SZ*.1,GY-lo); later(function(){
           if(mode!=='wait') return; if(goal()<END-1){ mode='rope'; return; }
-          mode='fall'; fell=last; fy=u+SZ*.98; inn.appendChild(man.el); man.reach(null); man.look(null); man.place(RX-SZ*.05,fy); man.pose({lean:4,head:14,arm:[168,8],arm2:[150,16],leg:[16,26,-24],leg2:[-6,32,-24]},180); kick(0,16,0);
+          mode='fall'; fell=last; fy=u+SZ*.98; inn.appendChild(man.el); man.reach(null); man.look(null); own.hip=[own.hip[0],own.hip[1]-98]; man.pose(own,0); man.place(RX-SZ*.05,fy); man.pose({lean:4,head:14,arm:[168,8],arm2:[150,16],leg:[16,26,-24],leg2:[-6,32,-24]},180); kick(0,16,0);
         },640); }
       function falling(n){
         if(!falling.t) falling.t=n; var t=(n-falling.t)/1000, y=fy+1100*t*t;
@@ -223,6 +223,7 @@
         if(held&&man&&!quiet) body(hy);
       }
       function mix(a,b,k){ return a+(b-a)*k; }
+      var own=null;                                                               // the pose he has on the rope
       var RAD=Math.PI/180;
       // the same two bones the figure has: only so that his arms keep their angles when he lets go
       function bones(sx,sy,x,y){
@@ -246,7 +247,7 @@
         function on(p,free){ var y=hy+p[1]*U; return [RX+D*p[0]*U+mix(curve(y),S.x,free),y]; }
         var w=Math.sin(clock*17)*up, legs=[mix(mix(60+9*c,2,k),mix(6,16,z),r),mix(mix(92+8*c,24+w*16,k),mix(18,44,z),r),mix(mix(44-9*c,-6,k),mix(-10,-3,z),r),mix(mix(72-8*c,38-w*18,k),mix(34,6,z),r)];
         man.place(RX+S.x,hy);
-        man.pose({hip:hip,lean:lean,head:mix(mix(-14,-26,k)-D*A*.25,mix(9,mix(6,-4,sip),z),r),arm:bones(sx,sy,n[0],n[1]),arm2:bones(sx,sy,m[0],m[1]),
+        man.pose(own={hip:hip,lean:lean,head:mix(mix(-14,-26,k)-D*A*.25,mix(9,mix(6,-4,sip),z),r),arm:bones(sx,sy,n[0],n[1]),arm2:bones(sx,sy,m[0],m[1]),
           leg:[legs[0]-D*(A+S.l1/RAD),legs[1]],leg2:[legs[2]-D*(A+S.l2/RAD),legs[3]],sm:mix(.5,-.7,up)},0);
         man.reach({near:on(n,r),far:on(m,0)});
       }
@@ -258,7 +259,7 @@
       // ---------- timers
       var timers=[]; function later(g,ms){ var t=setTimeout(g,ms); timers.push(t); return t; }
 
-      size(); measure(); tb=u=goal(); if(!man) mode='none'; if(quiet&&man) calm(); else draw();
+      size(); measure(); tb=u=goal(); if(!man) mode='none'; if(quiet&&man) calm(); else { S.y=-H*.26; u=tb+S.y; draw(); Site.kick(); }      // he comes down into the picture
       return {frame:frame,size:function(){ size(); tb=null; was=null; if(man&&(mode==='seat')) man.place(seat.x,seat.y); },
         kill:function(){ timers.forEach(clearTimeout); if(man) man.kill(); },S:S,kick:kick,see:function(){ return {mode:mode,v:v,u:u,lo:lo,tb:tb,rest:rest,cosy:cosy,aim:aim}; }};
     }
