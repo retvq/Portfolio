@@ -19,3 +19,4 @@
   .body-aa .aa-sih .aa-mon .bar b{font-size:11.5px;margin-left:4px}.aa-crm .bar b{margin-left:4px}}
 /* lands on its left foot, so nothing sinks under the line */
 .aa-rag .aa-win{transform-origin:0 100%}
+@media (min-width:1000px){.body-aa .aa-under .aa-t{font-size:20px}}
