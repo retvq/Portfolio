@@ -11,16 +11,12 @@
 .i-at{position:absolute;top:calc(var(--sv)*var(--step)*5);left:0;width:1px;height:1px}
 
 /* ---------- the skies ----------
-   Each is taller than the screen, because it moves a little with the page. --y puts the clouds of two neighbours on one height,
-   so that only the light changes between them. The tall paintings and the wide ones need different numbers */
+   Each is taller than the screen, because it moves a little with the page. On an upright screen --y puts the clouds of two
+   neighbours on one height, so that only the light changes between them. The wide paintings are made that way */
 .i-skies{position:absolute;inset:-13% 0}
 .i-sky{position:absolute;inset:0}
 .i-sky .sky{transform:translate3d(0,var(--y,0),0)}
 .i-turn .sky{transform:scaleX(-1)}
-.i-sky[data-n=gold]{--y:4%}
-.i-sky[data-n=dawn]{--y:-5%}
-.i-sky[data-n=day]{--y:2%}
-.i-sky[data-n=dusk]{--y:-2%}
 @media (max-aspect-ratio:9/10){
   .i-sky[data-n=white]{--y:-3.5%}
   .i-sky[data-n=gold]{--y:3.5%}
@@ -30,10 +26,21 @@
   .i-sky[data-n=night]{--y:-3%}
   .i-sky[data-n=b-dawn]{--y:3%}
 }
-.body-i .sky[data-sky=b-dawn]{background:linear-gradient(#83A9E4,#F3C9BC 58%,#FCE3BF)}
+/* what is there before the painting is */
+.body-i .sky[data-sky=b-dawn],.body-i .sky[data-sky=i-late]{background:linear-gradient(#83A9E4,#F3C9BC 58%,#FCE3BF)}
+.body-i .sky[data-sky=i-white]{background:linear-gradient(#8CC1EC,#E9F4FC 80%)}
+.body-i .sky[data-sky=i-day]{background:linear-gradient(#1F6FB4,#A9D4F0 80%)}
+.body-i .sky[data-sky=i-gold]{background:linear-gradient(#A3B7C4,#FBE9BE 70%)}
+.body-i .sky[data-sky=i-dawn]{background:linear-gradient(#B5C5EE,#FBEFEC 80%)}
+.body-i .sky[data-sky=i-dusk]{background:linear-gradient(#6A5FAF,#F6D3BE 80%)}
+.body-i .sky[data-sky=i-night]{background:linear-gradient(#0D1944,#3D5493 85%)}
 .i-mist{position:absolute;left:0;right:0;pointer-events:none}
 .i-top{top:0;height:46%;background:linear-gradient(var(--pale),rgba(234,241,248,.82) 34%,rgba(234,241,248,0))}
 .i-end{bottom:0;height:52%;background:linear-gradient(rgba(234,241,248,0),rgba(234,241,248,.8) 70%,var(--pale));opacity:0}
+/* on the real page the paper has a grain. It thins out over the first of the sky and comes back over the last, or it would end on a line */
+.k-paper .i-mist::after{content:'';position:absolute;inset:0;background:url(grain.webp) 0 0/240px;opacity:.42;-webkit-mask-image:linear-gradient(var(--thin),transparent,#000);mask-image:linear-gradient(var(--thin),transparent,#000)}
+.i-top{--thin:0deg}
+.i-end{--thin:180deg}
 
 /* ---------- the window ---------- */
 .i-box{position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--cy) - var(--h)/2);width:var(--w);height:var(--h)}
@@ -48,9 +55,6 @@
 .body-i .i-pic .win::after,.body-i .i-pic .win .bar{display:none}
 .body-i .i-pic .win .scr{inset:0;content-visibility:visible}
 .body-i .i-pic .win.far .cv{visibility:inherit}
-/* the day needs no hours: the word and the mouse say it */
-.body-i .i-pic .q-day small{display:none}
-.body-i .i-pic .c-utilpulse-calm{--h:38}
 .i-tap{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* the same window with nothing in it: its shade, its shade when it is closed, pane, lower edge, bar */
