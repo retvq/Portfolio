@@ -361,7 +361,7 @@ window.Man=(function(){
     var L=kind==='run'?RUN:STEP; return {half:L/2,mid:kind==='run'?0:L/4,p:function(g){ return g/L; }};
   }
   var EDGE={};
-  function gait(p,a){                                          // a: how big the steps are, 1 is a full one
+  function paced(p,a){                                          // a: how big the steps are, 1 is a full one
     a=a||1; p=(p%1+1)%1;
     function base(p){ return a===1?walking(p):blend(STAND,walking(p),a); }
     function leg(r,i){ var F=r[i+2]; return {i:i,F:F,x:THIGH*sin(r[i])+SHIN*sin(r[i]-r[i+1]),y:THIGH*cos(r[i])+SHIN*cos(r[i]-r[i+1]),s:sole(F),r:roll(F)}; }
@@ -454,15 +454,15 @@ window.Man=(function(){
       run:function(x,q){ return go(x,(q&&q.speed)||size*3.1,'run',q); },
       stride:function(d){
         var S=soil('walk'), s=size/100, by;
-        if(name!=='stride'){ by=move&&(name==='walk'||name==='run'); begin(Math.max(120,Math.min(260,need(now,gait(.25))))); name='stride'; if(!by) gone=S.mid; way=dir; ext=M._d=d; }
+        if(name!=='stride'){ by=move&&(name==='walk'||name==='run'); begin(Math.max(120,Math.min(260,need(now,paced(.25))))); name='stride'; if(!by) gone=S.mid; way=dir; ext=M._d=d; }
         by=d-M._d; M._d=d;
         if((d-ext)*way>0) ext=d; else if((ext-d)*way>size*.09){ way=-way; ext=d; }      // a small step back is only a step back
         if(dir!==way&&ext===d&&by) M.face(way);
         by=by*dir/s; gone+=Math.abs(by)>S.half*.5?S.half*.5*(by>0?1:-1):by;                   // faster than legs can go: they do what they can
-        var r=gait(S.p(gone)); goal=function(){ return r; }; if(quiet) now=r; touched(); return M;
+        var r=paced(S.p(gone)); goal=function(){ return r; }; if(quiet) now=r; touched(); return M;
       },
       scrub:function(c,k){
-        var r=ONCE[c]?at(ONCE[c],k):LOOP[c]?c==='walk'?gait(k):c==='run'?running(k):c==='climbing'?climbs(Math.sin(k*2*Math.PI)):LOOP[c](k):named(c);
+        var r=ONCE[c]?at(ONCE[c],k):LOOP[c]?c==='walk'?paced(k):c==='run'?running(k):c==='climbing'?climbs(Math.sin(k*2*Math.PI)):LOOP[c](k):named(c);
         if(name!=='scrub:'+c){ begin(Math.max(120,Math.min(360,need(now,r)))); name='scrub:'+c; }
         goal=function(){ return r; }; if(quiet) now=r; touched(); return M;
       },
@@ -504,7 +504,7 @@ window.Man=(function(){
       var D=Math.abs(x-X)/s, r0=kind==='run'?D:((S.mid-gone)%S.half+S.half)%S.half, r=kind==='run'?D:r0+Math.max(0,Math.round((D-r0)/S.half))*S.half;
       if(r<S.half*.5) r+=S.half; if(D/r>1.12) r+=S.half; amp=D/r;
       if(kind==='run') amp=1;
-      goal=function(){ return kind==='run'?running(S.p(gone)):gait(S.p(gone),amp); };
+      goal=function(){ return kind==='run'?running(S.p(gone)):paced(S.p(gone),amp); };
       move=function(n,t,dt){                                 // gets going, slows down at the end
         var left=x-X, d; if(left*dir<0){ M.face(-dir); w=0; } left=Math.abs(left);
         if(turn*dir<.2){ w=0; return; }                       // first he turns round
