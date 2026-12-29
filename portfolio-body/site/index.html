@@ -8400,9 +8400,10 @@ window.Hood=(function(){
     function check(){
       if(dead||!list.length) return; var H=innerHeight, best=null, bs=1e9;
       if(now&&now.g&&now.hold&&sy(now)<H*.985) begin(now);
-      var e=H*Math.min(o.early||.3,.32), h=size(); if(now&&now.g){ var i=list.indexOf(now), nx=list[i+1]; if(nx){ var gap=nx.el.getBoundingClientRect().top+floor(nx)-sy(now); e=Math.max(e,Math.min(H*.36,H+h*.7+40-gap)); } }
-      if(now&&now.g&&!now.going){ var y=sy(now); if(y>e&&y<H+h*1.05) return; }
-      list.forEach(function(q){ var y=q.el.getBoundingClientRect().top+floor(q); if(q===now&&q.g&&y<=e) return; if(y>Math.max(e,H*.24)&&y<H*1.3){ var s=Math.abs(y-H*.66); if(s<bs){ bs=s; best=q; } } });
+      var h=size(), lo=H*Math.min(o.early||.3,.32), Y=list.map(function(q){ return q.el.getBoundingClientRect().top+floor(q); });
+      function line(i){ return i+1<Y.length?Math.max(lo,Math.min(H*.36,H+h*.7+40-Y[i+1]+Y[i])):lo; }      // one line for coming and for going, or he would walk out and in for ever
+      if(now&&now.g&&!now.going){ var y=sy(now); if(y>line(list.indexOf(now))&&y<H+h*1.05) return; }
+      list.forEach(function(q,i){ var y=Y[i]; if(y>Math.max(line(i),H*.24)&&y<H*1.3){ var s=Math.abs(y-H*.66); if(s<bs){ bs=s; best=q; } } });
       if(now&&now.g) list.forEach(function(q){ if(q!==now&&q.going&&q.g&&!q.fade&&sy(now)-h<H){ q.fade=1; q.g.el.style.transition='opacity .14s'; q.g.el.style.opacity=0; setTimeout(function(){ q.fade=0; if(q.g&&q.going){ q.going=false; off(q); } },150); } });      // never two of him
       if(!best||best===now&&best.g) return;
       if(now&&now.g&&now!==best){ var was=now; if(gone(was)) off(was); else { leave(was); if(was.g&&!(best.el.getBoundingClientRect().top+floor(best)-h*.7>H)) return; } }
