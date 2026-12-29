@@ -22,7 +22,7 @@ window.Hood=(function(){
     });
     function floor(q){ var f=q.p.floor; f=typeof f==='function'?f(q.k):f; return f==null?q.el.clientHeight*.7:f; }
     function sy(q){ return q.el.getBoundingClientRect().top+(q.g?q.g.y-(q.g.sat||0):floor(q)); }      // where his ground is on the screen
-    function gone(q){ var y=sy(q); return !q.g||y<20||y-q.g.h*1.2>innerHeight||q.g.x<-q.g.h*.6||q.g.x>q.el.clientWidth+q.g.h*.6; }
+    function gone(q){ var y=sy(q); return !q.g||y<(innerWidth<760?58:74)||y-q.g.h*1.05>innerHeight||q.g.x<-q.g.h*.6||q.g.x>q.el.clientWidth+q.g.h*.6; }
     function off(q){ if(q.g){ q.run++; q.g.kill(); q.g=q.k.g=null; } if(q.p.out) q.p.out(q.k); }
     function leave(q){      // he walks out at the nearer side
       if(!q.g||q.going) return; if(gone(q)||Guy.quiet){ off(q); return; } q.going=true; q.run++; var g=q.g, W=q.el.clientWidth, x=q.p.exit==='left'?-g.h:q.p.exit==='right'?W+g.h:g.x<W/2?-g.h:W+g.h;
