@@ -181,6 +181,11 @@
               S.all.removeAttribute('clip-path');
               S.later(function(){ S.m.reach(null); S.m.pose('stand',500); },260);
             })(0);
+          },
+          // once more over the end of the stroke. While he is still drawing he does not look up
+          tap:function(S){
+            if(S.all.hasAttribute('clip-path')) return; var z=S.size/100, t=S.at(523+(S.top-420)*.09,Math.min(S.top,500));
+            S.m.pose(HIGH,200); S.m.reach({near:[t[0]+8*z,t[1]+8.8*z]}); S.later(function(){ S.m.reach(null); S.m.pose('stand',450); },1400);
           }
         },
         // through the night: he types, nods off, wakes up and goes on
