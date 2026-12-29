@@ -22,8 +22,8 @@
   var PAD=22, LOW=46, OVER=12;      // the paint may leave the window: at the sides, at the foot (drips), and how far two lanes overlap
 
   function job(j,i){
-    return '<section class="w-job w-'+j.id+'"><div class="w-track"><div class="w-f"><canvas class="w-c" aria-hidden="true"></canvas><div class="w-m" data-cover="'+j.cover+'"></div></div></div>'+
-      '<div class="w-t"><h3 class="w-n"><button data-story="'+j.id+'">'+j.n+'</button></h3><p class="w-p">'+j.t+'</p></div></section>';
+    return '<section class="w-job w-'+j.id+'"><div class="w-track"><div class="w-stick"><div class="w-f"><canvas class="w-c" aria-hidden="true"></canvas><div class="w-m" data-cover="'+j.cover+'"></div></div>'+
+      '<div class="w-t"><h3 class="w-n"><button data-story="'+j.id+'">'+j.n+'</button></h3><p class="w-p">'+j.t+'</p></div></div></div></section>';
   }
   var ROLL='<svg class="w-roll" aria-hidden="true"><g class="w-arm"><path class="w-wire"/><path class="w-grip"/></g><rect class="w-nap" rx="4"/><path class="w-hi"/><path class="w-cap"/></svg>';
 
@@ -67,7 +67,7 @@
           p=way[i]; p.s0=at; p.side=side;
           p.w=p.e.clientWidth; p.r0=9; p.r1=p.w-9;
           if(p.f){
-            p.h=p.f.offsetHeight; p.n=3; p.lane=p.h/p.n; p.t=parseFloat(getComputedStyle(p.f).top)||0; p.extra=p.e.offsetHeight-p.h;
+            p.h=p.f.offsetHeight; p.n=3; p.lane=p.h/p.n; p.t=parseFloat(getComputedStyle(p.f.parentNode).top)||0; p.extra=p.e.offsetHeight-p.f.parentNode.offsetHeight;
             p.run=p.r1-p.r0; p.low=p.lane*.8; p.len=p.n*p.run+(p.n-1)*p.low; if(p.n%2) side=-side;
             if(!p.img) load(p); else if(p.bw!==p.w||p.bh!==p.h) build(p);
           } else { p.h=p.e.offsetHeight; p.len=0; }

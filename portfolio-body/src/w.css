@@ -13,12 +13,14 @@
 .w-open{padding:max(96px,14*var(--v)) 0 56px}
 .w-open .w-p{margin-top:14px}
 .w-job{padding-bottom:var(--gap)}
-.w-t{padding-top:36px}
+.w-t{padding-top:30px}
 .w-t .w-p{margin-top:2px}
 
 /* ---- a window: a thin outline and the paint on it. The monitor comes on when the sky is done: a line of light that opens */
-.w-track{position:relative;height:calc(var(--k) + var(--x))}
-.w-f{position:sticky;top:var(--t);height:var(--k);cursor:pointer}
+.w-track{position:relative}
+.w-track::after{content:'';display:block;height:var(--x)}
+.w-stick{position:sticky;top:var(--t)}      /* the window and its name wait together */
+.w-f{position:relative;height:var(--k);cursor:pointer}
 .w-f::before{content:'';position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:2px;opacity:.8}
 .w-c{position:absolute;left:-22px;top:-22px;width:calc(100% + 44px);height:calc(100% + 68px);pointer-events:none}
 .w-m{position:absolute;left:12%;right:12%;top:27%;bottom:22%;opacity:0;transform:scale(.9,.012);transition:transform .34s cubic-bezier(.5,0,.6,1),opacity .1s linear .28s}
@@ -58,10 +60,10 @@
 .w-dry li+li{margin-top:16px}
 .body-w .w-dry button{display:flex;align-items:center;gap:0;min-height:64px;text-decoration:none}
 .w-s{flex:none;width:140px;height:76px;margin:-6px -2px -6px -18px}
-.w-now{padding-bottom:calc(17*var(--v))}
+.w-now{padding-bottom:calc(12*var(--v))}
 .w-now .w-n{margin-top:52px}
 .w-now .w-p,.w-end .w-p{margin-top:8px}
-.w-last{height:calc(17*var(--v))}
+.w-last{height:calc(22*var(--v))}
 .body-w .w-sign{position:relative;font:400 28px/1.1 var(--se);text-align:center;width:max-content;margin:30px auto calc(17*var(--v));padding:11px 20px 13px;border:1.5px solid var(--ink);border-radius:3px;background:#FBFDFF;
   transform-origin:50% -30px;opacity:0;transform:translate3d(0,-22px,0) rotate(-5deg);transition:opacity .2s ease}
 .w-sign::before,.w-sign::after{content:'';position:absolute;top:-30px;height:29px;width:1.5px;background:var(--ink);opacity:.75;left:18px}
