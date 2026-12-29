@@ -34,6 +34,10 @@
 .i-mist{position:absolute;left:0;right:0;pointer-events:none}
 .i-top{top:0;height:46%;background:linear-gradient(var(--pale),rgba(234,241,248,.82) 34%,rgba(234,241,248,0))}
 .i-end{bottom:0;height:52%;background:linear-gradient(rgba(234,241,248,0),rgba(234,241,248,.8) 70%,var(--pale));opacity:0}
+/* on the real page the paper has a grain. It thins out over the first of the sky and comes back over the last, or it would end on a line */
+.k-paper .i-mist::after{content:'';position:absolute;inset:0;background:url(grain.webp) 0 0/240px;opacity:.42;-webkit-mask-image:linear-gradient(var(--thin),transparent,#000);mask-image:linear-gradient(var(--thin),transparent,#000)}
+.i-top{--thin:0deg}
+.i-end{--thin:180deg}
 
 /* ---------- the window ---------- */
 .i-box{position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--cy) - var(--h)/2);width:var(--w);height:var(--h)}
