@@ -1,7 +1,7 @@
 /* Body u, "Put me down". Two sizes of type: the serif (--z) and the text. --m the margin, --a the air above every line, where he stands and falls */
 .body-u{--m:24px;--z:34px;--a:112px;--k:186px}
 .uu{position:relative;padding:0 var(--m)}
-.body-u h2,.body-u h3,.uu-b,.uu-q,.uu-all{font:400 var(--z)/1.12 var(--se);letter-spacing:-.008em;text-wrap:balance}
+.body-u h2,.body-u h3,.uu-b p,.uu-q,.uu-all{font:400 var(--z)/1.12 var(--se);letter-spacing:-.008em;text-wrap:balance}
 
 .uu-t{padding:max(104px,14vh) 0 124px}
 .body-u .uu-t h2{font-size:46px;line-height:1.04}
@@ -12,14 +12,14 @@
 .uu-s path{fill:none;stroke:#0B2E63;stroke-opacity:.34;stroke-width:1.3;stroke-linecap:round}
 .uu-r{position:relative;padding-bottom:var(--a)}
 .uu-r h3{width:max-content;max-width:100%}
-.body-u .uu-n{display:block;padding:9px 0 5px;white-space:nowrap;letter-spacing:inherit;opacity:.6;transition:opacity .5s ease}
+.body-u .uu-n{display:block;padding:9px 0 5px;white-space:nowrap;letter-spacing:inherit;opacity:.68;transition:opacity .5s ease}
 .uu-n i{display:inline-block;font-style:normal;transition:transform .75s cubic-bezier(.3,1.9,.5,1)}
 .uu-flip i{transform:rotate(180deg);transform-origin:50% 47%}
 .uu-sag i{transform:translate(.06em,.2em) rotate(13deg)}
 .uu-tip i{transform:rotate(-9deg);transform-origin:0 76%}
 .uu-nod i{transform:rotate(12deg);transform-origin:20% 76%}
 .uu-lean i{transform:translateX(.05em) rotate(19deg);transform-origin:50% 76%}
-.uu-r.near .uu-n{opacity:.86}
+.uu-r.near .uu-n{opacity:.88}
 .uu-r.on .uu-n{opacity:1}
 .uu-r.on .uu-n i{transform:none}
 @media (hover:hover){.uu-n:hover{opacity:.86}}
@@ -41,8 +41,9 @@
 @media (hover:hover){.uu-m:hover .ic{transform:translateX(4px)}}
 
 /* ---- the end */
-.body-u .uu-b{padding:80px 0 230px;max-width:11.5em}
-.uu-e h3{padding-bottom:26px}
+.uu-b{padding:90px 0 230px}
+.body-u .uu-b p{padding-top:40px;max-width:11.5em}
+.body-u .uu-e h3{padding:40px 0 26px}
 .uu-e li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid rgba(11,46,99,.14);white-space:nowrap}
 .uu-e li span+span{color:var(--mute)}
 .uu-z{position:relative;padding:230px 0 34vh}
@@ -66,7 +67,7 @@
   .uu-w{height:430px;padding:0}
   .uu-k{position:absolute;right:0;top:44px;width:440px;margin:0}                 /* his feet hang over the line, not into the sky */
   .uu-h{width:112px;height:132px}
-  .body-u .uu-b{padding:90px 0 260px}
+  .uu-b{padding:100px 0 260px}
   .uu-e li{padding:17px 0}
   .uu-z{padding:270px 0 30vh}
   .body-u .uu-all{top:110px}

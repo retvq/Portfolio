@@ -52,8 +52,8 @@
     html:function(){
       return '<div class="uu"><header class="uu-t" id="work" data-off="0"><h2>Pick me up.<br>Put me down<br>where it’s broken.</h2><p>Or tap a name. I’ll find my own way.</p></header>'+
         '<div class="uu-l">'+ROWS.map(row).join('')+'</div>'+
-        '<p class="uu-b rv" id="approach" data-off="150">Once I’m down, I listen first. An hour of that saves a wrong week.</p>'+
-        '<div class="uu-e rv"><h3>I was also put down here</h3><ul>'+ELSE.map(function(e){ return '<li><span>'+e[0]+'</span><span>'+e[1]+'</span></li>'; }).join('')+'</ul></div>'+
+        '<div class="uu-b" id="approach" data-off="210">'+line()+'<p class="rv">Once I’m down, I listen first. An hour of that saves a wrong week.</p></div>'+
+        '<div class="uu-e">'+line()+'<h3 class="rv">I was also put down here</h3><ul class="rv">'+ELSE.map(function(e){ return '<li><span>'+e[0]+'</span><span>'+e[1]+'</span></li>'; }).join('')+'</ul></div>'+
         '<div class="uu-z">'+line()+'<p class="uu-all">All seven are running.</p><p class="uu-q">Where do you want me next?</p></div>'+
         '<div class="uu-h" aria-hidden="true"></div></div>';
     },
@@ -268,14 +268,15 @@
       // from the top of the screen
       function come(i){
         var l=lines[i], y=-H.getBoundingClientRect().top; order++; m.prop(null); m.look(null); left=0; moving=false; came=true; cur=FALL.slice();
-        m.face(-1); throwing({x:spot(l),y:Math.min(y-S*.2,l.y-160),vx:0,vy:260,to:i});
+        m.face(-1); throwing({x:spot(l),y:Math.min(y+S*.2,l.y-160),vx:0,vy:640,to:i});
       }
-      function out(i){ var y=H.getBoundingClientRect().top+lines[i].y; return y<70||y>innerHeight-8; }
+      function bar(){ return (W>760?78:60)+S+8; }                                                      // the top bar, and him under it
+      function out(i){ var y=H.getBoundingClientRect().top+lines[i].y; return y<bar()||y>innerHeight-12; }
       // whoever scrolls on is not left alone: he drops in on the next line that needs him
       function follow(){
         if(mode!=='on') return; if(!out(on)){ left=0; return; }
         var top=H.getBoundingClientRect().top, h=innerHeight, best=-1, b=1e9;
-        lines.forEach(function(l,i){ var y=top+l.y, c=Math.abs(y-h*.38)+(l.row&&runs(i)?h:0)-(l.row&&!runs(i)&&l.row.classList.contains('uu-w')&&y<h*.6?h*.2:0); if(y>150&&y<h*.84&&c<b){ b=c; best=i; } });
+        lines.forEach(function(l,i){ var y=top+l.y, c=Math.abs(y-h*.38)+(l.row&&runs(i)?h:0)-(l.row&&!runs(i)&&l.row.classList.contains('uu-w')&&y<h*.6?h*.2:0); if(y>bar()+6&&y<h*.9&&c<b){ b=c; best=i; } });
         if(best<0) return; start(on); come(best);      // where he was, it runs
       }
 
@@ -307,7 +308,7 @@
 
       return {
         frame:function(n){
-          if(mode==='on'&&out(on)){ left=left||n; clearTimeout(calm); if(n-left>1300) follow(); else calm=setTimeout(follow,380); } else left=0;
+          if(mode==='on'&&out(on)){ left=left||n; clearTimeout(calm); if(n-left>600) follow(); else calm=setTimeout(follow,130); } else left=0;
         },
         size:function(){ if(mode==='held') return; measure(); m.resize(S); if(mode==='on'){ var l=lines[on]; m.place(clamp(m.at.x,l.x0+6,l.x1-6),l.y); } go(); },
         kill:function(){ order++; cancelAnimationFrame(raf); raf=1; clearTimeout(calm); io.disconnect(); timers.slice().forEach(clearTimeout); R.removeEventListener('click',tap); mode='off'; m.kill(); m=null; }
