@@ -1,7 +1,7 @@
 /* Body v, "Down with you". One column of large names, and a rope in the right margin that nothing else may touch.
    --m  the left margin     --r  the rope's own margin on the right     --x  how far the rope hangs from the right edge
    --z  the names           --t  the sentences: there are only these two sizes     --u  one hundredth of the screen's height */
-.body-v{--u:1vh;--m:26px;--r:62px;--x:31px;--z:clamp(44px,13.2vw,58px);--t:19px;--pen:cubic-bezier(.3,0,.12,1)}
+.body-v{--u:1vh;--m:26px;--r:62px;--x:27px;--z:clamp(44px,13.2vw,58px);--t:19px;--pen:cubic-bezier(.3,0,.12,1)}
 @supports (height:1svh){.body-v{--u:1svh}}
 
 .v-p{position:relative;isolation:isolate}
@@ -25,7 +25,7 @@
 /* a painted sky with one window in it. The rope passes in front of the sky, and he can reach the window's upper edge */
 .v-w{position:relative;height:min(74vw,40*var(--u));margin:30px calc(14px - var(--r)) 0 calc(14px - var(--m))}
 .v-w>.sky{border-radius:24px}
-.v-m{position:absolute;left:18px;right:64px;top:34%;bottom:0;overflow:hidden;border-radius:15px 15px 0 0}
+.v-m{position:absolute;left:18px;right:42px;top:34%;bottom:0;overflow:hidden;border-radius:15px 15px 0 0}
 .v-m .win{position:absolute;inset:0;border-radius:15px 15px 0 0}
 
 /* ---- the rope's layer: as tall as the body, and in it a screen that sticks */
@@ -36,7 +36,6 @@
 .v-r1{stroke:var(--ink);stroke-width:2.7}
 .v-r2{stroke:#C9D6E6;stroke-width:1.1;stroke-dasharray:2.6 3.4;stroke-linecap:butt}
 .v-k{fill:var(--pale);stroke:var(--ink);stroke-width:1.7}
-.v-him{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .v-in{position:absolute;inset:0;z-index:3;pointer-events:none}
 .v-push{display:inline-block;transition:transform .5s cubic-bezier(.3,1.7,.4,1)}
 
@@ -50,4 +49,3 @@
   .v-w{height:min(500px,54*var(--u));margin:44px calc((100vw - var(--w))/2 - var(--r)) 0 0}
   .v-m{left:20%;right:128px;top:26%}
 }
-@media (prefers-reduced-motion:reduce){.v-him{will-change:auto}}

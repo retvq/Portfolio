@@ -55,24 +55,24 @@
     init:function(R){
       function q(s){ return R.querySelector(s); }
       function all(s){ return [].slice.call(R.querySelectorAll(s)); }
-      var quiet=Covers.quiet, page=q('.v-p'), st=q('.v-st'), inn=q('.v-in'), svg=q('.v-rope'), r1=q('.v-r1'), r2=q('.v-r2');
-      var him=document.createElement('div'); him.className='v-him'; st.appendChild(him);
+      var quiet=Covers.quiet, page=q('.v-p'), st=q('.v-st'), inn=q('.v-in'), ks=q('.v-ks'), r1=q('.v-r1'), r2=q('.v-r2');
 
       // ---------- the measures of the page
-      var W,H,SZ,RX,LEN,TOP,END,GY,HOME,HIP,seats,knots,words_;
+      var W,H,SZ,U,RX,LEN,TOP,END,GY,HOME,HIP,UP=0,seats=[],knots=[],shoves=[],names=[];
       function at(e){ var x=0,y=0; for(;e&&e!==page;e=e.offsetParent){ x+=e.offsetLeft; y+=e.offsetTop; } return [x,y]; }
       function size(){
-        var above=page.getBoundingClientRect().top+scrollY;
-        W=page.offsetWidth; H=innerHeight; LEN=page.offsetHeight; RX=q('.v-x').offsetLeft; SZ=W<761?66:92;
-        HOME=H*.4; HIP=SZ*.66;
-        page.style.setProperty('--up',above>H*1.5?'1.13':'0');                 // under the header the rope begins at its torn paper
-        UP=above>H*1.5?H*1.13:H*.06; TOP=above>H*1.5?-H*.36:H*.1;
-        GY=at(q('.v-ground'))[1]; END=GY-SZ*1.9;
-        seats=all('.v-m').map(function(m){ var p=at(m); return {x:Math.min(p[0]+m.offsetWidth-SZ*.3,RX-SZ*.42),y:p[1],e:m}; });
-        knots=all('.v-s').filter(function(s,i){ return i===2||i===6||i===8; }).map(function(s){ return {y:at(s)[1]+s.offsetHeight-H*.2}; });
-        words_=all('.v-push').map(function(e){ var p=at(e); return {e:e,x:p[0]+e.offsetWidth,y:p[1]+e.offsetHeight*.5}; }).filter(function(w){ return w.x>RX-SZ*1.5; });
+        var above=page.getBoundingClientRect().top+scrollY, whole=above>innerHeight*1.5;      // whole: the header is there
+        W=page.offsetWidth; H=innerHeight; LEN=page.offsetHeight; RX=q('.v-x').offsetLeft; SZ=W<761?74:98; U=SZ/100; HIP=47*U;
+        HOME=W<761?H*.4:H*.38;
+        page.style.setProperty('--up',whole?1.13:0); UP=whole?H*1.13:0; TOP=whole?-H*.34:H*.1;      // under the header the rope begins at its torn paper
+        GY=at(q('.v-ground'))[1]; END=GY-SZ*1.62;
+        seats=all('.v-m').map(function(m){ var p=at(m); return {x:p[0]+m.offsetWidth-SZ*.36,y:p[1]}; });
+        var S_=all('.v-s'); knots=[2,6,9].map(function(i){ return at(S_[i])[1]-H*.12; }).concat(END+9);
+        shoves=all('.v-push').map(function(e){ var p=at(e); return {e:e,x:p[0]+e.offsetWidth,y:p[1]+e.offsetHeight*.55}; }).filter(function(w){ return w.x>W*.45; });
+        names=all('h2,h3').map(function(e){ var p=at(e); return {x:p[0]+Math.min(e.offsetWidth,SZ*3),y:p[1]+e.offsetHeight*.5}; });
+        ks.innerHTML=knots.map(function(){ return '<g><path class="v-k" d="M-3.6 1.8C-5.4 -2.6 .8 -4.6 3.4 -2C5.6 .6 1.6 4.4 -1.4 3.4C-3.2 2.8 -3.8 1.2 -2.4 -.6"/></g>'; }).join('');
+        if(man) man.resize(SZ);
       }
-      var UP=0;
 
       // ---------- the rope as a curve: sideways as a function of how far down. The same curve is drawn, held and knotted
       var N=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]];                                   // [down, sideways, slope]
@@ -83,89 +83,178 @@
       function f(n){ return Math.round(n*100)/100; }
 
       // ---------- the simulation
-      var S={y:0,yv:0,x:0,xv:0,b1:0,b1v:0,b2:0,b2v:0,a:0,av:0,l1:0,l1v:0,l2:0,l2v:0}, v=0, clock=0;
+      var S={y:0,yv:0,x:0,xv:0,b1:0,b1v:0,b2:0,b2v:0,a:0,av:0,l1:0,l1v:0,l2:0,l2v:0,k:0,kv:0}, v=0, clock=0, aim=0, up=0;
       function pull(k,to,w,z,h){ var u=k+'v'; S[u]+=(w*w*(to-S[k])-2*z*w*S[u])*h; S[k]+=S[u]*h; }
       function step(h){
         clock+=h;
-        var fall=v+S.yv, up=soft(420,3000,fall), xa=S.xv, free=mode==='rope'?1:0;
+        var fall=v+S.yv, xa=S.xv, held=mode==='rope';
+        up=soft(500,3000,fall);
         // up and down: a spring that never pulls harder than an arm, so from far away he comes at a steady speed
-        S.yv+=(-70*clamp(S.y,-70,70)-5.2*S.yv)*h; S.y+=S.yv*h;
+        if(held){ S.yv+=(-70*clamp(S.y-aim,-60,60)-5.4*S.yv)*h; S.y+=S.yv*h; }
         pull('x',0,2.7,.13,h); xa=(S.xv-xa)/h;
         pull('b1',S.x,4.6,.2,h); pull('b2',S.b1,3.7,.17,h);
-        // his body: a pendulum under his hands. The wind lifts it to the left, over the page. To the right there is the edge of the screen
-        var to=up*1.62-soft(300,2600,-fall)*.1, g=S.a<-.16&&W<761?95:30-14*up;
-        S.av+=(-g*(S.a-to)+xa/SZ*1.15-(1.5+2.2*up)*S.av+up*Math.sin(clock*23)*5)*h; S.a+=S.av*h;
-        pull('l1',S.a*.35+up*.55+S.av*-.05,8,.24,h); pull('l2',S.a*.2-up*.35+S.av*-.09,6.3,.2,h);
+        // his body: a pendulum under his hands. The wind lifts it to the left, over the page. On the right a phone has its edge
+        var to=up*1.6-soft(400,2600,-fall)*.12, g=S.a<-.14&&W<761?95:32-15*up;
+        S.av+=(-g*(S.a-to)+xa/SZ*1.2-(1.5+2.3*up)*S.av+up*Math.sin(clock*23)*6)*h; S.a+=S.av*h;
+        pull('l1',S.av*-.10+up*.25,9,.22,h); pull('l2',S.av*-.16-up*.2,7,.2,h);
+        pull('k',Math.max(soft(260,900,Math.abs(fall)),soft(.12,.6,Math.abs(S.a))),9,.8,h);
       }
       function still(){
-        return Math.abs(v)<2&&Math.abs(S.y)<.3&&Math.abs(S.yv)<3&&Math.abs(S.x)<.25&&Math.abs(S.xv)<.8&&Math.abs(S.a)<.006&&Math.abs(S.av)<.02&&
+        return Math.abs(v)<2&&Math.abs(S.y-aim)<.4&&Math.abs(S.yv)<3&&Math.abs(S.x)<.25&&Math.abs(S.xv)<.8&&Math.abs(S.a)<.008&&Math.abs(S.av)<.025&&
           Math.abs(S.b1-S.x)<.3&&Math.abs(S.b2-S.b1)<.4&&Math.abs(S.b2v)<1;
       }
       // something pushes: up or down, sideways, and round his hands
       function kick(y,x,a){ S.yv+=y; S.xv+=x; S.av+=a||0; Site.kick(); }
 
-      // ---------- where he is
-      var man=window.Man&&Man.mount?Man.mount(him,{x:0,y:0,size:SZ0(),dir:-1,pose:'hang'}):null;
-      function SZ0(){ return page.offsetWidth<761?66:92; }
-      var mode='rope', lo=0, scr=0, tb=null, u=0, last=0, phase=0;
+      // ---------- where he is: on the rope, off to a window, sitting there, back on the rope, falling, on the ground
+      var man=window.Man&&Man.mount?Man.mount(st,{x:0,y:0,size:page.offsetWidth<761?74:98,dir:1,pose:'hang'}):null;
+      var mode='rope', lo=0, scr=0, tb=null, u=0, last=0, phase=0, ease1=0, rest=0, restTo=0, cosy=0, cosyTo=0, seat=null, left=null, t1=0;
 
-      function measure(){                                                         // the only look at the layout in a frame
-        var top=page.getBoundingClientRect().top; scr=-top;
-        lo=clamp(scr,-UP,LEN-H);
-      }
-      function goal(){ return clamp(scr+HOME,TOP,END); }                         // where his hands should be, in the page
+      function measure(){ scr=-page.getBoundingClientRect().top; lo=clamp(scr,-UP,LEN-H); }      // the only look at the layout in a frame
+      function goal(){ return clamp(scr+HOME,TOP,END); }                                          // where his hands should be, in the page
 
       function frame(n){
-        var dt=last&&n-last<120?(n-last)/1000:1/60; last=n; measure();
-        var g=goal(), raw, v0=v, i, k;
-        if(tb===null||quiet) tb=g;
-        raw=(g-tb)/dt; if(Math.abs(g-tb)>H*1.6){ raw=0; v=0; }                   // the page jumped there: so does he
-        tb=g; v+=(raw-v)*(1-Math.exp(-dt/.05));
-        if(quiet){ S.y=S.x=S.a=0; v=0; }
-        else {
-          var d=v-v0;                                                            // the page pulls away under him, or stops
-          S.yv-=210*Math.tanh(d*.17/210)*1.0; S.xv-=Math.tanh(d*.03/60)*60;
-          for(k=Math.min(8,Math.round(dt*120))||1,i=0;i<k;i++) step(1/120);
-          bumps();
-        }
-        u=tb+S.y;
-        act(n,dt);
-        draw(dt);
-        return !quiet&&(!still()||busy());
+        var dt=last&&n-last<120?Math.max(.001,(n-last)/1000):1/60; last=n; measure();
+        var g=goal(), v0=v, raw, d, i, k;
+        if(quiet){ tb=g; u=g; calm(); return false; }
+        if(tb===null) tb=g;
+        raw=(g-tb)/dt; if(Math.abs(g-tb)>H*1.7) raw=0;                           // the page jumped there, and so does he
+        tb=g; v+=(raw-v)*(1-Math.exp(-dt/.05)); if(Math.abs(v)<1) v=0;
+        d=v-v0;                                                                  // the page pulls away under him, or stops
+        S.yv-=230*Math.tanh(d*.19/230); S.xv-=34*Math.tanh(d*.028/34);
+        for(k=clamp(Math.round(dt*120),1,8),i=0;i<k;i++) step(1/120);
+        if(mode==='rope'){ bumps(); u=tb+S.y; }
+        act(n,dt); draw(); 
+        return !still()||mode==='on'||mode==='fall'||Math.abs(rest-restTo)>.004||Math.abs(cosy-cosyTo)>.004||Math.abs(aim-S.y)>.4;
       }
+
+      // a knot in the rope, and a word that is near enough for his feet
       var was=null;
       function bumps(){
-        if(was!==null&&mode==='rope'){
-          knots.forEach(function(o){ if((was-o.y)*(u-o.y)<0) kick(u>was?-95:80,(o.y%2?1:-1)*16,.5); });
-          words_.forEach(function(o){ var p=was+HIP*1.35, w=u+HIP*1.35; if((p-o.y)*(w-o.y)<0&&Math.abs(v)<1500){ kick(0,26,-1.2); nudge(o.e); } });
+        var w=tb+S.y;
+        if(was!==null&&Math.abs(w-was)<H*.5){
+          knots.forEach(function(y,i){ if(i<3&&(was-y)*(w-y)<0) kick(w>was?-120:90,i%2?14:-16,.7); });
+          shoves.forEach(function(o){ var p=was+HIP*1.5-o.y, r=w+HIP*1.5-o.y; if(p*r<0&&Math.abs(v)<1300&&Math.abs(v)>12){ kick(0,24,-1.3); o.e.style.transform='translate3d(-8px,0,0)'; later(function(){ o.e.style.transform=''; },190); } });
         }
-        was=u;
+        was=w;
       }
-      function nudge(e){ e.style.transform='translate3d(-7px,0,0)'; later(function(){ e.style.transform=''; },170); }
-      function act(){}
-      function busy(){ return false; }
+
+      // ---------- what he decides
+      var idle=0, moved=0;
+      function act(n,dt){
+        var speed=Math.abs(v);
+        if(speed>14||mode!=='rope'){ if(idle){ clearTimeout(t1); idle=0; } if(speed>14) moved=n; }
+        rest+=(restTo-rest)*(1-Math.exp(-dt*7)); cosy+=(cosyTo-cosy)*(1-Math.exp(-dt*5));
+        if(mode==='rope'){
+          if(speed>14){ aim=0; if(restTo){ restTo=cosyTo=0; man.face(1); } man.look(RX-10,u-lo+(v>0?SZ*2.2:-SZ*2.2)); }
+          else if(!idle&&n-moved>420){ idle=1; t1=later(settle,60); }
+          // the upper edge of a window comes by at the height of his seat
+          if(speed<460) seats.forEach(function(s){ if(mode==='rope'&&s!==left&&Math.abs(s.y-u-HIP)<18) off(s); });
+          if(left&&Math.abs(left.y-u-HIP)>SZ*1.3) left=null;
+          if(tb>=END-1&&speed<14&&Math.abs(S.y)<8&&GY-scr<H*.96&&!idle.f) { if(n-moved>620) drop(); }
+        }
+        else if(mode==='seat'){ var y=seat.y-scr; if(y<H*.2||y>H*.8||speed>1000) on(); }
+        else if(mode==='on'){ var k=(n-ease1)/300; if(k>=1){ mode='rope'; S.y=u-tb; S.yv=0; was=null; kick(0,-26,.6); } }
+        else if(mode==='ground'){ if(GY-scr>H*.97) on(); }
+        else if(mode==='fall') falling(n);
+      }
+
+      // the page stands still: he turns to it, hangs on one arm and looks at what you are looking at. Later he makes himself comfortable
+      function settle(){
+        if(mode!=='rope') return;
+        var mid=scr+H*.42, best=names.reduce(function(a,b){ return Math.abs(b.y-mid)<Math.abs(a.y-mid)?b:a; });
+        var near=seats.filter(function(s){ var y=s.y-scr; return s!==left&&y>H*.24&&y<H*.74&&Math.abs(s.y-u-HIP)<H*.34; })[0];
+        man.look(best.x,best.y-lo);
+        if(near&&tb<END-1){ aim=near.y-HIP-tb; Site.kick(); return; }
+        restTo=1; man.face(-1); Site.kick();
+        t1=later(function(){ if(mode!=='rope'||!restTo) return; cosyTo=1; Site.kick(); breeze(); },5200);
+      }
+      function breeze(){ t1=later(function(){ if(mode!=='rope'||!restTo) return; kick(0,3.5*(Math.random()<.5?-1:1),.22); breeze(); },5200+Math.random()*3000); }
+
+      function off(s){                                                           // from the rope to the window: into the page, which carries him from now on
+        mode='seat'; seat=s; aim=0; S.y=S.yv=0; restTo=cosyTo=rest=cosy=0;
+        inn.appendChild(man.el); man.place(RX+S.x,u); man.reach(null); man.face(-1);
+        man.pose('sit',620); man.place(s.x,s.y,560); kick(0,30,0);
+        later(function(){ if(mode==='seat'&&seat===s) man.look(s.x-SZ*2.6,s.y-SZ*1.1); },900);
+      }
+      function on(){                                                             // back: into the screen that sticks, and to the rope
+        var a=man.at, y=clamp(a.y-lo-(mode==='ground'?SZ*1.05:HIP),SZ*.4,Math.min(H-SZ*.6,END-lo));
+        man.place(a.x,a.y-lo); st.appendChild(man.el); left=seat; mode='on'; ease1=last; u=y+lo; aim=0;
+        man.look(null); man.face(1); man.pose({hip:[-6,46],lean:4,head:-10,arm:[166,12],arm2:[150,24],leg:[30,52],leg2:[4,40]},290); man.place(RX,y,290); Site.kick();
+      }
+      // the end of the rope: a look down, and he lets go
+      var fell=0, fy=0;
+      function drop(){ mode='wait'; clearTimeout(t1); restTo=cosyTo=0; man.look(RX-SZ*.1,GY-lo); later(function(){
+          if(mode!=='wait') return; if(goal()<END-1){ mode='rope'; return; }
+          mode='fall'; fell=last; fy=u+SZ*.98; inn.appendChild(man.el); man.reach(null); man.look(null); man.place(RX-SZ*.05,fy); man.pose({lean:4,head:14,arm:[168,8],arm2:[150,16],leg:[16,26,-24],leg2:[-6,32,-24]},180); kick(0,16,0);
+        },640); }
+      function falling(n){
+        if(!falling.t) falling.t=n; var t=(n-falling.t)/1000, y=fy+1100*t*t;
+        if(y<GY){ man.place(RX-SZ*.05,y); return; }
+        falling.t=0; mode='ground'; man.place(RX-SZ*.05,GY);
+        man.play('land',{into:60}).then(function(ok){ return ok&&man.play('dust'); }).then(function(ok){ if(!ok||mode!=='ground') return; man.face(-1); man.look(RX-SZ*2,GY-SZ*.9); });
+      }
+      function calm(){                                                           // without motion he just hangs there, or stands where it ends
+        var end=tb>=END-1; if(end===(mode==='ground')&&calm.on){ if(!end) man.place(RX,tb-lo); draw(); return; }
+        calm.on=1; mode=end?'ground':'rope'; (end?inn:st).appendChild(man.el); man.face(-1); man.pose(end?'stand':'hang1',0); man.place(RX,end?GY:tb-lo); draw();
+      }
 
       // ---------- drawing
       function draw(){
-        var on=mode==='rope', a=Math.max(-UP-lo,-H*.6), hy=(on?u:tb)-lo, e=Math.min(END+16-lo,H+50), far=Math.max(e-hy,40), i, s;
-        N[0]=[a,0,0]; N[1]=[hy,S.x,0]; N[2]=[hy+far*.46,S.b1,0]; N[3]=[hy+far,S.b2,0];
-        N[0][2]=S.x/(hy-a)*(on?1:.5)-S.xv*.0002; N[1][2]=(S.x/(hy-a)+(S.b1-S.x)/(far*.46))*.5; N[2][2]=(S.b2-S.x)/far; N[3][2]=(S.b2-S.b1)/(far*.54);
+        var held=mode==='rope'||mode==='wait', a=Math.max(-UP-lo,-H*.6), hy=(held?u:tb)-lo, e=Math.min(END+9-lo,H+50), far=Math.max(e-hy,20), i, s, p, w, h;
+        N[0]=[a,0,0]; N[1]=[hy,S.x,0]; N[2]=[hy+far*.46,S.x+(S.b1-S.x)*Math.min(1,far/200),0]; N[3]=[hy+far,S.x+(S.b2-S.x)*Math.min(1,far/200),0];
+        N[0][2]=S.x/(hy-a)*(held?1:.5)-S.xv*.0002; N[1][2]=(S.x/(hy-a)+(N[2][1]-S.x)/(far*.46))*.5; N[2][2]=(N[3][1]-S.x)/far; N[3][2]=(N[3][1]-N[2][1])/(far*.54);
         for(s='M'+f(RX)+' '+f(a),i=0;i<3;i++){
-          var p=N[i], w=N[i+1], h=(w[0]-p[0])/3;
+          p=N[i]; w=N[i+1]; h=(w[0]-p[0])/3;
           s+='C'+f(RX+p[1]+p[2]*h)+' '+f(p[0]+h)+' '+f(RX+w[1]-w[2]*h)+' '+f(w[0]-h)+' '+f(RX+w[1])+' '+f(w[0]);
         }
         r1.setAttribute('d',s); r2.setAttribute('d',s); r2.style.strokeDashoffset=f(((a+lo)%6+6)%6);
-        if(on) hold(hy);
+        [].forEach.call(ks.children,function(g,i){ var y=knots[i]-lo; g.setAttribute('transform','translate('+f(RX+curve(y))+' '+f(clamp(y,-60,H+60))+')'); });
+        if(held&&man&&!quiet) body(hy);
       }
-      function hold(hy){
-        him.style.transform='translate3d('+f(RX+S.x)+'px,'+f(hy)+'px,0) rotate('+f(S.a*57.3)+'deg)';
+      function mix(a,b,k){ return a+(b-a)*k; }
+      var RAD=Math.PI/180;
+      // the same two bones the figure has: only so that his arms keep their angles when he lets go
+      function bones(sx,sy,x,y){
+        var dx=x-sx, dy=y-sy, d=clamp(Math.hypot(dx,dy),3,26.9), b=Math.atan2(dx,dy)/RAD, a=Math.acos(clamp((27+d*d)/(28*d),-1,1))/RAD;
+        return [b-a,180-Math.acos(clamp((365-d*d)/364,-1,1))/RAD];
       }
+      // One pose out of the simulation: hand over hand, sliding with his legs in the wind, or hanging on one arm. x forward, y down, 100 units high
+      function body(hy){
+        var D=man.at.dir, k=S.k, r=rest*(1-k), z=cosy*r, A=S.a/RAD, ca=Math.cos(S.a), sa=Math.sin(S.a)*D, rel=(v+S.yv)/U, dt=1/60;
+        phase+=clamp(rel/26,-2.2,2.2)*dt*(1-k)*(1-r);
+        var c=Math.sin(phase*6.2832), b=Math.cos(phase*12.566)*1.3*(1-k)*(1-r)*Math.min(1,Math.abs(rel)/20);
+        var hx=mix(mix(-8,-2,k),mix(-1.5,-9,z),r), hh=mix(mix(45,51.5,k),mix(53.6,44,z),r)+b, lean0=mix(mix(5,1,k),mix(3,-20,z),r);
+        var hip=[hx*ca-hh*sa,hx*sa+hh*ca], lean=lean0+D*A, sx=hip[0]+28*Math.sin(lean*RAD), sy=hip[1]-28*Math.cos(lean*RAD);
+        // his hands on the rope: one holds and goes up with it while the other reaches past
+        function grip(p){ p=(p%1+1)%1; var q=(p-.6)/.4; return p<.6?[0,8-16*p/.6]:[-3.4*Math.sin(q*3.1416),-8+16*q*q*(3-2*q)]; }
+        var g1=grip(phase), g2=grip(phase+.5), wide=mix(1,.42,k);
+        var n=[g1[0]*(1-k)*(1-r),mix(g1[1]*wide-3*k,0,r)], m=[g2[0]*(1-k)*(1-r),g2[1]*wide+3*k];
+        // the far hand lets go when he rests: it hangs beside him, or lies on his knee
+        var a2=mix(14,44,z), e2=mix(22,30,z), fx=sx+14*Math.sin(a2*RAD)+13*Math.sin((a2+e2)*RAD), fy_=sy+14*Math.cos(a2*RAD)+13*Math.cos((a2+e2)*RAD);
+        m[0]=mix(m[0],fx,r); m[1]=mix(m[1],fy_,r);
+        function on(p){ var y=hy+p[1]*U; return [RX+D*p[0]*U+curve(y)*1,y]; }
+        var w=Math.sin(clock*17)*up, legs=[mix(mix(60+9*c,2,k),mix(6,74,z),r),mix(mix(92+8*c,24+w*16,k),mix(18,104,z),r),mix(mix(44-9*c,-6,k),mix(-10,58,z),r),mix(mix(72-8*c,38-w*18,k),mix(34,66,z),r)];
+        man.place(RX+S.x,hy);
+        man.pose({hip:hip,lean:lean,head:mix(mix(-14,-26,k)-D*A*.25,-4,r),arm:bones(sx,sy,n[0],n[1]),arm2:bones(sx,sy,m[0],m[1]),
+          leg:[legs[0]-D*(A+S.l1/RAD),legs[1]],leg2:[legs[2]-D*(A+S.l2/RAD),legs[3]],sm:mix(.5,-.7,up)},0);
+        var far=on(m); if(r>.01) far=[RX+S.x+D*m[0]*U,hy+m[1]*U];
+        man.reach({near:on(n),far:far});
+      }
+
+      // ---------- a touch on him, or on the rope: it swings
+      function poke(e){
+        if(quiet||!man||Math.abs(e.clientX-RX)>30||mode!=='rope') return;
+        var y=e.clientY-(lo-scr); kick(-30,(e.clientX>RX+S.x?-1:1)*46,(e.clientX>RX?-1:1)*(y>u-lo?1.6:.4));
+      }
+      window.addEventListener('pointerdown',poke,{passive:true});
 
       // ---------- timers
       var timers=[]; function later(g,ms){ var t=setTimeout(g,ms); timers.push(t); return t; }
 
-      size(); measure(); tb=goal(); u=tb; draw();
-      return {frame:frame,size:function(){ size(); tb=null; was=null; },kill:function(){ timers.forEach(clearTimeout); if(man) man.kill(); },S:S,kick:kick};
+      size(); measure(); tb=u=goal(); if(!man) mode='none'; if(quiet&&man) calm(); else draw();
+      return {frame:frame,size:function(){ size(); tb=null; was=null; if(man&&(mode==='seat')) man.place(seat.x,seat.y); },
+        kill:function(){ timers.forEach(clearTimeout); window.removeEventListener('pointerdown',poke); if(man) man.kill(); },S:S,kick:kick,see:function(){ return {mode:mode,v:v,u:u,lo:lo,tb:tb,rest:rest,cosy:cosy,aim:aim}; }};
     }
   };
 })();
