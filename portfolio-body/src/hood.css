@@ -1,6 +1,4 @@
 /* The pages of the guy in the hoodie, what all five share. */
-/* the paper has a fine grain. While the header still paints its last screen (main.js: .plain) that one has none, so here it begins softly, not on a line */
-.k-paper .rest.hoody.plain::before{background:linear-gradient(#EAF1F8,rgba(234,241,248,0)) 0 0/100% 520px no-repeat,url(grain.webp) 0 0/240px}
 /* the strip he walks on in version ad is a sheet of the same paper */
 .body-ad .ad-strip:before{z-index:-2}
 .k-paper .body-ad .ad-strip:after{content:'';position:absolute;inset:-34px 0 0;z-index:-1;background:url(grain.webp) 0 0/240px;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(transparent,#000 62px);mask-image:linear-gradient(transparent,#000 62px)}
