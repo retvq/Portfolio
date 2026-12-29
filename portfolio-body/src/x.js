@@ -49,14 +49,16 @@
 
   // ---------- where he lives: the letter (counted without the spaces) and how tall he is there, on a phone and on a laptop.
   // Under 1 it is a share of the letters' size: there he has to fit the letter
-  var HOME={utilpulse:[0,68,96],meetingiq:[8,78,96],crm:[11,84,92],utildraw:[7,84,110],devhack:[3,68,100],sih:[8,.705,.705],rag:[1,.372,.372]};
+  var HOME={utilpulse:[0,68,96],meetingiq:[8,78,96],crm:[11,100,104],utildraw:[7,84,110],devhack:[3,68,100],sih:[8,.705,.705],rag:[1,.372,.372]};
   // poses of his own for this page
   var LETTER={on:'feet',lean:0,head:0,yaw:0,arm:[0,0],arm2:[0,0],leg:[0,0,0],leg2:[0,0,0],sm:.7},       // straight up, arms close: an i
       SPENT={on:'feet',lean:44,head:-26,arm:[4,16],arm2:[14,14],leg:[30,42,0],leg2:[20,34,0],sm:0},     // just arrived, hands on his knees
-      BATH={on:'seat',lean:-20,head:10,arm:[44,46],arm2:[20,30],leg:[126,100,0],leg2:[108,88,0]},       // in the bowl of the U, his back against the wall
-      BATHSIP={on:'seat',lean:-18,head:-4,arm:[46,104],arm2:[20,30],leg:[126,100,0],leg2:[108,88,0]},
-      GIVE={on:'seat',lean:4,head:-4,arm:[58,30],arm2:[-24,-6],leg:[128,104,0],leg2:[112,94,0]},        // in the Q
-      THROW={on:'seat',lean:12,head:-6,arm:[104,16],arm2:[-34,-6],leg:[128,104,0],leg2:[112,94,0]};
+      BATH={on:'seat',lean:-20,head:10,arm:[44,46],arm2:[20,30],leg:[126,100,0],leg2:[121,95,0]},       // in the bowl of the U, his back against the wall
+      BATHSIP={on:'seat',lean:-18,head:-4,arm:[46,104],arm2:[20,30],leg:[126,100,0],leg2:[121,95,0]},
+      GIVE={on:'seat',lean:4,head:-4,arm:[58,30],arm2:[-24,-6],leg:[128,104,0],leg2:[124,97,0]},        // in the Q
+      THROW={on:'seat',lean:12,head:-6,arm:[104,16],arm2:[-34,-6],leg:[128,104,0],leg2:[124,97,0]},
+      LOW={on:'feet',lean:30,head:-18,arm:[40,20],arm2:[24,40],leg:[98,122,0],leg2:[84,118,-14]},        // at the w: the pen is at the foot of the stroke
+      HIGH={on:'feet',lean:-3,head:-16,arm:[140,10],arm2:[-14,16],leg:[5,4,-30],leg2:[-9,8,-30]};       // and at its top
   function plus(p,o){ var q={}, k; for(k in p) q[k]=p[k]; for(k in o) q[k]=o[k]; return q; }
 
   BODIES.x={
@@ -94,7 +96,7 @@
         };
         S.on=function(){ if(S.live||!here()) return; S.live=true; S.measure(); PLAY[S.id].on(S,came[S.id]||quiet); };
         S.off=function(){
-          S.live=S.seen=S.letter=false; S.timers.forEach(clearTimeout); S.timers=[]; cancelAnimationFrame(S.raf||0);
+          S.live=S.seen=S.letter=false; S.h.classList.remove('x-on'); S.timers.forEach(clearTimeout); S.timers=[]; cancelAnimationFrame(S.raf||0);
           if(S.m){ S.m.kill(); S.m=null; } S.h.innerHTML='';
         };
         S.enter=function(){ var first=!came[S.id]; came[S.id]=1; S.seen=true; if(!quiet&&PLAY[S.id].enter) PLAY[S.id].enter(S,first); };
@@ -132,14 +134,14 @@
             var a=S.at(160,695), r=document.createElement('div'), w=205*S.u, h=324*S.u;
             r.className='x-room'+(been?' x-lit':''); r.style.cssText='left:'+a[0]+'px;top:'+a[1]+'px;width:'+w+'px;height:'+h+'px';
             r.style.clipPath=r.style.webkitClipPath='path("'+shape(OPEN.R,S.u,-160,695)+'")'; r.innerHTML='<div></div>'; S.h.appendChild(r); S.room=r;
-            S.put(been?w*.47:-S.size*.3,h+S.size*.46,'stand',{host:r.firstChild}); S.sill=[w,h];
+            S.put(been?w*.42:-S.size*.3,h+S.size*.6,'stand',{host:r.firstChild}); S.sill=[w,h];
             if(been) PLAY.crm.rest(S);
           },
-          rest:function(S){ var w=S.sill[0], h=S.sill[1]; S.m.reach({near:[w*.76,h-S.u*10],far:[w*.5,h-S.u*6]}); },
+          rest:function(S){ var w=S.sill[0], h=S.sill[1]; S.m.reach({near:[w*.74,h-S.u*14],far:[w*.52,h-S.u*10]}); S.m.look(w*.5,h+60); },
           enter:function(S,first){
             if(!first) return;
             S.later(function(){ S.room.classList.add('x-lit'); },350);
-            S.later(function(){ S.m.walk(S.sill[0]*.47).then(function(ok){ if(ok&&S.live) PLAY.crm.rest(S); }); },800);
+            S.later(function(){ S.m.walk(S.sill[0]*.42).then(function(ok){ if(ok&&S.live) PLAY.crm.rest(S); }); },800);
           },
           tap:function(S){ S.m.reach(null); S.m.pose('wave',260); }
         },
@@ -153,17 +155,17 @@
               '<clipPath id="'+id+'"><path d="M-20 30H640V-150H425V-'+S.top+'H640V-540H-20Z"/></clipPath><clipPath id="'+id+'2"><rect x="425" y="-152" width="200" height="0"/></clipPath>'+
               '<g transform="scale(1 -1)"></g><path class="x-all" d="'+flip(W)+'"'+(been?'':' clip-path="url(#'+id+')"')+'/>'+(been?'':'<path d="'+flip(W)+'" clip-path="url(#'+id+'2)"/>')+'</svg></div>');
             S.rect=S.h.querySelector('rect'); S.all=S.h.querySelector('.x-all');
-            S.man(been?640:576,0,been?'stand':'crouch',{dir:-1}); S.m.prop('pen'); if(!been) PLAY.utildraw.at(S,0);
+            S.man(been?655:604,0,been?'stand':LOW,{dir:-1}); S.m.prop('pen'); if(!been) PLAY.utildraw.at(S,0);
           },
           // the point of the pen when k of the stroke is done, and the ink up to it
           at:function(S,k){
-            var y=150+(S.top-150)*k, x=y<420?448+(y-150)*.278:523+(y-420)*.09, t=S.at(x,Math.min(y,500)), z=S.size/100, e=S.at(576+44*k,0);
+            var y=150+(S.top-150)*k, x=y<420?448+(y-150)*.278:523+(y-420)*.09, t=S.at(x,Math.min(y,500)), z=S.size/100, e=S.at(604+44*k,0);
             S.rect.setAttribute('y',-y); S.rect.setAttribute('height',y-150+2);
             S.m.place(e[0],e[1]); S.m.reach({near:[t[0]+8*z,t[1]+8.8*z]});
           },
           enter:function(S,first){ if(first) S.later(function(){ PLAY.utildraw.draw(S); },500); },
           draw:function(S){
-            var t0=0, T=2300; S.m.pose('tiptoe',T);
+            var t0=0, T=2300; S.m.pose(HIGH,T);
             (function step(n){
               if(!S.live||!S.m) return; if(!t0) t0=n||0; var k=n?Math.min(1,(n-t0)/T):0; k=k*k*(3-2*k);
               PLAY.utildraw.at(S,k);
@@ -190,7 +192,7 @@
               S.put(out,home[1],'stand');
               S.m.run(home[0]).then(function(ok){
                 if(!ok||!S.live) return;
-                S.m.pose(SPENT,190);
+                S.h.classList.add('x-on'); S.m.pose(SPENT,190);
                 S.later(function(){ S.m.pose(LETTER,230); S.later(function(){ PLAY.sih.be(S); Site.kick(); },260); },760);
               });
             },750);
