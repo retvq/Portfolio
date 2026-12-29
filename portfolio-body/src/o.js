@@ -134,7 +134,7 @@
 
   // ---------- the pages of the piece
   var STAGES={
-    meetingiq:{sky:'white',pic:note,near:'Somebody took notes.<br>Take a step back.',n:'MeetingIQ',p:'I built an AI that writes everyone in the meeting their own minutes.',story:'meetingiq'},
+    meetingiq:{sky:'white',pic:note,near:'Somebody took notes. <br>Take a step back.',n:'MeetingIQ',p:'I built an AI that writes everyone in the meeting their own minutes.',story:'meetingiq'},
     utilpulse:{sky:'day',pic:tea,bar:'sample data',near:'It’s only tea',n:'UtilPulse',p:'About 100&nbsp;people use it every day to see how the workday goes.',story:'utilpulse'},
     crm:{sky:'gold',pic:flat,bar:'sample data',near:'One flat, <em class="sc">still free</em>',n:'Real estate CRM',p:'A client paid a lot for Salesforce. I&nbsp;showed them Frappe could do it.',story:'crm'},
     now:{sky:'dawn',pic:name,bar:'sample data',near:'One letter too many',n:'Right now',p:'I’m on-site at L&amp;T Finance for Utilitarian Labs, building AI that checks loan papers.'}
@@ -168,7 +168,7 @@
         pull('utilpulse')+
         '<section class="o-q o-won"><h2><span class="o-come">I won a national hackathon.</span> <em class="sc o-come">Twice</em></h2><p class="o-come">'+story('sih','Smart India')+' in&nbsp;2024 and Smart Agro in&nbsp;2023. '+story('devhack','DevHack')+', I&nbsp;only co-founded.</p></section>'+
         pull('crm')+
-        '<section class="o-q o-more-of"><h2 class="o-come">'+story('utildraw','UtilDraw')+' draws flowcharts.<br>'+story('rag','Multi<i>-</i>modal RAG')+' reads PDFs.</h2><p class="o-come">The talking I do myself: twice at Microsoft Season of&nbsp;AI, and hosting three international IEEE conferences.</p></section>'+
+        '<section class="o-q o-more-of"><h2 class="o-come">'+story('utildraw','UtilDraw')+' does flowcharts.<br>'+story('rag','Multi<i>-</i>modal RAG')+' does PDFs.</h2><p class="o-come">The talking I do myself: twice at Microsoft Season of&nbsp;AI, and hosting three international IEEE conferences.</p></section>'+
         pull('now');
     },
 
