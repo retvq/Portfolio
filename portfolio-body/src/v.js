@@ -13,7 +13,7 @@
 (function(){
   // the words. w: a project, its name opens the story. {in the hand}. win: it has a window in a painted sky. _ keeps two words together
   var PAGE=[
-    {id:'work',cls:'v-top',big:'I’ll come down {with_you.}',t:'Seven things I built are on the way.'},
+    {id:'work',cls:'v-top',big:'I’ll come down {with_you.}',t:'Seven of my projects are on the way.'},
     {w:'crm',t:'Could Frappe do what Salesforce did? The client compared them, and chose Frappe.',win:'crm-calm'},
     {w:'meetingiq',t:'About two minutes after the call, you have your minutes.'},
     {w:'utilpulse',t:'It can tell a person from a script that fakes the clicks.',win:'utilpulse-calm'},
