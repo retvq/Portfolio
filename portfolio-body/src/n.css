@@ -1,8 +1,9 @@
 /* Body n, "The letter". Three sizes in all: the letter, the hand, and the one small link.
    --z  size of the letter      --h  height of a painting      --m  the margin      --o  how far a painting reaches into the margin
-   --u  how thick the lines are     --air  what lies under a painting      --far  the same under words alone, --long under the approach, which wants a screen to itself, --short before the farewell
+   --u  how thick the lines are     --air  what lies under a painting
+   --far  the air under words alone: two paragraphs never stand whole on one screen     --long  the same under the approach     --short  before the farewell
    n-room: the paragraph has room for its painting */
-.body-n{--v:1vh;--z:clamp(29px,8.7vw,38px);--h:min(80vw,42*var(--v));--m:max(26px,7.2vw);--o:12px;--u:2px;--air:calc(37*var(--v));--far:calc(52*var(--v));--long:calc(70*var(--v));--short:calc(48*var(--v));--pen:cubic-bezier(.3,0,.12,1);overflow:hidden}
+.body-n{--v:1vh;--z:clamp(29px,8.7vw,38px);--h:min(80vw,42*var(--v));--m:max(26px,7.2vw);--o:12px;--u:2px;--air:calc(37*var(--v));--far:calc(62*var(--v));--long:calc(70*var(--v));--short:calc(48*var(--v));--pen:cubic-bezier(.3,0,.12,1);overflow:hidden}
 @supports (height:1svh){.body-n{--v:1svh}}
 
 .n-l{padding:0 var(--m)}
@@ -74,7 +75,7 @@
 
 /* ---- a laptop: the painting is a wide one in the middle of the page, the words keep to its left edge */
 @media (min-width:761px){
-  .body-n{--w:min(clamp(860px,48vw,920px),100vw - 120px);--m:calc((100vw - var(--w))/2);--z:clamp(38px,min(3.7vw,6.4vh),58px);--h:min(430px,44*var(--v));--o:0px;--u:3px;--far:calc(48*var(--v));--long:calc(64*var(--v));--short:calc(38*var(--v))}
+  .body-n{--w:min(clamp(860px,48vw,920px),100vw - 120px);--m:calc((100vw - var(--w))/2);--z:clamp(38px,min(3.7vw,6.4vh),58px);--h:min(430px,44*var(--v));--o:0px;--u:3px;--far:calc(58*var(--v));--long:calc(64*var(--v));--short:calc(38*var(--v))}
   .n-t{max-width:15.6em}
   .n-top{padding-top:max(100px,13.5*var(--v))}
   .n-top .n-h{margin-bottom:.14em}
