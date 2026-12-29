@@ -1,4 +1,5 @@
 /* The seven projects: picture and words are read together, above his strip. */
+.body-ad .ad-win{isolation:isolate}      /* the bright edge of a monitor stays under his strip */
 .body-ad .ad-pj{min-height:calc(95svh - 150px);padding-top:76px;box-sizing:border-box}
 .body-ad .ad-pj .ad-h{margin-bottom:12px}
 .body-ad .ad-pj .ad-big{margin-bottom:10px}
