@@ -33,7 +33,7 @@
     return '<li class="p-r"'+(r[4]?' id="'+r[4]+'" data-off="230"':'')+'>'+
       '<h3><button class="p-b" id="p-b'+i+'" aria-expanded="false" aria-controls="p-g'+i+'"><span class="p-n">'+r[1]+'</span><span class="p-q">'+r[2]+'</span></button></h3>'+
       '<div class="p-g" id="p-g'+i+'" role="region" aria-labelledby="p-b'+i+'"><p class="p-s"><span>'+nb(r[3])+'</span></p>'+
-      (r[0]?'<div class="p-u" data-p="'+r[0]+'"><div class="p-v" data-story="'+r[0]+'"></div><button class="p-a" data-story="'+r[0]+'" aria-label="The whole story of '+r[1]+'">The whole story'+Site.ico.arr+'</button></div>':'')+
+      (r[0]?'<div class="p-u" data-p="'+r[0]+'"><div class="p-v" tabindex="-1" data-story="'+r[0]+'"></div><button class="p-a" data-story="'+r[0]+'" aria-label="The whole story of '+r[1]+'">The whole story'+Site.ico.arr+'</button></div>':'')+
       '</div></li>';
   }
 
