@@ -29,10 +29,11 @@
     x:function(k){ return laptop()?k.box('.aa-plank').r+150:k.W()*.86; },
     init:function(el,k){ AA.up(k,'.aa-board'); return {}; },
     play:async function(g,k){
+      if(Guy.quiet){ g.play('fold'); return; }
       if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
       var e=k.one('.aa-board'), p=k.box('.aa-plank');
       g.look(p.l+p.w*.6,-120); if(!await g.wait(240)) return;
-      await AA.drop(k,e,{ms:600,tilt:-7,end:Guy.quiet?0:laptop()?-2.4:-4}); if(!k.here()||k.g!==g) return;
+      await AA.drop(k,e,{ms:600,tilt:-7,end:laptop()?-2.4:-4}); if(!k.here()||k.g!==g) return;
       g.look(p.r-20,p.t); if(!await g.wait(300)) return;
       if(/rotate/.test(e.style.transform)){
         if(!await g.walk(p.r+g.h*.3,{speed:.9})) return;
