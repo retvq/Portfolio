@@ -40,7 +40,7 @@ window.Hood=(function(){
       if(dead||!list.length) return; var H=innerHeight, best=null, bs=1e9;
       if(now&&now.g&&now.hold&&sy(now)<H*.985) begin(now);
       // e: from this height of his ground on he goes to the next part. Early enough to stand there before that part's ground comes into sight
-      var e=H*Math.min(o.early||.3,.36), h=size(); if(now&&now.g){ var i=list.indexOf(now), nx=list[i+1]; if(nx){ var gap=nx.el.getBoundingClientRect().top+floor(nx)-sy(now); e=Math.max(e,Math.min(H*.36,H+h*.7+40-gap)); } }
+      var e=H*Math.min(o.early||.3,.32), h=size(); if(now&&now.g){ var i=list.indexOf(now), nx=list[i+1]; if(nx){ var gap=nx.el.getBoundingClientRect().top+floor(nx)-sy(now); e=Math.max(e,Math.min(H*.36,H+h*.7+40-gap)); } }
       if(now&&now.g&&!now.going){ var y=sy(now); if(y>e&&y<H+h*1.05) return; }
       list.forEach(function(q){ var y=q.el.getBoundingClientRect().top+floor(q); if(q===now&&q.g&&y<=e) return; if(y>Math.max(e,H*.24)&&y<H*1.3){ var s=Math.abs(y-H*.66); if(s<bs){ bs=s; best=q; } } });
       if(now&&now.g) list.forEach(function(q){ if(q!==now&&q.going&&q.g&&!q.fade&&sy(now)-h<H){ q.fade=1; q.g.el.style.transition='opacity .14s'; q.g.el.style.opacity=0; setTimeout(function(){ q.fade=0; if(q.g&&q.going){ q.going=false; off(q); } },150); } });      // never two of him

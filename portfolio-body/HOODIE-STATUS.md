@@ -18,3 +18,17 @@ On a phone: https://htmlpreview.github.io/?https://github.com/retvq/Portfolio/bl
 
 `src/guy.js` draws a real figure (28 joints, 10,870 points) with a small WebGL engine of its own, in flat colours with an ink line, so that he fits the painted header. `src/guydata.js` holds his shape, his colours and his movements. The movements are recorded ones, blended here: Universal Animation Library 1 and 2 by Quaternius, public domain (CC0). `src/hood.js` sends the one man from part to part, so there are never two of him.
 
+## How far it is
+
+Each version was planned, built in three pieces, looked at by two fresh reviewers (movement, page), fixed, and looked at once more. That is one round of review, not three clean ones in a row.
+
+Looked at, frame by frame, on a phone size (390x844): every version from the end of the header to the last part, a slow scroll, a jump, scrolling back, the surprises of `aa`, `ac` and `ae`, a hard scroll in `ad`. Also a laptop size (1440x900), reduced motion, every story button, and one look in the engine of Safari. No script errors, nothing wider than the screen.
+
+Not done or not certain:
+
+- Nothing was tried on a real phone. Whether he moves smoothly there is not known.
+- The fixes of the last ten minutes were seen by the lead and one finisher per version, not by a fresh reviewer.
+- After a big jump he needs about a second to run in, so the place is empty for a moment.
+- Between two parts he goes out at the side at the top and stands in the next part below. In a quick scroll both can be seen for a blink.
+- On the real page a very faint line can show where the grain of the paper begins, while the header still paints its last picture. The header is locked, so it stays.
+- The page weighs about 1 MB more than before, because his shape and his movements are in it.
