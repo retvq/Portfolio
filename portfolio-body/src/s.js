@@ -220,6 +220,7 @@
       }
       async function run(){
         if(busy||dead) return; busy=true; var g=gen;
+        measure(); if(Math.abs(m.at.y-G[here].y)>.4) m.place(m.at.x,G[here].y);      // the letters may have arrived late
         try{
           while(true){
             if(goal==null){ var own=next(); if(own<0) break; goal=own; }
