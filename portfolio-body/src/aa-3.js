@@ -1,6 +1,8 @@
 // Body aa, parts 40 to 44: the two wins, how I work, contact.
 (function(){
   var laptop=function(){ return innerWidth>=1000; };
+  // without movement he is drawn again when he comes into sight
+  var still=function(g){ if(Guy.quiet&&g&&g.dirty) g.play('fold'); };
   // 40: a giant 2 lands beside him
   Hood.part('aa',40,{name:'wins',
     html:function(){ return '<div class="aa-foot"><span class="aa-num" aria-hidden="true">2</span></div><div class="aa-line"></div>'+
@@ -9,7 +11,7 @@
       '<p class="aa-t">I’ve spoken at Microsoft Season of AI, twice. I was also organising host of three international IEEE conferences, about 900 people in all.</p></div>'; },
     floor:function(k){ return k.box('.aa-line').t; }, from:'there',
     x:function(k){ return laptop()?k.W()*.5+8:k.W()*.66; },
-    init:function(el,k){ AA.up(k,'.aa-num'); return {}; },
+    init:function(el,k){ AA.up(k,'.aa-num'); return {frame:still}; },
     play:async function(g,k){
       if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
       var b=k.box('.aa-num'), mx=b.l+b.w/2;
@@ -27,7 +29,7 @@
     html:function(){ return '<div class="aa-col"><h2 class="aa-h">How I work</h2><ol class="aa-ways">'+L.map(function(t,i){ return '<li'+(i===3?' class="aa-plank"><i class="aa-board"></i':'')+'><span>'+t+'</span></li>'; }).join('')+'</ol></div><div class="aa-line"></div>'; },
     floor:function(k){ return k.box('.aa-line').t; }, from:'there',
     x:function(k){ return laptop()?k.box('.aa-plank').r+150:k.W()*.86; },
-    init:function(el,k){ AA.up(k,'.aa-board'); return {}; },
+    init:function(el,k){ AA.up(k,'.aa-board'); return {frame:still}; },
     play:async function(g,k){
       if(Guy.quiet){ g.play('fold'); return; }
       if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
@@ -56,7 +58,7 @@
     floor:function(k){ return k.box('.aa-line').t; }, from:'there', x:function(k){ return k.W()*.5; },
     init:function(el,k){
       var a=k.one('.aa-mail'), on=function(){ if(!k.g) return; var b=k.box(a); k.g.look(b.l+b.w/2,b.t+b.h/2); }, no=function(){ if(k.g) k.g.look('you'); };
-      a.addEventListener('pointerenter',on); a.addEventListener('focus',on); a.addEventListener('pointerleave',no); a.addEventListener('blur',no); return {}; },
+      a.addEventListener('pointerenter',on); a.addEventListener('focus',on); a.addEventListener('pointerleave',no); a.addEventListener('blur',no); return {frame:still}; },
     play:async function(g,k){
       if(Guy.quiet){ g.play('fold'); return; }
       if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
