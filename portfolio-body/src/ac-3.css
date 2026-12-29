@@ -6,9 +6,11 @@
 .ac-steps .ac-p.on{color:var(--navy,#0B2E63)}
 .ac-contact>.ac-p{margin-top:18px}
 .ac-contact .ac-floor{margin-top:34px}
-.ac-mail{position:absolute;z-index:4;right:0;top:0;display:inline-flex;align-items:center;min-height:44px;color:var(--blue,#1F7FC0);font-size:17px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.body-ac .ac-mail{position:absolute;z-index:4;right:0;top:0;display:inline-flex;align-items:center;min-height:44px;color:var(--blue,#1F7FC0);font-size:17px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .body-ac .ac-last{min-height:70vh;min-height:70svh}
 @media (min-width:1000px){
   .ac-steps .ac-p{font-size:20px}
-  .ac-mail{right:auto;left:56%;font-size:22px}
+  .body-ac .ac-mail{right:auto;left:56%;font-size:22px}
 }
+.ac-wins,.ac-how,.ac-contact{padding-top:88px}
+@media (min-width:1000px){.ac-wins,.ac-how,.ac-contact{padding-top:120px}}
