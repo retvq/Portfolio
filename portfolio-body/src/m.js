@@ -13,7 +13,7 @@
 
   // How tall each part is, in screens
   // From the top of one thing to the end of the next it is nearly a screen or more, so two of them never stand on one screen together
-  var TALL={open:1.2,meetingiq:.84,utilpulse:.8,crm:.93,approach:1,utildraw:.8,sih:.92,devhack:.98,rag:.78,stage:.74,ground:1.04};
+  var TALL={open:1.18,meetingiq:.9,utilpulse:.8,crm:1,approach:.94,utildraw:.8,sih:.93,devhack:.98,rag:.84,stage:.68,ground:1.02};
   var FROM={}, ALL=0;
   Object.keys(TALL).forEach(function(k){ FROM[k]=ALL; ALL+=TALL[k]; });
 
@@ -29,7 +29,7 @@
     ['sih',0,'#AC85BA'],['sih',.2,'#7462AD'],['sih',.5,'#554E9D'],
     ['devhack',.25,'#46459A'],['devhack',.9,'#2A3680'],['rag',.5,'#17255F'],['stage',.3,'#0F1B4B'],
     // the morning stands over the ground
-    ['ground',.05,'#122559'],['ground',.35,'#1D437F'],['ground',.62,'#2A60A3'],['ground',.82,'#6CA3D6'],['ground',.95,'#DCE9F5'],['ground',1.04,'#EAF1F8']
+    ['ground',.05,'#122559'],['ground',.35,'#1D437F'],['ground',.62,'#2A60A3'],['ground',.82,'#6CA3D6'],['ground',.95,'#DCE9F5'],['ground',1.02,'#EAF1F8']
   ].map(function(l){ return [FROM[l[0]]+l[1],l[2]]; });
 
   function rgb(h){ return [1,3,5].map(function(i){ return Math.pow(parseInt(h.substr(i,2),16)/255,2.2); }); }
@@ -100,7 +100,7 @@
   BODIES.m={n:'The tall sky',d:'One sky from high blue down to night, with a few small windows in it.',
     html:function(){
       return '<div class="m-sky" aria-hidden="true" style="background:url(sc/m-dust.webp),url(sc/m-brush.webp) 0 0/var(--brush),'+sky()+'"></div>'+
-        part('open','open m-dark','<img class="m-cl" src="sc/m-cloud.webp" width="1000" height="1034" alt="" loading="lazy" decoding="async" data-x="5"><h2 class="m-big">From up here<br>it all looks <em class="sc">easy</em></h2><p class="m-small">Open a window for the bumpy version.</p>',' id="work"')+
+        part('open','open m-dark','<img class="m-cl" src="sc/m-cloud.webp" width="880" height="916" alt="" loading="lazy" decoding="async" data-x="5"><h2 class="m-big">From up here<br>it all looks <em class="sc">easy</em></h2><p class="m-small">Open a window for the bumpy version.</p>',' id="work"')+
         part('meetingiq','near m-dark',hang('meetingiq',-26,'<b>MeetingIQ</b> turns a call into your task list.'))+
         part('utilpulse','far m-pulse',hang('utilpulse',26,'<b>UtilPulse</b> counted the workday wrong at first. Now about 100 people use it daily.'))+
         part('crm','near m-crm',hang('crm',-26,'A real estate client asked if Frappe could replace Salesforce. <b>This CRM</b> was my answer.'))+

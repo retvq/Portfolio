@@ -64,12 +64,12 @@
 .body-m .m-stage .m-small{padding-top:18px}
 
 /* ---------- the clouds. The first one comes in from the right, and its right end always stays outside: the picture is cut there */
-.body-m .m-cl{position:absolute;height:auto;pointer-events:none;--cw:min(112vw,var(--u)*.53);width:var(--cw);right:calc(var(--cw)*-.1);top:calc(var(--u)*.1)}
+.body-m .m-cl{position:absolute;height:auto;pointer-events:none;--cw:min(98vw,var(--u)*.465);width:var(--cw);right:calc(var(--cw)*-.115);top:calc(var(--u)*.138)}
 /* the bank in the last light, and the one in the morning, which melts into the colour of the page */
-.body-m :is(.m-dev,.m-ground)::before{content:'';position:absolute;left:0;right:0;pointer-events:none;background:url(sc/m-dusk.webp) 34% 0/auto 100% no-repeat;top:calc(var(--u)*.42);height:max(calc(var(--u)*.52),58vw)}
-.body-m .m-ground::before{background:url(sc/m-dawn.webp) 72% 0/auto 100% no-repeat;top:auto;bottom:0;height:max(calc(var(--u)*.52),58vw)}
+.body-m :is(.m-dev,.m-ground)::before{content:'';position:absolute;left:-2px;right:-2px;pointer-events:none;background:url(sc/m-dusk.webp) 34% 0/auto 100% no-repeat;top:calc(var(--u)*.42);height:max(calc(var(--u)*.52),58vw)}
+.body-m .m-ground::before{background:url(sc/m-dawn.webp) 72% 0/auto 100% no-repeat;top:auto;bottom:0;height:max(calc(var(--u)*.52),65vw)}
 /* the stars, where the night is darkest */
-.body-m .m-rag::before{content:'';position:absolute;left:0;right:0;top:calc(var(--u)*.22);height:1250px;background:url(sc/m-stars.webp) 80% 0 repeat-x;pointer-events:none}
+.body-m .m-rag::before{content:'';position:absolute;left:0;right:0;top:calc(var(--u)*.22);height:min(1250px,var(--u)*1.26);background:url(sc/m-stars.webp) 80% 0 repeat-x;pointer-events:none}
 
 /* ---------- the plane and its trail, one soft white line that is gone at its far end */
 .body-m .m-trail{position:relative;height:calc(var(--u)*.15);overflow:hidden;margin-top:calc(var(--u)*.05)}
@@ -107,13 +107,19 @@
   .body-m .m-app .m-small{padding:30px 0 0 12.4vw}
   .body-m .m-trail{height:calc(var(--u)*.22)}
 
-  .body-m .m-cl{--cw:max(46vw,var(--u)*.8);right:calc(var(--cw)*-.1);top:calc(var(--u)*.05)}
-  .body-m .m-dev::before{background-size:100% auto;background-position:0 0;top:calc(var(--u)*.24);height:55vw}
+  .body-m .m-cl{--cw:max(40.5vw,var(--u)*.7);right:calc(var(--cw)*-.115);top:calc(var(--u)*.105)}
+  /* never deeper than the next line, which stands in the clear night below it */
+  .body-m .m-dev::before{background-size:100% 100%;top:calc(var(--u)*.24);height:min(54.3vw,var(--u)*.78)}
   .body-m .m-ground::before{background-size:100% auto;background-position:0 0;top:calc(var(--u)*.34);height:auto}
 }
 /* a phone on its side: the screen is lower than one part, so the sky is a little shorter and the headline comes first */
 @media (max-height:500px) and (min-aspect-ratio:1/1){
   .body-m{--u:480px}
-  .body-m .m-open{--at:.3}
-  .body-m .m-cl{top:0}
+  .body-m .m-open{--at:.37}
+  .body-m .m-cl{top:calc(var(--u)*.06)}
+}
+@media (max-height:500px) and (min-aspect-ratio:1/1) and (max-width:899px){
+  .body-m :is(.m-pulse,.m-dev) .m-go{width:calc(var(--u)*.48)}
+  .body-m .m-ud .m-go{width:calc(var(--u)*.56)}
+  .body-m :is(.m-dev,.m-ground)::before{background-size:100% 100%;height:calc(var(--u)*.58)}
 }
