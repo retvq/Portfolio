@@ -69,7 +69,7 @@
       }
       // the path along them
       function track(){
-        path=[]; total=0;
+        path=[]; total=0; seg=0;
         function add(k,len,o){ o.k=k; o.u=total; o.len=len; path.push(o); total+=len; }
         lines.forEach(function(l,i){
           var x=L, end=i===lines.length-1?l.x1-size*.34:E;
@@ -89,12 +89,12 @@
         if(quiet){ still(); return; }
         box.style.height=long+H+'px';
         spot.style.top=Math.round(scrollFor(words.filter(function(w){ return w.j==='sit'; })[0].u0+size))+'px';
-        // the camera: his own height on the path, softened over a line or so. At first the text stands still a moment
+        // the camera: his own height on the path, softened over a line or so. At first the text stands still and he walks down to the middle by himself
         var n=Math.ceil(long/STEP)+1, y=[], k, r=Math.round(long/lines.length*.95/STEP), sum=0, t=[];
         for(k=0;k<n;k++) y.push(place(want(k*STEP)).y);
         for(k=0;k<n;k++){ sum=0; for(var j=-r;j<=r;j++) sum+=y[clamp(k+j,0,n-1)]; t.push(sum/(2*r+1)-H*.5); }
         for(k=1;k<n;k++) t[k]=Math.max(t[k],t[k-1]);
-        cam=t.map(function(v){ return Math.max(v,lines[0].f-H*.42); });
+        cam=t.map(function(v){ return Math.max(v,lines[0].f-H*.3); });
         dotUp(!ended);
       }
       function at(l,x){                                       // a place in a line as a place on the path
@@ -103,7 +103,7 @@
       }
       function want(s){ return first+(total-first)*clamp(s/long,0,1); }
       function scrollFor(v){ return clamp((v-first)/(total-first),0,1)*long; }
-      function find(v){ while(seg>0&&v<path[seg].u) seg--; while(seg<path.length-1&&v>=path[seg].u+path[seg].len) seg++; return path[seg]; }
+      function find(v){ seg=Math.min(seg,path.length-1); while(seg>0&&v<path[seg].u) seg--; while(seg<path.length-1&&v>=path[seg].u+path[seg].len) seg++; return path[seg]; }
       function place(v){
         var p=find(v), k=clamp((v-p.u)/p.len,0,1);
         if(p.k==='walk') return {p:p,k:k,x:p.x0+(p.x1-p.x0)*k,y:p.y};
@@ -160,7 +160,7 @@
         state='stand'; pace=0; running=false; clearTimeout(timer);
         if(q.p.k!=='walk') return;
         var w=under(q); man.pose('stand',260);
-        if(w) man.look((w.x0+w.x1)/2+size*.2,q.y+(w.win?size*.5:size*.1)); else man.look(null);
+        if(w) man.look(q.x+man.at.dir*size*.34,q.y+(w.win?size*.5:size*.1)); else man.look(null);
         if(u>=total-1){ finish(); return; }
         if(q.x>L+size*.4&&q.x<E-size*.4) timer=setTimeout(function(){ if(dead||state!=='stand') return; state='sit'; man.look(null); man.play('sitdown'); },w&&w.win?600:2400);
       }
