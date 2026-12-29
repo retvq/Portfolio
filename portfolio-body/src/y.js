@@ -98,7 +98,7 @@
 
   // ---------- the last picture: everybody on one line. [thing, where, how large], for a phone 390 wide and for a laptop 1440 wide
   var ALL={
-    phone:{w:390,man:[166,64],win:[-10,204,1],set:[['table',35,.42],['clock',77,.46],['tower',114,.47],['board',243,.37],['tent',291,.33],['podium',327,.4],['lamp',356,.4]]},
+    phone:{w:390,man:[166,64],win:[-10,204,1],set:[['table',35,.42],['clock',77,.46],['tower',114,.47],['board',240,.36],['tent',290,.32],['podium',328,.4],['lamp',357,.4]]},
     wide:{w:1440,man:[652,98],win:[-22,322,1.36],set:[['table',190,1],['clock',342,1],['tower',482,1],['board',870,.92],['tent',1028,.86],['podium',1158,.9],['lamp',1262,.95]]}
   };
 

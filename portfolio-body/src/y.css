@@ -85,7 +85,9 @@
 .body-y .y-c{padding:calc(12*var(--v)) var(--m) calc(40*var(--v))}
 .y-z{min-height:calc(100*var(--v));padding-bottom:calc(12*var(--v))}
 .y-z .y-st{margin:38px calc(-1*var(--m)) 0;height:244px;--w:1.25px}
-.y-all .y-on rect{stroke-width:.7px}
+/* what gets very small gets thinner */
+.y-all .y-on rect,.y-all .y-pg rect{stroke-width:.8px}
+@media (max-width:760px){.y-all .y-pg path{display:none}}
 .y-cam{position:absolute;inset:0}
 .body-y .y-e{padding-top:22px;opacity:0;transition:opacity 1.2s ease}
 .y-end .y-e,.y-still .y-e{opacity:1}
