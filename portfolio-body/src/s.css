@@ -1,8 +1,9 @@
 /* Body s, "Send me". Paper, eight thin lines, and one small man.
    A ledge (.ss-l) is as wide as its line. On the line: the name and the plug or the small drawing. Under it: the room for the window and the words.
    --x and --w  where the line begins and how long it is      --f  what is kept free of the window at the end where he comes and goes
+   --c  how wide the page is for them: the phone, or a column of 480 on a tablet
    .on  it runs      .in  the plug is in      .ss-fr / .ss-fl  the right or the left end is his */
-.body-s{--off:#7F95B5;--thin:#A9BBD2;--h:196px;--f:46px;--pen:cubic-bezier(.3,0,.12,1);--t1:40px;--gap:64px}
+.body-s{--c:100vw;--off:#7F95B5;--thin:#A9BBD2;--h:196px;--f:46px;--pen:cubic-bezier(.3,0,.12,1);--t1:40px;--gap:64px}
 .ss{position:relative;padding-bottom:40px;-webkit-tap-highlight-color:transparent}
 .ss-h{padding:112px 24px 0}
 .body-s .ss-h h2{font:400 clamp(36px,10.4vw,46px)/1.06 var(--se);letter-spacing:-.012em}
@@ -73,23 +74,45 @@
 
 .ss-rope{position:absolute;width:2px;background:var(--ink);transform:scaleY(0);z-index:2}
 
+/* what stands where on a line: the name keeps clear of the end that is his, and the words under a small one of his legs when he sits */
+.ss-fl.ss-big .ss-on{padding-left:86px}
+.ss-fr.ss-sm .ss-on,.ss-fr.ss-sm .ss-t{padding-left:34px}.ss-fr.ss-sm .ss-t{margin-right:44px}
+.ss-fl.ss-sm .ss-on{padding-left:104px}.ss-fl.ss-sm .ss-t{padding-left:57px}
+
 /* ---- where the lines are, on a phone. The end he leaves by is over the free end of the next one */
-.ss-1{--x:24px;--w:calc(100vw - 74px);margin-top:118px}
-.ss-2{--x:27vw;--w:calc(73vw - 28px)}
-.ss-3{--x:calc(27vw - 21px);--w:calc(73vw - 3px)}
-.ss-4{--x:calc(27vw - 42px);--w:calc(73vw - 30px)}
-.ss-5{--x:24px;--w:calc(100vw - 74px)}
-.ss-6{--x:23vw;--w:calc(77vw - 28px)}
-.ss-7{--x:calc(23vw - 21px);--w:calc(77vw - 3px)}
-.ss-8{--x:calc(23vw - 42px);--w:262px}
-.ss-2,.ss-6{--in:34px}
-.ss-2 .ss-on,.ss-6 .ss-on,.ss-2 .ss-t,.ss-6 .ss-t{padding-left:34px}
-.ss-3 .ss-on,.ss-7 .ss-on{padding-left:86px}
-.ss-4 .ss-on,.ss-8 .ss-on{padding-left:104px}
-.ss-4 .ss-t,.ss-8 .ss-t{padding-left:57px}
+.ss-1{--x:24px;--w:calc(var(--c) - 74px);margin-top:118px}
+.ss-2{--x:calc(.27*var(--c));--w:calc(.73*var(--c) - 28px)}
+.ss-3{--x:calc(.27*var(--c) - 21px);--w:calc(.73*var(--c) - 3px);margin-top:40px}
+.ss-4{--x:calc(.27*var(--c) - 42px);--w:calc(.73*var(--c) - 30px)}.ss-4 .ss-t{margin-right:-48px}
+.ss-5{--x:24px;--w:calc(var(--c) - 74px);margin-top:40px}
+.ss-6{--x:calc(.23*var(--c));--w:calc(.77*var(--c) - 28px)}
+.ss-7{--x:calc(.23*var(--c) - 21px);--w:calc(.77*var(--c) - 3px)}
+.ss-8{--x:calc(.23*var(--c) - 42px);--w:262px}
+@media (min-width:481px) and (max-width:999px){.body-s{--c:480px;--h:230px}.ss{width:480px;margin:0 auto}}
+
+/* ---- a laptop: the same eight across the whole width. The top of a ledge is its line, the name stands above it */
+@media (min-width:1000px){
+  .body-s{--u:min(calc(100vw/1440),1.16px);--h:250px;--f:60px}
+  .ss{width:calc(1440*var(--u));height:2330px;margin:0 auto;padding:0}
+  .ss-h{position:absolute;left:calc(100*var(--u));top:0;padding:148px 0 0}
+  .body-s .ss-h h2,.body-s .ss-e{font-size:clamp(56px,5vw,76px);line-height:1.02}
+  .ss-l{position:absolute;margin:0;left:calc(var(--x)*var(--u));width:calc(var(--w)*var(--u));top:var(--y)}
+  .ss-on{position:absolute;left:0;right:0;bottom:100%}
+  .body-s .ss-n{font-size:42px;padding-right:10px}
+  .ss-p{width:100px;height:62.5px;bottom:-32.5px}
+  .ss-ic{width:46px;height:46px}.ss-fr .ss-ic{right:78px}.ss-fl .ss-ic{left:78px}
+  .ss-fl.ss-big .ss-on{padding-left:112px}
+  .ss-fr.ss-sm .ss-on,.ss-fr.ss-sm .ss-t{padding-left:40px}.ss-fr.ss-sm .ss-t{margin-right:60px}
+  .ss-fl.ss-sm .ss-on{padding-left:140px}.ss-fl.ss-sm .ss-t{padding-left:78px}
+  .body-s .ss-t p{font-size:17px}.body-s .ss-s{font-size:16px}
+  .ss-1{--x:100;--w:490;--y:470px}.ss-2{--x:670;--w:320;--y:540px}.ss-3{--x:951;--w:389;--y:760px}.ss-4{--x:520;--w:470;--y:1000px;margin-right:0}
+  .ss-5{--x:100;--w:450;--y:1220px}.ss-6{--x:630;--w:360;--y:1290px}.ss-7{--x:951;--w:389;--y:1530px}.ss-8{--x:590;--w:400;--y:1800px}
+  .ss-end{position:absolute;left:calc(100*var(--u));bottom:0;padding:0 0 30vh}
+  .body-s .ss-x{font-size:17px;max-width:24em}
+}
 
 /* ---- the end */
-.ss-end{padding:96px 24px 90px}
+@media (max-width:999px){.ss-end{padding:96px 24px 36vh}}
 .body-s .ss-e{font:400 clamp(36px,10.4vw,46px)/1.06 var(--se);letter-spacing:-.012em;color:var(--off);transition:color 1s ease}
 .ss-all .ss-e{color:var(--ink)}
 .body-s .ss-x{margin-top:16px;font-size:16px;line-height:1.45;color:var(--soft);max-width:19em}

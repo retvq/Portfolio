@@ -4,22 +4,23 @@
 // Nobody taps? A dark place that has been in sight for two seconds is his next one anyway.
 //
 //   PLACES   the ledges from top to bottom. He only ever goes from one to its neighbour, see hop()
-//            side: the end of the line that is kept free for him (r or l)      out: the end he leaves by, on his way down
+//            phone, wide: two letters. The end of the line that is kept free for him, and the end he leaves by on his way down (r or l)
 //            win: a window in a sky hangs from the line once it runs           ic: else a small drawing on the line, which he kicks
 //   G        the same places as numbers, measured from the page: x0, x1, y of the line and the spot where he stands to switch it on
 //   goal     where he has been sent. run() brings him there, one hop after the other. A new tap only changes the goal
 (function(){
 
   var PLACES=[
-    {id:'utilpulse',win:1,side:'r',out:'r',t:'Two of us built it. About a hundred people use it every day.'},
-    {id:'utildraw',ic:'draw',side:'r',out:'l',t:'Describe a flowchart, get three, keep one.'},
-    {id:'meetingiq',win:1,side:'l',out:'l',t:'Everyone gets their own minutes. If one way fails, three more are waiting.'},
-    {id:'devhack',ic:'flag',side:'l',out:'r',t:'Our college had no real hackathon, so three of us made one.'},
-    {id:'crm',win:1,side:'r',out:'r',t:'I sat with their team first, then rebuilt the screen they sell with.'},
-    {id:'rag',n:'Multi-modal<br>RAG',ic:'page',side:'r',out:'l',t:'Ask a PDF. It answers and shows you where it read that.'},
-    {id:'sih',n:'Smart India<br>Hackathon',win:1,side:'l',out:'l',t:'I came as a substitute and we won. Smart Agro, 2023, was the first.'},
-    {id:'',n:'L&amp;T Finance',ic:'check',side:'l',out:'l',t:'I’m on-site here now, for Utilitarian Labs. I like to sit next to the problem.'}
+    {id:'utilpulse',win:1,phone:'rr',wide:'rr',t:'Two of us built it. About a hundred people use it every day.'},
+    {id:'utildraw',ic:'draw',phone:'rl',wide:'lr',t:'Describe a flowchart, get three, keep one.'},
+    {id:'meetingiq',win:1,phone:'ll',wide:'ll',t:'Everyone gets their own minutes. If one way fails, three more are waiting.'},
+    {id:'devhack',ic:'flag',phone:'lr',wide:'rl',t:'Our college had no real hackathon, so three of us made one.'},
+    {id:'crm',win:1,phone:'rr',wide:'rr',t:'I sat with their team first, then rebuilt the screen they sell with.'},
+    {id:'rag',n:'Multi-modal<br>RAG',ic:'page',phone:'rl',wide:'lr',t:'Ask a PDF. It answers and shows you where it read that.'},
+    {id:'sih',n:'Smart India<br>Hackathon',win:1,phone:'ll',wide:'ll',t:'I came as a substitute and we won. Smart Agro, 2023, was the first.'},
+    {id:'',n:'L&amp;T Finance',ic:'check',phone:'ll',wide:'rr',t:'I’m on-site here now, for Utilitarian Labs. I like to sit next to the problem.'}
   ];
+  var ON=['Nothing is on yet.','One is on.','Two are on.','Three are on.','Four are on.','Five are on.','Six are on.','Seven are on.','All eight are on.'];
   var COUNT=['','One place is','Two places are','Three places are','Four places are','Five places are','Six places are','Seven places are','Eight places are'];
 
   // the small drawings: 36 by 36, they stand on the line. What moves in them has the class ss-go
@@ -36,7 +37,7 @@
   function project(id){ return WORK.filter(function(w){ return w.id===id; })[0]||{}; }
   function ledge(p,i){
     var w=project(p.id);
-    return '<section class="ss-l ss-'+(i+1)+(p.win?' ss-big':' ss-sm')+' ss-'+(p.side==='r'?'fr':'fl')+'"'+(i===PLACES.length-1?' id="approach"':'')+' data-off="150">'+
+    return '<section class="ss-l ss-'+(i+1)+(p.win?' ss-big':' ss-sm')+'"'+(i===PLACES.length-1?' id="approach"':'')+' data-off="150">'+
       '<div class="ss-on"><h3><button class="ss-n" aria-pressed="false">'+(p.n||w.n)+'</button></h3>'+(p.win?PLUG:'<svg class="ss-ic" viewBox="0 0 36 36" aria-hidden="true">'+ICON[p.ic]+'</svg>')+'</div>'+
       '<i class="ss-line"><b></b></i>'+
       (p.win?'<div class="ss-v" data-story="'+p.id+'"><div class="ss-a"><div class="ss-b">'+Site.sky(w.sky,1)+'</div><div class="ss-m"></div></div></div>':'')+
@@ -48,24 +49,27 @@
     d:'Everything is off. Send him there, and it keeps running after he has left.',
 
     html:function(){
-      return '<div class="ss"><header class="ss-h" id="work" data-off="0"><h2>Nothing is on yet. <span>Tap where you want me.</span></h2></header>'+PLACES.map(ledge).join('')+
+      return '<div class="ss"><header class="ss-h" id="work" data-off="0"><h2><span class="ss-c">Nothing is on yet.</span> <span>Tap where you want me.</span></h2></header>'+PLACES.map(ledge).join('')+
         '<div class="ss-end"><p class="ss-e" aria-live="polite"></p><p class="ss-x">Also seen speaking at Microsoft Season of AI, twice, and hosting three IEEE conferences.</p></div><i class="ss-rope"></i></div>';
     },
 
     init:function(R){
       var box=R.querySelector('.ss'), L=[].slice.call(R.querySelectorAll('.ss-l')), rope=R.querySelector('.ss-rope'), quiet=Man.quiet, LAST=PLACES.length-1;
-      var G=[], here=0, goal=null, busy=false, dead=false, gen=0, sight=[], rested=0, scrolled=0, met=false, S=big()?90:66, m, clock=0, wide=innerWidth;
-      function big(){ return innerWidth>760; }
+      var G=[], here=0, goal=null, busy=false, dead=false, gen=0, sight=[], rested=0, scrolled=0, met=false, S=big()?90:66, Z=1, m, clock=0, wide=innerWidth;
+      function big(){ return innerWidth>=1000; }
       function s(){ return S/100; }
 
       // ---------- the page as numbers
       function measure(){
-        var b=box.getBoundingClientRect();
+        var b=box.getBoundingClientRect(), way=big()?'wide':'phone';
+        Z=big()?1.25:1;
+        L.forEach(function(e,i){ var r=PLACES[i][way][0]==='r'; e.classList.toggle('ss-fr',r); e.classList.toggle('ss-fl',!r); });
         G=L.map(function(e,i){
-          var r=e.querySelector('.ss-line').getBoundingClientRect(), p=PLACES[i], g={x0:r.left-b.left,x1:r.right-b.left,y:r.top-b.top+.5,in:p.side==='r'?-1:1}, end=p.side==='r'?g.x1:g.x0, t;
-          if(p.win) g.spot=end+g.in*(47-28*s());
-          else { t=e.querySelector('.ss-ic').getBoundingClientRect(); g.spot=(p.side==='r'?t.right:t.left)-b.left-g.in*40*s(); }
-          g.end=end; g.out=p.out==='r'?g.x1-9:g.x0+9; return g;
+          var r=e.querySelector('.ss-line').getBoundingClientRect(), p=PLACES[i], right=p[way][0]==='r', g={x0:r.left-b.left,x1:r.right-b.left,y:r.top-b.top+.5,in:right?-1:1}, t;
+          g.end=right?g.x1:g.x0;
+          if(p.win) g.spot=g.end+g.in*(47*Z-28*s());
+          else { t=e.querySelector('.ss-ic').getBoundingClientRect(); g.spot=(right?t.right:t.left)-b.left-g.in*40*s(); }
+          g.out=p[way][1]==='r'?g.x1-9:g.x0+9; return g;
         });
       }
       function view(){ var t=box.getBoundingClientRect().top; return {t:(big()?78:60)-t,b:innerHeight-t}; }
@@ -179,11 +183,11 @@
       // ---------- he has arrived
       var BEND={lean:62,head:-34,arm:[20,10],arm2:[52,30],leg:[98,122,0],leg2:[84,126,-16]};
       async function start(i){
-        var g=G[i], e=L[i], y=g.y-5.2, px=g.end+g.in*47;
+        var g=G[i], e=L[i], y=g.y-5.2*Z, px=g.end+g.in*47*Z;
         await walk(g.spot); m.face(g.in); await wait(140);
         if(PLACES[i].win){
           m.look(px,g.y); m.pose(BEND,360); await wait(260); m.reach({near:[px,y]}); await wait(300);
-          e.classList.add('in'); await tween(260,function(t){ m.reach({near:[px+g.in*8*soft(t),y]}); });
+          e.classList.add('in'); await tween(260,function(t){ m.reach({near:[px+g.in*8*Z*soft(t),y]}); });
           light(i); await wait(260); m.reach(null); m.look(null); await step(m.pose('stand',420));
           m.look(g.x0+(g.x1-g.x0)*.5,g.y+120); await wait(1500); m.look(null);
         } else {
@@ -196,7 +200,7 @@
         if(v){ v.setAttribute('data-cover',PLACES[i].id+'-calm'); Site.wire(e); }
         tell();
       }
-      function tell(){ var n=off(), e=box.querySelector('.ss-e'); e.textContent=n?COUNT[n]+' still off.':'All running. Where next?'; box.classList.toggle('ss-all',!n); }
+      function tell(){ var n=off(), e=box.querySelector('.ss-e'); e.textContent=n?COUNT[n]+' still off.':'All running. Where next?'; box.querySelector('.ss-c').textContent=ON[L.length-n]; box.classList.toggle('ss-all',!n); }
 
       // ---------- sent somewhere
       // Out of sight he may take a short cut: to the last ledge that nobody can see either. From there he comes in on his own feet
