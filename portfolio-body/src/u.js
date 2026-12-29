@@ -62,7 +62,7 @@
       var H=R.querySelector('.uu'), rows=[].slice.call(R.querySelectorAll('.uu-r')), grip=R.querySelector('.uu-h'), quiet=Covers.quiet;
       var lines=[].slice.call(R.querySelectorAll('.uu-s')).map(function(e,i){ return {el:e,path:e.firstChild,row:rows[i]||null,d:0,v:0,load:0,at:0,drawn:-1}; });
       var W=0, S=72, s=.72, m=null, timers=[], order=0, raf=0, prev=0, rest=0;
-      var mode='on', on=0, busy=false, moving=false, touched=false, came=false, jolt=false, left=0;                          // on: the line he belongs to. busy: he is at work or on his way
+      var shown=false, mode='on', on=0, busy=false, moving=false, touched=false, came=false, jolt=false, left=0;                          // on: the line he belongs to. busy: he is at work or on his way
       var cur=STAND.slice(), P={x:0,y:0,vx:0,vy:0}, A={a:0,v:0}, B={a:0,v:0}, F={x:0,y:0,ox:0,oy:0,tx:0,ty:0}, from=null, held=0, fuss=0, air=null, glued=0;
 
       function later(f,ms){ var t=setTimeout(function(){ timers.splice(timers.indexOf(t),1); f(); },ms); timers.push(t); return t; }
@@ -190,10 +190,12 @@
         }
         if(a.i<0){ a.i=lines.length-1; a.out=0; a.x=clamp(a.x,lines[a.i].x0+20,lines[a.i].x1-20); a.vx=0; a.y=Math.min(a.y,lines[a.i].y-60); }
         a.T=t; a.roll=a.grab||Math.abs(a.vx)<620&&a.vy>-760||t<.5?0:360; if(a.grab) a.out=0;
+        shown=!came&&a.to==null; if(shown) see(a.i,clamp(t*1000+160,440,900));                         // the page goes down with him, not after him
         busy=true; mode='air'; weigh(-1,0); wake(a.out?-1:a.i); m.look(null); go();
       }
       function fly(dt){
-        if(!air) return; var a=air, l=lines[a.i]; a.vy+=G*dt; a.x+=a.vx*dt; a.y+=a.vy*dt; a.t+=dt;
+        if(!air) return; var a=air, l=lines[a.i], k, f; a.vy+=G*dt; a.x+=a.vx*dt; a.y+=a.vy*dt; a.t+=dt; f=a.y+30*s;
+        if(came) for(k=0;k<a.i;k++) if(lines[k].y<=f&&lines[k].y>f-a.vy*dt*1.01){ start(k); lines[k].at=clamp(a.x,lines[k].x0+8,lines[k].x1-8); lines[k].v+=210; }      // he brushes the lines he falls past
         if(a.grab){ if(a.vy>0&&a.y-52*s>=l.y){ air=null; cling(a.i,l.x1-5,110); } return; }
         if(a.vy>0&&a.y+low(cur)*s>=l.y){ air=null; if(a.out) gone(a.i,a.out); else land(a.i,clamp(a.x,l.x0+6,l.x1-6),a.vy); }
       }
@@ -204,7 +206,7 @@
       }
       function land(i,x,v){
         var l=lines[i]; mode='on'; on=i; l.at=x; weigh(i,2.4*s/.72,x); l.v+=clamp(v*.36,60,330);
-        m.pose(pose(cur),0); m.place(x,l.y+dip(l)); wake(i); go(); if(!came) see(i); else if(l.row&&!runs(i)){ jolt=true; later(function(){ start(i); },240); }
+        m.pose(pose(cur),0); m.place(x,l.y+dip(l)); wake(i); go(); if(!came){ if(!shown) see(i); } else if(l.row&&!runs(i)){ jolt=true; later(function(){ start(i); },240); }
         then([function(){ return m.play('land',{into:90,ms:580}); },function(){ work(i); }]);
       }
       // by his hands from line i, then up and over it
@@ -222,10 +224,10 @@
       }
 
       // what he is about to start should be on the screen: the page goes on just far enough, and only after you moved him
-      function see(i){
+      function see(i,ms){
         var l=lines[i], y=H.getBoundingClientRect().top+l.y, h=innerHeight, room=!l.row?100:l.row.classList.contains('uu-w')?(W>760?300:344):130, d=0;
         if(y+room+20>h) d=Math.min(y+room+20-h,y-160); else if(y<130) d=y-h*.36;
-        if(Math.abs(d)>8) Site.glide(scrollY+d,900);
+        if(Math.abs(d)>8) Site.glide(scrollY+d,ms||900);
       }
 
       // ---------- he sees what is wrong, sits down and gets it running
@@ -277,7 +279,7 @@
         if(mode!=='on') return; if(!out(on)){ left=0; return; }
         var top=H.getBoundingClientRect().top, h=innerHeight, best=-1, b=1e9;
         lines.forEach(function(l,i){ var y=top+l.y, c=Math.abs(y-h*.38)+(l.row&&runs(i)?h:0)-(l.row&&!runs(i)&&l.row.classList.contains('uu-w')&&y<h*.6?h*.2:0); if(y>bar()+6&&y<h*.9&&c<b){ b=c; best=i; } });
-        if(best<0) return; start(on); come(best);      // where he was, it runs
+        if(best<0) return; start(on); lines.forEach(function(l,k){ if(l.row&&k<best&&top+l.y<bar()-S) start(k); }); come(best);      // where he was, and where you came by, it runs
       }
 
       // ---------- nobody touches him: he waves, and holds up his arms
