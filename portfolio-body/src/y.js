@@ -37,7 +37,7 @@
   var LEGS={leg:[80,76],leg2:[72,66]}, OUT={leg:[92,4,62],leg2:[89,0,60]};
   function mix(a,b){ var o={on:'seat'}, k; for(k in a) o[k]=a[k]; for(k in b) o[k]=b[k]; return o; }
   var POSE={
-    listen:mix(LEGS,{lean:15,head:-4,arm:[155,114],arm2:[52,34]}),                 // a hand behind the ear
+    listen:mix(LEGS,{lean:17,head:-3,arm:[256,-107],arm2:[52,34]}),                 // a hand behind the ear
     tea:mix(LEGS,{lean:-3,head:-6,arm:[24,84],arm2:[26,16]}),
     sip:mix(LEGS,{lean:-9,head:-12,arm:[70,140],arm2:[26,16]}),
     night:mix(OUT,{lean:9,head:18,arm:[26,62],arm2:[32,58]}),
@@ -47,6 +47,9 @@
     rest:{on:'seat',lean:-26,head:10,arm:[34,86],arm2:[264,-98],leg:[98,10,64],leg2:[92,4,58]},
     rest2:{on:'seat',lean:-24,head:4,arm:[66,142],arm2:[264,-98],leg:[98,10,64],leg2:[92,4,58]}
   };
+
+  // Only the pose called sleep closes his eyes, so he takes this one under that name
+  function asleep(m,p,ms){ var s=Man.poses.sleep; Man.poses.sleep=p; m.pose('sleep',ms); Man.poses.sleep=s; }
 
   // ---------- the week. win: the window on the wall, x y width height. back and front: what stands behind and before him.
   // play: what happens once, when the day arrives. keep: the one small thing that goes on, every so many ms
@@ -84,19 +87,19 @@
       sky:'dawn',win:[22,8,78,104],back:thing('podium',254),man:{x:-40,y:210,pose:'stand'},rest:{x:247,y:180},
       play:function(c){
         c.live('y-go');
-        c.m.run(c.u*204).then(function(ok){ if(!ok) return; c.m.play('jump',{ms:760}); c.then(190,function(){ c.m.place(c.u*247,c.u*180,360); }).then(900,function(){ c.pose('cheer',240); }).then(1500,function(){ c.pose('stand',500); }); });
+        c.m.run(c.u*204).then(function(ok){ if(!ok) return; c.m.play('jump',{ms:760}); c.then(250,function(){ c.m.place(c.u*247,c.u*180,330); }).then(900,function(){ c.pose('cheer',240); }).then(1500,function(){ c.pose('stand',500); }); });
       }},
 
     {d:'Sunday',id:'rag',n:'Multi-modal RAG',t:'It reads the whole document, tables and figures too. I sleep.',
       sky:'day',win:[26,8,78,104],back:thing('bench',116)+thing('lamp',242),front:'<g class="y-nap"><g><path d="M-12 3L-1-3L11 2L9 4.6L-1 .2L-10 5.6Z" fill="'+WHITE+'"/></g></g>',man:{x:122,y:194,pose:'lie'},
       play:function(c){ c.live('y-go'); },
-      keep:[1900,function(c,n){ c.pose(n%2?'lie':'lie2',1800); }]}
+      keep:[1900,function(c,n){ asleep(c.m,POSE[n%2?'lie':'lie2'],1800); }]}
   ];
 
   // ---------- the last picture: everybody on one line. [thing, where, how large], for a phone 390 wide and for a laptop 1440 wide
   var ALL={
     phone:{w:390,man:[166,64],win:[-10,204,1],set:[['table',35,.42],['clock',77,.46],['tower',114,.47],['board',243,.37],['tent',291,.33],['podium',327,.4],['lamp',356,.4]]},
-    wide:{w:1440,man:[690,96],win:[-40,330,1.5],set:[['table',170,1],['clock',310,.95],['tower',450,.95],['board',880,.95],['tent',1040,.9],['podium',1170,.95],['lamp',1290,.95]]}
+    wide:{w:1440,man:[652,98],win:[-22,322,1.36],set:[['table',190,1],['clock',342,1],['tower',482,1],['board',870,.92],['tent',1028,.86],['podium',1158,.9],['lamp',1262,.95]]}
   };
 
   function win(w,sky){ return '<div class="y-w" style="--wx:'+w[0]+';--wy:'+w[1]+';--ww:'+w[2]+';--wh:'+w[3]+'"><div class="y-p">'+Site.sky(sky,1)+'</div></div>'; }
@@ -153,7 +156,7 @@
           if(c.m) c.m.kill(); c.u=U; if(!window.Man||!Man.mount) return;
           var p=c.played&&o.rest||o.man; if(quiet&&o.rest) p=o.rest;
           c.m=Man.mount(c.q('.y-m'),{x:p.x*U,y:p.y*U,size:TALL*U,pose:POSE[o.man.pose]||o.man.pose}); if(o.man.prop) c.m.prop(o.man.prop);
-          if(o.id==='rag'){ var h=c.m.point('head'); c.q('.y-nap').setAttribute('transform','translate('+(h[0]/U).toFixed(1)+' '+(h[1]/U-7.4).toFixed(1)+')'); }
+          if(o.id==='rag'){ asleep(c.m,POSE.lie,0); var h=c.m.point('head'); c.q('.y-nap').setAttribute('transform','translate('+(h[0]/U).toFixed(1)+' '+(h[1]/U-7.4).toFixed(1)+')'); }
         };
         c.kill=function(){ c.dead=true; c.timers.forEach(clearTimeout); clearInterval(c.iv); cancelAnimationFrame(c.raf); if(c.m) c.m.kill(); };
         if(o.keep&&!quiet){ var n=0; c.iv=setInterval(function(){ if(c.seen&&c.played&&!c.dead) o.keep[1](c,n++); },o.keep[0]); }
