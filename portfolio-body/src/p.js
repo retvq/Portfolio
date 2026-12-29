@@ -33,7 +33,7 @@
     return '<li class="p-r"'+(r[4]?' id="'+r[4]+'" data-off="230"':'')+'>'+
       '<h3><button class="p-b" id="p-b'+i+'" aria-expanded="false" aria-controls="p-g'+i+'"><span class="p-n">'+r[1]+'</span><span class="p-q">'+r[2]+'</span></button></h3>'+
       '<div class="p-g" id="p-g'+i+'" role="region" aria-labelledby="p-b'+i+'"><p class="p-s"><span>'+nb(r[3])+'</span></p>'+
-      (r[0]?'<div class="p-u" data-p="'+r[0]+'"><div class="p-v" data-story="'+r[0]+'"></div><button class="p-a" data-story="'+r[0]+'" aria-label="The whole story of '+r[1]+'">The whole story'+Site.ico.arr+'</button></div>':'')+
+      (r[0]?'<div class="p-u" data-p="'+r[0]+'"><div class="p-v" tabindex="-1" data-story="'+r[0]+'"></div><button class="p-a" data-story="'+r[0]+'" aria-label="The whole story of '+r[1]+'">The whole story'+Site.ico.arr+'</button></div>':'')+
       '</div></li>';
   }
 
@@ -198,7 +198,7 @@
       function fit(i,prev){
         var top=rows[i].b.getBoundingClientRect().top, bar=innerWidth<760?74:96, h=rows[i].b.offsetHeight+full+(rows[i].u?under(i):0);
         if(prev>=0&&prev<i&&rows[prev].gap.getBoundingClientRect().bottom>=60) top-=rows[prev].g+rows[prev].w;
-        var d=Math.min(top+h+(document.getElementById('sw')?64:20)-innerHeight,top-bar); if(top<bar) d=top-bar;
+        var d=top<bar?top-bar:Math.max(0,Math.min(top+h+(document.getElementById('sw')?64:20)-innerHeight,top-bar));      // only as far as needed: what fits already stays where it is
         if(Math.abs(d)>8) Site.glide(scrollY+d,1000);
       }
 
@@ -256,13 +256,37 @@
         if(await leap(x,l.y,still)) await settle(l.y,still,x);
       }
 
-      W.addEventListener('click',function(e){ var b=e.target.closest('.p-b'); if(b) pick(rows.findIndex(function(r){ return r.b===b; })); });
+      W.addEventListener('click',function(e){ var b=e.target.closest('.p-b'); if(b) asked=true; if(b) pick(rows.findIndex(function(r){ return r.b===b; })); });
       // with a mouse: while he sits there he follows it with his eyes
       W.addEventListener('pointermove',function(e){ if(m&&!P&&here&&e.pointerType==='mouse'){ var b=W.getBoundingClientRect(); m.look(e.clientX-b.left,e.clientY-b.top); } });
       W.addEventListener('pointerleave',function(){ if(m&&!P) m.look(null); });
       // the menu's Approach is a row of the second list: he goes there and opens it
       function menu(e){ var a=e.target.closest&&e.target.closest('.links span,a[href="#approach"]'); if(a&&/^approach$/i.test(a.textContent.trim())){ clearTimeout(menu.t); menu.t=setTimeout(function(){ var i=rows.findIndex(function(r){ return r.li.id==='approach'; }); if(!dead&&open!==i) pick(i); },1350); } }
       window.addEventListener('click',menu,true);
+
+      // ---------- an invitation, once. Nobody has picked anything for a while: he lifts the first line a little, a strip of sky shows, he looks at you, and lets it down
+      var asked=false, wait=0;
+      function invite(){
+        clearTimeout(wait); if(asked||quiet||dead||!m) return;
+        wait=setTimeout(function(){
+          var y=line(0)+W.getBoundingClientRect().top;
+          if(asked||dead||open>=0||P||document.hidden||y<150||y>innerHeight-170||Math.abs(m.at.y-up(tops[0]))>2) return;
+          asked=true; peek();
+        },4600);
+      }
+      async function peek(){
+        var me=++job, still=function(){ return me===job&&!dead; }, x=lane(), y=line(0), r=rows[0], g=46*s, w=30*s;
+        function to(k){ set(0,g*k,w*k); show(lift(x,y,g*k)); }
+        build(0); hush(0); m.look(null);
+        if(!await leap(x,y,still)) return;
+        r.turn++; r.gap.querySelector('.p-s').style.opacity='0'; r.gap.classList.add('in');
+        function words(){ r.gap.querySelector('.p-s').style.opacity=''; }
+        if(!await run(560,function(k){ to(soft(k)); },still)) return words();
+        if(!await run(1250,function(k){ var e=soft(k/.16)*(1-soft((k-.86)/.14)); set(0,g,w); show(lift(x,y,g,{yaw:.82*(1-e),sag:.6*Math.sin(k*7)})); },still)) return words();
+        if(!await run(420,function(k){ to(1-soft(k)); },still)) return words();
+        set(0,0,0); r.gap.classList.remove('in'); words(); hush();
+        await settle(y,still,middle(0,1)); if(still()) follow();
+      }
 
       // ---------- arriving. Two hands on the line, then hair and eyes, a look round, and up. Until his legs come over he is behind the paper
       function seat(e){ return e===tops[0]?W.clientWidth*(innerWidth<760?.555:.6):e===tops[1]?W.clientWidth*.66:W.clientWidth*.5; }
@@ -279,7 +303,7 @@
           var h=soft((c-.62)/.22); m.reach(c<.84?{far:[x+mix(-25,10,h)*s,y-11*h*s]}:null);      // one hand on each side of his head
           m.scrub('climbon',c); hide(soft((c-.68)/.16));
         },still);
-        hide(1); m.look(null); m.reach(null); if(still()){ m.play('swing',{ms:400}); }
+        hide(1); m.look(null); m.reach(null); if(still()){ m.play('swing',{ms:400}); invite(); }
       }
 
       var here=false, later=0;
@@ -297,9 +321,9 @@
       if(quiet){ rows.forEach(function(r,i){ build(i); tell(i,true); set(i,full,under(i)); }); if(m) m.pose('sit',0); }
 
       return {
-        frame:function(){ arrive(); if(scrollY!==frame.y){ frame.y=scrollY; clearTimeout(later); later=setTimeout(follow,300); } return false; },
+        frame:function(){ arrive(); if(scrollY!==frame.y){ frame.y=scrollY; clearTimeout(later); later=setTimeout(follow,300); if(here) invite(); } return false; },
         size:function(){ measure(); if(open>=0){ job++; pickAgain(); } },
-        kill:function(){ dead=true; job++; clearTimeout(later); clearTimeout(menu.t); window.removeEventListener('click',menu,true); if(m) m.kill(); }
+        kill:function(){ dead=true; job++; clearTimeout(later); clearTimeout(wait); clearTimeout(menu.t); window.removeEventListener('click',menu,true); if(m) m.kill(); }
       };
       function pickAgain(){ var i=open, me=job, still=function(){ return me===job&&!dead; }; if(m) m.resize(size); set(i,full,under(i)); if(m) hold(i,still); }
     }
