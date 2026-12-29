@@ -206,14 +206,14 @@
       async function pick(i){
         if(quiet){ var is=!rows[i].g; tell(i,is); set(i,is?full:0,is?under(i):0); if(!is) rows[i].gap.classList.remove('in'); return; }      // no motion: all are open, each one shuts by itself
         var me=++job, prev=open, still=function(){ return me===job&&!dead; };
-        rows.forEach(function(r,n){ if(n!==i&&(r.g||r.w||n===prev)){ tell(n,false); if(m||n===prev||r.g) shut(n); } });
+        rows.forEach(function(r,n){ if(n!==i&&(r.g||r.w||n===prev)){ r.busy=0; tell(n,false); if(m||n===prev||r.g) shut(n); } });
         if(prev===i){                                                            // the same one again: he lets go
           open=-1; tell(i,false); var y=line(i); shut(i);
           if(m){ var x=middle(i,ends(i)?-1:i+1); hush(); if(await leap(x,y,still)) await settle(y,still,x); }
           return;
         }
         if(m) m.look(null);
-        open=i; build(i); rows[i].turn++; tell(i,true); fit(i,prev);
+        rows[i].busy=1; open=i; build(i); rows[i].turn++; tell(i,true); fit(i,prev);
         if(rows[i].u) all('#p-g'+i+' .win').forEach(function(e){ Covers.hold(e,false); });
         if(!m){ await run(420,function(k){ var h=(full+under(i))*soft(k); set(i,Math.min(full,h),Math.max(0,h-full)); },still); return; }
         hush(i);
@@ -221,7 +221,7 @@
         if(rows[i].g){ set(i,0,0); }
         if(!await leap(lane(),to,still)) return;
         if(!await heave(i,still)) return;
-        hold(i,still);
+        rows[i].busy=0; hold(i,still); clearTimeout(later); later=setTimeout(follow,900);
       }
       // from down at the line to sitting on it: his hands stay where they are, his legs go over
       async function settle(y,still,x){
@@ -237,6 +237,7 @@
         if(!m||quiet||!here||dead||(open<0&&P)) return;
         var top=W.getBoundingClientRect().top, y=m.at.y+top, bar=innerWidth<760?60:78, l, i=open;
         if(i>=0){
+          if(rows[i].busy||rows[i].gap.querySelector(':focus-visible')) return;            // he is still at it, or the keyboard is in there
           var g=rows[i].gap.getBoundingClientRect(); if(g.bottom>bar+40&&g.top<innerHeight-60) return;
           job++; open=-1; tell(i,false); y=g.top; P=null; if(!lines().some(function(e){ var v=e.y+top; return v>150&&v<innerHeight-90&&e.i!==i; })) { open=i; tell(i,true); pickAgain(); return; }
           shut(i); top=W.getBoundingClientRect().top; m.reach(null);
