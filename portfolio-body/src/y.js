@@ -96,10 +96,11 @@
       keep:[1900,function(c,n){ asleep(c.m,POSE[n%2?'lie':'lie2'],1800); }]}
   ];
 
-  // ---------- the last picture: everybody on one line. [thing, where, how large], for a phone 390 wide and for a laptop 1440 wide
+  // ---------- the last picture: everybody on one line. [thing, where, how large], for a phone 390 wide and for a laptop 1440 wide.
+  // h: how high the picture is, most: how much larger it may get, full: the screen it needs so that its name fits too
   var ALL={
-    phone:{w:390,man:[166,64],win:[-10,204,1],set:[['table',35,.42],['clock',77,.46],['tower',114,.47],['board',240,.36],['tent',290,.32],['podium',328,.4],['lamp',357,.4]]},
-    wide:{w:1440,man:[652,98],win:[-22,322,1.36],set:[['table',190,1],['clock',342,1],['tower',482,1],['board',870,.92],['tent',1028,.86],['podium',1158,.9],['lamp',1262,.95]]}
+    phone:{w:390,h:244,most:1.5,full:430,man:[166,64],win:[-10,204,1],set:[['table',35,.42],['clock',77,.46],['tower',114,.47],['board',240,.36],['tent',290,.32],['podium',328,.4],['lamp',357,.4]]},
+    wide:{w:1440,h:440,most:1.3,full:820,man:[652,98],win:[-22,322,1.36],set:[['table',190,1],['clock',342,1],['tower',482,1],['board',870,.92],['tent',1028,.86],['podium',1158,.9],['lamp',1262,.95]]}
   };
 
   function win(w,sky){ return '<div class="y-w" style="--wx:'+w[0]+';--wy:'+w[1]+';--ww:'+w[2]+';--wh:'+w[3]+'"><div class="y-p">'+Site.sky(sky,1)+'</div></div>'; }
@@ -122,7 +123,7 @@
     init:function(R){
       var quiet=Covers.quiet, scenes=[], U=1, wide=innerWidth;
       function all(s,r){ return [].slice.call((r||R).querySelectorAll(s)); }
-      function phone(){ return innerWidth<=760; }
+      function phone(){ return innerWidth<1000; }
 
       // One scene: his orders in units, and a clock that stops when the page goes
       function Scene(st,o){
@@ -162,7 +163,7 @@
         st._c=c; return c;
       }
 
-      function unit(){ U=phone()?Math.min(1.14,(innerWidth-48)/342):Math.min(1.42,Math.max(1.1,innerHeight/640)); R.style.setProperty('--u',U); }
+      function unit(){ U=phone()?Math.min(1.5,(innerWidth-48)/342,Math.max(.8,innerHeight/600)):Math.min(1.42,Math.max(1,innerHeight/640)); R.style.setProperty('--u',U); }
       unit();
       all('.y-st[data-i]').forEach(function(st){ var c=Scene(st,WEEK[+st.dataset.i]); scenes.push(c); c.build(); });
 
@@ -172,11 +173,12 @@
         var c={m:null,seen:false,dead:false,timers:[]}, W=0, cam=st.querySelector('.y-cam');
         function after(ms,f){ c.timers.push(setTimeout(function(){ if(!c.dead) f(); },ms)); }
         c.build=function(){
-          if(c.m) c.m.kill(); W=innerWidth; var a=W<900?ALL.phone:ALL.wide, z=W/a.w, x=a.man[0]*z, big=a.man[1]*z, k=big/TALL, H=st.offsetHeight;
+          if(c.m) c.m.kill(); W=innerWidth; var a=phone()?ALL.phone:ALL.wide, z=Math.min(W/a.w,innerHeight/a.full,a.most), x0=(W-a.w*z)/2, x=x0+a.man[0]*z, big=a.man[1]*z, k=big/TALL, H=Math.round(a.h*z);
+          st.style.height=H+'px';
           cam.style.transformOrigin=x+'px 100%';
           function put(n,x,s,cls){ return '<g class="y-mv '+(cls||'')+'" data-x="'+x+'"><g transform="translate('+x.toFixed(1)+' '+H+') scale('+s.toFixed(3)+')">'+THING[n]+'</g></g>'; }
           cam.innerHTML='<div class="y-w" style="--wx:'+(x+a.win[0]*z)+';--wy:'+(H-a.win[1]*z)+';--ww:'+78*a.win[2]*z+';--wh:'+104*a.win[2]*z+';--u:1"><div class="y-p">'+Site.sky('dawn',1)+'</div></div>'+
-            '<svg class="y-s y-back" viewBox="0 0 '+W+' '+H+'">'+a.set.map(function(t){ return put(t[0],t[1]*z,t[2]*z); }).join('')+'<g transform="translate('+x+' '+H+') scale('+k+')">'+THING.chair+'<g transform="translate(35 0)">'+THING.crate+'</g></g></svg>'+
+            '<svg class="y-s y-back" viewBox="0 0 '+W+' '+H+'">'+a.set.map(function(t){ return put(t[0],x0+t[1]*z,t[2]*z); }).join('')+'<g transform="translate('+x+' '+H+') scale('+k+')">'+THING.chair+'<g transform="translate(35 0)">'+THING.crate+'</g></g></svg>'+
             '<div class="y-m"></div><svg class="y-s y-front" viewBox="0 0 '+W+' '+H+'"><g class="y-tea"><path class="y-1" d="M0 0q-3-4 0-8t0-8"/><path class="y-2" d="M5 1q-3-4 0-8t0-8"/></g></svg>';
           c.x=x;
           if(window.Man&&Man.mount){

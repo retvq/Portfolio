@@ -1,9 +1,9 @@
 /* Body y, "The Monday after". Three sizes of type: the day, the sentence, the small one.
    --u  how large a unit of the drawings is (set in y.js)      --n  the day      --t  the sentence      --m  the margin      --w  how thick every line is */
-.body-y{--u:1;--v:1vh;--n:clamp(64px,19.5vw,84px);--t:clamp(25px,7vw,30px);--m:24px;--w:1.5px;--pen:cubic-bezier(.3,0,.12,1);overflow:hidden}
+.body-y{--u:1;--v:1vh;--n:clamp(64px,19.5vw,96px);--t:clamp(25px,7vw,30px);--m:max(24px,calc((100vw - 640px)/2));--w:1.5px;--pen:cubic-bezier(.3,0,.12,1);overflow:hidden}
 @supports (height:1svh){.body-y{--v:1svh}}
 
-.y-d{padding:0 var(--m) calc(27*var(--v))}
+.y-d{padding:0 var(--m) calc(25*var(--v))}
 .body-y .y-n{font:400 var(--n)/.95 var(--se);letter-spacing:-.022em}
 .body-y .y-t{font:400 var(--t)/1.16 var(--se);letter-spacing:-.005em;text-wrap:balance}
 .body-y .y-o{padding:max(96px,13*var(--v)) var(--m) calc(11*var(--v))}
@@ -82,12 +82,12 @@
 @keyframes y-nap{from{transform:translateY(0)}to{transform:translateY(-1.6px) rotate(-3deg)}}
 
 /* ---- one thought, alone on its screen, and then the Monday after */
-.body-y .y-c{padding:calc(12*var(--v)) var(--m) calc(40*var(--v))}
-.y-z{min-height:calc(100*var(--v));padding-bottom:calc(12*var(--v))}
+.body-y .y-c{padding:calc(12*var(--v)) var(--m) calc(34*var(--v))}
+.y-z{min-height:calc(94*var(--v));padding-bottom:calc(12*var(--v))}
 .y-z .y-st{margin:38px calc(-1*var(--m)) 0;height:244px;--w:1.25px}
 /* what gets very small gets thinner */
 .y-all .y-on rect,.y-all .y-pg rect{stroke-width:.8px}
-@media (max-width:760px){.y-all .y-pg path{display:none}}
+@media (max-width:999px){.y-all .y-pg path{display:none}}
 .y-cam{position:absolute;inset:0}
 .body-y .y-e{padding-top:22px;opacity:0;transition:opacity 1.2s ease}
 .y-end .y-e,.y-still .y-e{opacity:1}
@@ -107,7 +107,7 @@
 .y-still .y-pg.y-2{transform:translate(34px,-44px) rotate(10deg)}
 
 /* ---- a laptop: the name of the day stands on the line, on the left, and he on the same line, on the right */
-@media (min-width:761px){
+@media (min-width:1000px){
   .body-y{--n:clamp(104px,min(11.4vw,19*var(--v)),176px);--t:clamp(29px,2.55vw,40px);--m:max(56px,calc((100vw - 1200px)/2))}
   .y-d{display:grid;grid-template-columns:1fr auto;align-items:end;padding-bottom:calc(31*var(--v))}
   .y-d .y-n{margin-bottom:-.135em}                          /* its letters stand on the line, only the tail of the y goes below it */
