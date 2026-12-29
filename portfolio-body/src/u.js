@@ -33,10 +33,10 @@
   var DEG=180/Math.PI, sin=Math.sin, cos=Math.cos;
   var STAND=[1,0,-4,12,8,14,-3,2,0,6,3,0], SIT=[4,0,24,10,34,12,80,76,-18,72,66,-16];
   var RISE=[4,-10,150,10,162,8,8,12,-34,-12,24,-36], FALL=[6,-4,112,14,124,14,16,20,-20,-6,28,-20], GRAB=[4,-16,170,6,184,-6,10,18,-26,-8,26,-30], TUCK=[24,14,52,60,60,60,96,112,-30,84,104,-30];
-  // hanging by the hood is measured from the hand that holds him: the hood sits 36 above his hip and 5 behind it
+  // hanging by the hood is measured from the point that holds him: his hood is pulled up to a peak there, 66 above his hip and 7 behind it
   function pose(a,o){
     var p={lean:a[0],head:a[1],arm:[a[2],a[3]],arm2:[a[4],a[5]],leg:[a[6],a[7],a[8]],leg2:[a[9],a[10],a[11]]}, l=a[0]/DEG;
-    if(o==='hood') p.hip=[5*cos(l)-36*sin(l),36*cos(l)+5*sin(l)]; else if(o==='hip') p.hip=[0,0];
+    if(o==='hood') p.hip=[7*cos(l)-66*sin(l),66*cos(l)+7*sin(l)]; else if(o==='hip') p.hip=[0,0]; else if(o) p.on=o;
     return p;
   }
   function turned(a,r){ var b=a.slice(); b[0]+=r; b[1]+=.45*r; b[2]-=r; b[4]-=r; b[6]-=r; b[8]-=r; b[9]-=r; b[11]-=r; return b; }      // the whole man, turned head over heels
@@ -52,7 +52,7 @@
     html:function(){
       return '<div class="uu"><header class="uu-t" id="work" data-off="0"><h2>Pick me up.<br>Put me down<br>where it’s broken.</h2><p>Or tap a name. I’ll find my own way.</p></header>'+
         '<div class="uu-l">'+ROWS.map(row).join('')+'</div>'+
-        '<div class="uu-b" id="approach" data-off="210">'+line()+'<p class="rv">Once I’m down, I listen first. An hour of that saves a wrong week.</p></div>'+
+        '<div class="uu-b" id="approach" data-off="210">'+line()+'<p class="rv">Once I’m down, I listen first. An hour of that has saved me weeks.</p></div>'+
         '<div class="uu-e">'+line()+'<h3 class="rv">I was also put down here</h3><ul class="rv">'+ELSE.map(function(e){ return '<li><span>'+e[0]+'</span><span>'+e[1]+'</span></li>'; }).join('')+'</ul></div>'+
         '<div class="uu-z">'+line()+'<p class="uu-all">All seven are running.</p><p class="uu-q">Where do you want me next?</p></div>'+
         '<div class="uu-h" aria-hidden="true"></div></div>';
@@ -62,7 +62,7 @@
       var H=R.querySelector('.uu'), rows=[].slice.call(R.querySelectorAll('.uu-r')), grip=R.querySelector('.uu-h'), quiet=Covers.quiet;
       var lines=[].slice.call(R.querySelectorAll('.uu-s')).map(function(e,i){ return {el:e,path:e.firstChild,row:rows[i]||null,d:0,v:0,load:0,at:0,drawn:-1}; });
       var W=0, S=72, s=.72, m=null, timers=[], order=0, raf=0, prev=0, rest=0;
-      var mode='on', on=0, busy=false, moving=false, touched=false, came=false, jolt=false, left=0;                          // on: the line he belongs to. busy: he is at work or on his way
+      var hood=null, shown=false, mode='on', on=0, busy=false, moving=false, touched=false, came=false, jolt=false, left=0;                          // on: the line he belongs to. busy: he is at work or on his way
       var cur=STAND.slice(), P={x:0,y:0,vx:0,vy:0}, A={a:0,v:0}, B={a:0,v:0}, F={x:0,y:0,ox:0,oy:0,tx:0,ty:0}, from=null, held=0, fuss=0, air=null, glued=0;
 
       function later(f,ms){ var t=setTimeout(function(){ timers.splice(timers.indexOf(t),1); f(); },ms); timers.push(t); return t; }
@@ -81,7 +81,7 @@
         var r=H.getBoundingClientRect(); W=r.width; S=W>760?96:72; s=S/100;
         lines.forEach(function(l){
           var q=l.el.getBoundingClientRect(), n=l.row&&l.row.querySelector('.uu-n').getBoundingClientRect();
-          l.y=q.top-r.top; l.x0=q.left-r.left; l.x1=q.right-r.left; l.w=q.width; l.free=n?n.right-r.left:l.x0; l.drawn=-1; draw(l);
+          l.y=q.top-r.top; l.x0=q.left-r.left; l.x1=q.right-r.left; l.w=q.width; l.free=n?n.right-r.left:l.x0; l.bad=n?l.row.querySelector('i').getBoundingClientRect().right-r.left:0; l.drawn=-1; draw(l);
         });
       }
       function dip(l){ var e=clamp(Math.min(l.at-l.x0,l.x1-l.at)/80,0,1); return l.d*e*(2-e); }          // how far it is down under him. Near its ends a string gives less
@@ -97,7 +97,7 @@
       function runs(i){ return rows[i]&&rows[i].classList.contains('on'); }
       function start(i){
         var r=rows[i]; if(!r||runs(i)) return;
-        var c=r.querySelector('.uu-c'); if(c){ c.setAttribute('data-cover',c.getAttribute('data-pic')); Site.wire(r); }
+        var c=r.querySelector('.uu-c'); if(c){ c.setAttribute('data-cover',c.getAttribute('data-pic')); Site.wire(r); if(ROWS[i].id==='sih'&&(c=c.querySelector('.bar b'))) c.textContent='Smart India'; }
         r.classList.add('on'); r.querySelector('.uu-n').removeAttribute('aria-expanded'); r.querySelector('.uu-n').setAttribute('aria-haspopup','dialog');
         if(rows.every(function(e){ return e.classList.contains('on'); })) H.classList.add('all');
       }
@@ -137,10 +137,10 @@
       function lift(e){
         if(mode==='held'||e.button) return; e.preventDefault(); grip.setPointerCapture(e.pointerId); H.classList.add('uu-up'); touched=true;
         var p=m.point('shoulder'), d=m.at.dir, n=m.at.pose; order++; busy=false; moving=false; m.prop(null); m.reach(null);
-        P={x:p[0]-5*s*d,y:p[1]-8*s,vx:0,vy:0}; A={a:0,v:0}; B={a:0,v:0};
+        P={x:p[0]-7*s*d,y:p[1]-38*s,vx:0,vy:0}; A={a:0,v:0}; B={a:0,v:0};
         cur=from=(mode==='air'||mode==='hang'?FALL:/sit|typ|swing/.test(n)?SIT:STAND).slice();
         F.id=e.pointerId; F.cx=e.clientX; F.cy=e.clientY; var r=H.getBoundingClientRect(); F.x=e.clientX-r.left; F.y=e.clientY-r.top;
-        F.ox=P.x-F.x; F.oy=P.y-F.y; F.ty=e.pointerType==='mouse'?-4:-S*.92;                          // a finger hides what is under it, so he hangs above it
+        F.ox=P.x-F.x; F.oy=P.y-F.y; F.ty=e.pointerType==='mouse'?-4:-S*1.32;                          // a finger hides what is under it, so he hangs above it
         var l=lines[on]; if(mode==='on'||mode==='hang'){ l.v-=90; } weigh(-1,0);
         held=0; fuss=1; came=false; mode='held'; go();
       }
@@ -153,30 +153,38 @@
         var k=Math.exp(-dt*11); F.ox*=k; F.oy=F.ty+(F.oy-F.ty)*k; held+=dt;
         var x=clamp(F.x+F.ox,8,W-8), y=clamp(F.y+F.oy,60,lines[lines.length-1].y+12), w=46, ax=(x-P.x)*w*w-P.vx*2*w, ay=(y-P.y)*w*w-P.vy*2*w;
         P.vx+=ax*dt; P.vy+=ay*dt; P.x+=P.vx*dt; P.y+=P.vy*dt;
-        A.v+=(-(2600-clamp(ay,-2600,1900))*sin(A.a)-(clamp(ax,-5200,5200)+2*P.vx)*cos(A.a))/(S*.54)*dt-A.v*2*dt; A.a=clamp(A.a+A.v*dt,-2,2);
+        A.v+=(-(2600-clamp(ay,-2600,1900))*sin(A.a)-(clamp(ax,-5200,5200)+2*P.vx)*cos(A.a))/(S*.7)*dt-A.v*2*dt; A.a=clamp(A.a+A.v*dt,-2,2);
         B.v+=((A.a-B.a)*150-B.v*9)*dt; B.a+=B.v*dt;                                                   // legs and arms come after
         fuss+=(Math.min(1,.1+Math.abs(A.v)*.09)-fuss)*dt*(Math.abs(A.v)*.09>fuss?6:.85);
       }
       function hanging(){
         var d=m.at.dir, a=A.a*DEG*d, b=B.a*DEG*d, t=held, k=3+22*fuss, q=clamp(fuss*1.5-.15,0,1), g=t*8.6;
-        var to=[8-a,-16+a*.3,b+14+q*110+k*.7*sin(t*6.3),24+k*.5*sin(t*7),b-2+q*96+k*.8*sin(t*5.7+2),20+k*.5*sin(t*6+1),
-          b+8+k*sin(g),13+k*(1+sin(g-1.2)),0,b-5+k*sin(g+3.14),15+k*(1+sin(g+1.9)),0];
-        to[8]=to[6]-to[7]-24; to[11]=to[9]-to[10]-24;
+        var c=clamp(fuss*1.3-.2,0,1), to=[6-a,17-a*.35-c*22,b+4+q*40+k*.7*sin(t*6.3),10+k*.4*sin(t*7),b-10-q*34+k*.7*sin(t*5.7+2),12+k*.4*sin(t*6+1),
+          b+6+k*.75*sin(g),12+k*.6*(1+sin(g-1.2)),0,b-1+k*.75*sin(g+1.9),17+k*.6*(1+sin(g+.7)),0];
+        to[8]=to[6]-to[7]-52; to[11]=to[9]-to[10]-52;                                                // his toes hang
         cur=from&&held<.2?lerp(from,to,held/.2):to;
-        var p=pose(cur,'hood'); p.yaw=.3; p.sm=-.15; m.pose(p,0); m.place(P.x,P.y); m.look(P.x+d*4,P.y-70);
+        var p=pose(cur,'hood'); p.yaw=.3; p.sm=-.15; m.pose(p,0); m.place(P.x,P.y); peak(d,cur[0]/DEG);
         // the line under his feet expects him
-        var foot=P.y+80*s, near=-1, i; for(i=0;i<lines.length;i++) if(lines[i].y>foot-16&&P.x>lines[i].x0-20&&P.x<lines[i].x1+20){ near=i; break; }
+        var foot=P.y+110*s, near=-1, i; for(i=0;i<lines.length;i++) if(lines[i].y>foot-16&&P.x>lines[i].x0-20&&P.x<lines[i].x1+20){ near=i; break; }
         var gap=near<0?1:clamp((lines[near].y-foot)/(S*2.6),0,1); lines.forEach(function(l,k){ l.load=k===near?(1-gap)*5:0; if(k===near) l.at=clamp(P.x,l.x0+8,l.x1-8); });
         wake(near);
+      }
+
+      // the cloth between the point that holds him and his neck, drawn behind his head
+      function peak(d,l){
+        var c=cos(l), n=sin(l), f=function(x,y){ return (x*c-y*n).toFixed(1)+' '+(x*n+y*c).toFixed(1); };
+        hood.style.display='block'; hood.style.transform='translate3d('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px,0) scale('+(s*d).toFixed(3)+','+s.toFixed(3)+')';
+        hood.firstChild.setAttribute('d','M'+f(-1.5,.4)+'Q'+f(-3.4,20)+' '+f(-5,39)+'L'+f(15,39)+'Q'+f(9.5,15)+' '+f(1.7,.2)+'Q'+f(0,-1.8)+' '+f(-1.5,.4)+'Z');
+        hood.lastChild.setAttribute('d','M'+f(.1,3)+'Q'+f(.2,12)+' '+f(.6,22));
       }
 
       // ---------- let go
       var G=1750;
       function drop(e){
-        if(mode!=='held'||e&&e.pointerId!==F.id) return; H.classList.remove('uu-up');
-        var l=cur[0]/DEG, d=m.at.dir, x=P.x+d*(5*cos(l)-36*sin(l))*s, y=P.y+(36*cos(l)+5*sin(l))*s, top=-H.getBoundingClientRect().top, v=Math.hypot(P.vx,P.vy);
+        if(mode!=='held'||e&&e.pointerId!==F.id) return; H.classList.remove('uu-up'); hood.style.display='none';
+        var l=cur[0]/DEG, d=m.at.dir, x=P.x+d*(7*cos(l)-66*sin(l))*s, y=P.y+(66*cos(l)+7*sin(l))*s, top=-H.getBoundingClientRect().top, v=Math.hypot(P.vx,P.vy);
         // a line right behind him: he holds on to it with one hand
-        for(var i=0;i<lines.length;i++) if(v<480&&lines[i].y>P.y-22*s&&lines[i].y<y+16*s&&P.x>lines[i].x0-6&&P.x<lines[i].x1+6) return cling(i,clamp(P.x,lines[i].x0+8,lines[i].x1-8),170);
+        for(var i=0;i<lines.length;i++) if(v<480&&lines[i].y>P.y+4*s&&lines[i].y<y+16*s&&P.x>lines[i].x0-6&&P.x<lines[i].x1+6) return cling(i,clamp(P.x,lines[i].x0+8,lines[i].x1-8),170);
         var up=Math.sqrt(2*G*Math.max(0,y-top-S*1.5));                                                // never out of the top of the screen
         throwing({x:x,y:y,vx:Math.abs(P.vx)<60?0:clamp(P.vx*.9,-1300,1300),vy:clamp(P.vy*.9,-Math.min(1250,up),500)});
       }
@@ -190,10 +198,12 @@
         }
         if(a.i<0){ a.i=lines.length-1; a.out=0; a.x=clamp(a.x,lines[a.i].x0+20,lines[a.i].x1-20); a.vx=0; a.y=Math.min(a.y,lines[a.i].y-60); }
         a.T=t; a.roll=a.grab||Math.abs(a.vx)<620&&a.vy>-760||t<.5?0:360; if(a.grab) a.out=0;
+        shown=!came&&a.to==null; if(shown) see(a.i,clamp(t*1000+160,440,900));                         // the page goes down with him, not after him
         busy=true; mode='air'; weigh(-1,0); wake(a.out?-1:a.i); m.look(null); go();
       }
       function fly(dt){
-        if(!air) return; var a=air, l=lines[a.i]; a.vy+=G*dt; a.x+=a.vx*dt; a.y+=a.vy*dt; a.t+=dt;
+        if(!air) return; var a=air, l=lines[a.i], k, f; a.vy+=G*dt; a.x+=a.vx*dt; a.y+=a.vy*dt; a.t+=dt; f=a.y+30*s;
+        if(came) for(k=0;k<a.i;k++) if(lines[k].y<=f&&lines[k].y>f-a.vy*dt*1.01){ start(k); lines[k].at=clamp(a.x,lines[k].x0+8,lines[k].x1-8); lines[k].v+=210; }      // he brushes the lines he falls past
         if(a.grab){ if(a.vy>0&&a.y-52*s>=l.y){ air=null; cling(a.i,l.x1-5,110); } return; }
         if(a.vy>0&&a.y+low(cur)*s>=l.y){ air=null; if(a.out) gone(a.i,a.out); else land(a.i,clamp(a.x,l.x0+6,l.x1-6),a.vy); }
       }
@@ -204,15 +214,15 @@
       }
       function land(i,x,v){
         var l=lines[i]; mode='on'; on=i; l.at=x; weigh(i,2.4*s/.72,x); l.v+=clamp(v*.36,60,330);
-        m.pose(pose(cur),0); m.place(x,l.y+dip(l)); wake(i); go(); if(!came) see(i); else if(l.row&&!runs(i)){ jolt=true; later(function(){ start(i); },240); }
+        m.pose(pose(cur),0); m.place(x,l.y+dip(l)); wake(i); go(); if(!came){ if(!shown) see(i); } else if(l.row&&!runs(i)){ jolt=true; later(function(){ start(i); },240); }
         then([function(){ return m.play('land',{into:90,ms:580}); },function(){ work(i); }]);
       }
       // by his hands from line i, then up and over it
       function cling(i,x,ms){
         var l=lines[i]; mode='hang'; on=i; busy=true; air=null; glued=performance.now()+ms+20; weigh(i,4.6*s/.72,x); l.v+=110; wake(i); see(i);
         m.look(null); m.place(x,l.y+1,ms); m.pose('hang1',ms+40);
-        then([function(){ return 420; },function(){ m.play('dangling',{ms:260}); return 760; },
-          function(){ go(); return m.play('climbon',{ms:1750}); },function(){ mode='on'; weigh(i,2.4*s/.72,x); work(i,true); }]);
+        then([function(){ return 300; },function(){ m.play('dangling',{ms:240}); return 520; },
+          function(){ go(); return m.play('climbon',{ms:1600}); },function(){ mode='on'; weigh(i,2.4*s/.72,x); work(i,true); }]);
       }
       // over the side of the page. A moment of nothing, two hands, and he climbs back in
       function gone(i,side){
@@ -222,26 +232,31 @@
       }
 
       // what he is about to start should be on the screen: the page goes on just far enough, and only after you moved him
-      function see(i){
+      function see(i,ms){
         var l=lines[i], y=H.getBoundingClientRect().top+l.y, h=innerHeight, room=!l.row?100:l.row.classList.contains('uu-w')?(W>760?300:344):130, d=0;
         if(y+room+20>h) d=Math.min(y+room+20-h,y-160); else if(y<130) d=y-h*.36;
-        if(Math.abs(d)>8) Site.glide(scrollY+d,900);
+        if(Math.abs(d)>8) Site.glide(scrollY+d,ms||900);
       }
 
-      // ---------- he sees what is wrong, sits down and gets it running
+      // ---------- he sees what is wrong, sits down next to the broken letter and kicks it straight with his heel. That starts it
+      var BACK=[-7,14,-14,18,-20,22,58,112,-30,74,72,-16], KICK=[-13,12,-24,16,38,12,70,30,10,72,80,-16];
       function work(i,sits){
-        var l=lines[i], r=rows[i], fresh=r&&(jolt||!runs(i)), x=spot(l), list=[]; jolt=false;
+        var l=lines[i], r=rows[i], fresh=r&&!runs(i), x=spot(l), at=fresh?Math.min(l.bad+30*s,l.x1-6):x, list=[]; jolt=false;
         busy=true; on=i; mode='on';
-        if(!sits){
-          list.push(function(){ if(r) m.look((l.x0+l.free)/2,l.y+34); return m.play('dust',{ms:700,into:120}); });
-          if(m.at.x<x-6) list.push(function(){ m.look(null); moving=true; go(); return m.walk(x,{speed:S*2.5}); });
-          list.push(function(){ moving=false; m.look(null); m.face(-1); return m.play('sitdown',{ms:520}); });
-        } else list.push(function(){ m.face(-1); return 160; });
+        function up(){ return m.play('standup',{ms:420}); }
+        function to(x){ return function(){ if(Math.abs(m.at.x-x)<4) return 0; m.look(null); moving=true; go(); return m.walk(x,{speed:S*2.6}); }; }
+        function down(){ moving=false; m.look(null); m.face(-1); return m.play('sitdown',{ms:480}); }
+        if(sits&&Math.abs(m.at.x-at)>4) list.push(function(){ if(fresh) m.look(l.bad,l.y+24); return 260; },up,to(at),down);
+        else if(sits) list.push(function(){ m.face(-1); return 160; });
+        else list.push(function(){ if(r) m.look(l.bad||l.x0,l.y+30); return m.play('dust',{ms:560,into:100}); },to(at),down);
         if(fresh) list.push(
-          function(){ m.prop('laptop'); m.play('typing',{ms:220}); return 360; },
-          function(){ start(i); return 2300; },
-          function(){ m.prop(null); m.pose('sit',420); return 60; });
-        list.push(function(){ busy=false; wake(-1); idle(); if(out(on)) follow(); return 0; });
+          function(){ m.look(l.bad,l.y+24); return 200; },
+          function(){ return m.pose(pose(BACK,'seat'),210); },
+          function(){ return m.pose(pose(KICK,'seat'),85); },
+          function(){ start(i); l.at=m.at.x; l.v+=150; go(); return 260; },
+          function(){ m.look(null); m.pose('sit',380); return x-at>8?1100:400; });
+        if(fresh&&x-at>8) list.push(up,to(x),down);                                                       // then he goes and sits where he hides no letter
+        list.push(function(){ moving=false; busy=false; wake(-1); idle(); if(out(on)) follow(); return 0; });
         then(list);
       }
 
@@ -249,18 +264,17 @@
       function send(i){
         if(mode!=='on') return; touched=true; var l=lines[on], t=lines[i], up=[], sits=/sit|typ|swing/.test(m.at.pose); wake(i);
         came=false; if(out(on)) return come(i);
-        see(i);
-        m.prop(null); m.look(null); busy=true;
+        m.prop(null); m.look(null); busy=true; if(i===on) see(i);
         if(sits&&i===on) return work(i,true);
         if(i===on) return work(i);
         if(sits) up.push(function(){ return m.play('standup',{ms:480}); });
         if(i>on){
           up.push(function(){ moving=true; go(); return m.run(l.x1-4,{speed:S*4.4}); },function(){
-            moving=false; var y=l.y-44*s, h=t.y+52*s-y, vy=-330, T=(-vy+Math.sqrt(vy*vy+2*G*h))/G; cur=FALL.slice(); m.face(1);
+            moving=false; var y=l.y-44*s, h=t.y+52*s-y, vy=-330, T=(-vy+Math.sqrt(vy*vy+2*G*h))/G; cur=FALL.slice(); m.face(1); see(i,clamp(T*1000+350,600,1900));
             throwing({x:l.x1-4,y:y,vx:10/T,vy:vy,to:i,grab:true}); return 0; });
         } else {
           up.push(function(){ m.face(spot(t)>m.at.x?1:-1); weigh(on,17,m.at.x); return m.pose('crouch',260); },function(){ return 90; },function(){
-            var y=l.y-40*s, h=l.y-t.y+S*.55, vy=-Math.sqrt(2*G*h), T=(-vy+Math.sqrt(2*G*(S*.55)))/G; cur=RISE.slice(); l.v=-420;
+            var y=l.y-40*s, h=l.y-t.y+S*.55, vy=-Math.sqrt(2*G*h), T=(-vy+Math.sqrt(2*G*(S*.55)))/G; cur=RISE.slice(); l.v=-420; see(i,clamp(T*1000,500,950));
             throwing({x:m.at.x,y:y,vx:(spot(t)-m.at.x)/T,vy:vy,to:i}); return 0; });
         }
         then(up);
@@ -277,7 +291,7 @@
         if(mode!=='on') return; if(!out(on)){ left=0; return; }
         var top=H.getBoundingClientRect().top, h=innerHeight, best=-1, b=1e9;
         lines.forEach(function(l,i){ var y=top+l.y, c=Math.abs(y-h*.38)+(l.row&&runs(i)?h:0)-(l.row&&!runs(i)&&l.row.classList.contains('uu-w')&&y<h*.6?h*.2:0); if(y>bar()+6&&y<h*.9&&c<b){ b=c; best=i; } });
-        if(best<0) return; start(on); come(best);      // where he was, it runs
+        if(best<0) return; start(on); lines.forEach(function(l,k){ if(l.row&&k<best&&top+l.y<bar()-S) start(k); }); come(best);      // where he was, and where you came by, it runs
       }
 
       // ---------- nobody touches him: he waves, and holds up his arms
@@ -297,6 +311,7 @@
       }
 
       measure();
+      hood=document.createElementNS('http://www.w3.org/2000/svg','svg'); hood.setAttribute('class','uu-p'); hood.setAttribute('aria-hidden','true'); hood.innerHTML='<path/><path/>'; H.appendChild(hood);
       m=Man.mount(H,{x:Math.max(spot(lines[0]),W*.6),y:lines[0].y,size:S,dir:-1,pose:'stand'});
       weigh(0,2.4*s/.72,m.at.x); lines[0].d=lines[0].load; hold();
       if(document.fonts) document.fonts.ready.then(function(){ if(m&&mode==='on'){ measure(); go(); } });
