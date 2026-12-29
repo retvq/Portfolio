@@ -184,12 +184,28 @@
         var hold=function(){ return o.hold?S*(o.hold+hips()-(A+C+ANK)*o.hip):B.run?H-man.point('shoulder')[1]+S*.235:top(); };
         var bob=function(){ V.x=B.x; V.y=hold(); V.r=o.sway*Math.sin(Math.PI*B.g-.8); if(o.run) B.run=B.x/(-1.18*S); };
         yield walk(W+S*.2,o.v*1.6,bob,function(t){ return (2.2*t-.6*t*t)/1.6; });        // nobody sees him yet, so he is quick
-        yield walk(end+S*(o.run?.9:.45),o.v,bob);
-        if(want!==cur){ B.run=0; return; }               // you are ahead of him: he does not even stop
-        if(o.run){                                       // late, and far too fast: his heels brake
-          B.run=0; yield walk(end+S*.1,1.9,function(){ V.x=B.x; V.y=hold(); V.r=0; },out,{walk:0,lean:-19,head:12,hip:.82,sp:.13});
-          yield move(200,{lean:6,hip:.88},function(){ V.y=hold(); });
-        } else yield walk(end+S*.1,o.v*.66,bob,out);
+        if(o.run){                                       // late: he runs, his heels brake, and it drops behind him
+          X=x0+m/2;
+          yield walk(X+S*.75,o.v,bob);
+          B.run=0; if(want!==cur) return;
+          yield walk(X,2.1,function(){ V.x=B.x; V.y=hold(); V.r=0; },out,{walk:0,lean:-20,head:12,hip:.8,sp:.15});
+          yield move(150,{lean:4,hip:.9,sp:.08},function(){ V.y=hold(); });
+          hands=null; f=V.y; B.a1=165; B.a2=6; B.b1=178; B.b2=4;
+          yield move(230,{lean:26,hip:.72,head:18,a1:120,a2:100,b1:112,b2:112},function(e,k){ V.y=f*(1-k*k); });
+          V.y=0; V.vs=34;
+          yield move(420,{});                            // is it still in one piece?
+          yield move(240,{lean:2,hip:.985,head:-8,a1:2,a2:14,b1:6,b2:12});
+          if(want!==cur) return;
+          if(man) man.face(1);
+          yield walk(end,1.9,null,soft,{walk:1,lean:4,hip:.96,head:0});
+          yield move(110,{walk:0});
+          if(man) man.face(-1);
+          yield move(180,{});
+          return;
+        }
+        yield walk(end+S*.45,o.v,bob);
+        if(want!==cur) return;                           // you are ahead of him: he does not even stop
+        yield walk(end+S*.1,o.v*.66,bob,out);
         // forward and down: its front corner first, then he lets the rest after it
         var slow=o.low||1, xl=V.x-m/2, y0=V.y, r0=V.r;
         yield move(130,{walk:0,hip:o.hip-.05},function(e){ V.y=hold(); V.r=r0*(1-e); });
@@ -245,8 +261,8 @@
       function* play(){
         for(;;){
           yield* come();
-          if(want===cur){ yield* settle(); yield* go(); }
-          else if(V.x>-w*V.k/2){ yield* away(); }
+          if(V.y<2||want===cur){ if(want===cur) yield* settle(); yield* go(); }        // it stands. Else he is still under it
+          else yield* away();
           put(el); cur=want; yield [140,function(){}];
         }
       }
