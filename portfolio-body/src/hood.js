@@ -37,10 +37,11 @@ window.Hood=(function(){
     // which part has him: the one whose floor lies best on the screen. The one that has him keeps him as long as his ground is well in sight
     function check(){
       if(dead||!list.length) return; var H=innerHeight, best=null, bs=1e9;
-      if(now&&now.g&&!now.going){ var y=sy(now); if(y>H*.2&&y<H*1.12) return; }
-      list.forEach(function(q){ var y=q.el.getBoundingClientRect().top+floor(q); if(y>H*.24&&y<H*1.3){ var s=Math.abs(y-H*.66); if(s<bs){ bs=s; best=q; } } });
+      var e=H*(o.early||.2);      // early: from this height of his ground on he may go on to the next part, which lies still below the screen
+      if(now&&now.g&&!now.going){ var y=sy(now); if(y>e&&y<H*1.12) return; }
+      list.forEach(function(q){ var y=q.el.getBoundingClientRect().top+floor(q); if(q===now&&q.g&&y<=e) return; if(y>Math.max(e,H*.24)&&y<H*1.3){ var s=Math.abs(y-H*.66); if(s<bs){ bs=s; best=q; } } });
       if(!best||best===now&&best.g) return;
-      if(now&&now.g&&now!==best){ var was=now; if(gone(was)) off(was); else { leave(was); if(was.g) return; } }
+      if(now&&now.g&&now!==best){ var was=now; if(gone(was)) off(was); else { leave(was); if(was.g&&!(o.early&&best.el.getBoundingClientRect().top+floor(best)-size()*1.02>H)) return; } }
       if(!best.g) enter(best);
     }
     list.forEach(function(q){ q.el.__q=q; }); var tm=setInterval(check,260); setTimeout(check,30);
