@@ -1,6 +1,6 @@
 // Body ae, the last third: wins and stage, how I work, contact, goodbye. Each act is about three seconds (see AE.part in ae.js)
 AE.part(40,{name:'wins',q:'What about outside work?',
-  a:'I won two national hackathons, Smart India Hackathon 2024 and Smart Agro Hackathon 2023. I spoke twice at Microsoft Season of AI and was organising host of three international IEEE conferences, '+AE.tap('about 900 people')+' in all.',say:'Can you hear me at the back?',
+  a:'I won two national hackathons, Smart India Hackathon 2024 and Smart Agro Hackathon 2023. I spoke '+AE.tap('twice at Microsoft Season of AI')+' and was organising host of three international IEEE conferences, about 900 people in all.',say:'Can you hear me at the back?',
   act:async function(g,k){ g.play('talk'); if(!await g.wait(1300)) return false; g.play('idle',{fade:.4}); if(!await g.wave(1700)) return false; return true; }});
 
 AE.part(44,{name:'approach',id:'approach',q:'How do you work?',
