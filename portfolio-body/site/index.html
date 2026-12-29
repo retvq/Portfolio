@@ -9046,7 +9046,7 @@ window.Site=(function(){
   }
   function watch(margin,f){ return IO?new IO(function(l,me){ l.forEach(function(e){ f(e.target,e.isIntersecting,me); }); },{rootMargin:margin}):null; }
   var near=watch('140% 0px',function(e,is,me){ if(is){ paint(e); me.unobserve(e); } });          // load
-  var view=document.querySelector('.view'), plain=function(){ rest.classList.toggle('plain',view.classList.contains('under')); };
+  var view=document.querySelector('.view'), plain=function(){ rest.classList.toggle('plain',view.classList.contains('moving')); };
   if(view&&window.MutationObserver){ new MutationObserver(plain).observe(view,{attributes:true,attributeFilter:['class']}); plain(); }
   var seen=watch('35% 0px',function(e,is){ e.classList.toggle('off',!is); });                    // move, or rest
   var skips=/Chrome\/|Chromium\/|Firefox\//.test(navigator.userAgent), far=skips?null:watch('80% 0px',function(e,is){ e.classList.toggle('far',!is); });
