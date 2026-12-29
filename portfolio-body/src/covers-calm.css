@@ -102,3 +102,86 @@
 .q-show{position:absolute;left:46%;top:0;width:40%;height:60%;overflow:hidden}
 .q-show>div{position:absolute;inset:0}
 .cv .q-join path{stroke:#0B2E63;stroke-width:.6}
+
+/* =====================================================================================================================
+   Set B: the same projects as other pictures */
+
+/* ---- UtilPulse, B: the day as a hill */
+.c-utilpulse-calm-b{--s:min(1cqw,1.5cqh,8px);--h:60}
+.q-land,.q-ink{left:calc(var(--s)*-60);top:calc(var(--s)*-10);width:calc(var(--s)*220);height:calc(var(--s)*130);right:auto;bottom:auto}
+.q-ink{position:absolute;width:calc(var(--s)*160)}
+.q-ink>div,.q-ink>div>div{position:absolute;inset:0;overflow:hidden}
+.q-ink .q-land{left:0;top:0;width:100%;height:100%}
+.cv .q-land path{stroke:none}
+.cv .q-land .q-pen{fill:none;stroke:#0B2E63;stroke-width:1.7}
+.cv .q-tea path{fill:#0B2E63;stroke:none}
+.cv .q-tea .q-ear{fill:none;stroke:#0B2E63;stroke-width:1.5}
+.cv .q-tea .q-steam{fill:none;stroke:#9DBFDE;stroke-width:.9;stroke-linecap:round}
+.q-dot{position:absolute;inset:0}
+.q-dot i{position:absolute;left:0;top:0;width:calc(var(--s)*4.6);height:calc(var(--s)*4.6);margin:calc(var(--s)*-2.3) 0 0 calc(var(--s)*-2.3);border-radius:50%;background:#F2E77E;box-shadow:0 0 0 calc(var(--s)*1.1) #0B2E63}
+.q-hill b{position:absolute;right:20%;top:calc(var(--s)*-1);font-size:calc(var(--s)*13);line-height:1;white-space:nowrap;opacity:0}
+
+/* ---- MeetingIQ, B: one page of minutes, three owners */
+.c-meetingiq-calm-b{--s:min(.96cqw,1.45cqh,7.4px);--h:62}
+.q-page,.q-slip{position:absolute;left:21%;width:58%}
+.q-page{top:calc(var(--s)*4);height:calc(var(--s)*54);border-radius:calc(var(--s)*2);background:#fff;box-shadow:0 0 0 1px rgba(20,66,127,.12),0 calc(var(--s)*1.8) calc(var(--s)*6) calc(var(--s)*-1) rgba(20,66,127,.24)}
+.q-slip{top:calc(var(--s)*4);height:calc(var(--s)*18)}
+.q-slip:nth-of-type(3){top:calc(var(--s)*22)}
+.q-slip:nth-of-type(4){top:calc(var(--s)*40)}
+.q-slip s{position:absolute;inset:0;border-radius:calc(var(--s)*1.6);background:#DCEBF8;opacity:0;box-shadow:0 calc(var(--s)*1.4) calc(var(--s)*4) calc(var(--s)*-1) rgba(20,66,127,.24)}
+.q-slip:nth-of-type(3) s{background:#F6EFA8}
+.q-slip:nth-of-type(4) s{background:#CFE2F4}
+.q-slip b{position:absolute;left:6%;top:50%;font-size:calc(var(--s)*10);line-height:1;margin-top:-.56em;white-space:nowrap}
+.q-slip i{position:absolute;left:53%;top:36%;height:calc(var(--s)*1.5);border-radius:9px;background:#8FB6D9}
+.q-slip i+i{top:58%}
+
+/* ---- Real estate CRM, B: a floor plan */
+.c-crm-calm-b{--s:min(1cqw,1.32cqh,8px);--h:69}
+.q-room{opacity:0}
+.cv .q-wall path{stroke:#0B2E63;stroke-width:2.1;stroke-linecap:butt;stroke-linejoin:miter}
+.cv .q-wall .q-in2{stroke-width:1.4}
+.cv .q-wall .q-swing{stroke:#A9C9E5;stroke-width:.55}
+.cv .q-wall .q-pane{stroke:#fff;stroke-width:.8}
+.q-plan b{position:absolute;left:21%;top:calc(var(--s)*39.500);font-size:calc(var(--s)*15);line-height:1;opacity:0}
+
+/* ---- UtilDraw, B is a canvas */
+
+/* ---- DevHack, B: one open door */
+.c-devhack-calm-b{--s:min(1cqw,1.3cqh,8px);--h:77}
+.q-dusk{position:absolute;inset:0;background:linear-gradient(#1D2A63,#3D3F82 52%,#6A5C9A)}
+.q-door{position:absolute}
+.q-ground{position:absolute;left:-150%;right:-150%;top:70%;height:100%;background:linear-gradient(#37397A,#1F2A62 34%)}
+.q-gate{position:absolute;left:58%;width:20%;top:16%;height:54%;background:linear-gradient(#FFFDF4,#FBF1AE);border-radius:calc(var(--s)*.8) calc(var(--s)*.8) 0 0;box-shadow:0 0 calc(var(--s)*5) rgba(255,240,205,.55)}
+.q-halo{position:absolute;left:18%;width:100%;top:-20%;height:128%;background:radial-gradient(closest-side,rgba(255,222,214,.36),rgba(255,222,214,0))}
+.q-spill{position:absolute;left:8%;width:120%;top:70%;height:60%;background:linear-gradient(rgba(255,240,205,.62),rgba(255,232,214,0) 92%);clip-path:polygon(41.667% 0,58.333% 0,92% 100%,8% 100%)}
+.q-more{opacity:0}
+.q-in1{position:absolute;left:68%;top:70%;width:calc(var(--s)*2.5);height:calc(var(--s)*2.5);margin:calc(var(--s)*-1.25);border-radius:50%;background:#FFF3B0;box-shadow:0 0 0 calc(var(--s)*.9) rgba(255,243,176,.2);opacity:0}
+.q-door b{position:absolute;left:9%;top:15.5%;color:#FFF8E6;font-size:calc(var(--s)*14);line-height:.92;white-space:nowrap}
+
+/* ---- Smart India Hackathon, B: a pile, and one sheet above it */
+.c-sih-calm-b{--s:min(1cqw,1.14cqh,7.4px);--h:80}
+.cv .q-pile path{stroke:none}
+.cv .q-pile .q-e1{fill:#C3D9EE;stroke:#9DBFDE;stroke-width:.18}
+.cv .q-pile .q-e2{fill:#E1ECF7;stroke:#B4CFE7;stroke-width:.18}
+.cv .q-pile .q-top{fill:#F6FAFE;stroke:#C3D9EE;stroke-width:.25}
+.q-shade,.q-win{position:absolute;inset:0}
+.cv .q-pile .q-dark{fill:#6F97BF}
+.cv .q-pile .q-w1{fill:#D9CB52}
+.cv .q-pile .q-w2{fill:#E7DA66}
+.cv .q-pile .q-w3{fill:#F6EFA8}
+.cv .q-pile .q-l{fill:none;stroke:#BFB45C;stroke-width:1.1;stroke-linecap:round}
+.cv .q-pile .q-l1{stroke:#0B2E63;stroke-width:1.8}
+.q-pile b{position:absolute;left:75%;top:calc(var(--s)*61);font-size:calc(var(--s)*11);line-height:1}
+
+/* ---- Multi-modal RAG, B: a ring over a page */
+.c-rag-calm-b{--s:min(.98cqw,1.46cqh,7.4px);--h:62}
+.cv .q-words path{stroke:#D3E2F0;stroke-width:2.2;stroke-linecap:round}
+.q-hot{position:absolute;inset:0;opacity:0}
+.cv .q-hot .q-words path{stroke:#0B2E63}
+.q-words rect{fill:#F2E77E}
+.cv .q-hot u{position:absolute;left:0;top:calc(var(--s)*26.900);height:calc(var(--s)*8.600);border-radius:calc(var(--s)*1.600);background:#F2E77E;display:block}
+.q-lens{position:absolute;inset:0}
+.q-glass{position:absolute;left:calc(var(--s)*-21);top:calc(var(--s)*-21);width:calc(var(--s)*42);height:calc(var(--s)*42);border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 calc(var(--s)*1.5) #0B2E63,0 calc(var(--s)*3) calc(var(--s)*9) rgba(20,66,127,.34)}
+.q-big{position:absolute;left:calc(var(--s)*21);top:calc(var(--s)*21);width:calc(var(--s)*175);height:calc(var(--s)*108.500)}
+.q-big b{position:absolute;left:36%;top:49.800%;transform:translate(-50%,-50%);font-size:calc(var(--s)*9);line-height:1;white-space:nowrap}
+
