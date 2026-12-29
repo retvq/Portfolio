@@ -22,12 +22,14 @@ A page so plain that a stranger would call it empty, set in beautiful type, and 
 ## No hard cut
 The header ends in torn paper, mist and hanging ivy, then "I'm an AI developer in Bengaluru..." and a "See the work" button, all on pale paper (#EAF1F8 with a fine grain). The body stays on that very same paper, from its first pixel to the footer. No section with a background of its own, no full-width sky, no coloured band. Skies live inside windows and frames. Whatever is not paper comes in slowly. Look at index.html#x2 (the real page), scrolled from the header into your body, not only at dev.html.
 
-## The eight
+## The ten
 | Body | Name | The one thing |
 | --- | --- | --- |
 | p | Hold that open | A plain list with thin lines. Tap a line and he holds it open for you |
+| r | Read with me | One paragraph. He walks along its lines and the words turn to ink under his feet |
 | s | Send me | Tap where you want him. He goes there, gets it running, and it keeps running after he has left |
 | t | Out for a walk | One single line runs down the whole page. He walks it as you scroll |
+| u | Put me down | Pick him up with your finger and set him down where he is needed |
 | v | Down with you | He comes down a rope beside you and stops where you stop |
 | w | Wet paint | Blank windows. He paints the skies in as you scroll |
 | x | In the letters | A few very big words, and he lives in them |
