@@ -52,7 +52,7 @@
     if(!await AB.hide(g,800)) return; if(!await g.face(28,400)) return; k.ph=2; hold(k,false); }
   part(25,'sih','night','I joined as a substitute. We won the Grand Finale.','How that happened',async function(g,k){
     k.ph=0; if(!await come(g,k,.75)) return;
-    if(Guy.quiet){ if(!await g.wait(500)) return; var a=g.at('Head'); g.reach({r:[a[0]+g.h*.015,a[1]+g.h*.2]},0); return; }
+    if(Guy.quiet){ if(!await g.wait(500)) return; var a=g.at('Head'); g.reach({r:[a[0]+g.h*.015,a[1]+g.h*.2]},0); g.rw=1; return; }      // reduced motion: the hand is simply there
     if(k.n){ k.ph=2; return; }
     var b=k.box('.ab-say'); g.look(b.l+b.w*.4,b.t+b.h*.5); if(!await g.wait(500)) return; g.look(null);
     if(!await g.face('back',500)) return; if(!await g.wait(350)) return;
@@ -69,6 +69,6 @@
 
   part(26,'rag','white','Ask a PDF a question. The answer shows where it came from.','See how it checks',async function(g,k){
     if(!await come(g,k,.6)) return; if(k.n&&!Guy.quiet){ g.face(25,350); return; }
-    if(!Guy.quiet&&!await g.wait(200)) return; var b=k.box('.ab-say'); g.point(AB.wide()?b.l+b.w*.6:g.x-g.h*1.1,b.b); if(Guy.quiet||!await g.wait(1500)) return;
+    if(!Guy.quiet&&!await g.wait(200)) return; var b=k.box('.ab-say'); g.point(AB.wide()?b.l+b.w*.6:g.x-g.h*1.1,b.b); if(Guy.quiet){ g.rw=1; return; } if(!await g.wait(1500)) return;
     g.reach(null); g.look('you'); },{b:'-b',x:.6});
 })();
