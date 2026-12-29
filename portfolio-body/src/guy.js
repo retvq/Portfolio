@@ -34,7 +34,7 @@ window.Guy=(function(){
     try{
       if(!META&&window.GUYDATA) load(window.GUYDATA); if(!META) return false;
       cv=document.createElement('canvas'); cv.width=cv.height=16; gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:false}); if(!gl) return false;
-      cv.addEventListener('webglcontextlost',function(e){ e.preventDefault(); ok=false; }); cv.addEventListener('webglcontextrestored',function(){ ok=null; start(); });
+      cv.addEventListener('webglcontextlost',function(e){ e.preventDefault(); if(ok) setTimeout(function(){ ok=null; wake(); },250); ok=false; });      // a phone may take the drawing away while the page sleeps: he is set up again
       var g=gl.createProgram(); gl.attachShader(g,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(g,sh(gl.FRAGMENT_SHADER,FS));
       ['p','n','c','j','w','o'].forEach(function(a,i){ gl.bindAttribLocation(g,i,a); }); gl.linkProgram(g); if(!gl.getProgramParameter(g,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(g)); gl.useProgram(g);
       P={}; ['S','Y','O','K','F','e1','e2'].forEach(function(u){ P[u]=gl.getUniformLocation(g,u); }); P.B=gl.getUniformLocation(g,'B[0]')||gl.getUniformLocation(g,'B');
@@ -226,7 +226,7 @@ window.Guy=(function(){
       D[u]=mul(R1,D[u]); X[l]=E2; D[l]=mul(R,D[l]); var kids=['hand_','middle_01_','middle_02_','thumb_02_'], o=X[h]; kids.forEach(function(q){ var i=B[q+s]; X[i]=add(T,app(R,sub(X[i],o))); D[i]=mul(R,D[i]); });
     },
     draw:function(){
-      var w=this.c.width, h=this.c.height, x=this.c.getContext('2d'), k=this.k*this.d, i, b, u=G.buf||(G.buf=new Float32Array(NB*12)); this.solve(); if(!ok) return;
+      var w=this.c.width, h=this.c.height, x=this.c.getContext('2d'), k=this.k*this.d, i, b, u=G.buf||(G.buf=new Float32Array(NB*12)); this.solve(); if(!ok&&(ok===false||!start())) return;
       if(cv.width<w||cv.height<h){ cv.width=Math.max(cv.width,w); cv.height=Math.max(cv.height,h); }
       gl.viewport(0,0,w,h); gl.enable(gl.SCISSOR_TEST); gl.scissor(0,0,w,h); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       for(i=0;i<NB;i++){ var D=this.D[i], t=sub(this.X[i],app(D,J[i])); b=i*12; u[b]=D[0];u[b+1]=D[1];u[b+2]=D[2];u[b+3]=t[0];u[b+4]=D[3];u[b+5]=D[4];u[b+6]=D[5];u[b+7]=t[1];u[b+8]=D[6];u[b+9]=D[7];u[b+10]=D[8];u[b+11]=t[2]; }
