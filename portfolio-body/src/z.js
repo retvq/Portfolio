@@ -49,9 +49,9 @@
           SHOW.map(function(p,i){ return '<li><button data-i="'+i+'">'+project(p).n+'</button></li>'; }).join('')+'</ul></section>'+
         '<section class="z-c" id="approach" data-off="0"><p class="z-t rv">I ask where it goes before I pick it up.</p>'+
           '<p class="z-s rv">An hour of questions weighs less than a week of the wrong work.</p></section>'+
-        '<section class="z-d"><p class="z-s rv">On weekdays I’m at L&amp;T Finance, for Utilitarian Labs. It’s loan papers, and a program that compares them.</p>'+
+        '<section class="z-d"><p class="z-s rv">On weekdays I’m at L&amp;T Finance for Utilitarian Labs. Loan papers, mostly.</p>'+
           '<p class="z-s rv">Two national hackathon wins: Smart India in 2024, Smart Agro in 2023.</p>'+
-          '<p class="z-s rv">I’ve spoken at Microsoft Season of AI twice, and hosted three IEEE conferences for about 900 people.</p></section>'+
+          '<p class="z-s rv">I’ve spoken at Microsoft Season of AI twice, and hosted three international IEEE conferences.</p></section>'+
         '<section class="z-e"><p class="z-t rv">That’s all I can carry.</p><div class="z-st2" aria-hidden="true"><i class="z-line"></i></div></section>';
     },
 
@@ -105,7 +105,7 @@
       function draw(){
         if(!man) hang();
         if(!man||free) return;
-        man.place(B.x,H); if(B.run) man.scrub('run',B.run+99); else man.pose(pose(),0);
+        man.place(B.x,H); man.pose(B.run?Man.loops.run(B.run/1.7):pose(),0);
         var p=hands&&hands(); man.reach(p?{near:p[0],far:p[1]}:null);
         if(tow){ rope.style.display=''; tow(rope.firstChild,p); } else rope.style.display='none';
       }

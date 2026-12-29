@@ -42,8 +42,8 @@
 .z-c{padding:calc(44*var(--v)) var(--m) 0}
 .z-t{font:400 clamp(31px,9vw,40px)/1.16 var(--se);letter-spacing:-.01em;text-wrap:balance;max-width:13em}
 .z-c .z-s{margin-top:16px}
-.z-d{padding:calc(44*var(--v)) var(--m) 0}
-.z-d .z-s+.z-s{margin-top:22px}
+.z-d{padding:calc(56*var(--v)) var(--m) 0}
+.z-d .z-s+.z-s{margin-top:24px}
 .z-d .z-s{color:var(--ink);font-size:18px}
 
 /* ---- the end of the line */
