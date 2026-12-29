@@ -13,6 +13,7 @@ srv, port = serve(); log = []
 with sync_playwright() as p:
     b = launch(p); W, H = g('w', 390), g('h', 844); pg = opened(b, W, H, g('dpr', 1), log, **({'reduced_motion': 'reduce'} if a.get('quiet') else {}))
     page = g('page', 'dev.html'); pg.clock.install(); pg.goto('http://127.0.0.1:%d/site/%s#%s%d' % (port, page, body, g('foot', 2)))
+    pg.evaluate('()=>{if(window.Guy)Guy.film=1}')      # he is only drawn for the pictures, which makes this quick
     def run(ms):
         while ms > 0: s = min(ms, 400); pg.clock.run_for(s); ms -= s; pg.wait_for_timeout(8)
     run(600)
@@ -27,7 +28,7 @@ with sync_playwright() as p:
         for i in range(k): pg.evaluate('y=>scrollTo(0,y)', now + d * (i + 1) / k); pg.wait_for_timeout(12); run(48)
     ims = []
     def shot():
-        im = picture(pg)
+        pg.evaluate('()=>{if(window.Guy)Guy.all.forEach(function(g){g.draw()})}'); im = picture(pg)
         if a.get('crop') == 'guy':
             r = pg.evaluate('''()=>{var l=(window.Guy?Guy.all:[]).filter(g=>!g.flat).map(g=>{var r=g.host.getBoundingClientRect();return [r.left+g.x,r.top+g.y,g.h]}).filter(q=>q[1]>0&&q[1]<innerHeight+q[2]);return l[0]||null}''')
             if r: s = im.width / W; k = r[2]; im = im.crop((int((r[0] - k * .95) * s), int((r[1] - k * 1.3) * s), int((r[0] + k * .95) * s), int((r[1] + k * .4) * s))); im = im.resize((g('width', 230), int(g('width', 230) * im.height / max(1, im.width))))
