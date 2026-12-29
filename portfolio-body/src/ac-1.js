@@ -14,13 +14,13 @@
 
   // the shadow takes one step more than he does
   AC.part(11,{name:'who',hour:'dawn',from:'left',floor:line,
-    html:function(){ return '<h2 class="ac-big">I\'m Ritvik. I build AI tools people use at work.</h2>'+FLOOR+'<div class="ac-low"><p class="ac-p">AI developer in Bengaluru. I work on-site at L&amp;T Finance for Utilitarian Labs.</p></div>'; },
+    html:function(){ return '<h2 class="ac-big">I\'m Ritvik. I build AI tools people use at work.</h2>'+FLOOR+'<div class="ac-low"><p class="ac-p">AI developer in Bengaluru. I work on&#8209;site at L&amp;T Finance for Utilitarian Labs.</p></div>'; },
     play:async function(g,k,s){
       var X=k.W()*.3, gone=s.overrun(X-18,X+34);
       if(!await g.walk(X)) return;
       if(!await gone) return;
       if(!await g.wait(500)) return;
-      g.look(s.x,g.y);
+      g.look(s.x+g.h*.5,g.y-g.h*.2);
       if(!await s.wait(900)) return;
       if(!await s.home()) return;
       if(!await g.wait(300)) return;
@@ -29,21 +29,21 @@
     }});
 
   // the surprise: he stops, his shadow does not
-  AC.part(12,{name:'alone',hour:'day',from:'left',floor:line,
+  AC.part(12,{name:'alone',hour:[-55,.6],from:'left',floor:line,
     html:function(){ return '<i class="ac-line"></i>'; },
     play:async function(g,k,s){
-      var W=k.W(), X=W*.25, to=W*.8, gone;
+      var W=k.W(), X=W*.25, to=W<760?W-g.h*1.02:W*.66, gone;
       if(k.n>0){ if(!await g.walk(X)) return; if(await g.face(25)) g.look('you'); return; }
       gone=s.overrun(X-18,to,{speed:.85});
       if(!await g.walk(X)) return;
       if(!await g.wait(700)) return;
-      g.look(to,g.y);                        // only his head goes after it
+      g.look(to,g.y-g.h*.45);                        // only his head goes after it
       if(!await gone) return;
       if(!await s.wait(700)) return;
       if(!await s.face(-40)) return;         // it notices that it is alone
       if(!await s.wait(600)) return;
       if(!await s.home({speed:1.15})) return;
-      g.look(g.x+30,g.y);
+      g.look(g.x+g.h*.5,g.y-g.h*.2);
       if(!await g.wait(800)) return;
       g.look('you');
       if(!await g.wait(600)) return;
@@ -51,7 +51,7 @@
     }});
 
   // the shadow kneels down to work first, then he does
-  AC.part(13,{name:'work',id:'work',hour:'day',from:'left',floor:line,
+  AC.part(13,{name:'work',id:'work',hour:[-52,.55],from:'left',floor:line,
     html:function(){ return '<h2 class="ac-big">What I\'ve built.</h2>'+FLOOR+'<div class="ac-low"><p class="ac-p">Seven projects. Tap one and I\'ll tell you how it went.</p></div>'; },
     play:async function(g,k,s){
       if(!await g.walk(k.W()*.3)) return;
@@ -59,7 +59,7 @@
       if(!await g.wait(500)) return;
       s.split(); var first=s.play('fix',{back:true});
       if(!await g.wait(900)) return;
-      g.look(s.x+40,g.y);
+      g.look(s.x+g.h*.5,g.y-g.h*.2);
       if(!await g.wait(500)) return;
       g.look(null);
       var second=g.play('fix',{back:true});
