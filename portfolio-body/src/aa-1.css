@@ -1,0 +1,17 @@
+/* who he is, and the big 5. The big thing stands with its foot on the line */
+.body-aa .aa-who,.body-aa .aa-now{padding-top:0}
+.body-aa .aa-who .aa-top{height:calc(22*var(--v))}
+.body-aa .aa-now .aa-top{height:calc(18*var(--v))}
+.body-aa .aa-name{font-size:64px;line-height:.86;width:max-content;margin:0 0 -.09em}
+.body-aa .aa-foot{display:flow-root;width:max-content}
+.body-aa .aa-who .aa-foot{margin-left:var(--m)}
+.body-aa .aa-nb{white-space:nowrap}
+.body-aa .aa-who .aa-col{padding-top:14px}
+.body-aa .aa-now .aa-col{padding-top:26px}
+.body-aa .aa-five{display:flex;align-items:flex-end;gap:12px;padding-left:var(--m)}
+.body-aa .aa-five .aa-num{margin-bottom:-.05em}
+.body-aa .aa-five .aa-t{margin:0 0 10px;line-height:1}
+@media (min-width:1000px){
+  .body-aa .aa-name{font-size:120px}
+  .body-aa .aa-who .aa-col,.body-aa .aa-now .aa-col{max-width:calc(620px + 2*var(--m))}
+}
