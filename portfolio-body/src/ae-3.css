@@ -1,5 +1,6 @@
 /* Body ae, the last third */
 .body-ae .ae-mail{display:inline-flex;align-items:center;min-height:52px;margin-top:10px;font:400 clamp(29px,8.6vw,38px)/1.1 var(--se);letter-spacing:-.01em;padding-bottom:7px}
 .ae-mail::after{inset:-4px -6px}
-.ae-bye{--air:15vh}
+.ae-wins,.ae-stage,.ae-approach,.ae-contact{--air:32vh}
+.ae-bye{--air:16vh}
 @media (min-width:1000px){.body-ae .ae-mail{font-size:52px;min-height:72px;margin-top:14px}}
