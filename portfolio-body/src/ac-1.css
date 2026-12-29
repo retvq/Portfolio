@@ -5,8 +5,8 @@
 .body-ac .ac-out .ac-p{font:400 38px/1.1 var(--se);letter-spacing:-.01em;color:var(--navy,#0B2E63)}
 .ac-who,.ac-work{display:flex;flex-direction:column;justify-content:center}
 .ac-who .ac-low,.ac-work .ac-low{margin-top:8px}
-.ac-alone{min-height:96vh;min-height:96svh}
-.ac-alone .ac-line{bottom:auto;top:56%}
+.body-ac .ac-alone{min-height:74vh;min-height:74svh}
+.ac-alone .ac-line{bottom:auto;top:64%}
 @media (min-width:1000px){
   .ac-out .ac-low,.ac-who .ac-low,.ac-work .ac-low{margin-left:36%}
   .ac-who .ac-low,.ac-work .ac-low{margin-top:0}

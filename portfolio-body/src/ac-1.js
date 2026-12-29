@@ -40,6 +40,7 @@
     play:async function(g,k,s){
       var W=k.W(), X=at(k,.3), to=big(k)?X+W*.3:W-g.h*1.02, gone;
       if(k.told){ if(!await g.walk(X,pace(k))) return; if(await g.face(25)) g.look('you'); return; }
+      if(!k.there&&!await g.walk(start(k),pace(k))) return;      // he must not wait outside the page
       while(k.box('.ac-line').t+k.el.getBoundingClientRect().top>innerHeight*.8&&!Guy.quiet) if(!await g.wait(120)) return;      // not before it can be seen
       gone=s.overrun(X-18,to,{speed:big(k)?1.1:.85});
       if(!await g.walk(X,pace(k))) return;
