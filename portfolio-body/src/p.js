@@ -48,7 +48,7 @@
     },
 
     init:function(root){
-      var W=root.querySelector('.p-w'), quiet=Covers.quiet, dead=false, job=0, open=-1, m=null, size=84, s=.84, REACH=97, full=81;
+      var W=root.querySelector('.p-w'), quiet=Covers.quiet, dead=false, job=0, open=-1, m=null, size=84, s=.84, REACH=93, full=78;
       function all(q){ return [].slice.call(W.querySelectorAll(q)); }
       var rows=all('.p-r').map(function(li){ return {li:li,b:li.querySelector('.p-b'),gap:li.querySelector('.p-g'),u:li.querySelector('.p-u'),g:0,w:0,turn:0}; });
       var tops=all('.p-l,.p-end i');                                            // the lines that have no row above them
@@ -86,11 +86,12 @@
       function mix(a,b,k){ return a+(b-a)*k; }
       function soft(k){ k=k<0?0:k>1?1:k; return k*k*(3-2*k); }
 
-      // ---------- his body. P is a whole posture: hip x and y, lean, head, yaw, near leg, far leg, near hand x and y, far hand x and y
+      // ---------- his body. P is a whole posture: hip x and y, lean, head, yaw, near leg, far leg, near hand x and y, far hand x and y,
+      // and whether the near elbow points back (arms up) or not
       // (positions in px inside W, angles as in man.js). Everything he does here is a way from one P to another
       var P=null, dir=1;
       function show(p){
-        P=p; m.place(p[0],p[1]); m.reach({near:[p[11],p[12]],far:[p[13],p[14]]});
+        P=p; m.place(p[0],p[1]); m.reach({near:[p[11],p[12]],far:[p[13],p[14]],flip:p[15]>.5});
         m.pose({hip:[0,0],lean:p[2],head:p[3],yaw:p[4],leg:[p[5],p[6],p[7]],leg2:[p[8],p[9],p[10]]},0);
         if(m._tick) m._tick(performance.now()+7.77,1);                           // drawn now, so that he and the lines are never a frame apart
       }
@@ -99,19 +100,19 @@
       // a leg from the hip to a foot that is (x,y) away, the knee in front
       function leg(x,y){ var d=Math.min(41.95,Math.hypot(x,y-2.6)), a=Math.acos(d/42)*57.2958, b=Math.atan2(x,y-2.6)*57.2958; return [b+a,2*a,0]; }
 
-      // The lift: [the gap, hip x, hip above the feet, lean, head], in hundredths of his height. Down at the line, up to the
-      // chest, a dip to get under it, and out. His arms follow by themselves, because his hands are on the line
-      var LIFT=[[0,-13,17,74,-46],[18,-12,26,58,-36],[38,-7,36,36,-22],[55,-4,40.5,14,-6],[66,-4,34,6,0],[80,-3,34,3,2],[97,0,43.2,0,8]];
+      // The lift: [the gap, hip x, hip above the feet, lean, head, near hand x, far hand x], in hundredths of his height. Down at the
+      // line, up to the chest, a dip to get under it, and out. His arms follow by themselves, because his hands are on the line
+      var LIFT=[[0,-13,17,74,-46,9,3],[18,-12,26,58,-36,9,3],[38,-7,36,36,-22,8,3],[54,-4,40.5,14,-6,2,8],[64,-3,35,5,-2,-11,12],[78,-1,34,3,0,-14,14],[93,0,43,0,8,-14,15]];
       // the posture for a gap of g px under the line at y, his feet on the lower one. sag: how far his knees give. foot: one foot is off the ground
       function lift(x,y,g,o){
         o=o||{};
         var u=Math.max(0,Math.min(REACH,g/s)), i=1; while(i<LIFT.length-1&&u>LIFT[i][0]) i++;
         var a=LIFT[i-1], b=LIFT[i], k=soft((u-a[0])/(b[0]-a[0])), q=a.map(function(v,n){ return mix(v,b[n],k); });
-        var hip=q[2]-(o.sag||0), h=q[1]+(o.sway||0), n=leg(6-h,hip-(o.near||0)), f=leg(-6-h,hip-(o.far||0)), wide=mix(9,7,u/REACH), back=mix(2,-6,u/REACH);
-        return [x+dir*h*s,y+g-hip*s,q[3]+(o.lean||0),q[4]+(o.head||0),o.yaw==null?.82:o.yaw].concat(n,f,[x+dir*wide*s,y,x+dir*back*s,y]);
+        var hip=q[2]-(o.sag||0), h=q[1]+(o.sway||0), n=leg(6-h,hip-(o.near||0)), f=leg(-6-h,hip-(o.far||0));
+        return [x+dir*h*s,y+g-hip*s,q[3]+(o.lean||0),q[4]+(o.head||0),o.yaw==null?.82:o.yaw].concat(n,f,[x+dir*q[5]*s,y,x+dir*q[6]*s,y,u>58?1:0]);
       }
       // a posture given by his hip and by hands that hang in the air, in his own hundredths
-      function loose(x,y,p){ return [x,y,p.lean,p.head||0,p.yaw==null?.82:p.yaw].concat(p.l,p.r,[x+dir*p.n[0]*s,y+p.n[1]*s,x+dir*p.f[0]*s,y+p.f[1]*s]); }
+      function loose(x,y,p){ return [x,y,p.lean,p.head||0,p.yaw==null?.82:p.yaw].concat(p.l,p.r,[x+dir*p.n[0]*s,y+p.n[1]*s,x+dir*p.f[0]*s,y+p.f[1]*s,p.flip||0]); }
       var SIT={lean:4,l:[80,76,-18],r:[72,66,-16],n:[13,-6],f:[17,-7]}, FLY={lean:10,head:-10,l:[34,52,-30],r:[-12,44,-40],n:[16,-40],f:[-14,-38]}, FALL={lean:4,head:14,l:[18,26,-14],r:[-10,34,-26],n:[20,-44],f:[-18,-42]};
       function sat(x,y){ return loose(x,y-4.8*s,SIT); }
       // he takes over himself: sits on the line and swings his legs
