@@ -57,13 +57,13 @@
     init:function(R){
       function q(s){ return R.querySelector(s); }
       function all(s){ return [].slice.call(R.querySelectorAll(s)); }
-      var quiet=Covers.quiet, page=q('.v-p'), st=q('.v-front .v-st'), inn=q('.v-in'), ks=q('.v-ks'), r1=q('.v-r1'), r2=q('.v-r2'), fade=all('.v-g'), grab=q('.v-grab');
+      var quiet=Covers.quiet, page=q('.v-p'), st=q('.v-front .v-st'), inn=q('.v-in'), ks=q('.v-ks'), r1=q('.v-r1'), r2=q('.v-r2'), fade=all('.v-g'), back=q('.v-back'), front=false, grab=q('.v-grab');
 
       // ---------- the measures of the page
-      var W,H,SZ,U,RX,LEN,TOP,END,GY,HOME,HIP,UP=0,whole=false,placed=false,seats=[],knots=[],shoves=[],names=[];
+      var W,H,SZ,U,RX,LEN,TOP,END,GY,HOME,HIP,UP=0,whole=false,seats=[],knots=[],shoves=[],names=[];
       function at(e){ var x=0,y=0; for(;e&&e!==page;e=e.offsetParent){ x+=e.offsetLeft; y+=e.offsetTop; } return [x,y]; }
       function size(){
-        var above=page.getBoundingClientRect().top+scrollY; whole=above>innerHeight*1.5; placed=false;      // whole: the header is there
+        var above=page.getBoundingClientRect().top+scrollY; whole=above>innerHeight*1.5;      // whole: the header is there
         W=page.offsetWidth; H=innerHeight; LEN=page.offsetHeight; RX=q('.v-x').offsetLeft; SZ=W<761?74:98; U=SZ/100; HIP=47*U;
         HOME=W<761?H*.4:H*.38;
         begin(whole?H*(W<760?.4:.6):0); all('.v-st').forEach(function(e){ e.style.height=H+'px'; });
@@ -76,9 +76,8 @@
         if(man) man.resize(SZ);
       }
 
-      // under the header the rope fades in below its button. The button only stands where it stays when the body is near
+      // under the header the rope fades in just below its button
       function begin(up){ UP=Math.round(up); TOP=whole?Math.max(-H*.34,Math.min(-UP+150,0)):H*.1; page.style.setProperty('--up',UP+'px'); }
-      function below(){ var b=document.getElementById('seework'); placed=true; if(b) begin(clamp(-(b.getBoundingClientRect().bottom+scr)-30,0,H)); }
 
       // ---------- the rope as a curve: sideways as a function of how far down. The same curve is drawn, held and knotted
       var N=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]];                                   // [down, sideways, slope]
@@ -116,7 +115,7 @@
       var man=window.Man&&Man.mount?Man.mount(st,{x:0,y:0,size:page.offsetWidth<761?74:98,dir:1,pose:'hang'}):null;
       var mode='rope', lo=0, scr=0, tb=null, u=0, last=0, phase=0, ease1=0, rest=0, restTo=0, cosy=0, cosyTo=0, sip=0, sipTo=0, seat=null, left=null, t1=0, yl=0;
 
-      function measure(){ scr=-page.getBoundingClientRect().top; if(whole&&!placed&&scr>-H*1.1) below(); lo=clamp(scr,-UP,LEN-H); }      // the only look at the layout in a frame
+      function measure(){ scr=-page.getBoundingClientRect().top; lo=clamp(scr,-UP,LEN-H); }      // the only look at the layout in a frame
       function goal(){ return clamp(scr+HOME,TOP,END); }                                          // where his hands should be, in the page
 
       function frame(n){
@@ -245,7 +244,9 @@
           p=N[i]; w=N[i+1]; h=(w[0]-p[0])/3;
           s+='C'+f(RX+p[1]+p[2]*h)+' '+f(p[0]+h)+' '+f(RX+w[1]-w[2]*h)+' '+f(w[0]-h)+' '+f(RX+w[1])+' '+f(w[0]);
         }
-        r1.setAttribute('d',s); r2.setAttribute('d',s); fade.forEach(function(g){ g.setAttribute('y1',f(-UP-lo)); g.setAttribute('y2',f(-UP-lo+150)); }); r2.style.strokeDashoffset=f(((a+lo)%6+6)%6);
+        r1.setAttribute('d',s); r2.setAttribute('d',s);
+        i=mode==='over'||front&&mode==='seat'&&S.x<-9; if(i!==front){ front=i; back.style.zIndex=i?2:''; }      // only while it is in his hand on the way to a window, the rope is in front of it
+        fade.forEach(function(g){ g.setAttribute('y1',f(-UP-lo)); g.setAttribute('y2',f(-UP-lo+150)); }); r2.style.strokeDashoffset=f(((a+lo)%6+6)%6);
         [].forEach.call(ks.children,function(g,i){ var y=knots[i]-lo; g.setAttribute('transform','translate('+f(RX+curve(y))+' '+f(clamp(y,-60,H+60))+')'); });
         if(held&&man&&!quiet) body(hy);
       }
