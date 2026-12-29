@@ -7,7 +7,7 @@ window.AD=(function(){
   function win(id,sky,n,set){ return '<div class="ad-win">'+Site.sky(sky,n||1)+'<div class="ad-mon" data-cover="'+id+(set||'-calm')+'"></div></div>'; }
   function open(id,t){ return '<button class="ad-open" data-story="'+id+'">'+(t||'Read the story')+'</button>'; }
   function init(root){
-    var st=root.querySelector('.ad-strip'), g=null, dead=false, raf=0, tm=0, last=0, y0=scrollY, v=0, peak=0, still=0, idle=0, mode='out', x=0, dir=1, cur=null, seen={}, run=0;
+    var st=root.querySelector('.ad-strip'), g=null, dead=false, raf=0, tm=0, last=0, y0=scrollY, v=0, peak=0, still=0, idle=0, mode='out', x=0, dir=1, cur=null, seen={}, run=0, top=0;      // top: the fastest you were on this stretch
     function h(){ return innerWidth<760?132:168; }
     function fy(){ return st.clientHeight-20; }
     function els(){ return [].slice.call(root.querySelectorAll('[data-part]')); }
@@ -16,15 +16,15 @@ window.AD=(function(){
     function home(){ return innerWidth*(dir>0?.68:.32); }
     function clear(){ g.reach(null); g.upper(null); g.look(null); }
     async function settle(){      // he stops, then rests the way this part asks for
-      var r=++run, e=here(), p=parts[e.dataset.part], n=seen[p.name]=(seen[p.name]||0)+1; mode='rest'; cur=p.name; idle=0;
+      var r=++run, e=here(), p=parts[e.dataset.part], n=seen[p.name]=(seen[p.name]||0)+1; mode='rest'; cur=p.name; idle=0; top=0;
       var k={el:e,n:n-1,down:function(q){ low=q; mode='sleep'; },x:g.x,W:function(){ return innerWidth; },one:function(s){ return e.querySelector(s); },up:function(s){ var a=(e.querySelector(s)||e).getBoundingClientRect(), b=st.getBoundingClientRect(); g.look(a.left+a.width/2-b.left,a.top+a.height/2-b.top); }};
       g.undrive(); if(p.rest) await p.rest(g,k); else await g.face('you'); return r===run;
     }
     async function late(){      // you were faster than he is: he runs in, bends over, holds up one hand
       var r=++run; mode='late'; clear(); g.undrive(); x=home();
-      if(!await g.walk(x,{style:'sprint',speed:.75})) return;
+      if(Math.abs(g.x-x)>innerWidth*.12&&!await g.walk(x,{style:'sprint',speed:.75})) return;
       if(!await g.face(dir>0?35:-35,260)) return;
-      g.look(null); g.play('rail',{fade:.38}); if(!await g.wait(1700)) return;
+      top=0; g.look(null); g.play('rail',{fade:.38}); if(!await g.wait(1700)) return;
       g.look('you'); g.play('idle',{fade:.5}); if(!await g.wait(300)) return;
       g.upper('wave',{from:.6,rate:.02,fade:.36}); if(!await g.wait(1350)) return;
       g.upper(null); if(!await g.wait(500)) return; if(r===run) settle();
@@ -43,14 +43,14 @@ window.AD=(function(){
     function come(){ if(g) g.kill(); dir=1; mode='in'; ++run; st.classList.add('on'); g=new Guy(st,{h:h(),x:Guy.quiet?home():-h()*.7,y:fy(),dir:'right',z:2}); if(Guy.quiet){ settle(); return; } var me=g, r=run; g.walk(home(),{speed:1.5}).then(function(ok){ if(ok&&me===g&&r===run){ if(still<.3){ mode='go'; peak=0; } else settle(); } }); }
     function go(){ mode='leave'; ++run; st.classList.remove('on'); clear(); g.undrive(); var me=g, r=run; if(Guy.quiet){ g.kill(); g=null; mode='out'; return; } g.walk(g.x<innerWidth/2?-h():innerWidth+h(),{style:'jog',speed:.6,through:1}).then(function(){ if(me===g&&r===run){ g.kill(); g=null; mode='out'; } }); }
     function tick(t){
-      raf=0; if(dead) return; var dt=Math.min(.05,Math.max(.001,(t-last)/1000)); last=t; var y=scrollY, raw=(y-y0)/dt; y0=y; v+=(raw-v)*(1-Math.exp(-dt/.28)); var a=Math.abs(v), ins=inside();
+      raf=0; if(dead) return; var dt=Math.min(.05,Math.max(.001,(t-last)/1000)); last=t; var y=scrollY, raw=(y-y0)/dt; y0=y; v+=(raw-v)*(1-Math.exp(-dt/.28)); var a=Math.abs(v), ins=inside(); top=ins?Math.max(top,a):0;
       if(Math.abs(raw)>1) still=0; else still+=dt; idle+=dt;
       if(!ins){ if(g&&mode!=='leave'&&mode!=='out') go(); }
       else if(!g||mode==='leave') come();
       else if(!Guy.quiet){
         if(mode==='sleep'){ if(a>20) wake(); }
         else if(mode==='wake'){ }
-        else if(mode==='go'&&still>.14&&peak>1500&&Math.abs(g.x-home())>innerWidth*.2){ v=0; late(); }
+        else if(mode==='go'&&still>.2&&(top>3500||peak>1500&&Math.abs(g.x-home())>innerWidth*.2)){ v=0; late(); }
         else if(mode==='go'?a>(still>.12?60:14):a>40&&still<.1){
           if(mode!=='go'&&(mode!=='in'||(a>650&&g.x>20))){ ++run; clear(); mode='go'; peak=0; x=g.x; }
           if(mode==='go'){ peak=Math.max(peak-(a<650?dt*500:0),a); dir=v>0?1:-1;
