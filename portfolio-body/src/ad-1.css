@@ -5,3 +5,5 @@
 .body-ad .ad-work{min-height:100svh;padding-top:60px}
 .body-ad .ad-work .ad-p:last-child{margin-top:26px}
 .body-ad .ad-before{min-height:65svh;padding-top:60px}
+/* the paper is already clear above his head, also when he holds up a hand */
+.body-ad .ad-strip:before{top:-52px;background:linear-gradient(rgba(234,241,248,0),#EAF1F8 58px)}
