@@ -3,8 +3,8 @@
 .body-ab .ab-work{padding-top:80px}
 .body-ab .ab-work .ab-room{position:relative}
 /* a bench, only a line: the seat meets the line, his feet stay on the paper */
-.body-ab .ab-bench{position:absolute;right:0;bottom:0;width:150px;height:44px;border-top:2px solid var(--navy,#0B2E63)}
-.body-ab .ab-bench:before,.body-ab .ab-bench:after{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--navy,#0B2E63)}
+.body-ab .ab-bench{position:absolute;right:0;bottom:0;width:150px;height:44px;border-top:5px solid var(--navy,#0B2E63)}
+.body-ab .ab-bench:before,.body-ab .ab-bench:after{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--navy,#0B2E63)}
 .body-ab .ab-bench:before{left:14px}
 .body-ab .ab-bench:after{right:14px}
 @media (min-width:1000px){
@@ -13,3 +13,6 @@
   .body-ab .ab-bench{width:190px;height:56px;right:6%}
 }
 .body-ab .ab-one{white-space:nowrap}
+.body-ab .ab-who{padding-top:200px;padding-bottom:165px;--guy:210px}
+.body-ab .ab-work{--guy:190px}
+@media (min-width:1000px){.body-ab .ab-who{padding-top:96px;padding-bottom:64px;--guy:200px}.body-ab .ab-work{--guy:200px}}

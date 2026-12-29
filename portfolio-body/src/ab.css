@@ -7,7 +7,7 @@
 .body-ab .ab-go{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:600 16px/1.2 var(--sa);color:var(--blue);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .ab-room{height:calc(var(--guy) + 60px);margin:0 var(--m) 40px}
 /* the window runs from side to side, so that he can walk in along its top edge */
-.ab-win{position:relative;height:270px;margin-top:calc(var(--guy) + 24px);overflow:hidden}
+.ab-win{position:relative;height:270px;margin:calc(var(--guy) + 24px) 16px 0;border-radius:18px;overflow:hidden}
 .ab-mon{position:absolute;left:50%;top:34px;width:min(80%,330px);height:calc(100% - 34px);transform:translateX(-50%)}
 .ab-mon .win{position:absolute;inset:0;border-radius:14px 14px 0 0}
 @media (min-width:1000px){
@@ -18,7 +18,7 @@
   .ab-room{margin-bottom:30px}
   .ab-part:has(.ab-win){display:grid;grid-template-columns:45% 55%;align-items:center}
   .ab-part:has(.ab-win) .ab-t{padding-right:32px}
-  .ab-win{height:min(50vh,430px);border-radius:18px 0 0 18px}
+  .ab-win{height:min(50vh,430px);margin-left:0;margin-right:0;border-radius:18px 0 0 18px}
   .ab-mon{width:min(66%,520px);top:48px;height:calc(100% - 48px)}
 }
 @media (prefers-reduced-motion:reduce){.ab-win .sky *{animation:none!important}}
