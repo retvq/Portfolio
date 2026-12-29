@@ -1,2 +1,11 @@
-/* the seven projects. After the Grand Finale there is empty paper, so that there is time while he goes out of sight */
-@media (max-width:999px){.body-ab .ab-sih{padding-bottom:calc(44px + 16vh)}}
+/* the seven projects: sentence, man and window together on one phone screen */
+@media (max-width:999px){
+.body-ab .ab-utilpulse,.body-ab .ab-meetingiq,.body-ab .ab-crm,.body-ab .ab-utildraw,.body-ab .ab-devhack,.body-ab .ab-sih,.body-ab .ab-rag{padding:36px 0 28px}
+.body-ab .ab-utilpulse .ab-win,.body-ab .ab-meetingiq .ab-win,.body-ab .ab-crm .ab-win,.body-ab .ab-utildraw .ab-win,.body-ab .ab-devhack .ab-win,.body-ab .ab-sih .ab-win,.body-ab .ab-rag .ab-win{margin-top:calc(var(--guy) + 8px)}
+}
+@media (max-width:999px) and (max-height:760px){
+.body-ab .ab-utilpulse .ab-say,.body-ab .ab-meetingiq .ab-say,.body-ab .ab-crm .ab-say,.body-ab .ab-utildraw .ab-say,.body-ab .ab-devhack .ab-say,.body-ab .ab-sih .ab-say,.body-ab .ab-rag .ab-say{font-size:34px}
+.body-ab .ab-utilpulse .ab-win,.body-ab .ab-meetingiq .ab-win,.body-ab .ab-crm .ab-win,.body-ab .ab-utildraw .ab-win,.body-ab .ab-devhack .ab-win,.body-ab .ab-sih .ab-win,.body-ab .ab-rag .ab-win{height:210px}
+}
+/* a little empty paper after the Grand Finale, time for the dance while he goes out of sight */
+@media (max-width:999px){.body-ab .ab-sih{padding-bottom:calc(28px + 10vh)}}
