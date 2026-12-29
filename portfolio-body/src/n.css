@@ -75,7 +75,6 @@
 @media (min-width:761px){#n-meetingiq{--l:9%;--r:41%;--t:22%}#n-crm{--l:48%;--r:9%;--t:14%}#n-sih{--l:27%;--r:27%;--t:25%}#n-devhack{--l:9%;--r:41%;--t:20%}}
 @media (min-width:1000px){#n-sih{--l:31%;--r:31%}}
 
-
 /* wide enough for a margin: the words keep their narrow column, and a painting may reach out of it, to one side, to the other, and at last to both */
 @media (min-width:1000px){
   .body-n{--out:clamp(0px,var(--m) - 60px,300px)}

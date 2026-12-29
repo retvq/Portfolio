@@ -17,7 +17,7 @@
     {t:'[utildraw|UtilDraw] draws what you_describe. {[rag|Multi-modal RAG] reads} the PDF you_didn’t. {Please touch.}'},
     {t:'One client sold homes with Salesforce. I_built [crm|a_CRM in_Frappe], and they went with_it.',auto:'crm'},
     {id:'approach',t:'I start with the part that worries me most, and promise nothing until it_works.'},
-    {t:'I co-founded [devhack|DevHack], a_hackathon. Over_200 people came, both_times.',auto:'devhack'},
+    {t:'I co-founded a_hackathon, [devhack|DevHack]. Over_200_people came, both_times.',auto:'devhack'},
     {t:'I’ve won two national hackathons. [sih|Smart_India] had over 500_proposals. Ours could read hospital_registers.',auto:'sih'},
     {t:'I work for Utilitarian_Labs. {These days my_desk is at L&amp;T_Finance.}'},
     {bye:'See you Monday,',sign:'Ritvik',t:'P.S. We may have met. I_spoke twice at Microsoft Season of_AI and hosted three IEEE_conferences.'}
