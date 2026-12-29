@@ -56,52 +56,196 @@ window.Man=(function(){
   function named(p){ return row(typeof p==='string'?POSE[p]||POSE.stand:p); }
   function but(p,o){ var q={}, k; p=POSE[p]; for(k in p) q[k]=p[k]; for(k in o) q[k]=o[k]; return q; }
 
-  // ---------- the walk. p goes from 0 to 1 for two steps; one round takes STEP units of ground
-  var STEP=66, RUN=118;
-  function curve(l,p){ p=(p%1+1)%1; for(var i=1;i<l.length;i++) if(p<=l[i][0]) return mix(l[i-1][1],l[i][1],soft((p-l[i-1][0])/(l[i][0]-l[i-1][0]))); return l[l.length-1][1]; }
-  var KNEE=[[0,4],[.12,13],[.34,4],[.5,26],[.68,60],[.88,18],[1,4]], TOE=[[0,16],[.08,0],[.36,0],[.52,-34],[.7,-26],[.9,8],[1,16]];
-  var KNEER=[[0,18],[.14,34],[.34,20],[.5,58],[.7,112],[.9,46],[1,18]], TOER=[[0,8],[.1,0],[.3,-6],[.5,-46],[.72,-60],[.92,0],[1,8]];
-  function walking(p,o){
-    var c=Math.cos(p*2*Math.PI), q=p+.5, w=o||{};
-    return row({lean:w.lean==null?4:w.lean,head:0,arm:w.arm||[-22*c+3,14-8*c],arm2:w.arm2||[22*c+3,14+8*c],leg:[23*c+1,curve(KNEE,p),curve(TOE,p)],leg2:[-23*c+1,curve(KNEE,q),curve(TOE,q)]});
+  // ---------- the walk. p goes from 0 to 1 for two steps; one round takes STEP units of ground.
+  // The foot is planned on the ground and the knee follows from it, so it cannot slip: it lands on the heel, lies flat, rolls off over the toes
+  var STEP=70, RUN=140;
+  // one smooth curve through points [when, value]: it only stops where the values turn or stay
+  function curve(l,p){
+    var n=l.length, i=1; if(p<=l[0][0]) return l[0][1]; if(p>=l[n-1][0]) return l[n-1][1]; while(p>l[i][0]) i++;
+    function s(j){ return (l[j][1]-l[j-1][1])/(l[j][0]-l[j-1][0]); }
+    function m(j){ if(j<1||j>n-2) return 0; var a=s(j), b=s(j+1); return a*b<=0?0:2*a*b/(a+b); }
+    var h=l[i][0]-l[i-1][0], k=(p-l[i-1][0])/h; return hermite(l[i-1][1],l[i][1],m(i-1)*h,m(i)*h,k);
+  }
+  function hermite(a,b,u,v,k){ var q=k*k, c=q*k; return a*(2*c-3*q+1)+u*(c-2*q+k)+b*(3*q-2*c)+v*(c-q); }
+  function two(x,y,a,b){                                          // two bones to a point: [angle of the first, bend]
+    var d=Math.max(Math.abs(a-b)+2,Math.min(a+b-.02,Math.hypot(x,y))), c=Math.atan2(x,y)/R; if(c<-90) c+=360;
+    return [c,Math.acos((a*a+d*d-b*b)/(2*a*d))/R,180-Math.acos(Math.max(-1,(a*a+b*b-d*d)/(2*a*b)))/R];
+  }
+  function legTo(x,y){ var q=two(x,y,THIGH,SHIN); return [q[0]+q[1],q[2]]; }
+  function armTo(x,y){ var q=two(x,y,UP,FORE); return [q[0]-q[1],q[2]]; }
+  function sole(f){ return SOLE*cos(f)+Math.max(3*sin(f),-7.6*sin(f)); }                      // how high the ankle is when the shoe, tilted by f, touches the ground
+  function roll(f){ return f>0?3*cos(f)-3-SOLE*sin(f):7.6-7.6*cos(f)-SOLE*sin(f); }           // how far it has moved on since the shoe lay flat
+  var WALK={len:STEP,at:15.5,on:.6,hip:43.2,bob:.72,low:.02,lift:3,early:.8,foot:[[0,22],[.09,0],[.32,0],[.46,-17],[.6,-56],[.7,-54],[.88,6],[1,22]]};
+  var SPRINT={len:RUN,at:13,on:.3,hip:40.4,bob:2.7,low:.15,lift:17,early:.72,foot:[[0,10],[.06,0],[.12,0],[.22,-24],[.3,-54],[.42,-66],[.62,-46],[.88,0],[1,10]]};
+  function pace(q,G){                                             // one foot, q counted from its landing: ankle before the hip, clearance, tilt
+    q=(q%1+1)%1; var f=curve(G.foot,q), x=G.at-G.len*q+roll(f); if(q<=G.on) return [x,0,f];
+    var k=(q-G.on)/(1-G.on), v=-G.len*(1-G.on), a=G.at-G.len*G.on+roll(curve(G.foot,G.on)), b=G.at+roll(G.foot[0][1]);
+    return [hermite(a,b,v*.2,v*.7,k),G.lift*Math.sin(Math.PI*Math.pow(k,G.early)),f];
+  }
+  function gait(p,G,o){                                           // both legs of a gait into the pose o
+    var a=pace(p,G), b=pace(p+.5,G), h=G.hip-G.bob*Math.cos((p-G.low)*4*Math.PI);
+    o.leg=legTo(a[0],h-sole(a[2])-a[1]).concat(a[2]); o.leg2=legTo(b[0],h-sole(b[2])-b[1]).concat(b[2]); o.up=Math.min(a[1],b[1]); return o;
+  }
+  function wave1(p,late){ return Math.cos((p-late)*2*Math.PI); }
+  function walking(p,o){                                          // the arms go against the legs, a little late, the forearm later still
+    var w=o||{}, q=p+.13, c=wave1(q,.05), d=wave1(q,.13), s=Math.cos((q-.1)*4*Math.PI);
+    return row(gait(q,WALK,{lean:(w.lean==null?4:w.lean)+s*1.1,head:-s*.9,arm:w.arm||[-23*c+2,18-12*d],arm2:w.arm2||[23*c+2,18+12*d]}));
   }
   function running(p){
-    var c=Math.cos(p*2*Math.PI), q=p+.5;
-    return row({lean:17,head:-8,arm:[-46*c+2,84-14*c],arm2:[46*c+2,84+14*c],leg:[40*c+8,curve(KNEER,p),curve(TOER,p)],leg2:[-40*c+8,curve(KNEER,q),curve(TOER,q)],up:3+4*Math.cos(p*4*Math.PI+2.4)});
+    var q=p+.03, c=wave1(q,.03), d=wave1(q,.09), s=Math.cos((q-.12)*4*Math.PI);
+    return row(gait(q,SPRINT,{lean:16+s*2,head:-8-s*2.4,arm:[-48*c-4,88-18*d],arm2:[48*c-4,88+18*d]}));
   }
 
   // ---------- clips. Loops: a function of seconds. One-shots: how long, then [when, pose], ending in the pose he keeps
   function wob(t,s,a){ return Math.sin(t*2*Math.PI/s)*a; }
+  // sits and swings: a good push, it dies down, a rest, and he starts again. The legs have different clocks and never agree
+  function push(t){ var u=t%9.4, d=function(x){ return .16+.84*Math.exp(-x/2.7); }; return u<8.6?d(u):mix(d(8.6),1,soft((u-8.6)/.8)); }
+  function swings(t){
+    var a=push(t), b=push(t+.5), l=80+wob(t+.1,1.62,3*a), m=73+wob(t+.9,1.81,3*b), s=wob(t,1.62,24*a), r=wob(t+.92,1.81,24*b);
+    return row(but('sit',{lean:3+wob(t+.5,3.6,1.1)-wob(t+.2,1.62,1.6*a),head:wob(t+.9,3.6,1)+wob(t,1.62,1.2*a),arm:[24-wob(t+.3,3.6,1.4),10+wob(t,1.62,2*a)],arm2:[34-wob(t+.3,3.6,1.2),12],
+      leg:[l,l-6-s,s-14+wob(t-.18,1.62,13*a)],leg2:[m,m-3-r,r-15+wob(t+.74,1.81,13*b)]}));
+  }
+  // one hand over the other on a rope at his point; q = one round, both hands. He gains ROPE units a round, and the hand that holds does not slip
+  var ROPE=40;
+  function grips(q){ q=(q%1+1)%1; return q<.6?[0,-23+ROPE*q]:(q=(q-.6)/.4,[8*Math.sin(Math.PI*q),mix(-23+ROPE*.6,-23,soft(q))]); }
+  function rope(q){
+    var a=grips(q), b=grips(q+.5), s=Math.sin((q-.12)*4*Math.PI), c=Math.sin((q-.05)*2*Math.PI), h=[-9,34], l=3+c*3, S=[h[0]+TORSO*sin(l),h[1]-TORSO*cos(l)];
+    var m=(1+s)/2, f=[-1+c,h[1]+24+7*m], g=[1+c,h[1]+27+7*m];
+    return row({hip:h,lean:l,head:-17+c*4,arm:armTo(a[0]-S[0],a[1]-S[1]),arm2:armTo(b[0]-S[0],b[1]-S[1]),leg:legTo(f[0]-h[0]+2,f[1]-h[1]).concat(-16),leg2:legTo(g[0]-h[0]-1,g[1]-h[1]).concat(-16)});
+  }
+  function climbs(a){                                             // the same for a number from -1 to 1: the near hand up at 1, the far one at -1
+    var h=[-9,34-Math.abs(a)*2], l=3+a*3, S=[h[0]+TORSO*sin(l),h[1]-TORSO*cos(l)];
+    return row({hip:h,lean:l,head:-17+a*4,arm:armTo(-S[0],-11-a*11-S[1]),arm2:armTo(1-S[0],-11+a*11-S[1]),leg:[62+a*9,92+a*13,-12],leg2:[52-a*9,80-a*13,-12]});
+  }
+  function onfeet(x,y,o){                                         // stands: the shoes stay where they are, the hip goes where it likes
+    o.on='feet'; o.hip=[x,0]; o.leg=legTo(-2.9-x,-sole(0)-y).concat(0); o.leg2=legTo(3.3-x,-sole(0)-y).concat(0); o=row(o); o[16]=1; return o;
+  }
   var LOOP={
-    idle:function(t){ return row(but('stand',{lean:1+wob(t,3.6,.7),arm:[-4+wob(t,3.6,1.6),12],arm2:[8+wob(t,3.6,1.4),14]})); },
-    swing:function(t){ return row(but('sit',{lean:4+wob(t,3.4,1.4),leg:[80,74+wob(t,1.9,17)],leg2:[74,70+wob(t+.95,1.9,17)]})); },
-    walk:function(t){ return walking(t*.95); },
-    run:function(t){ return running(t*1.7); },
-    climbing:function(t){ var a=wob(t,1.1,1); return climbs(a); },
-    painting:function(t){ var a=wob(t,1.6,1); return row(but('paint',{lean:-3+a*3,arm:[122+a*26,14+a*6]})); },
-    typing:function(t){ return row(but('type',{arm:[30+wob(t,.31,2.4),58],arm2:[36+wob(t+.1,.27,2.4),54],head:16+wob(t,4,2)})); },
-    waving:function(t){ return row(but('wave',{arm:[140+wob(t,.62,7),34+wob(t,.62,20)]})); },
-    snoring:function(t){ return row(but('sleep',{lean:20+wob(t,3.8,2.6),head:44+wob(t,3.8,3)})); },
-    pulling:function(t){ var a=wob(t,1.5,1); return row(but('pull',{lean:-20-a*9,arm:[64-a*6,24+a*16],arm2:[78-a*6,16+a*16]})); },
-    pushing:function(t){ var w=walking(t*.7,{lean:26,arm:[74,18],arm2:[84,14]}); w[1]=-14; return w; },
-    dangling:function(t){ return row(but('hang',{lean:wob(t,2.2,7),leg:[4+wob(t+.2,2.2,12),14],leg2:[-6+wob(t+.35,2.2,12),20]})); },
-    trembling:function(t){ var a=wob(t,.13,1), b=wob(t,.9,1); return row(but('hold',{lean:a*.8+b*2,head:4+a,arm:[156+a*1.6,24+a*2],arm2:[196-a*1.6,-22-a*2],leg:[18+a,22+b*4],leg2:[-16-a,16-b*4]})); }
+    idle:function(t){                                             // breathes, and now and then the weight goes over to the other leg
+      var w=curve([[0,0],[.3,0],[.42,1],[.72,1],[.86,0],[1,0]],(t%11)/11), b=wob(t,3.7,1);
+      return onfeet(w*1.9,-44.1+b*.22+w*.3,{lean:1-w*2.4+b*.5,head:w*2-b*.8,arm:[-4+b*1.5+w*3,12+w*2],arm2:[8+wob(t-.3,3.7,1.5)+w*2,14]});
+    },
+    swing:swings,
+    walk:function(t){ return walking(t*62.7/STEP); },
+    run:function(t){ return running(t*200/RUN); },
+    climbing:function(t){ return rope(t/1.25); },
+    painting:function(t){                                         // up quickly, down slowly, with the whole back
+      var q=t%1.7/1.7, a=q<.42?mix(-1,1,ease(q/.42)):mix(1,-1,soft((q-.42)/.58)), b=Math.sin((q-.13)*2*Math.PI);
+      return row(but('paint',{lean:-2-a*4,head:-14-a*5,arm:[121+a*24,16-a*10],arm2:[4-a*9,18+a*5],leg:[8,4],leg2:[-10,3]}));
+    },
+    typing:function(t){ var g=Math.sin(t*1.3)>-.55?1:0; return row(but('type',{arm:[30+wob(t,.31,2.4)*g,58],arm2:[36+wob(t+.1,.27,2.4)*g,54],head:16+wob(t,4,2)})); },
+    waving:function(t){ return row(but('wave',{lean:-2+wob(t,1.24,1),arm:[140+wob(t,.62,7),34+wob(t-.07,.62,24)]})); },
+    snoring:function(t){ var q=t%4.2/4.2, a=q<.4?soft(q/.4):1-soft((q-.4)/.6); return row(but('sleep',{lean:22-a*5,head:46-a*7,arm:[24+a*2,34],arm2:[32+a*2,34]})); },
+    pulling:function(t){                                          // a heave, a held breath, and back for the next one
+      var q=t%1.7/1.7, a=curve([[0,-.6],[.3,1],[.4,.92],[.56,.98],[.86,-.7],[1,-.6]],q), b=q>.3&&q<.6?wob(t,.12,.6):0;
+      return row(but('pull',{lean:-21-a*9+b,head:10+a*7,arm:[64-a*4,20+a*13],arm2:[78-a*4,14+a*13],leg:[34+a*3,12-a*5,10],leg2:[2+a*5,38+a*10]}));
+    },
+    pushing:function(t){ var q=t*46.2/STEP, w=walking(q,{lean:27,arm:[74,18],arm2:[84,14]}); w[1]=-15; return w; },
+    dangling:function(t){ return row(but('hang',{lean:3+wob(t,2.3,6),head:-12+wob(t-.2,2.3,4),leg:[4+wob(t-.18,2.3,13),14+wob(t-.4,2.3,9)],leg2:[-6+wob(t-.3,2.3,13),20+wob(t-.52,2.3,9)]})); },
+    trembling:function(t){                                        // it gets heavy: the knees give, he gets it up again, and the shaking grows
+      var q=t%2.6/2.6, d=curve([[0,0],[.62,1],[.7,1],[.82,-.15],[.92,0],[1,0]],q), a=wob(t,.13,.5+d), b=wob(t+.05,.11,.4+d*.8);
+      return row(but('hold',{lean:1+a*.7+d*4,head:4+a*.8+d*9,arm:[156+a*1.4-d*4,22+a+d*10],arm2:[196-b*1.4+d*4,-20-b-d*10],leg:[16+b*.8+d*11,16+d*25],leg2:[-15-a*.6-d*3,10+d*22]}));
+    }
   };
-  function climbs(a){ return row(but('climb',{hip:[-9,34-Math.abs(a)*3],lean:4+a*3,arm:[136+a*24,34-a*22],arm2:[136-a*24,34+a*22],leg:[54+a*16,84+a*20,-10],leg2:[54-a*16,84-a*20,-10]})); }
-  var ONCE={
-    climbon:[2100,[0,'hang'],[.1,but('hang',{leg:[-14,26],leg2:[-20,34],lean:6})],[.24,but('hang',{leg:[34,30],leg2:[24,40],lean:-4})],
-      [.46,{on:'hands',lean:8,head:-8,arm:[52,122],arm2:[46,126],leg:[40,60],leg2:[14,50]}],[.66,{on:'hands',lean:22,head:-4,arm:[14,4],arm2:[22,4],leg:[10,26],leg2:[-8,36]}],
-      [.84,{on:'seat',lean:-12,head:0,arm:[-22,-4],arm2:[30,14],leg:[112,60],leg2:[60,70]}],[1,'sit']],
-    sitdown:[760,[0,'stand'],[.35,{lean:30,head:-8,arm:[-20,10],arm2:[-10,10],leg:[60,88],leg2:[50,84]}],[.8,but('sit',{lean:-8})],[1,'sit']],
-    standup:[760,[0,'sit'],[.3,{on:'seat',lean:36,head:-10,arm:[-24,10],arm2:[-16,10],leg:[96,120],leg2:[86,112]}],[.66,{lean:24,arm:[-10,16],arm2:[0,16],leg:[50,76],leg2:[34,66]}],[1,'stand']],
-    jump:[820,[0,'stand'],[.24,{lean:28,arm:[-50,10],arm2:[-44,10],leg:[58,90],leg2:[50,88]}],[.5,{lean:4,head:-8,arm:[140,10],arm2:[150,10],leg:[10,16,-40],leg2:[-14,26,-40],up:30}],[.74,{lean:8,arm:[60,20],arm2:[70,20],leg:[24,30],leg2:[8,34],up:4}],[.84,{lean:26,arm:[10,20],arm2:[20,20],leg:[52,82],leg2:[44,78]}],[1,'stand']],
-    land:[620,[0,{lean:6,arm:[110,14],arm2:[120,14],leg:[16,20,-20],leg2:[-6,28,-20]}],[.28,{lean:36,head:-10,arm:[24,20],arm2:[34,20],leg:[72,108],leg2:[58,100]}],[.6,{lean:14,arm:[4,16],arm2:[14,16],leg:[24,36],leg2:[16,30]}],[1,'stand']],
-    hop:[460,[0,'stand'],[.25,{lean:12,arm:[-20,14],arm2:[-12,14],leg:[34,52],leg2:[28,48]}],[.55,{lean:4,arm:[30,20],arm2:[40,20],leg:[14,20,-26],leg2:[-6,20,-26],up:11}],[.82,{lean:12,arm:[0,14],arm2:[10,14],leg:[30,46],leg2:[24,42]}],[1,'stand']],
-    nod:[620,[0,'stand'],[.25,but('stand',{head:18})],[.5,but('stand',{head:-2})],[.75,but('stand',{head:14})],[1,'stand']],
-    kick:[640,[0,'stand'],[.34,{lean:10,arm:[30,20],arm2:[-30,16],leg:[-34,58,-30],leg2:[2,8]}],[.52,{lean:-12,arm:[-30,20],arm2:[40,20],leg:[62,4,20],leg2:[-2,6]}],[1,'stand']],
-    dust:[1100,[0,'read'],[.16,{lean:4,head:14,arm:[40,64],arm2:[30,80]}],[.32,{lean:4,head:14,arm:[30,80],arm2:[40,64]}],[.48,{lean:4,head:14,arm:[40,64],arm2:[30,80]}],[.64,{lean:4,head:10,arm:[30,80],arm2:[40,64]}],[1,'stand']],
-    stretch:[1700,[0,'stand'],[.35,{lean:-10,head:-22,arm:[168,8],arm2:[186,-6],leg:[2,2,-22],leg2:[-3,2,-22]}],[.62,{lean:-12,head:-24,arm:[172,4],arm2:[190,-4],leg:[2,2,-26],leg2:[-3,2,-26]}],[1,'stand']]
-  };
+
+  // One-shots flow through their keys without stopping. A key may say more than a pose: hip:[x,y] from his point, foot:[x,lift,tilt] a shoe that stands there
+  // (the knee follows), grip:[x,y] a hand that holds on there (the elbow follows). What stands or holds stays put to the pixel. The arms come a little late, the head a little early
+  var CH=['hx','hy','lean','head','yaw','sm','u','e','u2','e2','t','k','f','t2','k2','f2','x','l','a','w','x2','l2','a2','w2','gx','gy','g','gx2','gy2','g2','feet','seat','hands'];
+  function rig(p){
+    if(typeof p==='string') p=POSE[p]; var r=row(p), v={}, c={}, S, A, B, L, M; KEYS.forEach(function(k,i){ v[k]=r[i]; }); CH.forEach(function(k){ c[k]=v[k]==null?null:v[k]; });
+    function limb(U,E,a,b){ return [a*sin(U)+b*sin(U+E),a*cos(U)+b*cos(U+E)]; }
+    S=[TORSO*sin(v.lean),-TORSO*cos(v.lean)]; A=limb(v.u,v.e,UP,FORE); B=limb(v.u2,v.e2,UP,FORE); L=limb(v.t,-v.k,THIGH,SHIN); M=limb(v.t2,-v.k2,THIGH,SHIN);
+    var low=Math.max(L[1]+sole(v.f),M[1]+sole(v.f2)), h=p.hip||[v.hands?-S[0]-A[0]:0,v.hands?-S[1]-A[1]:v.seat?-4.8:-low-v.up], st=v.feet&&!p.hip&&!v.up;
+    c.hx=h[0]; c.hy=h[1]; if(p.hip){ c.feet=p.foot||p.foot2?1:0; c.hands=p.grip&&!c.feet?1:0; c.seat=0; } c.w=c.w2=c.g=c.g2=0; c.x=c.l=c.a=c.x2=c.l2=c.a2=c.gx=c.gy=c.gx2=c.gy2=null;
+    var F=p.foot||(st?[L[0],-h[1]-L[1]-sole(v.f),v.f]:null), G=p.foot2||(st?[M[0],-h[1]-M[1]-sole(v.f2),v.f2]:null), q;
+    if(F){ c.x=F[0]; c.l=F[1]; c.a=c.f=F[2]; c.w=1; q=legTo(F[0]-h[0],-F[1]-sole(F[2])-h[1]); c.t=q[0]; c.k=q[1]; }
+    if(G){ c.x2=G[0]; c.l2=G[1]; c.a2=c.f2=G[2]; c.w2=1; q=legTo(G[0]-h[0],-G[1]-sole(G[2])-h[1]); c.t2=q[0]; c.k2=q[1]; }
+    F=p.grip||(v.hands?[0,0]:null); G=p.grip2||(v.hands?[h[0]+S[0]+B[0],h[1]+S[1]+B[1]]:null);
+    if(F){ c.gx=F[0]; c.gy=F[1]; c.g=1; if(!p.arm){ q=armTo(F[0]-h[0]-S[0],F[1]-h[1]-S[1]); c.u=q[0]; c.e=q[1]; } }
+    if(G){ c.gx2=G[0]; c.gy2=G[1]; c.g2=1; if(!p.arm2){ q=armTo(G[0]-h[0]-S[0],G[1]-h[1]-S[1]); c.u2=q[0]; c.e2=q[1]; } }
+    return c;
+  }
+  function flow(ms,keys){
+    var K=keys.map(function(k){ return [k[0],rig(k[1])]; }), n=Math.ceil(ms/14), out=[ms], line={}, i;
+    CH.forEach(function(c){ var l=[]; K.forEach(function(k){ if(k[1][c]!=null) l.push([k[0],k[1][c]]); }); line[c]=l.length?l:[[0,0],[1,0]]; if(line[c].length<2) line[c]=[line[c][0],[2,line[c][0][1]]]; });
+    function frame(t){
+      var late=170/ms*t*(1-t), v=function(c,o){ return curve(line[c],Math.max(0,Math.min(1,t+(o||0)*late))); }, p={}, S, q, r;
+      function to(a,b,w){ return a+(b-a)*w; }
+      p.hip=[v('hx'),v('hy')]; p.lean=v('lean'); p.head=v('head',.8); p.yaw=v('yaw',.8); p.sm=v('sm');
+      p.arm=[v('u',-1),v('e',-1.7)]; p.arm2=[v('u2',-1.25),v('e2',-2)]; p.leg=[v('t'),v('k',-.3),v('f',-.6)]; p.leg2=[v('t2'),v('k2',-.3),v('f2',-.6)];
+      S=[p.hip[0]+TORSO*sin(p.lean),p.hip[1]-TORSO*cos(p.lean)];
+      if(r=v('w')){ q=legTo(v('x')-p.hip[0],-v('l')-sole(v('a'))-p.hip[1]).concat(v('a')); p.leg=p.leg.map(function(a,i){ return to(a,q[i],r); }); }
+      if(r=v('w2')){ q=legTo(v('x2')-p.hip[0],-v('l2')-sole(v('a2'))-p.hip[1]).concat(v('a2')); p.leg2=p.leg2.map(function(a,i){ return to(a,q[i],r); }); }
+      if(r=v('g')){ q=armTo(v('gx')-S[0],v('gy')-S[1]); p.arm=p.arm.map(function(a,i){ return to(a,q[i],r); }); }
+      if(r=v('g2')){ q=armTo(v('gx2')-S[0],v('gy2')-S[1]); p.arm2=p.arm2.map(function(a,i){ return to(a,q[i],r); }); }
+      // said the way the poses say it (feet, seat or hands on the point), so that it blends into a pose without a dip
+      q=row(p); q[13]=v('feet'); q[14]=v('seat'); q[15]=v('hands');
+      var low=Math.max(THIGH*cos(q[7])+SHIN*cos(q[7]-q[8])+sole(q[9]),THIGH*cos(q[10])+SHIN*cos(q[10]-q[11])+sole(q[12]));
+      q[17]+=q[15]*(TORSO*sin(q[0])+UP*sin(q[3])+FORE*sin(q[3]+q[4])); q[18]+=q[13]*low+q[14]*4.8+q[15]*(UP*cos(q[3])+FORE*cos(q[3]+q[4])-TORSO*cos(q[0]));
+      return q;
+    }
+    out.push([0,frame(0)]);
+    for(i=1;i<n;i++) out.push([i/n,frame(i/n)]);
+    out.push([1,keys[keys.length-1][1]]); return out;
+  }
+  var ONCE={}, A1=-2.9, A2=3.3;                                    // where the near and the far shoe are when he stands
+  function clip(name,ms,keys){ var made; Object.defineProperty(ONCE,name,{enumerable:true,get:function(){ return made||(made=flow(ms,keys)); }}); }
+  // hangs, swings for momentum, pulls, gets the elbow over, pushes up, a foot on the line, a short balance, sits
+  clip('climbon',2400,[[0,'hang'],
+    [.07,{hip:[-7,54],lean:8,head:-16,grip:[0,0],grip2:[-3.2,0],leg:[-15,28],leg2:[-24,38]}],
+    [.17,{hip:[5,53.2],lean:-9,head:-6,grip:[0,0],grip2:[-3.2,0],leg:[44,24],leg2:[31,34]}],
+    [.25,{hip:[-5,50],lean:5,head:-16,grip:[0,0],grip2:[-3.2,0],leg:[8,44],leg2:[-10,54]}],
+    [.36,{hip:[-10,35],lean:11,head:-14,grip:[0,0],grip2:[-3.2,0],leg:[50,84],leg2:[32,74]}],
+    [.45,{hip:[-14,23],lean:19,head:-10,grip:[0,0],grip2:[-3.2,0],leg:[34,66],leg2:[6,60]}],
+    [.53,{hip:[-15,18.5],lean:27,head:-14,grip:[0,0],grip2:[-3.2,0],leg:[10,40],leg2:[-14,52]}],
+    [.63,{hip:[-8,0],lean:32,head:-20,grip:[0,0],grip2:[-3.2,0],leg:[2,18],leg2:[-14,30]}],
+    [.71,{hip:[-9,-4],lean:39,head:-24,grip:[0,0],grip2:[-3.2,0],leg:[112,132,-12],leg2:[-14,34]}],
+    [.79,{hip:[-5,-15],lean:16,head:-4,foot:[8,0,0],arm:[74,22],arm2:[-52,-14],leg2:[-6,18]}],
+    [.85,{hip:[-3,-12],lean:-2,head:4,foot:[8,0,0],arm:[104,8],arm2:[-84,-8],leg2:[40,44]}],
+    [.92,{hip:[0,-4.8],lean:-13,head:8,arm:[-16,-2],arm2:[-6,6],leg:[98,52],leg2:[88,46]}],
+    [1,'sit']]);
+  clip('sitdown',900,[[0,'stand'],
+    [.12,{hip:[1,-44.3],lean:-3,head:20,foot:[A1,0,0],foot2:[A2,0,0],arm:[4,14],arm2:[14,16]}],
+    [.44,{hip:[-9,-22],lean:37,head:-8,foot:[A1,0,0],foot2:[A2,0,0],arm:[-34,14],arm2:[-22,14]}],
+    [.62,{hip:[-3,-5.4],lean:20,head:-8,arm:[-34,2],arm2:[-20,4],leg:[112,112,0],leg2:[102,108,0]}],
+    [.8,{hip:[0,-4.8],lean:-9,head:6,arm:[2,12],arm2:[12,14],leg:[92,46],leg2:[82,60]}],[1,'sit']]);
+  clip('standup',900,[[0,'sit'],
+    [.16,{hip:[0,-4.8],lean:-11,head:6,arm:[8,14],arm2:[18,14],leg:[90,48],leg2:[82,52]}],
+    [.36,{hip:[-5,-6],lean:26,head:-14,arm:[-34,4],arm2:[-22,6],leg:[124,132,0],leg2:[116,128,0]}],
+    [.5,{hip:[-11,-15],lean:44,head:-22,arm:[-26,12],arm2:[-14,12],foot:[A1,0,0],foot2:[A2,0,0]}],
+    [.8,{hip:[1,-44.2],lean:-3,head:4,arm:[14,18],arm2:[24,18],foot:[A1,0,0],foot2:[A2,0,0]}],[1,'stand']]);
+  clip('jump',860,[[0,'stand'],
+    [.26,{hip:[-7,-26],lean:36,head:-14,arm:[-66,8],arm2:[-56,8],foot:[A1,0,0],foot2:[A2,0,0]}],
+    [.37,{hip:[1,-47],lean:6,head:-12,arm:[70,20],arm2:[82,20],foot:[A1,0,-38],foot2:[A2,0,-38]}],
+    [.53,{hip:[2,-76],lean:3,head:-6,arm:[150,8],arm2:[162,8],leg:[44,72,-24],leg2:[14,58,-34]}],
+    [.71,{hip:[0,-46],lean:4,head:10,arm:[112,16],arm2:[122,16],foot:[A1,0,-20],foot2:[A2,0,-20]}],
+    [.83,{hip:[-6,-27],lean:32,head:-6,arm:[36,18],arm2:[48,18],foot:[A1,0,0],foot2:[A2,0,0]}],
+    [.95,{hip:[.6,-44.3],lean:-1,head:3,arm:[-14,10],arm2:[-4,12],foot:[A1,0,0],foot2:[A2,0,0]}],[1,'stand']]);
+  clip('land',700,[[0,{lean:4,head:10,arm:[112,14],arm2:[124,14],foot:[A1,0,-24],foot2:[A2,0,-24],hip:[0,-46]}],
+    [.26,{hip:[-8,-20],lean:42,head:-20,arm:[30,16],arm2:[42,16],foot:[A1,0,0],foot2:[A2,0,0]}],
+    [.4,{hip:[-8,-21],lean:40,head:-24,arm:[8,20],arm2:[20,20],foot:[A1,0,0],foot2:[A2,0,0]}],
+    [.8,{hip:[.8,-44.3],lean:-3,head:4,arm:[-10,10],arm2:[2,12],foot:[A1,0,0],foot2:[A2,0,0]}],[1,'stand']]);
+  clip('hop',500,[[0,'stand'],
+    [.24,{hip:[-3,-35],lean:15,head:-6,arm:[-26,12],arm2:[-18,12],foot:[A1,0,0],foot2:[A2,0,0]}],
+    [.5,{hip:[0,-57],lean:3,head:-4,arm:[46,20],arm2:[56,20],foot:[A1,11,-30],foot2:[A2,9,-30]}],
+    [.7,{hip:[0,-43],lean:5,head:4,arm:[26,18],arm2:[36,18],foot:[A1,0,-6],foot2:[A2,0,-6]}],
+    [.82,{hip:[-3,-37],lean:13,head:-4,arm:[2,14],arm2:[12,14],foot:[A1,0,0],foot2:[A2,0,0]}],[1,'stand']]);
+  clip('nod',700,[[0,'stand'],[.12,but('stand',{head:-5,lean:0})],[.32,but('stand',{head:21,lean:3})],[.5,but('stand',{head:2,lean:1})],[.68,but('stand',{head:15,lean:2})],[1,'stand']]);
+  clip('kick',760,[[0,'stand'],
+    [.3,{hip:[3,-43],lean:15,head:-4,arm:[44,22],arm2:[-40,12],leg:[-38,74,-34],foot2:[A2,0,0]}],
+    [.4,{hip:[3.4,-42.6],lean:16,head:-2,arm:[48,24],arm2:[-44,12],leg:[-42,80,-34],foot2:[A2,0,0]}],
+    [.46,{hip:[4,-43.4],lean:0,head:8,arm:[4,20],arm2:[4,16],leg:[14,58,-14],foot2:[A2,0,0]}],
+    [.52,{hip:[4,-43.6],lean:-13,head:14,arm:[-40,14],arm2:[52,18],leg:[62,3,16],foot2:[A2,0,0]}],
+    [.62,{hip:[3.6,-43.8],lean:-16,head:16,arm:[-44,12],arm2:[58,20],leg:[74,8,20],foot2:[A2,0,0]}],
+    [.86,{hip:[1,-44],lean:3,head:4,arm:[2,16],arm2:[4,16],foot:[A1+3,.6,6],foot2:[A2,0,0]}],[1,'stand']]);
+  clip('dust',1250,[[0,'read'],[.1,{lean:4,head:17,arm:[42,60],arm2:[34,74]}],
+    [.2,{lean:6,head:18,arm:[56,40],arm2:[20,96]}],[.3,{lean:3,head:17,arm:[22,94],arm2:[56,44]}],[.41,{lean:6,head:18,arm:[56,40],arm2:[20,96]}],[.52,{lean:3,head:16,arm:[24,90],arm2:[54,46]}],
+    [.62,{lean:4,head:12,arm:[40,66],arm2:[40,66]}],[.72,{lean:-3,head:-6,arm:[34,60],arm2:[-6,34],sm:1}],[1,'stand']]);
+  clip('stretch',2000,[[0,'stand'],[.12,{hip:[-1,-42.6],lean:8,head:12,arm:[6,24],arm2:[16,24],foot:[A1,0,0],foot2:[A2,0,0]}],
+    [.4,{hip:[1,-47],lean:-9,head:-22,arm:[164,10],arm2:[184,-6],foot:[A1,0,-26],foot2:[A2,0,-26]}],
+    [.58,{hip:[1.6,-47.6],lean:-13,head:-27,arm:[172,3],arm2:[192,-4],foot:[A1,0,-31],foot2:[A2,0,-31]}],
+    [.7,{hip:[1,-45.4],lean:-6,head:-12,arm:[128,16],arm2:[212,-16],foot:[A1,0,-8],foot2:[A2,0,-8]}],
+    [.84,{hip:[-1.4,-42.4],lean:9,head:12,arm:[14,26],arm2:[24,22],foot:[A1,0,0],foot2:[A2,0,0]}],[1,'stand']]);
   function at(c,k){
     var l=c.length; k=Math.max(0,Math.min(1,k));
     for(var i=2;i<l;i++) if(k<=c[i][0]) return blend(named(c[i-1][1]),named(c[i][1]),soft((k-c[i-1][0])/(c[i][0]-c[i-1][0])));
