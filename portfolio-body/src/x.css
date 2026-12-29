@@ -3,7 +3,7 @@
    --b  the white before its first letter, in em     --t  the sentence     --m  the margin     --air  what lies between two things
    A line of letters is as tall as its capitals: line-height .72, and its foot is the baseline.
    .x-h is where the little man lives: behind the letters, or before them (x-on) */
-.body-x{--v:1vh;--m:24px;--w:calc(100vw - 2*var(--m));--t:25px;--air:calc(30*var(--v));--gap:22px;overflow:hidden}
+.body-x{--v:1vh;--m:24px;--w:calc(100vw - 2*var(--m));--t:25px;--air:calc(28*var(--v));--gap:22px;overflow:hidden}
 @supports (height:1svh){.body-x{--v:1svh}}
 .x-page{width:var(--w);margin:0 auto;padding-top:max(96px,15*var(--v))}
 

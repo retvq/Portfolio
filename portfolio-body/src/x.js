@@ -52,7 +52,9 @@
   var HOME={utilpulse:[0,68,96],meetingiq:[8,78,96],crm:[11,100,104],utildraw:[7,84,110],devhack:[3,68,100],sih:[8,.705,.705],rag:[1,.372,.372,12]};
   // poses of his own for this page
   var LETTER={on:'feet',lean:0,head:0,yaw:0,arm:[0,0],arm2:[0,0],leg:[0,0,0],leg2:[0,0,0],sm:.7},       // straight up, arms close: an i
-      SPENT={on:'feet',lean:44,head:-26,arm:[4,16],arm2:[14,14],leg:[30,42,0],leg2:[20,34,0],sm:0},     // just arrived, hands on his knees
+      SPENT={on:'feet',lean:52,head:6,arm:[-13,-6],arm2:[-6,-8],leg:[44,62,0],leg2:[34,52,0],sm:0},      // just arrived, hands on his knees
+      BREATH={on:'feet',lean:47,head:0,arm:[-15,4],arm2:[-8,2],leg:[41,57,0],leg2:[31,47,0],sm:0},
+      OH={on:'feet',lean:42,head:-42,arm:[-13,8],arm2:[-6,6],leg:[38,53,0],leg2:[28,43,0],sm:0},         // he notices
       BATH={on:'seat',lean:-20,head:10,arm:[44,46],arm2:[20,30],leg:[126,100,0],leg2:[121,95,0]},       // in the bowl of the U, his back against the wall
       BATHSIP={on:'seat',lean:-18,head:-4,arm:[46,104],arm2:[20,30],leg:[126,100,0],leg2:[121,95,0]},
       GIVE={on:'seat',lean:4,head:-4,arm:[58,30],arm2:[-24,-6],leg:[128,104,0],leg2:[124,97,0]},        // in the Q
@@ -193,12 +195,16 @@
           enter:function(S,first){
             if(S.m) return;
             S.later(function(){
-              var home=S.at(113,0), out=-S.h.getBoundingClientRect().left-S.size*.45;
+              var home=S.at(113,0), back=home[0]-S.size*.07, out=-S.h.getBoundingClientRect().left-S.size*.45;
               S.put(out,home[1],'stand');
-              S.m.run(home[0]).then(function(ok){
+              S.m.run(back).then(function(ok){                                   // behind the letters, as one runs behind columns
                 if(!ok||!S.live) return;
-                S.h.classList.add('x-on'); S.m.pose(SPENT,190);
-                S.later(function(){ S.m.pose(LETTER,230); S.later(function(){ PLAY.sih.be(S); Site.kick(); },260); },760);
+                S.h.classList.add('x-on'); S.m.pose(SPENT,240);
+                S.later(function(){ S.m.pose(BREATH,300); },300);
+                S.later(function(){ S.m.pose(SPENT,300); },620);
+                S.later(function(){ S.m.pose(OH,160); },960);
+                S.later(function(){ S.m.place(home[0],home[1],220); S.m.pose(LETTER,240); },1330);
+                S.later(function(){ PLAY.sih.be(S); Site.kick(); },1620);
               });
             },750);
           },
