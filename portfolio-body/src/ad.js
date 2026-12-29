@@ -50,12 +50,13 @@ window.AD=(function(){
       else if(!Guy.quiet){
         if(mode==='sleep'){ if(a>20) wake(); }
         else if(mode==='wake'){ }
+        else if(mode==='go'&&still>.14&&peak>1500&&Math.abs(g.x-home())>innerWidth*.2){ v=0; late(); }
         else if(mode==='go'?a>(still>.12?60:14):a>40&&still<.1){
           if(mode!=='go'&&(mode!=='in'||(a>650&&g.x>20))){ ++run; clear(); mode='go'; peak=0; x=g.x; }
           if(mode==='go'){ peak=Math.max(peak-(a<650?dt*500:0),a); dir=v>0?1:-1;
             var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, off=h()*(peak>4500?-.8:.5), to=peak>1800?(dir>0?off:innerWidth-off):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>1800?.35:1.1)));
             g.x+=step; g.drive(dir*s,{hold:true}); }
-        } else if(mode==='go'){ var far=peak>1500&&Math.abs(g.x-home())>innerWidth*.2; if(!far) g.drive(0,{hold:true}); if(still>(far?.12:.22)){ if(far) late(); else settle(); } }
+        } else if(mode==='go'){ g.drive(0,{hold:true}); if(still>.22) settle(); }
         else if(mode==='rest'&&idle>AD.nap) sleep();
       } else if(ins&&g&&still>.2&&here().dataset.part!==cur) settle();
       if(a>4||still<.6||mode==='go') raf=requestAnimationFrame(tick);
