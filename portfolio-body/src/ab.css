@@ -1,0 +1,24 @@
+/* The modest one: one large sentence, then his ground. Phone first. A part is a sentence, and under it a window or empty paper to stand on */
+.body-ab{--m:24px;--guy:150px}
+.ab-part{padding:56px 0 44px}
+.ab-t{padding:0 var(--m);max-width:760px}
+.body-ab .ab-say{font:400 clamp(36px,10.2vw,46px)/1.06 var(--se);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.body-ab .ab-p{margin-top:14px;font:400 17px/1.5 var(--sa);color:var(--soft);max-width:34em;text-wrap:pretty}
+.body-ab .ab-go{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:600 16px/1.2 var(--sa);color:var(--blue);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.ab-room{height:calc(var(--guy) + 60px);margin:0 var(--m) 40px}
+/* the window runs from side to side, so that he can walk in along its top edge */
+.ab-win{position:relative;height:270px;margin-top:calc(var(--guy) + 24px);overflow:hidden}
+.ab-mon{position:absolute;left:50%;top:34px;width:min(80%,330px);height:calc(100% - 34px);transform:translateX(-50%)}
+.ab-mon .win{position:absolute;inset:0;border-radius:14px 14px 0 0}
+@media (min-width:1000px){
+  .body-ab{--m:max(7vw,64px);--guy:200px}
+  .ab-part{min-height:min(88vh,800px);padding:96px 0 64px}
+  .body-ab .ab-say{font-size:clamp(54px,5vw,76px);line-height:1.02}
+  .body-ab .ab-p{font-size:19px;margin-top:20px}
+  .ab-room{margin-bottom:30px}
+  .ab-part:has(.ab-win){display:grid;grid-template-columns:45% 55%;align-items:center}
+  .ab-part:has(.ab-win) .ab-t{padding-right:32px}
+  .ab-win{height:min(50vh,430px);border-radius:18px 0 0 18px}
+  .ab-mon{width:min(66%,520px);top:48px;height:calc(100% - 48px)}
+}
+@media (prefers-reduced-motion:reduce){.ab-win .sky *{animation:none!important}}
