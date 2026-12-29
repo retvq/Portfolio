@@ -7,3 +7,7 @@
 .body-ad .ad-contact .ad-link{font-size:20px;margin:6px 0 18px;overflow-wrap:anywhere}
 @media (min-width:1000px){.body-ad .ad-contact .ad-link{font-size:24px}}
 .body-ad .ad-wins,.body-ad .ad-how,.body-ad .ad-contact,.body-ad .ad-end{padding-top:18vh;padding-top:18svh}
+.body-ad .ad-wins .ad-big span{display:inline-block}
+.body-ad .ad-how .ad-big{text-wrap:balance}
+/* the paper is solid before his head begins, so no word is ever behind him (for the whole strip) */
+.body-ad .ad-strip:before{top:-34px;background:linear-gradient(rgba(234,241,248,0),#EAF1F8 62px)}
