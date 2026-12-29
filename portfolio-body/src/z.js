@@ -230,7 +230,8 @@
         yield own(8500,function(){ man.face(1); man.place(right+S*.125,H,380); man.pose('lean',420); },'cut'); if(want!==cur) return;
         // nobody asks for anything: up he goes, and sits on it
         yield own(420,function(){ man.face(-1); man.place(right+S*.16,H,260); man.pose({lean:-4,head:-24,arm:[150,16],arm2:[120,40],leg:[-3,2],leg2:[6,3]},300); });
-        a=H-S*.86; b=H-high+S*.1;
+        a=H-S*.9; b=H-high+S*.1;
+        yield own(230,function(){ man.place(right+S*.02,a,230); man.scrub('climbing',0); });          // his hands have it before his feet leave the line
         yield [Math.max(300,(a-b)/(S*1.25)*1000),function(k){ man.place(right+S*.02,a+(b-a)*k); man.scrub('climbing',(a-b)*k/(S*.62)); }];
         high1=true;
         yield own(2150,function(){ man.place(x,H-high,240); man.play('climbon',{into:200}); });
