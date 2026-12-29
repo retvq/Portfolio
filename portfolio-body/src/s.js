@@ -223,12 +223,14 @@
       }
       function send(i){
         if(quiet){ light(i); here=i; settle(); return; }
+        // near the lower edge: the page moves on a little, so that what opens there is seen, but never so far that he is lost
+        var v=view(), d=Math.min(G[i].y+(PLACES[i].win?big()?380:300:130)-v.b,G[i].y-v.t-S-40,Math.max(m.at.y,v.t)-v.t-S-20); if(d>12) Site.glide(scrollY+d,1100);
         met=true; goal=i; L.forEach(function(e,j){ e.classList.toggle('ask',j===i&&!lit(i)); }); if(!busy) m.look((G[i].x0+G[i].x1)/2,G[i].y); setTimeout(function(){ if(!dead) m.look(null); },260); run();
       }
 
       // ---------- nobody has tapped
       function think(){
-        if(dead||document.hidden||document.documentElement.classList.contains('s-open')||document.querySelector('.s-open')) return;
+        if(dead||document.hidden||document.documentElement.classList.contains('s-open')) return;
         var v=view(), n=performance.now(), best=-1;
         G.forEach(function(g,i){ if(g.y>v.t+S&&g.y<v.b-(PLACES[i].win?130:46)) sight[i]=sight[i]||n; else sight[i]=0; });
         if(!met){ if(sight[0]||sight[1]){ met=true; rested=n+900; m.play('stretch'); } return; }      // hello
