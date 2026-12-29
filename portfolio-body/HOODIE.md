@@ -41,7 +41,7 @@ There is only ONE of him: the part whose floor lies best on the screen has him, 
     dir: 'you' (looks out of the screen), 'right', 'left', 'back', or degrees (0 you, 90 right, -90 left). 25 to 40 is a nice three quarter view
     options: pose:'idle' (first clip), shadow:false (no soft shadow under him), z:3 (z-index), alpha, flat:[174,190,210] (drawn as one flat colour: a shadow figure)
     await g.walk(x,{style:'walk',speed:1})   turns, walks there, slows down, stops. style: walk stroll jog sprint sneak carry push. speed 1 is natural (walk about 75px a second, jog 400, sprint 600 at h 132): use .8 to 1.5 for walk, .45 to .8 for jog. {y:..} ends higher or lower, {ground:function(x){return y}} follows a slope, {moon:1} walks without turning first (keeps his face), {through:1} does not stop at the end
-    g.drive(v)        for scrolling: goes at v px a second (negative = left) until told otherwise, chooses walk, jog or sprint and turns by himself. drive(0) stops him. g.undrive()
+    g.drive(v)        for scrolling: goes at v px a second (negative = left) until told otherwise, chooses walk, jog or sprint and turns by himself. drive(0) stops him. {hold:true}: his legs go at that speed but he keeps his place, for a man in a strip that stays on the screen (then move g.x slowly yourself). g.undrive()
     await g.face(dir,ms)   turns on the spot with small steps
     await g.play(clip,{rate,fade,from,to,back:true})   a clip. Loops go on until the next order. One shots end in their last pose; {back:true} returns to idle
     g.upper(clip) / g.upper(null)   only from the waist up, over whatever the legs do (walking and phoning, sitting and waving)

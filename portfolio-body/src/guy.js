@@ -122,7 +122,7 @@ window.Guy=(function(){
       return new Promise(function(r){ me.mv={x:x,x0:me.x,y0:me.y,y:y,g:o.ground,st:st,s:s,v:me.v||0,top:META.clips[st].v*me.k*(o.speed||1),go:false,through:o.through,done:r}; wake(); });
     },
     // goes at a speed in px a second until told otherwise (drive(0) stops him). He picks walk, jog or sprint himself
-    drive:function(v){ if(!this.dr) this.halt(); this.dr={v:v}; if(!v) this.dr.v=0; wake(); return this; },
+    drive:function(v,o){ if(!this.dr){ this.halt(); this.sat=null; } this.dr={v:v||0,hold:!!(o&&o.hold)}; wake(); return this; },
     undrive:function(){ this.dr=null; return this; },
     stop:function(){ this.halt(); this.dr=null; if(!/^(idle)$/.test(this.base)||this.top().c!=='idle') this.play('idle',{fade:.32}); return this; },
     top:function(){ return this.L[this.L.length-1]; },
@@ -178,7 +178,7 @@ window.Guy=(function(){
         if(this.gs==='sprint'&&av>4.1) st='sprint'; if(this.gs==='jog'&&av>1.5&&av<=4.6) st='jog';
         if(st&&st!==this.gs){ this.gs=st; this.L.push({c:st,t:this.phase(st),k:0,f:1/.24,r:1,loop:1,gait:1}); } if(!st&&this.gs){ this.gs=null; this.play('idle',{fade:.3,keep:1}); }
         if(Math.abs(w)>4&&av>.05){ var q=w>0?76:-76; if(!this.tn&&Math.abs(this.yaw-q)>3) this.face(q,260); }
-        this.x+=v*dt; live=live||av>.01; this.L.forEach(function(l){ if(l.gait) l.r=cl(av/META.clips[l.c].v,.35,2.2); });
+        if(!this.dr.hold) this.x+=v*dt; live=live||av>.01; this.L.forEach(function(l){ if(l.gait) l.r=cl(av/META.clips[l.c].v,.35,2.2); });
       }
       if(mv){
         live=true; var left=Math.abs(mv.x-this.x), acc=mv.top*3.2, fac=mv.moon||!this.tn||Math.abs(this.yaw-(mv.s>0?76:-76))<70;
