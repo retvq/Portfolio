@@ -55,8 +55,6 @@ window.Site=(function(){
   // ---------- what is near, what is in sight, what was seen
   function watch(margin,f){ return IO?new IO(function(l,me){ l.forEach(function(e){ f(e.target,e.isIntersecting,me); }); },{rootMargin:margin}):null; }
   var near=watch('140% 0px',function(e,is,me){ if(is){ paint(e); me.unobserve(e); } });          // load
-  var view=document.querySelector('.view'), plain=function(){ rest.classList.toggle('plain',view.classList.contains('moving')); };
-  if(view&&window.MutationObserver){ new MutationObserver(plain).observe(view,{attributes:true,attributeFilter:['class']}); plain(); }
   var seen=watch('35% 0px',function(e,is){ e.classList.toggle('off',!is); });                    // move, or rest
   // a monitor's picture is put away when it is far, and drawn again well before it comes into sight. Chrome and Firefox do that better themselves (see .win .scr in base.css)
   var skips=/Chrome\/|Chromium\/|Firefox\//.test(navigator.userAgent), far=skips?null:watch('80% 0px',function(e,is){ e.classList.toggle('far',!is); });
@@ -104,7 +102,7 @@ window.Site=(function(){
   function setBody(id,jump){
     if(!BODIES[id]) id='a';
     if(body){ unwire(bd); if(body.kill) body.kill(); } clear(false);
-    S.b=id; rest.classList.toggle('hoody',id.length>1); bd.className='bd body-'+id; bd.innerHTML=BODIES[id].html();
+    S.b=id; bd.className='bd body-'+id; bd.innerHTML=BODIES[id].html();
     body=BODIES[id].init?BODIES[id].init(bd)||{}:{};
     wire(bd); fonts(id==='c'); switcher.label(); kick();
     if(jump){                                                 // the first thing seen of it is what "See the work" shows
