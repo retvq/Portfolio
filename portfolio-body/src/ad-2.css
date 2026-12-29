@@ -1,0 +1,11 @@
+/* The seven projects: picture and words are read together, above his strip. */
+.body-ad .ad-pj{min-height:calc(95svh - 150px);padding-top:76px;box-sizing:border-box}
+.body-ad .ad-pj .ad-h{margin-bottom:12px}
+.body-ad .ad-pj .ad-big{margin-bottom:10px}
+@media (max-width:999px){.body-ad .ad-pj .ad-win{aspect-ratio:auto;height:clamp(200px,33svh,420px);margin-bottom:22px}}
+@media (min-width:1000px){
+ .body-ad .ad-part:has(.ad-pj){max-width:1168px}
+ .body-ad .ad-pj{min-height:calc(100svh - 210px);padding-top:96px;display:grid;grid-template-columns:5fr 7fr;gap:0 56px;align-items:center}
+ .body-ad .ad-pj .ad-win{order:2;margin:0;max-height:calc(100svh - 330px);width:100%}
+ .body-ad .ad-pt{order:1}
+}
