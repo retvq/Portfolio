@@ -75,22 +75,26 @@
       var V={x:0,y:0,r:0,k:1,sw:0,vs:0,vx:0,ox:0}, el=null, tow=null;
 
       // legs: from where the feet are to the angles of thigh and knee. Lengths in parts of his height
-      var A=.245, C=.225, ANK=.045;
+      var A=.21, C=.21, ANK=.026, UPPER=.28, ARM=.262;      // thigh, shin, ankle, back, arm: he is 100 tall (man.js)
       function leg(fx,fy,hip){
-        var y=hip-ANK-fy, d=clamp(Math.sqrt(fx*fx+y*y),.02,A+C-.0015), a=Math.atan2(fx,y);
+        var y=hip-fy, d=clamp(Math.sqrt(fx*fx+y*y),.02,A+C-.0015), a=Math.atan2(fx,y);
         var t=a+Math.acos(clamp((A*A+d*d-C*C)/(2*A*d),-1,1)), n=Math.PI-Math.acos(clamp((A*A+C*C-d*d)/(2*A*C),-1,1));
-        return [deg(t),deg(n),deg(t)-deg(n)];
+        return [deg(t),deg(n)];
       }
-      function foot(f,len,lift){                       // f 0: the heel comes down in front. .6: it leaves the ground behind
-        var a=len*.6, u; f-=Math.floor(f);
-        if(f<.6) return [a-2*a*f/.6,0];
-        u=(f-.6)/.4; return [-a+2*a*soft(u),lift*Math.sin(Math.PI*u)];
+      // one foot of a walk. f 0: the heel comes down in front. .6: the toes leave the ground behind. Gives the ankle, and how the foot is turned
+      function foot(f,len,lift){
+        var a=len*.6, u, r, x, y=0; f-=Math.floor(f);
+        if(f<.6){ u=f/.6; x=a-2*a*u; r=u<.12?14*(1-u/.12):u>.6?-38*soft((u-.6)/.4):0; }
+        else { u=(f-.6)/.4; x=-a+2*a*soft(u); y=lift*Math.sin(Math.PI*Math.pow(u,.8)); r=u<.75?-38+44*soft(u/.75):6+8*(u-.75)*4; }
+        var s=Math.sin(Math.abs(r)*Math.PI/180), c=Math.cos(r*Math.PI/180);
+        return [x+(r<0?.076*(1-c):0),y+ANK*c+(r<0?.076:.03)*s,r];
       }
+      function hips(){ return (A+C+ANK)*B.hip+B.walk*.011*Math.cos(2*Math.PI*(B.g-.55)); }
+      function top(){ return S*(hips()+UPPER*Math.cos(B.lean*Math.PI/180)+.235); }          // as high as his hands reach, with something in them
       function pose(){
-        var top=A+C+ANK, hip=top*B.hip, f1=foot(B.g/2,B.len,B.lift), f2=foot(B.g/2+.5,B.len,B.lift), k=B.walk;
-        hip+=k*.012*Math.cos(2*Math.PI*B.g);
-        var l1=leg(f1[0]*k+B.sp*(1-k),f1[1]*k,hip), l2=leg(f2[0]*k-B.sp*(1-k),f2[1]*k,hip);
-        return {on:'feet',lean:B.lean,head:B.head,arm:[B.a1,B.a2],arm2:[B.b1,B.b2],leg:l1,leg2:l2};
+        var hip=hips(), f1=foot(B.g/2,B.len,B.lift), f2=foot(B.g/2+.5,B.len,B.lift), k=B.walk;
+        function one(f,sp){ return leg(f[0]*k+sp*(1-k),f[1]*k+ANK*(1-k),hip).concat(f[2]*k); }
+        return {on:'feet',lean:B.lean,head:B.head,arm:[B.a1,B.a2],arm2:[B.b1,B.b2],leg:one(f1,B.sp),leg2:one(f2,-B.sp)};
       }
 
       // the window: V.x is the middle of its lower edge, V.y how high it is, V.r how far it leans
@@ -99,12 +103,13 @@
         var r=Math.atan2(yh-yl,xh-xl), m=w*V.k/2; V.r=-deg(r); V.x=xl+m*Math.cos(r); V.y=yl+m*Math.sin(r);
       }
       function draw(){
-        if(el) el.style.transform='translate3d('+(V.x-w/2).toFixed(2)+'px,'+(-V.y).toFixed(2)+'px,0) rotate('+(V.r+V.sw).toFixed(3)+'deg) scale('+V.k+')';
+        if(!man) hang();
         if(!man||free) return;
         man.place(B.x,H); man.pose(pose(),0);
         var p=hands&&hands(); man.reach(p?{near:p[0],far:p[1]}:null);
         if(tow){ rope.removeAttribute('hidden'); tow(rope.firstChild,p); } else rope.setAttribute('hidden','');
       }
+      function hang(){ if(el) el.style.transform='translate3d('+(V.x-w/2).toFixed(2)+'px,'+(-V.y).toFixed(2)+'px,0) rotate('+(V.r+V.sw).toFixed(3)+'deg) scale('+V.k+')'; }
       function under(d){ return function(){ var a=B.x-d-S*.13, b=B.x-d+S*.13, e=V.x+w*V.k/2-4; a=Math.min(a,e-S*.2); b=Math.min(b,e); return [[a,H-edge(a)],[b,H-edge(b)]]; }; }
 
       // ---- one movement: where the numbers go, and what else happens on the way
@@ -131,101 +136,103 @@
 
       // ---- the ways of coming in
       var HOW={
-        over:{v:2.2,hold:1.13,hip:.9,lean:5,len:.42,lift:.07,sway:1.1},
-        back:{v:1.6,hold:.74,hip:.84,lean:46,len:.36,lift:.06,sway:.8,dx:-.12},
-        tip: {v:1.25,hold:1.1,hip:.86,lean:3,len:.34,lift:.17,sway:.35,low:1.7},
-        late:{v:4.3,hold:1.12,hip:.92,lean:17,len:.66,lift:.13,sway:2.2},
-        arm: {v:1.9,hold:.34,hip:.985,lean:1,len:.46,lift:.07,sway:.5}
+        over:{v:1.75,hip:.9,lean:5,head:8,len:.34,lift:.05,sway:1.1},
+        back:{v:1.35,hip:.84,lean:46,head:-14,len:.3,lift:.045,sway:.8},
+        tip: {v:1.05,hip:.86,lean:2,head:4,len:.27,lift:.13,sway:.3,low:1.6},
+        late:{v:3.6,hip:.9,lean:16,head:0,len:.36,lift:.12,sway:1.8},
+        arm: {v:1.5,hip:.97,lean:0,head:0,len:.34,lift:.05,sway:.5,hold:.45}
       };
+      var REST=.3;                                       // so far from the window he stands when it is down
       function* come(){
-        var p=SHOW[cur], o=HOW[p.how]||HOW.over, k=p.k||1, m, end, hold, X;
-        el=wins[cur]; V.k=k; V.sw=V.vs=0; m=w*k; el.classList.add('on'); Covers.hold(el.querySelector('.win'),false); say(cur);
-        end=x0+m+S*.22; free=false; tow=null; if(man){ man.alive(false); man.face(-1); }
-        B.g=.2; B.sp=.07; B.head=0; B.a1=4; B.a2=14; B.b1=-4; B.b2=12; B.walk=1;
+        var p=SHOW[cur], o=HOW[p.how]||HOW.over, k=p.k||1, m=w*k, end, X, f;
+        el=wins[cur]; V.k=k; V.sw=V.vs=V.vx=0; el.classList.add('on'); Covers.hold(el.querySelector('.win'),false); say(cur);
+        end=x0+m+S*REST; free=false; tow=null; if(man){ man.alive(false); man.face(-1); man.el.style.zIndex=''; }
+        B.g=.2; B.sp=.07; B.head=0; B.a1=2; B.a2=14; B.b1=6; B.b2=12; B.walk=1;
 
         if(p.how==='push'){                              // the heavy one: a shove, a breath, a shove
-          B.x=W+m+S*.4; B.hip=.84; B.lean=34; B.head=-20; B.len=.34; B.lift=.05; V.y=0; V.r=0;
-          hands=function(){ var x=V.x+m/2, y=H-S*.56; return [[x,y],[x,y-S*.1]]; };
-          X=B.x; m=B.x-(x0+w*k+S*.4);
-          yield walk(X-m,1.25,function(){ V.x=B.x-S*.4-w*k/2; },function(t){ var n=Math.max(2,Math.round(m/(S*.8))); return t-Math.sin(2*Math.PI*n*t)/(2*Math.PI*n)*.92; });
-          V.x=x0+w/2;
+          B.x=W+m+S*.42; B.hip=.86; B.lean=34; B.head=-20; B.len=.3; B.lift=.04; V.y=0; V.r=0;
+          hands=function(){ var x=V.x+m/2, y=H-S*.6; return [[x+1,y],[x+1,y-S*.09]]; };
+          X=B.x; f=X-(x0+m+S*.42);
+          yield walk(X-f,1.15,function(){ V.x=B.x-S*.42-m/2; },function(t){ var n=Math.max(2,Math.round(f/(S*.8))); return t-Math.sin(2*Math.PI*n*t)/(2*Math.PI*n)*.9; });
+          V.x=x0+m/2;
           if(want!==cur) return;
-          yield move(260,{lean:14,head:14,walk:0,hip:.9});                       // that was heavy
-          yield move(420,{lean:20,head:26});
+          yield move(260,{lean:16,head:10,walk:0,hip:.92});
+          yield move(480,{lean:22,head:26});             // that was heavy
           hands=null;
-          yield move(300,{lean:-3,head:-4,hip:.98});
+          yield move(320,{lean:-2,head:-4,hip:.985});
           return;
         }
         if(p.how==='rope'){                              // he is in front, the window follows
-          B.x=W+S*.2; B.hip=.86; B.lean=33; B.head=-14; B.len=.36; B.lift=.06; V.y=0; V.r=0;
-          var gap=S*1.05; hands=function(){ return [[B.x-S*.12,H-S*.66],[B.x-S*.02,H-S*.6]]; };
-          tow=function(path,h){ var a=h[1], b=[V.x-w*k/2+3,H-S*.42], c=[(a[0]+b[0])/2,(a[1]+b[1])/2+3]; path.setAttribute('d','M'+a+'Q'+c+' '+b); };
-          yield walk(x0-gap,1.75,function(){ V.x=B.x+gap+w*k/2; },function(t){ return t; });
+          B.x=W+S*.2; B.hip=.88; B.lean=33; B.head=-14; B.len=.31; B.lift=.045; V.y=0; V.r=0;
+          var gap=S*1.05; hands=function(){ return [[B.x-S*.06,H-S*.62],[B.x-S*.0,H-S*.56]]; };
+          tow=function(path,h){ var a=h[1], b=[V.x-m/2+3,H-S*.42], c=[(a[0]+b[0])/2,(a[1]+b[1])/2+3]; path.setAttribute('d','M'+a+'Q'+c+' '+b); };
+          yield walk(x0-gap,1.7,function(){ V.x=B.x+gap+m/2; });
           yield move(200,{walk:0,lean:16,head:0});
           tow=null; hands=null;
-          yield move(260,{lean:-2,hip:.98});
+          yield move(260,{lean:-2,hip:.985});
           if(want!==cur) return;
-          if(man) man.face(1);                           // round behind it, back to his side
-          yield walk(x0+m+S*.34,2.1,null,soft,{walk:1,lean:4,hip:.96,len:.46});
+          if(man){ man.el.style.zIndex=-1; man.face(1); }                           // round behind it, back to his side
+          yield walk(end,2.1,null,soft,{walk:1,lean:4,hip:.96,len:.34});
           yield move(120,{walk:0});
-          if(man) man.face(-1);
+          if(man){ man.el.style.zIndex=''; man.face(-1); }
           yield move(200,{});
           return;
         }
 
         // over his head, on his back, on tiptoe, late, or under his arm: he is under it, and it moves with his steps
-        hold=S*o.hold; B.hip=o.hip; B.lean=o.lean; B.len=o.len; B.lift=o.lift; B.x=W+m/2+S*.1; hands=under((o.dx||0)*S);
-        var bob=function(){ V.x=B.x; V.y=hold+S*.018*Math.cos(2*Math.PI*B.g-.7); V.r=o.sway*Math.sin(Math.PI*B.g-.8); };
-        yield walk(end+S*.5,o.v,bob);
+        B.hip=o.hip; B.lean=o.lean; B.head=o.head; B.len=o.len; B.lift=o.lift; B.x=W+m/2+S*.1; hands=under(0);
+        var hold=function(){ return o.hold?S*o.hold:top(); }, bob=function(){ V.x=B.x; V.y=hold(); V.r=o.sway*Math.sin(Math.PI*B.g-.8); };
+        yield walk(end+S*.45,o.v,bob);
         if(want!==cur) return;                           // you are ahead of him: he does not even stop
-        yield walk(end,o.v*.62,bob,out);
-        yield move(150,{walk:0,hip:o.hip-.05});          // he stops. It does not, quite
-        yield* down(o,m,end,hold);
-      }
-      // forward and down: its front corner first, then he lets the rest after it
-      function* down(o,m,end,hold){
-        var slow=o.low||1, xl=V.x-m/2, t=k0(o);
-        yield move(430*slow,{x:end,lean:o.lean+8,hip:.93},function(e){ var x=xl+(x0-xl)*e; tilt(x,hold*(1-into(e)),Math.min(B.x-S*.1,x+m-3),hold); },soft);
-        yield move(360*slow,{lean:44,hip:.6,head:-16,sp:.12},function(e){ tilt(x0,0,x0+m-3,hold*(1-e)+1); },t);
-        V.r=0; V.y=0; V.x=x0+m/2; if(slow===1){ V.vs=-15; V.sw=0; }
-        yield move(110,{});
+        yield walk(end+S*.1,o.v*.66,bob,out);
+        // forward and down: its front corner first, then he lets the rest after it
+        var slow=o.low||1, xl=V.x-m/2, y0=V.y, r0=V.r;
+        yield move(130,{walk:0,hip:o.hip-.05},function(e){ V.y=hold(); V.r=r0*(1-e); });
+        y0=V.y;
+        yield move(430*slow,{x:end,lean:(o.lean+6),hip:.92,head:0},function(e){ var x=xl+(x0-xl)*e; tilt(x,y0*(1-into(e)),Math.min(B.x-S*.1,x+m-3),hold()); });
+        var y1=hold();
+        yield move(400*slow,{lean:72,hip:.5,head:-34,sp:.13},function(e){ tilt(x0,0,x0+m-3,y1*(1-e)+1); },o.low?soft:function(k){ return k*k*(1.6-.6*k); });
+        V.r=0; V.y=0; V.x=x0+m/2; if(slow===1) V.vs=-14;
+        yield move(130,{});
         hands=null;
-        yield move(330,{lean:-3,hip:.985,head:0,sp:.05,a1:8,a2:20,b1:2,b2:16});
+        yield move(360,{lean:-2,hip:.985,head:0,sp:.05});
       }
-      function k0(o){ return o.low?soft:into; }
 
       // ---- down it is. He wipes his hands, shows it, leans on it, waits
       function* settle(){
-        yield own(900,function(){ man.pose('stand',160); man.play('dust'); },'cut');
+        var right=V.x+w*V.k/2;
+        yield own(1150,function(){ man.play('dust'); },'cut');
         yield own(1500,function(){ man.pose('point',260); },'cut');
-        yield own(1e9,function(){ man.pose('lean',420); },'wait');
+        yield own(1e9,function(){ man.face(1); man.place(right+S*.125,H,380); man.pose('lean',420); },'wait');
       }
 
       // ---- away with it: a sigh, under it, up, and off to the left
       function* go(){
-        var k=V.k, m=w*k, hold=S*1.13, xl=V.x-m/2, at=xl+m+S*.22;
-        tow=null; B.x=at; B.walk=0; B.lean=2; B.head=0; B.hip=.985; B.sp=.07; B.a1=6; B.a2=16; B.b1=-2; B.b2=12;
-        yield mine(180);
-        yield move(260,{lean:7,head:20,hip:.95},null,out);                        // well
+        var m=w*V.k, xl=V.x-m/2, at=xl+m+S*REST, y1;
+        tow=null; hands=null; B.x=at; B.walk=0; B.lean=2; B.head=0; B.hip=.985; B.sp=.06; B.a1=2; B.a2=14; B.b1=6; B.b2=12;
+        yield mine(200);
+        yield move(300,{lean:8,head:22,hip:.95,a1:10,b1:14},null,out);             // well
         tx.classList.add('z-off');
-        yield move(240,{lean:46,head:-14,hip:.6,sp:.12});
+        yield move(280,{lean:72,head:-34,hip:.5,sp:.13});
         hands=under(S*.1);
-        yield move(120,{hip:.57});
-        yield move(360,{lean:4,head:-6,hip:.92},function(e){ tilt(xl,0,xl+m-3,1+(hold-1)*e); });
-        B.len=.36; B.lift=.07; hands=under(0);
-        yield walk(xl+m/2,2.1,function(t){ tilt(xl,hold*soft(t),B.x+S*.02,hold); },soft,{walk:1,hip:.89,lean:7});
-        var g0=B.g; V.r=0;
-        yield walk(-m/2-S*.7,2.5,function(){ V.x=B.x; V.y=hold+S*.018*Math.cos(2*Math.PI*B.g-.7); V.r=1.1*Math.sin(Math.PI*(B.g-g0)); },function(t){ return t*(.55+.45*t); },{len:.44});
+        yield move(130,{hip:.47});
+        yield move(400,{lean:4,head:0,hip:.92,sp:.08},function(e){ tilt(xl,0,xl+m-3,1+(top()-1)*e); });
+        B.len=.3; B.lift=.05; hands=under(0);
+        yield walk(xl+m/2,1.8,function(t){ y1=top(); tilt(xl,y1*soft(t),Math.min(B.x+S*.02,xl+m-3),y1); },soft,{walk:1,hip:.89,lean:7,head:8});
+        var g0=B.g;
+        yield walk(-m/2-S*.7,2.2,function(){ V.x=B.x; V.y=top(); V.r=1.1*Math.sin(Math.PI*(B.g-g0)); },function(t){ return t*(.6+.4*t); },{len:.36});
       }
 
       function* play(){
         for(;;){
           yield* come();
           if(want===cur){ yield* settle(); yield* go(); }
-          else if(V.x>-w*V.k/2){ var o=HOW[SHOW[cur].how]||HOW.over, y=V.y, off=V.x-B.x; yield walk(-w-S,3.2,function(){ V.x=B.x+off; V.y=y; },line,{walk:1}); }
+          else if(V.x>-w*V.k/2){ yield* away(); }
           put(el); cur=want; yield [140,function(){}];
         }
       }
+      // you asked for another one while he was still bringing this one: he just carries on, out on the other side
+      function* away(){ var y=V.y, off=V.x-B.x; if(man) man.face(-1); yield walk(-w-S,2.6,function(){ V.x=B.x+off; V.y=y; },line,{walk:1}); }
       function put(e){ if(!e) return; e.classList.remove('on'); Covers.hold(e.querySelector('.win'),true); }
 
       // ---- the words under the line
@@ -262,7 +269,7 @@
       // without motion, or without him: the window stands there, and so does he
       function still(){
         var p=SHOW[cur]; el=wins[cur]; V.k=p.k||1; V.x=x0+w*V.k/2; V.y=V.r=V.sw=0; free=true; el.classList.add('on'); Covers.hold(el.querySelector('.win'),false); say(cur); draw();
-        if(man){ man.face(-1); man.place(x0+w*V.k+S*.3,H); man.pose('lean',0); }
+        if(man){ man.face(1); man.place(x0+w*V.k+S*.125,H); man.pose('lean',0); hang(); }
       }
 
       // ---- what you can do
@@ -285,11 +292,14 @@
       // ---- beginnings
       Site.wire(R); measure();
       wins.forEach(function(e){ Covers.hold(e.querySelector('.win'),true); });
-      if(window.Man&&Man.mount) man=Man.mount(floor,{x:-200,y:H,size:S,dir:-1,pose:'stand'});
+      if(window.Man&&Man.mount){
+        man=Man.mount(floor,{x:-200,y:H,size:S,dir:-1,pose:'stand'});
+        var tick=man._tick; man._tick=function(n,odd){ var r=tick(n,odd); hang(); return r; };      // the window moves in the very moment he does
+      }
       if(quiet||!man) still();
 
       return {frame:frame,
-        size:function(){ measure(); if(man&&man.size) man.size(S); if(begun&&now&&now[2]){ V.x=x0+w*V.k/2; B.x=x0+w*V.k+S*.3; if(man) man.place(B.x,H); draw(); } else if(quiet||!man) still(); },
+        size:function(){ measure(); if(man) man.resize(S); if(begun&&now&&now[2]){ V.x=x0+w*V.k/2; B.x=x0+w*V.k+S*.3; if(man) man.place(B.x,H); draw(); } else if(quiet||!man) still(); },
         kill:function(){ gone=true; timers.forEach(clearTimeout); R.removeEventListener('click',onClick); q('.z-a').removeEventListener('touchstart',onStart); q('.z-a').removeEventListener('touchend',onEnd); document.removeEventListener('keydown',onKey); if(man) man.kill(); }};
     }
   };
