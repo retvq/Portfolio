@@ -83,7 +83,7 @@
 .ss-1{--x:24px;--w:calc(var(--c) - 74px);margin-top:118px}
 .ss-2{--x:calc(.27*var(--c));--w:calc(.73*var(--c) - 28px)}
 .ss-3{--x:calc(.27*var(--c) - 21px);--w:calc(.73*var(--c) - 3px);margin-top:40px}
-.ss-4{--x:calc(.27*var(--c) - 42px);--w:calc(.73*var(--c) - 30px)}.ss-4 .ss-t{margin-right:-48px}
+.ss-4{--x:calc(.27*var(--c) - 42px);--w:calc(.73*var(--c) - 30px)}.ss-4 .ss-t{margin-right:22px}                     /* here he goes down past the end of the words */
 .ss-5{--x:24px;--w:calc(var(--c) - 74px);margin-top:40px}
 .ss-6{--x:calc(.23*var(--c) - 12px);--w:calc(.77*var(--c) - 16px)}
 .ss-7{--x:calc(.23*var(--c) - 21px);--w:calc(.77*var(--c) - 3px)}
@@ -103,9 +103,9 @@
   .ss-ic{width:46px;height:46px}.ss-fr .ss-ic{right:78px}.ss-fl .ss-ic{left:78px}
   .ss-fl.ss-big .ss-on{padding-left:112px}
   .ss-fr.ss-sm .ss-on,.ss-fr.ss-sm .ss-t{padding-left:40px}.ss-fr.ss-sm .ss-t{margin-right:60px}
-  .ss-fl.ss-sm .ss-on{padding-left:140px}.ss-fl.ss-sm .ss-t{padding-left:78px}
+  .ss-fl.ss-sm .ss-on{padding-left:140px}.ss-fl.ss-sm .ss-t{padding-left:78px;margin-right:36px}
   .body-s .ss-t p{font-size:17px}.body-s .ss-s{font-size:16px}
-  .ss-1{--x:100;--w:490;--y:470px}.ss-2{--x:670;--w:320;--y:540px}.ss-3{--x:951;--w:389;--y:760px}.ss-4{--x:520;--w:470;--y:1000px;margin-right:0}
+  .ss-1{--x:100;--w:490;--y:470px}.ss-2{--x:670;--w:320;--y:540px}.ss-3{--x:951;--w:389;--y:760px}.ss-4{--x:520;--w:470;--y:1000px}
   .ss-5{--x:100;--w:450;--y:1220px}.ss-6{--x:630;--w:360;--y:1290px}.ss-7{--x:951;--w:389;--y:1530px}.ss-8{--x:590;--w:400;--y:1900px}
   .ss-end{position:absolute;left:calc(100*var(--u));bottom:0;padding:0 0 30vh}
   .body-s .ss-x{font-size:17px;max-width:25em;margin-bottom:110px}
