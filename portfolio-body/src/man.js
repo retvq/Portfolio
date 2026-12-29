@@ -314,95 +314,164 @@ window.Man=(function(){
     laptop:'<path d="M-8 -9.6Q-8 -11 -6.6 -11H8Q9.4 -11 9.4 -9.6V-.2Q9.4 1.2 8 1.2H-6.6Q-8 1.2 -8 -.2Z" fill="'+STEEL+'" '+L0+'/>'
   };
 
+  // ---------- the ground under a step. Asked the other way round (how far has he come, so where are his legs), the foot that is down never slips
+  function touch(r){ var T=r[7], F=r[9]; return THIGH*sin(T)+SHIN*sin(T-r[8])+(F<0?7.6*cos(F)-7.6:3-3*cos(F))+SOLE*sin(F); }      // where the near foot meets the ground
+  var SOIL={};
+  function soil(kind){
+    if(SOIL[kind]) return SOIL[kind];
+    var N=48, t=[0], i, a, L;
+    if(kind==='run'){ a=touch(running(-.03))-touch(running(.15)); L=Math.max(60,a/.18); return SOIL[kind]={half:L/2,mid:0,p:function(g){ return g/L; }}; }
+    a=touch(walking(0)); for(i=1;i<=N;i++) t.push(Math.max(t[i-1]+.05,a-touch(walking(i/N/2)))); L=t[N];
+    return SOIL[kind]={half:L,mid:t[N/2],p:function(g){ var h=Math.floor(g/L), r=g-h*L, i=1; while(i<N&&t[i]<r) i++; return h/2+(i-1+(r-t[i-1])/(t[i]-t[i-1]))/N/2; }};
+  }
+  var STAND=row(POSE.stand);
+  // how far two rows are apart, at the joint that moves most: the time to get from one to the other
+  function bones(r){
+    var S=[TORSO*sin(r[0]),-TORSO*cos(r[0])], o=[S], low=-1e9;
+    [[r[3],r[4]],[r[5],r[6]]].forEach(function(a){ o.push([S[0]+UP*sin(a[0])+FORE*sin(a[0]+a[1]),S[1]+UP*cos(a[0])+FORE*cos(a[0]+a[1])]); });
+    [[r[7],r[8],r[9]],[r[10],r[11],r[12]]].forEach(function(a){ var y=THIGH*cos(a[0])+SHIN*cos(a[0]-a[1])+SOLE*cos(a[2]); low=Math.max(low,y+3*sin(a[2]),y-7.6*sin(a[2])); o.push([THIGH*sin(a[0])+SHIN*sin(a[0]-a[1]),y]); });
+    var hx=r[16]*r[17]-r[15]*o[1][0], hy=-r[13]*low-r[14]*4.8-r[15]*o[1][1]+r[16]*r[18]-r[19]; o.push([0,0],[S[0]*1.45,S[1]*1.5]);
+    return o.map(function(p){ return [p[0]+hx,p[1]+hy]; });
+  }
+  function need(a,b){ var p=bones(a), q=bones(b), d=0, i; for(i=0;i<p.length;i++) d=Math.max(d,Math.hypot(p[i][0]-q[i][0],p[i][1]-q[i][1])); return d<2?60:90+d*6; }
+
   // ---------- one clock for all of them. It sleeps when nobody is in sight or nobody moves
   var men=[], raf=0, odd=0;
   function wake(){ if(!raf) raf=requestAnimationFrame(tick); }
   function tick(n){
     raf=0; odd++; var more=false;
     men.slice().forEach(function(m){ if(m._tick(n,odd)) more=true; });
-    if(more) raf=requestAnimationFrame(tick);
+    if(more) wake();
   }
 
   function mount(host,o){
     o=o||{};
     var size=o.size||72, svg=el('svg',{viewBox:'-100 -120 200 200',width:size*2,height:size*2,'class':'man','aria-hidden':'true',focusable:'false'},host), D=draw(svg);
-    var X=o.x||0, Y=o.y||0, dir=o.dir||1, turn=dir, now=named(o.pose||'stand'), name=o.pose||'stand';
-    var from=null, t0=0, T=0, goal=null, order=0, done=null, move=null, life=o.alive!==false&&!quiet, seen=true, dead=false;
-    var gaze=null, reach=null, prop=null, gx=0, gy=0, gz=0, still=0, last=0, blink=1e9, glance=1e9, yawTo=0, joints={}, sw=0, swv=0, hl=0, hlv=0, px=X, py=Y, vx=0, vy=0, pvx=0, dirty=true;
-    var io=window.IntersectionObserver?new IntersectionObserver(function(l){ seen=l[l.length-1].isIntersecting; if(seen){ last=0; wake(); } },{rootMargin:'60px'}):null;
+    var X=o.x||0, Y=o.y||0, dir=o.dir===-1?-1:1, turn=dir, now, name=o.pose||'stand';
+    var from=null, t0=0, T=0, goal=null, done=null, cur=null, move=null, life=o.alive!==false&&!quiet, seen=true, dead=false;
+    var gaze=null, prop=null, glide=null, gx=0, gy=0, last=0, blink=1e9, glance=1e9, yawTo=0, joints={}, sw=0, swv=0, hl=0, hlv=0, px=X, py=null, pvx=0, dirty=true, stale=true, settle=false;
+    var way=dir, ext=null, gone=0, amp=1, w=0, aim=null, grip={near:{k:0,ox:0,oy:0},far:{k:0,ox:0,oy:0}}, holds=false;
+    var io=window.IntersectionObserver?new IntersectionObserver(function(l){ seen=l[l.length-1].isIntersecting; if(seen){ last=0; dirty=true; wake(); } },{rootMargin:'60px'}):null;
 
+    function touched(){ dirty=stale=true; wake(); }
+    function answer(b){ if(done){ var d=done; done=null; d(b); } }
     // an order ends the one before it; the promise of that one says false
-    function begin(ms){ order++; if(done){ var d=done; done=null; d(false); } move=null; from=now.slice(); t0=0; T=quiet?0:ms; dirty=true; wake(); }
-    function promise(f){ return new Promise(function(r){ done=r; if(f) f(); }); }
-    function finish(){ if(done){ var d=done; done=null; d(true); } }
-    function rest(){ var s=name; return LOOP[s]&&!quiet?LOOP[s]:life&&s==='stand'?LOOP.idle:life&&s==='sit'?LOOP.swing:null; }
+    function begin(ms){ answer(false); move=null; aim=null; from=now.slice(); t0=0; T=quiet?0:ms; touched(); }
+    function promise(){ return cur=new Promise(function(r){ if(dead) r(false); else done=r; }); }
+    function finish(){ answer(true); }
+    function first(s){ return typeof s!=='string'||POSE[s]?named(s):LOOP[s]?LOOP[s](0):ONCE[s]?at(ONCE[s],1):named(s); }
+    function rest(){ return quiet||typeof name!=='string'?null:LOOP[name]?LOOP[name]:!life?null:name==='stand'?LOOP.idle:name==='sit'?LOOP.swing:null; }
+    function settleIn(r,ms){ goal=rest()||function(){ return r; }; from=now.slice(); t0=0; T=quiet?0:ms; }
 
     var M={
       el:svg, get at(){ return {x:X,y:Y,dir:dir,pose:name}; }, get size(){ return size; }, get busy(){ return !!done; },
       place:function(x,y,ms){
-        if(ms&&!quiet){ var x0=X, y0=Y, s=0; gz=function(n){ s=s||n; var k=Math.min(1,(n-s)/ms), e=soft(k); X=mix(x0,x,e); Y=mix(y0,y,e); if(k>=1) gz=0; }; }
-        else { X=x; Y=y; gz=0; }
-        dirty=true; wake(); return M;
+        x=x==null?X:+x; y=y==null?Y:+y;
+        if(ms&&!quiet) glide={x0:X,y0:Y,x:x,y:y,ms:ms,t:0};
+        else { if(Math.hypot(x-X,y-Y)>size){ px=x; py=null; } X=x; Y=y; glide=null; }
+        touched(); return M;
       },
-      pose:function(p,ms){ begin(ms==null?340:ms); name=typeof p==='string'?p:'own'; var r=named(p), l=rest(); goal=l&&ms!==0?function(t){ return l(t); }:function(){ return r; }; if(ms===0){ now=r.slice(); T=0; } return promise(); },
+      pose:function(p,ms){
+        if(typeof p==='string'&&!POSE[p]&&(LOOP[p]||ONCE[p])) return M.play(p,ms==null?{}:{into:ms});
+        var r=named(p), s=typeof p==='string'?p:'own';
+        if(ms!==0&&!move&&cur&&s===name&&s!=='own') return cur;      // he is there, or on his way
+        begin(0); name=s;
+        if(ms===0||quiet){ now=r.slice(); settleIn(r,600); promise(); finish(); return cur; }
+        settleIn(r,ms==null?Math.max(340,Math.min(620,need(now,r))):ms); return promise();
+      },
       play:function(c,q){
         q=q||{};
-        if(LOOP[c]){ begin(q.ms==null?300:q.ms); name=c; var l=LOOP[c], first=l(0); goal=quiet?function(){ return first; }:l; return promise(); }
-        var k=ONCE[c]; if(!k) return M.pose('stand');
-        var end=k[k.length-1][1];
-        if(quiet){ return M.pose(end,0); }
-        begin(q.into==null?140:q.into); name=c; var len=(q.ms||k[0])/1000;
-        goal=function(t){ return at(k,t/len); };
-        move=function(n,t){ if(t>=len){ name=typeof end==='string'?end:'own'; var l=rest(), e=named(end); from=now.slice(); t0=n; T=l?420:0; goal=l||function(){ return e; }; move=null; finish(); } };
+        if(LOOP[c]){
+          if(name===c&&!move&&cur) return cur;
+          var l=LOOP[c], f=l(0), ms=q.into==null?q.ms:q.into; begin(0); name=c; if(quiet) now=f; settleIn(f,ms==null?Math.max(300,Math.min(620,need(now,f))):ms); return promise();
+        }
+        var k=ONCE[c]; if(!k) return M.pose(POSE[c]?c:'stand',q.ms);
+        var end=k[k.length-1][1], start=named(k[1][1]);
+        if(quiet) return M.pose(end,0);
+        var into=q.into==null?Math.max(140,Math.min(420,need(now,start))):q.into, lead=Math.max(0,into-140)/1000, len=(q.ms||k[0])/1000;
+        begin(into); name=c;
+        goal=function(t){ return at(k,Math.max(0,t-lead)/len); };
+        move=function(n,t){
+          if(t<len+lead) return;
+          if(q.loop){ t0=n; from=now.slice(); T=lead=0; return; }
+          move=null; name=typeof end==='string'?end:'own'; settleIn(named(end),rest()?420:0); t0=n; finish();
+        };
         return promise();
       },
-      walk:function(x,q){ return go(x,(q&&q.speed)||size*1.05,walking,STEP,q); },
-      run:function(x,q){ return go(x,(q&&q.speed)||size*3.1,running,RUN,q); },
+      walk:function(x,q){ return go(x,(q&&q.speed)||size*1.05,'walk',q); },
+      run:function(x,q){ return go(x,(q&&q.speed)||size*3.1,'run',q); },
       stride:function(d){
-        if(M._d!=null&&Math.abs(d-M._d)>.4) M.face(d>M._d?1:-1); M._d=d;
-        if(name!=='stride'){ begin(120); name='stride'; }
-        var p=d/(STEP*size/100)*dir; goal=function(){ return walking(p); }; dirty=true; wake(); return M;
+        var S=soil('walk'), s=size/100, by;
+        if(name!=='stride'){ by=move&&(name==='walk'||name==='run'); begin(Math.max(120,Math.min(260,need(now,walking(S.p(S.mid)))))); name='stride'; if(!by) gone=S.mid; way=dir; ext=M._d=d; }
+        by=d-M._d; M._d=d;
+        if((d-ext)*way>0) ext=d; else if((ext-d)*way>size*.09){ way=-way; ext=d; }      // a small step back is only a step back
+        if(dir!==way&&ext===d&&by) M.face(way);
+        by=by*dir/s; gone+=Math.abs(by)>S.half*.26?S.half*.26*(by>0?1:-1):by;                   // faster than legs can go: they do what they can
+        var r=walking(S.p(gone)); goal=function(){ return r; }; if(quiet) now=r; touched(); return M;
       },
       scrub:function(c,k){
-        if(name!=='scrub:'+c){ begin(120); name='scrub:'+c; }
         var r=ONCE[c]?at(ONCE[c],k):LOOP[c]?c==='walk'?walking(k):c==='run'?running(k):c==='climbing'?climbs(Math.sin(k*2*Math.PI)):LOOP[c](k):named(c);
-        goal=function(){ return r; }; dirty=true; wake(); return M;
+        if(name!=='scrub:'+c){ begin(Math.max(120,Math.min(360,need(now,r)))); name='scrub:'+c; }
+        goal=function(){ return r; }; if(quiet) now=r; touched(); return M;
       },
-      face:function(d){ if(d&&d!==dir){ dir=d>0?1:-1; if(quiet) turn=dir; dirty=true; wake(); } return M; },
+      face:function(d){ d=d>0?1:d<0?-1:0; if(d&&d!==dir){ dir=d; if(quiet) turn=dir; touched(); } return M; },
       look:function(x,y){ gaze=x==null?null:[x,y]; dirty=true; wake(); return M; },
-      reach:function(r){ reach=r||null; dirty=true; wake(); return M; },
-      prop:function(p){ prop=p||null; D.prop.innerHTML=prop?PROP[prop]||'':''; dirty=true; wake(); return M; },
-      hand:function(far){ var h=joints[far?'far':'near']||[0,0]; return px2(h); },
-      tip:function(){ return px2(joints.tip||[0,0]); },                 // the middle of the paint roller, in host
-      point:function(j){ return px2(joints[j]||[0,0]); },               // 'head', 'hip', 'shoulder', 'foot', 'foot2'
-      alive:function(b){ life=b&&!quiet; if(name==='stand'||name==='sit') M.pose(name); return M; },
+      reach:function(r){
+        ['near','far'].forEach(function(j){
+          var g=grip[j], p=r&&r[j]; g.flip=r&&(j==='near'?r.flip:r.flip2);
+          if(p&&g.p&&g.k>0){ var dx=g.p[0]-p[0], dy=g.p[1]-p[1]; if(Math.hypot(dx,dy)>size*.16&&!quiet){ g.ox+=dx; g.oy+=dy; } }
+          if(p) g.p=[p[0],p[1]]; g.on=!!p; if(quiet) g.k=p?1:0;
+        });
+        touched(); return M;
+      },
+      prop:function(p){ p=p||null; if(p!==prop){ prop=p; D.prop.innerHTML=prop?PROP[prop]||'':''; touched(); } return M; },
+      hand:function(far){ return px2(far?'far':'near'); },
+      tip:function(){ return px2('tip'); },                             // the middle of the paint roller, in host
+      point:function(j){ return px2(j); },                              // 'head', 'hip', 'shoulder', 'foot', 'foot2'
+      alive:function(b){
+        b=!!b&&!quiet; if(b===life) return M; life=b; blink=glance=1e9; yawTo=0;
+        if((name==='stand'||name==='sit')&&!move) settleIn(first(name),340);
+        dirty=true; wake(); return M;
+      },
       wait:function(ms){ return new Promise(function(r){ setTimeout(function(){ r(!dead); },quiet?0:ms); }); },
-      resize:function(s){ size=s; svg.setAttribute('width',s*2); svg.setAttribute('height',s*2); dirty=true; wake(); return M; },
-      kill:function(){ if(dead) return; dead=true; if(io) io.disconnect(); men.splice(men.indexOf(M),1); if(done){ var d=done; done=null; d(false); } svg.remove(); }
+      resize:function(s){ if(s>0&&s!==size){ size=s; svg.setAttribute('width',s*2); svg.setAttribute('height',s*2); px=X; py=null; touched(); } return M; },
+      kill:function(){ if(dead) return; dead=true; if(io) io.disconnect(); men.splice(men.indexOf(M),1); move=glide=null; answer(false); svg.remove(); }
     };
-    function px2(h){ return [X+h[0]*turn*size/100,Y+h[1]*size/100]; }
-    function go(x,v,cycle,len,q){
-      if(quiet){ M.place(x,Y); return M.pose('stand',0); }
-      if(Math.abs(x-X)<1) return M.pose('stand');
-      M.face(x>X?1:-1); begin(180); name=cycle===running?'run':'walk';
-      var u=0, w=0, L=len*size/100, s=x>X?1:-1, lp=0;
-      goal=function(){ return cycle(u/L+.12); };
-      move=function(n){                                      // gets going, slows down at the end
-        var dt=Math.min(.05,lp?(n-lp)/1000:0); lp=n; var left=Math.abs(x-X); w=Math.min(v,w+v*dt*5,Math.max(v*.34,left*4.4));
-        var d=Math.min(left,w*dt); X+=d*s; u+=d;
-        if(left-d<.3){ X=x; name=q&&q.end||'stand'; from=now.slice(); t0=n; T=260; var l=rest(), r=named(name); goal=l||function(){ return r; }; move=null; finish(); }
+    // the drawing is squeezed a little in a turn, his joints all the way: so he turns round like a body and not like a card
+    function wide(){ return (turn<0?-1:1)*(.55+.45*Math.abs(turn)); }
+    function px2(j){ if(stale&&!dead) paint(last,0); var h=joints[j]||[0,0]; return [X+h[0]*wide()*size/100,Y+h[1]*size/100]; }
+    function go(x,v,kind,q){
+      var end=q&&q.end||'stand', S=soil(kind), s=size/100, on=move&&(name==='walk'||name==='run');
+      if(glide){ if(glide.y===Y) glide=null; else glide.x0=glide.x=null; }
+      if(!isFinite(x)) x=X;
+      if(quiet||Math.abs(x-X)<1){ X=x; touched(); return M.pose(end,quiet?0:null); }
+      if(on&&name===kind&&aim===x) return cur;
+      var speed=on&&(x>X)===(dir>0)?w:0;
+      begin(on?160:200); name=kind; aim=x; w=speed; if(!on) gone=S.mid; M.face(x>X?1:-1);
+      // whole steps, so that he comes to a stop with his legs together
+      var D=Math.abs(x-X)/s, r0=kind==='run'?D:((S.mid-gone)%S.half+S.half)%S.half, r=kind==='run'?D:r0+Math.max(0,Math.round((D-r0)/S.half))*S.half;
+      if(r<S.half*.5) r+=S.half; if(D/r>1.12) r+=S.half; amp=D/r;
+      if(kind==='run') amp=1;
+      goal=function(){ var p=S.p(gone), g=kind==='run'?running(p):walking(p); return Math.abs(amp-1)<.01?g:blend(STAND,g,amp); };
+      move=function(n,t,dt){                                 // gets going, slows down at the end
+        var left=x-X, d; if(left*dir<0){ M.face(-dir); w=0; } left=Math.abs(left);
+        if(turn*dir<.2){ w=0; return; }                       // first he turns round
+        w=Math.min(v,w+v*dt*5,Math.max(v*.34,left*4.4)); d=Math.min(left,w*dt); X+=d*dir; gone+=d/(size/100)/amp;
+        if(left-d<.3){ X=x; move=null; aim=null; name=end; settleIn(first(end),Math.max(260,Math.min(480,need(now,first(end))))); t0=n; finish(); }
       };
       return promise();
     }
 
     M._tick=function(n,odd){
-      if(dead) return false; if(!seen&&!done&&!gz) return false;
-      var dt=last?Math.min(.05,(n-last)/1000):.016;
-      var calm=!move&&!gz&&!done&&T&&n-t0>T+60&&!dirty; if(calm&&odd%2) return true; last=n;
+      if(dead) return false;
+      var work=!!move||!!glide||(!!done&&!LOOP[name]);
+      if(!seen&&!work){ if(dirty) put0(); return false; }                      // out of sight: only his place is kept
+      var dt=last?Math.max(.001,Math.min(.05,(n-last)/1000)):.016;
+      if(!work&&!dirty&&turn===dir&&!holds&&T&&t0&&n-t0>T+60&&odd%2) return true; last=n;      // at rest every other frame will do
       if(!t0) t0=n;
-      if(gz) gz(n);
-      var t=(n-t0)/1000; if(move) move(n,t); t=(n-t0)/1000;
-      var k=T?Math.min(1,(n-t0)/T):1, g=goal?goal(t):now; now=k<1&&from?blend(from,g,ease(k)):g.slice?g.slice():g;
+      if(glide){ var gl=glide, gk; gl.t=gl.t||n; gk=Math.min(1,(n-gl.t)/gl.ms); if(gl.x!=null) X=mix(gl.x0,gl.x,soft(gk)); Y=mix(gl.y0,gl.y,soft(gk)); if(gk>=1) glide=null; }
+      if(move) move(n,(n-t0)/1000,dt);
+      var t=(n-t0)/1000, k=T?Math.min(1,(n-t0)/T):1, g=goal(t); now=k<1&&from?blend(from,g,ease(k)):g.slice();
       if(k>=1&&!move&&done&&!LOOP[name]) finish();
       // small life
       if(life){
@@ -410,45 +479,60 @@ window.Man=(function(){
         if(n>blink+120) blink=n+1700+Math.random()*3600;
         if(n>glance){ yawTo=yawTo?0:-(.5+Math.random()*1.1); glance=n+(yawTo?900:3200)+Math.random()*2200; }
       }
-      if(turn!==dir){ turn+=(dir>0?1:-1)*dt*9; if((dir>0&&turn>dir)||(dir<0&&turn<dir)) turn=dir; }
+      if(turn!==dir){ var an=Math.acos(turn)+(dir>0?-1:1)*dt*12.5; turn=an<=0?1:an>=Math.PI?-1:Math.cos(an); }
+      holds=false; ['near','far'].forEach(function(j){                         // the hands go to what they hold, and back
+        var h=grip[j], to=h.on?1:0; if(h.k!==to){ h.k=h.on?Math.min(1,h.k+dt*5):Math.max(0,h.k-dt*5); holds=true; }
+        if(h.ox||h.oy){ h.ox*=Math.exp(-dt*16); h.oy*=Math.exp(-dt*16); if(Math.hypot(h.ox,h.oy)<.25) h.ox=h.oy=0; holds=true; }
+      });
       paint(n,dt); dirty=false;
       var springs=Math.abs(sw)+Math.abs(swv)*.1+Math.abs(hl)*2+Math.abs(hlv)*.2>.4;
-      return !quiet&&(life||k<1||!!move||!!gz||!!LOOP[name]||turn!==dir||springs)||!!gz||k<1;
+      return !!glide||k<1||!quiet&&(life||!!move||!!LOOP[name]||turn!==dir||springs||settle||holds);
     };
+    function put0(){ svg.style.transform='translate3d('+(X-size).toFixed(2)+'px,'+(Y-1.2*size).toFixed(2)+'px,0) scale(1)'; }
 
-    // two bones: from the shoulder to a point, the elbow in front or below
-    function solve(S,P,flip){
-      var dx=P[0]-S[0], dy=P[1]-S[1], d=Math.max(3,Math.min(UP+FORE-.05,Math.hypot(dx,dy))), b=Math.atan2(dx,dy)/R;
-      var a=Math.acos(Math.max(-1,Math.min(1,(UP*UP+d*d-FORE*FORE)/(2*UP*d))))/R, e=180-Math.acos(Math.max(-1,Math.min(1,(UP*UP+FORE*FORE-d*d)/(2*UP*FORE))))/R;
-      return flip?[b+a,-e]:[b-a,e];
+    // two bones: from the shoulder to a point, the elbow in front or below. If it is a bit too far the arm gets a bit longer
+    function solve(S,P,flip,side){
+      var dx=P[0]-S[0], dy=P[1]-S[1], d=Math.max(1.2,Math.hypot(dx,dy)), m=Math.max(1,Math.min(1.2,d/(UP+FORE-.02))), U=UP*m, F=FORE*m, e=Math.min(d,U+F), al=(U*U+e*e-F*F)/(2*e), up=Math.sqrt(Math.max(0,U*U-al*al))*(flip?-1:1)*side;
+      dx/=d; dy/=d; return {e:[S[0]+dx*al-dy*up,S[1]+dy*al+dx*up],h:[S[0]+dx*e,S[1]+dy*e]};
     }
     function paint(n,dt){
       var v={}, i; for(i=0;i<KEYS.length;i++) v[KEYS[i]]=now[i];
-      var s=size/100;
+      var s=size/100, big=Math.abs(wide()), thin=Math.abs(turn)/big;
       // legs and arms, first from the hip at 0,0
       function leg(T,K,F){ var kx=THIGH*sin(T), ky=THIGH*cos(T), a=T-K, ax=kx+SHIN*sin(a), ay=ky+SHIN*cos(a); return {k:[kx,ky],a:[ax,ay],f:F,low:Math.max(ay+SOLE*cos(F)+3*sin(F),ay+SOLE*cos(F)-7.6*sin(F))}; }
       var L=leg(v.t,v.k,v.f), L2=leg(v.t2,v.k2,v.f2), S=[TORSO*sin(v.lean),-TORSO*cos(v.lean)];
       function arm(U,E,off){ var ex=S[0]+off+UP*sin(U), ey=S[1]+UP*cos(U); return {e:[ex,ey],h:[ex+FORE*sin(U+E),ey+FORE*cos(U+E)],a:U+E}; }
       var A=arm(v.u,v.e,0), A2=arm(v.u2,v.e2,0);
       var hx=v.free*v.hx-v.hands*A.h[0], hy=-v.feet*Math.max(L.low,L2.low)-v.seat*4.8-v.hands*A.h[1]+v.free*v.hy-v.up;
-      function P(p){ return [p[0]+hx,p[1]+hy]; }
-      if(reach){                                             // hands on a point of the page
-        var toMe=function(p){ return [(p[0]-X)/s/(turn||.01)-hx,(p[1]-Y)/s-hy]; };
-        if(reach.near){ i=solve(S,toMe(reach.near),reach.flip); A=arm(i[0],i[1],0); }
-        if(reach.far){ i=solve(S,toMe(reach.far),reach.flip2); A2=arm(i[0],i[1],0); }
+      function P(p){ return [(p[0]+hx)*thin,p[1]+hy]; }
+      function hold(A,g){                                    // a hand on a point of the page. Solved as it is seen, so it holds in a turn too
+        if(!g.p||g.k<=0) return A;
+        var c=soft(g.k), me=Math.abs(turn)<.02?.02:Math.abs(turn), f=turn<0?-1:1, q=[(g.p[0]+g.ox-X)/s*f,(g.p[1]+g.oy-Y)/s], h=[(A.h[0]+hx)*me,A.h[1]+hy];
+        if(c<1) q=[mix(h[0],q[0],c),mix(h[1],q[1],c)];
+        var a=solve([(S[0]+hx)*me,S[1]+hy],q,g.flip,Math.max(.05,me)), e=[a.e[0]/me-hx,a.e[1]-hy]; h=[a.h[0]/me-hx,a.h[1]-hy];
+        if(c<1) e=[mix(A.e[0],e[0],c),mix(A.e[1],e[1],c)];
+        return {e:e,h:h,a:Math.atan2((h[0]-e[0])*me,h[1]-e[1])/R};
       }
+      A=hold(A,grip.near); A2=hold(A2,grip.far);
       var H=[0,0], sh=P(S), ha=v.lean*.55+v.head, c=[S[0]+4.6*sin(v.lean)+9.6*sin(ha),S[1]-4.6*cos(v.lean)-9.6*cos(ha)], hd=P(c);
       // where he looks
       var yaw=v.yaw, tilt=0;
       if(gaze){ var wx=(gaze[0]-X)/s*(turn<0?-1:1)-hd[0], wy=(gaze[1]-Y)/s-hd[1]; yaw=Math.max(-1,Math.min(1,wx/34)); tilt=Math.max(-1,Math.min(1,wy/90)); }
       else if(life&&(name==='stand'||name==='sit'||name==='swing'||name==='idle'||name==='sitback')) yaw+=yawTo;
-      gx+=(yaw-gx)*Math.min(1,dt*9); gy+=(tilt-gy)*Math.min(1,dt*9); if(quiet){ gx=yaw; gy=tilt; }
+      gx+=(yaw-gx)*Math.min(1,dt*9); gy+=(tilt-gy)*Math.min(1,dt*9); if(quiet){ gx=yaw; gy=tilt; } settle=Math.abs(yaw-gx)+Math.abs(tilt-gy)>.02;
       // the card and the hair lag behind
-      vx=(X-px)/dt/s; vy=(Y+hy*s-py)/dt/s; px=X; py=Y+hy*s; var ax=(vx-pvx); pvx=vx;
-      if(!quiet&&dt<.05){
-        swv+=(-sw*70-swv*5.2)*dt-Math.max(-60,Math.min(60,ax*turn))*.9; sw+=swv*dt; sw=Math.max(-70,Math.min(70,sw));
-        hlv+=((Math.max(-300,Math.min(300,-vy))*.018-hl)*190-hlv*15)*dt; hl+=hlv*dt; hl=Math.max(-6,Math.min(5,hl));
+      if(dt>0){
+        if(py==null){ px=X; py=Y+hy*s; pvx=0; }
+        var vx=(X-px)/dt/s, vy=(Y+hy*s-py)/dt/s, ax=vx-pvx; px=X; py=Y+hy*s; pvx=vx;
+        if(!quiet){
+          swv-=Math.max(-60,Math.min(60,ax*turn))*.9;
+          for(i=dt>.02?3:1, ax=dt/i;i>0;i--){
+            swv+=(-sw*70-swv*5.2)*ax; sw+=swv*ax; sw=Math.max(-70,Math.min(70,sw));
+            hlv+=((Math.max(-300,Math.min(300,-vy))*.018-hl)*190-hlv*15)*ax; hl+=hlv*ax; hl=Math.max(-6,Math.min(5,hl));
+          }
+        }
       }
+      stale=false;
       // ---- draw
       function put(e,p,a){ e.setAttribute('transform','translate('+f1(p[0])+' '+f1(p[1])+') rotate('+f1(a||0)+')'); }
       function lay(e,l){ for(var i=0;i<l.length;i++) l[i]=f1(l[i]); e.setAttribute('d',l.join(' ').replace(/^(\S+ \S+) /,'M$1'+(e===D.face?'C':'Q'))+'Z'); }
@@ -488,12 +572,11 @@ window.Man=(function(){
       if(lap){ put(D.lap,P([L.k[0]*.34,L.k[1]*.34-6.4]),0); }
       var pa=prop==='roller'?180-A.a:prop==='laptop'?-(A.a-20):0; put(D.prop,P(A.h),pa);
       joints={near:P(A.h),far:P(A2.h),head:hd,hip:P(H),shoulder:sh,foot:P(L.a),foot2:P(L2.a),tip:(function(){ var h=P(A.h), b=pa; return [h[0]+2.4*cos(b)+19.2*sin(b),h[1]+2.4*sin(b)-19.2*cos(b)]; })()};
-      svg.style.transform='translate3d('+(X-size).toFixed(2)+'px,'+(Y-1.2*size).toFixed(2)+'px,0) scale(1)';
-      D.g.setAttribute('transform','scale('+(Math.abs(turn)<.12?.12*(dir):turn).toFixed(3)+' 1)');
+      put0();
+      D.g.setAttribute('transform','scale('+wide().toFixed(3)+' 1)');
     }
     men.push(M); if(io) io.observe(svg);
-    if(rest()) M.pose(name,0); goal=rest()||goal||function(){ return now; };
-    paint(performance.now(),.016); wake();
+    now=first(name); settleIn(now,0); paint(performance.now(),.016); wake();
     return M;
   }
   return {mount:mount,poses:POSE,loops:LOOP,clips:ONCE,quiet:quiet};
