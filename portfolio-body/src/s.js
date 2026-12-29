@@ -1,13 +1,13 @@
 // Body s, "Send me".
 // Empty paper with eight thin lines, like ledges, and on each the name of one place. Everything is off. Tap a name, or anywhere near
 // a line, and the little man goes there on his own feet, plugs it in or gives it a kick, and it runs. It goes on running when he leaves.
-// Nobody taps? A dark place that has been in sight for two seconds is his next one anyway.
+// Nobody taps? Then he comes along with whoever scrolls and switches on what is dark, one place after the other.
 //
 //   PLACES   the ledges from top to bottom. He only ever goes from one to its neighbour, see hop()
 //            phone, wide: two letters. The end of the line that is kept free for him, and the end he leaves by on his way down (r or l)
 //            win: a window in a sky hangs from the line once it runs           ic: else a small drawing on the line, which he kicks
 //   G        the same places as numbers, measured from the page: x0, x1, y of the line and the spot where he stands to switch it on
-//   goal     where he has been sent. run() brings him there, one hop after the other. A new tap only changes the goal
+//   orders   where he has been sent, the nearest is his goal. run() brings him there, one hop after the other, and he switches on what he passes
 (function(){
 
   var PLACES=[
@@ -17,7 +17,7 @@
     {id:'devhack',ic:'flag',phone:'lr',wide:'rl',t:'Our college had no real hackathon, so three of us made one.'},
     {id:'crm',win:1,phone:'rr',wide:'rr',t:'I sat with their team first, then rebuilt the screen they sell with.'},
     {id:'rag',n:'Multi-modal<br>RAG',ic:'page',phone:'rl',wide:'lr',t:'Ask a PDF. It answers and shows you where it read that.'},
-    {id:'sih',n:'Smart India<br>Hackathon',win:1,phone:'ll',wide:'ll',t:'I came as a substitute and we won. Smart Agro Hackathon 2023 was my first.'},
+    {id:'sih',n:'Smart India<br>Hackathon',win:1,phone:'ll',wide:'ll',t:'I came as a substitute and we won. Smart Agro Hackathon 2023 was my first national win.'},
     {id:'',n:'L&amp;T Finance',ic:'check',phone:'ll',wide:'rr',t:'I’m on-site here now, for Utilitarian Labs. I like to sit next to the problem.'}
   ];
   var ON=['Nothing is on yet.','One is on.','Two are on.','Three are on.','Four are on.','Five are on.','Six are on.','Seven are on.','All eight are on.'];
@@ -55,7 +55,7 @@
 
     init:function(R){
       var box=R.querySelector('.ss'), L=[].slice.call(R.querySelectorAll('.ss-l')), rope=R.querySelector('.ss-rope'), quiet=Man.quiet, LAST=PLACES.length-1;
-      var G=[], here=0, goal=null, busy=false, dead=false, gen=0, sight=[], rested=0, scrolled=0, tapped=-1e9, met=false, hurry=false, alone=false, S=big()?90:66, Z=1, m, clock=0, wide=innerWidth;
+      var G=[], here=0, goal=null, orders=[], fresh=false, busy=false, dead=false, gen=0, sight=[], rested=0, scrolled=0, tapped=-1e9, met=false, hurry=false, alone=false, S=big()?90:66, Z=1, m, clock=0, wide=innerWidth;
       function big(){ return innerWidth>=1000; }
       function s(){ return S/100; }
 
@@ -80,7 +80,8 @@
       var STOP={};
       async function step(p){ var g=gen, r=await p; if(dead||g!==gen) throw STOP; return r; }
       function wait(ms){ return step(new Promise(function(r){ setTimeout(r,ms); })); }
-      function look(ms){ return wait(hurry?ms*.35:ms); }                 // a moment to think, shorter when there is a long way to go
+      function unseen(){ var v=view(), y=m.at.y; return y<v.t+S*.15||y-S>v.b; }      // what nobody can see takes no time
+      function look(ms){ return wait(unseen()?0:hurry?ms*.35:ms); }                 // a moment to think, shorter when there is a long way to go
       function tween(ms,f){
         return step(new Promise(function(r){ var t0=0, g=gen; requestAnimationFrame(function go(n){ if(dead||g!==gen) return r(); t0=t0||n; var k=Math.min(1,(n-t0)/ms); f(k); if(k<1) requestAnimationFrame(go); else r(); }); }));
       }
@@ -90,8 +91,9 @@
         var q={}, k, p=Man.poses[name], h=m.point('hip'), d=m.at.dir; for(k in p) q[k]=p[k];
         delete q.on; q.hip=[(h[0]-x)/s()*d,(h[1]-y)/s()]; m.pose(q,0); m.place(x,y);
       }
-      function walk(x){ var d=Math.abs(x-m.at.x); return d<2?Promise.resolve():step(d>120||hurry&&d>50?m.run(x):m.walk(x,{speed:S*1.25})); }
-      function up(){ return m.at.pose==='sit'?step(m.play('standup',{ms:620})):Promise.resolve(); }
+      function walk(x){ if(unseen()){ m.pose('stand',0); m.place(x,m.at.y); return Promise.resolve(); } var d=Math.abs(x-m.at.x); return d<2?Promise.resolve():step(d>120||hurry&&d>50?m.run(x):m.walk(x,{speed:S*(hurry?2:1.25)})); }
+      function up(){ return /^(sit|sitdown|swing)$/.test(m.at.pose)?step(m.play('standup',{ms:hurry?340:620})):Promise.resolve(); }
+      function q(ms){ return unseen()?0:hurry?ms*.5:ms; }                             // the same for the moves themselves: he has somebody to keep up with
 
       // the rope is one straight line. It drops or flies up out of his hand, and goes when he has let go
       function throwRope(x,y0,y1,down,ms){
@@ -106,7 +108,7 @@
 
       // ---------- from one ledge to its neighbour
       async function hop(a,b){
-        var A=G[a], B=G[b], U=G[Math.min(a,b)], D=G[Math.max(a,b)], down=B===D, far=D.y-U.y, v=view(), hidden=A.y<v.t+6||A.y-S>v.b;      // hidden: what he does before he comes into sight takes no time
+        var A=G[a], B=G[b], U=G[Math.min(a,b)], D=G[Math.max(a,b)], down=B===D, far=D.y-U.y, v=view(), hidden=fresh||A.y<v.t+6||A.y-S>v.b; fresh=false;      // hidden: what he does before he comes into sight takes no time
         var x=U.out, land=Math.max(D.x0+10,Math.min(D.x1-10,x)), k=s();
         if(!hidden) await up(); else m.pose('stand',0);
         if(Math.abs(x-land)>12) await leap(A,B,down?x:land,down?land:x,hidden);
@@ -127,33 +129,34 @@
         if(hidden){ throwRope(x,A.y,B.y,true); m.face(d); y0=Math.max(y0,v.t-S); m.pose('climb',0); m.place(x,y0); }
         else {
           m.face(-d); m.look(x-d*20,B.y); await look(360);
-          m.pose('crouch',240); await wait(170);
-          throwRope(x,A.y,B.y,true,400); await wait(360);
-          m.look(null); m.face(d); await wait(170);
-          m.reach({near:[x,A.y+2],far:[x,A.y+2]}); m.pose('climb',430); m.place(x,y0,430); await wait(440);
+          m.pose('crouch',q(240)); await wait(q(170));
+          throwRope(x,A.y,B.y,true,q(400)); await wait(q(360));
+          m.look(null); m.face(d); await wait(q(170));
+          m.reach({near:[x,A.y+2],far:[x,A.y+2]}); m.pose('climb',q(430)); m.place(x,y0,q(430)); await wait(q(440));
         }
-        await tween(Math.max(500,(y1-y0)/S*(hurry?170:235)),function(t){
+        if(unseen()) y0=Math.max(y0,view().t-S);
+        await tween(Math.max(hurry?320:500,(y1-y0)/S*(hurry?92:235)),function(t){
           var e=t<.2?t*t*2.2:t<.88?.088+(t-.2)*1.18:.8904+(1-Math.pow(1-(t-.88)/.12,2))*.1096, y=y0+(y1-y0)*Math.min(1,e);
           m.place(x,y); m.reach({near:[x,y-15*k],far:[x,y-3*k]});
         });
-        m.reach(null); pin('climb',x,B.y); await step(m.play('land',{ms:560,into:150}));
+        m.reach(null); pin('climb',x,B.y); await step(m.play('land',{ms:unseen()?60:hurry?300:560,into:unseen()?0:hurry?90:150}));
         dropRope(true); 
       }
 
       // not so deep: down on his hands, and let go
       async function letDown(A,B,x,d,hidden){
         var k=s(), P=Man.poses.hang, f, y0;
-        if(hidden){ m.face(d); m.pose('hang',0); await wait(120); }
+        if(hidden){ m.face(d); m.pose('hang',0); await wait(q(120)); }
         else {
-          m.face(-d); m.look(x-d*16,B.y); await look(420); m.look(null); m.face(d); await wait(120);
-          await step(m.pose('crouch',280));
-          m.reach({near:[x,A.y],far:[x-d*5,A.y]}); await step(m.pose('hang',560)); m.reach(null); await look(260);
+          m.face(-d); m.look(x-d*16,B.y); await look(420); m.look(null); m.face(d); await wait(q(120));
+          await step(m.pose('crouch',q(280)));
+          m.reach({near:[x,A.y],far:[x-d*5,A.y]}); await step(m.pose('hang',unseen()?0:hurry?360:560)); m.reach(null); await look(260);
         }
         // from now on he is measured at his feet
         f={}; for(var q in P) f[q]=P[q]; f.on='feet';
         y0=m.point('hip')[1]+low(P)*k; m.pose(f,0); m.place(x,y0);
         await tween(Math.sqrt((B.y-y0)/S)*250,function(t){ m.place(x,y0+(B.y-y0)*t*t); });
-        await step(m.play('land',{ms:640,into:70}));
+        await step(m.play('land',{ms:unseen()?60:hurry?330:640,into:unseen()?0:70}));
       }
       function low(p){ return Math.max.apply(0,[p.leg,p.leg2].map(function(l){ var r=Math.PI/180; return 21*Math.cos(l[0]*r)+21*Math.cos((l[0]-l[1])*r)+2.6; })); }
 
@@ -164,18 +167,18 @@
         if(hidden){ y0=Math.max(y1+S*.6,Math.min(y0,v.b+S*.2)); throwRope(x,B.y,A.y,false); m.pose('climb',0); m.place(x,y0); }
         else {
           m.look(x,B.y); await look(260);
-          m.pose('pointup',260); await wait(200); throwRope(x,B.y,A.y,false,360); await wait(330);
-          m.look(null); m.pose('climb',300); m.place(x,y0,300); await wait(310);
+          m.pose('pointup',q(260)); await wait(q(200)); throwRope(x,B.y,A.y,false,q(360)); await wait(q(330));
+          m.look(null); m.pose('climb',q(300)); m.place(x,y0,q(300)); await wait(q(310));
         }
         m.play('climbing',{ms:200});
-        await tween((y0-y1)/S*(hurry?330:430),function(t){
+        await tween((y0-y1)/S*(hurry?190:430),function(t){
           var y=y0+(y1-y0)*t, u=(y0-y)/(2*D);
           function hand(o){ var c=u+o, n=Math.floor(c), q=c-n; return y0-6*k-2*D*(n-o+(q<.5?0:soft((q-.5)*2))); }
           m.place(x,y); m.reach({near:[x,Math.max(B.y,hand(0)-9*k)],far:[x,Math.max(B.y,hand(.5)-9*k)]});
         });
         m.reach(null); m.pose('hang',260); m.place(x,B.y,260); await wait(270);
-        await step(m.play('climbon',{ms:1500,into:80})); dropRope(false);
-        await step(m.play('standup',{ms:560}));
+        await step(m.play('climbon',{ms:hurry?950:1500,into:80})); dropRope(false);
+        await step(m.play('standup',{ms:hurry?340:560}));
       }
 
       // nearly level: a jump
@@ -191,76 +194,89 @@
       // ---------- he has arrived
       var BEND={lean:62,head:-34,arm:[20,10],arm2:[52,30],leg:[98,122,0],leg2:[84,126,-16]};
       async function start(i){
+        if(unseen()){ light(i); return; }
         var g=G[i], e=L[i], y=g.y-5.2*Z, px=g.end+g.in*47*Z;
-        await walk(g.spot); m.face(g.in); await wait(140);
+        await walk(g.spot); m.face(g.in); await wait(q(140));
         if(PLACES[i].win){
-          m.look(px,g.y); m.pose(BEND,360); await wait(260); m.reach({near:[px,y]}); await wait(300);
-          e.classList.add('in'); await tween(260,function(t){ m.reach({near:[px+g.in*8*Z*soft(t),y]}); });
-          light(i); await wait(260); m.reach(null); m.look(null); await step(m.pose('stand',420));
+          m.look(px,g.y); m.pose(BEND,q(360)); await wait(q(260)); m.reach({near:[px,y]}); await wait(q(300));
+          e.classList.add('in'); await tween(q(260),function(t){ m.reach({near:[px+g.in*8*Z*soft(t),y]}); });
+          light(i); await wait(q(260)); m.reach(null); m.look(null); await step(m.pose('stand',q(420)));
           m.look(g.x0+(g.x1-g.x0)*.5,g.y+120); await linger(i,1500); m.look(null);
         } else {
-          var p=m.play('kick',{ms:700}); await wait(360); light(i); await step(p);
+          var p=m.play('kick',{ms:hurry?480:700}); await wait(hurry?220:330); light(i); await step(p);
           m.look(g.spot+g.in*40,g.y-14); await linger(i,900); m.look(null);
         }
       }
-      async function linger(i,ms){ for(;ms>0&&(sight[i]||!alone);ms-=100) await wait(100); }      // he looks at it for a while, if anybody else does
+      // he looks at it for a while, if anybody else does, and if nobody waits for him elsewhere
+      async function linger(i,ms){ for(;ms>0&&goal==null&&!orders.length&&(alone?sight[i]&&!dark():true);ms-=100) await wait(100); }
+      function dark(){ return L.some(function(e,j){ return sight[j]&&!lit(j); }); }
       function light(i){
-        var e=L[i], v=e.querySelector('.ss-m'); e.classList.add('on','in'); e.classList.remove('ask'); e.querySelector('.ss-n').setAttribute('aria-pressed','true');
+        var e=L[i], v=e.querySelector('.ss-m'); orders=orders.filter(function(o){ return o!==i; }); if(lit(i)) return; e.classList.add('on','in'); e.classList.remove('ask'); e.querySelector('.ss-n').setAttribute('aria-pressed','true');
         if(v){ v.setAttribute('data-cover',PLACES[i].id+'-calm'); Site.wire(e); }
         tell();
       }
       function tell(){ var n=off(), e=box.querySelector('.ss-e'); e.textContent=n?COUNT[n]+' still off.':'All running. Where next?'; box.querySelector('.ss-c').textContent=ON[L.length-n]; box.classList.toggle('ss-all',!n); }
 
       // ---------- sent somewhere
-      // Out of sight he may take a short cut: to the last ledge that nobody can see either. From there he comes in on his own feet
+      // Out of sight he may take a short cut: to the last ledge that nobody can see either. From there he comes in on his own feet.
+      // What he passes on that way he switches on, too
       function shortCut(){
-        var v=view(), y=m.at.y, k; if(y>v.t&&y-S<v.b) return;
-        if(goal>here){ for(k=goal-1;k>here;k--) if(G[k].y<v.t-S*.2){ here=k; m.pose('stand',0); m.place(G[k].out,G[k].y); return; } }
-        else for(k=goal+1;k<here;k++) if(G[k].y-S>v.b){ here=k; m.pose('stand',0); m.place(G[k].spot,G[k].y); return; }
+        var v=view(), y=m.at.y, k, j; if(y>v.t+6&&y-S<v.b) return false;
+        if(goal>here){ for(k=goal-1;k>=here;k--) if(G[k].y<v.t+S*1.1){ for(j=here;j<=k;j++) light(j); here=k; m.pose('stand',0); m.place(G[k].out,G[k].y); return true; } }
+        else for(k=goal+1;k<=here;k++) if(G[k].y-S>v.b){ for(j=here;j>=k;j--) light(j); here=k; m.pose('stand',0); m.place(G[k].spot,G[k].y); return true; }
+        return false;
       }
+      function gone(){ var v=view(); return m.at.y<v.t+S*1.05||m.at.y-S*.4>v.b; }       // not to be seen, or his head is behind the top bar
+      function rush(){ return orders.length>1||(goal!=null&&Math.abs(goal-here)>1)||(alone&&performance.now()-scrolled<4000)||gone(); }
       async function run(){
         if(busy||dead) return; busy=true; var g=gen;
         measure(); if(Math.abs(m.at.y-G[here].y)>.4) m.place(m.at.x,G[here].y);      // the letters may have arrived late
         try{
           while(true){
+            if(orders.length){ alone=false; goal=orders.reduce(function(a,o){ return Math.abs(o-here)<Math.abs(a-here)?o:a; }); }      // the nearest one first
             if(goal==null){ var own=next(); if(own<0) break; goal=own; }
             if(alone&&!sight[goal]){ goal=null; continue; }                 // nobody sees it any more
-            if(goal!==here){ shortCut(); hurry=Math.abs(goal-here)>1; await hop(here,here+(goal>here?1:-1)); continue; }
-            var i=goal, home=Math.abs(m.at.x-G[i].spot)<2; goal=null; hurry=false; await up();
-            if(!lit(i)) await start(i); else if(home) await step(m.play('nod')); else await walk(G[i].spot);      // it runs already, so he only says yes
+            hurry=rush();
+            if(goal!==here){
+              fresh=shortCut(); await hop(here,here+(goal>here?1:-1));
+              if(goal!==here&&!lit(here)){ if(sight[here]){ hurry=true; await start(here); } else light(here); }      // on his way anyway
+              continue;
+            }
+            var i=goal, home=Math.abs(m.at.x-G[i].spot)<2; goal=null; orders=orders.filter(function(o){ return o!==i; }); await up();
+            if(!lit(i)) await start(i); else if(home&&!alone) await step(m.play('nod')); else await walk(G[i].spot);      // it runs already, so he only says yes
           }
-          m.face(-G[here].in); await wait(200); await step(m.play('sitdown'));
+          hurry=false; m.face(-G[here].in);
         } catch(x){ if(x!==STOP) throw x; }
-        finally { busy=false; rested=performance.now(); if(g===gen&&goal!=null) run(); }
+        finally { busy=false; rested=performance.now(); if(g===gen&&!dead){ if(goal!=null||orders.length) run(); else setTimeout(function(){ if(!busy&&!dead&&g===gen) m.play('sitdown'); },260); } }
       }
       function send(i){
         if(quiet){ light(i); here=i; settle(); return; }
         // near the lower edge: the page moves on a little, so that what opens there is seen, but never so far that he is lost
         var v=view(), d=Math.min(G[i].y+(PLACES[i].win?big()?380:300:130)-v.b,G[i].y-v.t-S-40,Math.max(m.at.y,v.t)-v.t-S-20); if(d>12) Site.glide(scrollY+d,1100);
-        met=true; tapped=performance.now(); alone=false; goal=i; L.forEach(function(e,j){ e.classList.toggle('ask',j===i&&!lit(i)); }); if(!busy) m.look((G[i].x0+G[i].x1)/2,G[i].y); setTimeout(function(){ if(!dead) m.look(null); },260); run();
+        met=true; tapped=performance.now(); alone=false; if(orders.indexOf(i)<0) orders.push(i); if(!lit(i)) L[i].classList.add('ask'); if(!busy) m.look((G[i].x0+G[i].x1)/2,G[i].y); setTimeout(function(){ if(!dead) m.look(null); },260); run();
       }
 
       // ---------- nobody has tapped
       // Which place is his next one? The nearest dark one that has been in sight for two seconds. If he himself is out of sight, he is quicker.
       // Somebody who has just tapped likes to say it himself, so he waits longer then
       function next(){
-        var v=view(), n=performance.now(), gone=m.at.y<v.t+S*.4||m.at.y-S*.4>v.b, all=!off(), best=-1;
-        if(n-scrolled<350||(n-tapped<6500&&!gone)) return -1;
+        var n=performance.now(), away=gone(), all=!off(), best=-1, need=away?0:off()===L.length?1300:450;
+        if(!away&&(n-scrolled<150||n-tapped<5000)) return -1;
         G.forEach(function(g,i){
-          var want=!lit(i)||gone||(all&&i===LAST&&here!==LAST);
-          if(sight[i]&&want&&(i!==here||!lit(i))&&n-sight[i]>(gone?400:1900)&&(best<0||rank(i)<rank(best))) best=i;
+          var want=!lit(i)||away||(all&&i===LAST&&here!==LAST);
+          if(sight[i]&&want&&(i!==here||!lit(i))&&n-sight[i]>=need&&(best<0||rank(i)<rank(best))) best=i;
         });
         if(best>=0) alone=true; return best;
       }
       function rank(i){ return Math.abs(i-here)+(lit(i)?20:0); }
       function see(){
         var v=view(), n=performance.now();
-        G.forEach(function(g,i){ var w=PLACES[i].win; if(g.y>v.t+(w?12:S*.8)&&g.y<v.b-(w?130:46)) sight[i]=sight[i]||n; else sight[i]=0; });
+        G.forEach(function(g,i){ var w=PLACES[i].win; if(g.y>v.t+S*1.1&&g.y<v.b-(w?90:40)) sight[i]=sight[i]||n; else sight[i]=0; });
       }
       function think(){
         if(dead||document.hidden||document.documentElement.classList.contains('s-open')) return;
-        see(); if(!met){ if(sight[0]||sight[1]){ met=true; rested=performance.now()+1500; m.play('stretch'); } return; }      // hello
-        if(!busy&&performance.now()-rested>700&&next()>=0) run();
+        see(); if(!met){ if(sight[0]||sight[1]){ rested=performance.now()+500; m.play('stretch',{ms:1500}); } met=sight.some(Boolean); return; }      // hello
+        if(!busy&&performance.now()-rested>(gone()?0:250)&&next()>=0) run();
       }
 
       function settle(){ m.face(-G[here].in); m.place(G[here].spot,G[here].y); m.pose('sit',0); }
@@ -275,14 +291,14 @@
 
       measure(); tell();
       m=Man.mount(box,{x:G[0].spot,y:G[0].y,size:S,dir:-1,pose:'stand'});
-      if(quiet){ L.forEach(function(e,i){ light(i); }); settle(); } else clock=setInterval(think,200);
+      if(quiet){ L.forEach(function(e,i){ light(i); }); settle(); } else clock=setInterval(think,120);
       box.addEventListener('click',tap); window.addEventListener('scroll',moved,{passive:true});
       if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!dead&&!busy){ measure(); m.place(G[here].spot,G[here].y); } });
 
       return {
         size:function(){
           if(innerWidth===wide){ if(!busy) measure(); return; }
-          wide=innerWidth; gen++; goal=null; S=big()?90:66; measure(); m.resize(S); m.reach(null); m.look(null); rope.getAnimations().forEach(function(a){ a.cancel(); });
+          wide=innerWidth; gen++; goal=null; orders=[]; S=big()?90:66; measure(); m.resize(S); m.reach(null); m.look(null); rope.getAnimations().forEach(function(a){ a.cancel(); });
           m.pose('stand',0); settle();
         },
         kill:function(){ dead=true; clearInterval(clock); m.kill(); box.removeEventListener('click',tap); window.removeEventListener('scroll',moved); }
