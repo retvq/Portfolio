@@ -52,16 +52,28 @@
   // Under 1 it is a share of the letters' size: there he has to fit the letter
   var HOME={utilpulse:[0,68,96],meetingiq:[8,78,96],crm:[11,100,104],utildraw:[7,84,110],devhack:[3,68,100],sih:[8,.705,.705],rag:[1,.372,.372,12]};
   // poses of his own for this page
-  var LETTER={on:'feet',lean:0,head:0,yaw:0,arm:[0,0],arm2:[0,0],leg:[0,0,0],leg2:[0,0,0],sm:.7},       // straight up, arms close: an i
-      SPENT={on:'feet',lean:52,head:6,arm:[-13,-6],arm2:[-6,-8],leg:[44,62,0],leg2:[34,52,0],sm:0},      // just arrived, hands on his knees
-      BREATH={on:'feet',lean:47,head:0,arm:[-15,4],arm2:[-8,2],leg:[41,57,0],leg2:[31,47,0],sm:0},
-      OH={on:'feet',lean:42,head:-42,arm:[-13,8],arm2:[-6,6],leg:[38,53,0],leg2:[28,43,0],sm:0},         // he notices
+  var LETTER={on:'feet',lean:0,head:0,yaw:0,arm:[-38,38],arm2:[38,-38],leg:[-2,0,0],leg2:[2,0,0],sm:.7},       // straight up, arms at his sides: an i
+      SPENT=knees(48,-16), BREATH=knees(44,-22), OH=knees(42,-44),                                              // just arrived, hands on his knees. Then he notices
       BATH={on:'seat',lean:-20,head:10,arm:[44,46],arm2:[20,30],leg:[126,100,0],leg2:[121,95,0]},       // in the bowl of the U, his back against the wall
       BATHSIP={on:'seat',lean:-18,head:-4,arm:[46,104],arm2:[20,30],leg:[126,100,0],leg2:[121,95,0]},
       GIVE={on:'seat',lean:4,head:-4,arm:[58,30],arm2:[-24,-6],leg:[128,104,0],leg2:[124,97,0]},        // in the Q
       THROW={on:'seat',lean:12,head:-6,arm:[104,16],arm2:[-34,-6],leg:[128,104,0],leg2:[124,97,0]},
       LOW={on:'feet',lean:30,head:-18,arm:[40,20],arm2:[24,40],leg:[98,122,0],leg2:[84,118,-14]},        // at the w: the pen is at the foot of the stroke
       HIGH={on:'feet',lean:-3,head:-16,arm:[140,10],arm2:[-14,16],leg:[5,4,-30],leg2:[-9,8,-30]};       // and at its top
+  function knees(lean,head){                                                    // his hands lie on his knees, however far he is bent
+    var r=Math.PI/180, x=18.5-28*Math.sin(lean*r), y=7.4+28*Math.cos(lean*r), d=Math.min(26.9,Math.hypot(x,y)), u=(Math.atan2(x,y)-Math.acos((27+d*d)/(28*d)))/r, e=180-Math.acos((365-d*d)/364)/r;
+    return {on:'feet',lean:lean,head:head,arm:[u,e],arm2:[u+5,e],leg:[62,88,0],leg2:[54,80,0],sm:0};
+  }
+  // a letter is seen from the front: the arms go behind the hoodie, hood and card come to the middle, one shoe points left. Returns his two eyes
+  function front(svg){
+    var g=svg.firstChild, hand=g.lastChild, near=hand.previousSibling, card=g.querySelector('g>rect').parentNode, band=card.previousSibling, hood=card.nextSibling, head=hood.nextSibling, body=band.previousSibling, shoe=body.previousSibling.previousSibling, v=band.cloneNode(false), w=g.cloneNode(false);
+    g.insertBefore(hand,g.firstChild); g.insertBefore(near,hand);
+    shoe.firstChild?[].forEach.call(shoe.children,function(c){ c.setAttribute('transform','scale(-1 1)'); }):shoe.setAttribute('d',shoe.getAttribute('d').replace(/(-?[\d.]+) (-?[\d.]+)/g,function(a,x,y){ return -x+' '+y; }).replace('H7.4','H-7.4'));
+    [].forEach.call(card.children,function(c){ c.setAttribute('transform','translate(-4.8 0)'); });
+    v.setAttribute('d','M-8.6 -9.4L-4.8 .6L-1 -9.4'); card.insertBefore(v,card.firstChild); band.style.display='none';
+    w.setAttribute('transform','translate(2.1 0)'); g.insertBefore(w,hood); w.appendChild(hood);
+    return [head.children[4],head.children[5]];
+  }
   function plus(p,o){ var q={}, k; for(k in p) q[k]=p[k]; for(k in o) q[k]=o[k]; return q; }
 
   BODIES.x={
@@ -104,10 +116,10 @@
         };
         S.on=function(){ if(S.live||!here()) return; S.live=true; S.measure(); PLAY[S.id].on(S,came[S.id]||quiet); };
         S.off=function(){
-          S.live=S.seen=S.letter=false; S.h.classList.remove('x-on'); S.timers.forEach(clearTimeout); S.timers=[]; cancelAnimationFrame(S.raf||0);
+          S.live=S.seen=S.letter=false; S.eyes=null; S.h.classList.remove('x-on'); S.timers.forEach(clearTimeout); S.timers=[]; cancelAnimationFrame(S.raf||0);
           if(S.m){ S.m.kill(); S.m=null; } S.h.innerHTML='';
         };
-        S.enter=function(){ var first=!came[S.id]; came[S.id]=1; S.seen=true; if(!quiet&&PLAY[S.id].enter) PLAY[S.id].enter(S,first); };
+        S.enter=function(){ var first=!came[S.id]; if(S.id!=='sih') came[S.id]=1; S.seen=true; if(!quiet&&PLAY[S.id].enter) PLAY[S.id].enter(S,first); };
         return S;
       }
 
@@ -148,8 +160,8 @@
           rest:function(S){ var w=S.sill[0], h=S.sill[1]; S.m.reach({near:[w*.68,h-S.u*24],far:[w*.2,h-S.u*22]}); S.m.look(w*.5,h+60); },
           enter:function(S,first){
             if(!first) return;
-            S.later(function(){ S.room.classList.add('x-lit'); },350);
-            S.later(function(){ S.m.walk(S.sill[0]*.42).then(function(ok){ if(ok&&S.live) PLAY.crm.rest(S); }); },800);
+            S.later(function(){ S.room.classList.add('x-lit'); },180);
+            S.later(function(){ S.m.walk(S.sill[0]*.42).then(function(ok){ if(ok&&S.live) PLAY.crm.rest(S); }); },260);
           },
           tap:function(S){ S.m.reach(null); S.m.pose('wave',240); S.later(function(){ S.m.pose('stand',500); PLAY.crm.rest(S); },1500); }
         },
@@ -163,7 +175,7 @@
               '<clipPath id="'+id+'"><path d="M-20 30H640V-150H425V-'+S.top+'H640V-540H-20Z"/></clipPath><clipPath id="'+id+'2"><rect x="425" y="-152" width="200" height="0"/></clipPath>'+
               '<g transform="scale(1 -1)"></g><path class="x-all" d="'+flip(W)+'"'+(been?'':' clip-path="url(#'+id+')"')+'/>'+(been?'':'<path d="'+flip(W)+'" clip-path="url(#'+id+'2)"/>')+'</svg></div>');
             S.rect=S.h.querySelector('rect'); S.all=S.h.querySelector('.x-all');
-            S.man(been?655:600,0,been?'stand':LOW,{dir:-1}); S.cup(); S.m.prop('pen'); if(!been) PLAY.utildraw.at(S,0);
+            S.man(been?655:600,0,been?'stand':LOW,{dir:-1}); if(big) S.cup(); S.m.prop('pen'); if(!been) PLAY.utildraw.at(S,0);
           },
           // the point of the pen when k of the stroke is done, and the ink up to it
           at:function(S,k){
@@ -190,29 +202,28 @@
         },
         // through the night: he types, nods off, wakes up and goes on
         devhack:{
-          on:function(S){ S.man(262,402,'type'); S.m.prop('laptop'); },
+          on:function(S){ S.man(262,388,'type'); S.m.prop('laptop'); },
           enter:function(S){ (function night(){ S.m.play('typing'); S.later(function(){ S.m.play('snoring',{ms:900}); S.later(function(){ S.m.pose(plus(Man.poses.type,{lean:2,head:-10}),150); S.later(night,420); },2600); },4200); })(); },
           tap:function(S){ S.m.pose(plus(Man.poses.type,{lean:0,head:-14}),180); S.later(function(){ S.m.play('typing'); },1500); }
         },
         // the one thing: the word misses a letter. He comes in late, and is the letter
         sih:{
           on:function(S,been){ if(been) PLAY.sih.be(S); },
-          be:function(S){ if(!S.m) S.man(113,0,LETTER); S.letter=true; },                     // a pose of his own: he only blinks
-          enter:function(S,first){
+          be:function(S){ if(!S.m) S.man(113,0,LETTER); if(!S.eyes) S.eyes=front(S.h.querySelector('.man')); S.letter=true; },       // a pose of his own: he only blinks
+          enter:function(S){
             if(S.m) return;
-            S.later(function(){
-              var home=S.at(113,0), back=home[0]-S.size*.07, out=-S.h.getBoundingClientRect().left-S.size*.45;
-              S.put(out,home[1],'stand');
-              S.m.run(back).then(function(ok){                                   // behind the letters, as one runs behind columns
+            S.later(function(){                                                  // on a phone from the left, on a laptop the short way, from the right
+              var home=S.at(113,0), b=S.h.getBoundingClientRect(), back=home[0]+S.size*(big?.17:-.19), out=big?innerWidth-b.left+S.size*.45:-b.left-S.size*.45;
+              S.put(out,home[1],'stand',{dir:big?-1:1});
+              S.m.run(back,{speed:S.size*3.5}).then(function(ok){                // behind the letters, as one runs behind columns
                 if(!ok||!S.live) return;
-                S.h.classList.add('x-on'); S.m.pose(SPENT,240);
-                S.later(function(){ S.m.pose(BREATH,300); },300);
-                S.later(function(){ S.m.pose(SPENT,300); },620);
-                S.later(function(){ S.m.pose(OH,160); },960);
-                S.later(function(){ S.m.place(home[0],home[1],220); S.m.pose(LETTER,240); },1330);
-                S.later(function(){ PLAY.sih.be(S); Site.kick(); },1620);
+                S.h.classList.add('x-on'); S.m.pose(SPENT,200);
+                S.later(function(){ S.m.pose(BREATH,220); },240);
+                S.later(function(){ S.m.pose(OH,150); },520);
+                S.later(function(){ S.eyes=front(S.h.querySelector('.man')); S.m.place(home[0],home[1],190); S.m.pose(LETTER,200); },820);
+                S.later(function(){ PLAY.sih.be(S); Site.kick(); },1040);
               });
-            },750);
+            },120);
           },
           tap:function(S){ if(S.letter){ S.m.pose(plus(LETTER,{head:16}),170); S.later(function(){ S.m.pose(LETTER,200); },230); } }
         },
@@ -240,8 +251,8 @@
       }
       // he is a letter now and holds still. Only his eyes go with you: with the page, and on a laptop with the mouse
       function eyes(S,r){
-        var x=0, y=innerHeight*.5-(r.top+S.y-S.size*.5); if(mouse){ x=mouse[0]-(r.left+S.m.at.x); y=mouse[1]-(r.top+S.y-S.size*.86); }
-        S.m.look(S.m.at.x+Math.max(-1,Math.min(1,x/260))*S.size*.3,S.m.at.y-S.size*.868+Math.max(-1,Math.min(1,y/300))*S.size*.42);
+        var x=0, y=innerHeight*.5-(r.top+S.y-S.size*.5), t; if(mouse){ x=mouse[0]-(r.left+S.m.at.x); y=mouse[1]-(r.top+S.y-S.size*.86); }
+        t='translate('+(Math.max(-1,Math.min(1,x/260))*1.7).toFixed(2)+' '+(Math.max(-1,Math.min(1,y/260))*1.8).toFixed(2)+')'; S.eyes.forEach(function(e){ e.setAttribute('transform',t); });
       }
       function point(e){ if(e.pointerType!=='mouse') return; mouse=[e.clientX,e.clientY]; scenes.forEach(function(S){ if(S.letter) eyes(S,S.el.getBoundingClientRect()); }); }
       function frame(){
@@ -250,9 +261,12 @@
         scenes.forEach(function(S){
           var r=S.el.getBoundingClientRect(), near=r.top<vh*1.5&&r.bottom>-vh*.5;
           if(near) S.on(); else if(S.live) S.off();
-          if(S.letter) eyes(S,r);
+          var y=r.top+(S.y==null?r.height*.5:S.y), late=S.id==='sih';
+          if(S.letter){                                                          // it counts when somebody has seen him become the letter. If not, he comes again
+            eyes(S,r); if(!came.sih){ if(y<vh*1.02&&y>vh*.16) came.sih=1; else{ S.off(); if(near) S.on(); return; } }
+          }
           if(!near||S.seen) return;
-          var y=r.top+(S.y==null?r.height*.5:S.y); if(y<vh*(S.id==='sih'?.76:.92)&&y>vh*.08) S.enter();
+          if(y<vh*.97&&y>vh*(late?.2:.08)) S.enter();
         });
         return false;
       }
