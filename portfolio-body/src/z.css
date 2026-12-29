@@ -23,12 +23,13 @@
 .z-rope{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .z-rope path{fill:none;stroke:#0B2E63;stroke-width:1.6;stroke-linecap:round}
 
-.z-tx{padding:24px var(--m) 0;transition:opacity .26s ease}
+.z-u{padding:24px var(--m) 0}
+.z-tx{transition:opacity .26s ease}
 .z-tx.z-off{opacity:0}
 .body-z .z-n{font:400 var(--z)/1 var(--se);letter-spacing:-.012em;white-space:nowrap;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;text-decoration-color:rgba(11,46,99,.3)}
 .z-s{font:400 17px/1.5 var(--sa);color:var(--soft);max-width:19.5em;text-wrap:pretty}
 .z-tx .z-s{margin-top:12px;min-height:3em}
-.body-z .z-next{align-self:flex-start;margin:12px 0 0 calc(var(--m) - 10px);padding:0 10px;min-height:48px;display:inline-flex;align-items:center;gap:9px;font:500 18px/1 var(--sa);color:#17649B}
+.body-z .z-next{margin:12px 0 0 -10px;padding:0 10px;min-height:48px;display:inline-flex;align-items:center;gap:9px;font:500 18px/1 var(--sa);color:#17649B}
 .z-next .ic{transition:transform .35s cubic-bezier(.3,0,.12,1)}
 
 /* ---- by name */
@@ -48,16 +49,17 @@
 /* ---- the end of the line */
 .z-e{padding:calc(40*var(--v)) 0 calc(52*var(--v))}
 .z-e .z-t{padding:0 var(--m)}
-.z-st2{position:relative;height:calc(var(--s)*1.9);width:66%}
+.z-st2{position:relative;height:calc(var(--s)*1.9);width:62%;margin-top:34px}
+.z-st2 .z-line{top:calc(100% - var(--s)*.62)}
 
 @media (min-width:761px){
   .body-z{--s:clamp(84px,13.6*var(--v),108px);--sw:min(100vw - 80px,1080px);--m:calc((100vw - min(100vw - 120px,860px))/2);--h:min(44*var(--v),400px);--w:calc(var(--h)*1.42);--z:clamp(54px,8.4*var(--v),76px)}
   .z-a{padding-top:78px}
   .z-st{width:var(--sw);margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);padding-bottom:40px;margin-bottom:-40px;box-sizing:content-box}
   /* wide enough for two: the words under the window, and "Next, please" at the other end of the line */
-  .z-tx{padding-top:22px}
+  .z-u{display:flex;justify-content:space-between;align-items:flex-start;padding-top:22px}
   .z-tx .z-s{font-size:18px;max-width:none;min-height:1.5em}
-  .body-z .z-next{position:absolute;right:calc(var(--m) - 10px);bottom:auto;margin:0;font-size:20px;top:var(--nt,0)}
+  .body-z .z-next{margin:calc(var(--z)*.5 - 18px) -10px 0 0;font-size:20px}
   .z-l{display:grid;grid-template-columns:auto;width:max-content}
 }
 @media (hover:hover){.z-next:hover .ic{transform:translateX(5px)}.body-z .z-n:hover{text-decoration-color:currentColor}.body-z .z-l button:hover{color:#17649B}}

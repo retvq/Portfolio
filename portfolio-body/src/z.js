@@ -43,8 +43,8 @@
       return '<section class="z-a" id="work" data-off="0">'+
           '<div class="z-st" aria-hidden="true"><div class="z-fl"><i class="z-line"></i>'+SHOW.map(piece).join('')+
             '<svg class="z-rope" hidden><path/></svg></div></div>'+
-          '<div class="z-tx" aria-live="polite"><h2><button class="z-n" data-story="'+SHOW[0].id+'">'+short(SHOW[0])+'</button></h2><p class="z-s">'+SHOW[0].t+'</p></div>'+
-          '<button class="z-next">Next, please'+Site.ico.arr+'</button></section>'+
+          '<div class="z-u"><div class="z-tx" aria-live="polite"><h2><button class="z-n" data-story="'+SHOW[0].id+'">'+short(SHOW[0])+'</button></h2><p class="z-s">'+SHOW[0].t+'</p></div>'+
+          '<button class="z-next">Next, please'+Site.ico.arr+'</button></div></section>'+
         '<section class="z-b"><p class="z-s">Or ask for one by name.</p><ul class="z-l">'+
           SHOW.map(function(p,i){ return '<li><button data-i="'+i+'">'+project(p).n+'</button></li>'; }).join('')+'</ul></section>'+
         '<section class="z-c" id="approach" data-off="0"><p class="z-t rv">I ask where it goes before I pick it up.</p>'+
@@ -67,7 +67,7 @@
       function measure(){
         var a=floor.getBoundingClientRect(), b=wins[0];
         W=floor.clientWidth; H=floor.clientHeight; w=b.offsetWidth; h=b.offsetHeight;
-        S=parseFloat(getComputedStyle(floor).fontSize); x0=Math.round(tx.getBoundingClientRect().left+parseFloat(getComputedStyle(tx).paddingLeft)-a.left);
+        S=parseFloat(getComputedStyle(floor).fontSize); x0=Math.round(tx.getBoundingClientRect().left-a.left);
       }
 
       // ---- his body and the window, as numbers
@@ -105,7 +105,7 @@
       function draw(){
         if(!man) hang();
         if(!man||free) return;
-        man.place(B.x,H); man.pose(pose(),0);
+        man.place(B.x,H); if(B.run) man.scrub('run',B.run+99); else man.pose(pose(),0);
         var p=hands&&hands(); man.reach(p?{near:p[0],far:p[1]}:null);
         if(tow){ rope.removeAttribute('hidden'); tow(rope.firstChild,p); } else rope.setAttribute('hidden','');
       }
@@ -137,9 +137,9 @@
       // ---- the ways of coming in
       var HOW={
         over:{v:1.75,hip:.9,lean:5,head:8,len:.34,lift:.05,sway:1.1},
-        back:{v:1.35,hip:.84,lean:46,head:-14,len:.3,lift:.045,sway:.8},
+        back:{v:1.35,hip:.84,lean:48,head:-16,len:.3,lift:.045,sway:.9,hold:.655,dx:-.13},
         tip: {v:1.05,hip:.86,lean:2,head:4,len:.27,lift:.13,sway:.3,low:1.6},
-        late:{v:3.6,hip:.9,lean:16,head:0,len:.36,lift:.12,sway:1.8},
+        late:{v:3.3,hip:.9,lean:16,head:0,len:.36,lift:.12,sway:1.6,run:1},
         arm: {v:1.5,hip:.97,lean:0,head:0,len:.34,lift:.05,sway:.5,hold:.45}
       };
       var REST=.3;                                       // so far from the window he stands when it is down
@@ -180,11 +180,16 @@
         }
 
         // over his head, on his back, on tiptoe, late, or under his arm: he is under it, and it moves with his steps
-        B.hip=o.hip; B.lean=o.lean; B.head=o.head; B.len=o.len; B.lift=o.lift; B.x=W+m/2+S*.1; hands=under(0);
-        var hold=function(){ return o.hold?S*o.hold:top(); }, bob=function(){ V.x=B.x; V.y=hold(); V.r=o.sway*Math.sin(Math.PI*B.g-.8); };
-        yield walk(end+S*.45,o.v,bob);
-        if(want!==cur) return;                           // you are ahead of him: he does not even stop
-        yield walk(end+S*.1,o.v*.66,bob,out);
+        B.hip=o.hip; B.lean=o.lean; B.head=o.head; B.len=o.len; B.lift=o.lift; B.x=W+m/2+S*.1; hands=under((o.dx||0)*S);
+        var hold=function(){ return o.hold?S*(o.hold+hips()-(A+C+ANK)*o.hip):B.run?H-man.point('shoulder')[1]+S*.235:top(); };
+        var bob=function(){ V.x=B.x; V.y=hold(); V.r=o.sway*Math.sin(Math.PI*B.g-.8); if(o.run) B.run=B.x/(-1.18*S); };
+        yield walk(W+S*.2,o.v*1.6,bob,function(t){ return (2.2*t-.6*t*t)/1.6; });        // nobody sees him yet, so he is quick
+        yield walk(end+S*(o.run?.9:.45),o.v,bob);
+        if(want!==cur){ B.run=0; return; }               // you are ahead of him: he does not even stop
+        if(o.run){                                       // late, and far too fast: his heels brake
+          B.run=0; yield walk(end+S*.1,1.9,function(){ V.x=B.x; V.y=hold(); V.r=0; },out,{walk:0,lean:-19,head:12,hip:.82,sp:.13});
+          yield move(200,{lean:6,hip:.88},function(){ V.y=hold(); });
+        } else yield walk(end+S*.1,o.v*.66,bob,out);
         // forward and down: its front corner first, then he lets the rest after it
         var slow=o.low||1, xl=V.x-m/2, y0=V.y, r0=V.r;
         yield move(130,{walk:0,hip:o.hip-.05},function(e){ V.y=hold(); V.r=r0*(1-e); });
@@ -220,7 +225,7 @@
         B.len=.3; B.lift=.05; hands=under(0);
         yield walk(xl+m/2,1.8,function(t){ y1=top(); tilt(xl,y1*soft(t),Math.min(B.x+S*.02,xl+m-3),y1); },soft,{walk:1,hip:.89,lean:7,head:8});
         var g0=B.g;
-        yield walk(-m/2-S*.7,2.2,function(){ V.x=B.x; V.y=top(); V.r=1.1*Math.sin(Math.PI*(B.g-g0)); },function(t){ return t*(.6+.4*t); },{len:.36});
+        yield walk(-Math.max(m/2,S*.4)-4,2.2,function(){ V.x=B.x; V.y=top(); V.r=1.1*Math.sin(Math.PI*(B.g-g0)); },function(t){ return t*(.6+.4*t); },{len:.36});
       }
 
       function* play(){
@@ -232,7 +237,7 @@
         }
       }
       // you asked for another one while he was still bringing this one: he just carries on, out on the other side
-      function* away(){ var y=V.y, off=V.x-B.x; if(man) man.face(-1); yield walk(-w-S,2.6,function(){ V.x=B.x+off; V.y=y; },line,{walk:1}); }
+      function* away(){ var y=V.y, off=V.x-B.x; if(man) man.face(-1); yield walk(-Math.max(w*V.k/2,S*.4)-4-Math.max(0,off),2.6,function(){ V.x=B.x+off; V.y=y; },line,{walk:1}); }
       function put(e){ if(!e) return; e.classList.remove('on'); Covers.hold(e.querySelector('.win'),true); }
 
       // ---- the words under the line
@@ -246,6 +251,7 @@
       function next(){ var n=scene.next(); now=n.done?null:n.value; }
       function frame(n){
         if(gone||quiet) return false;
+        if(!ended&&man&&end2.getBoundingClientRect().bottom<innerHeight*.94) finale();
         if(!begun){ var r=floor.getBoundingClientRect(); if(r.bottom>innerHeight*.98||r.bottom<0) return false; begun=true; scene=play(); next(); last=n; }
         var dt=Math.min(48,Math.max(0,n-last)); last=n;
         var hurry=want!==cur; rush+=((hurry&&now&&!now.first?1.9:1)-rush)*Math.min(1,dt/160);
@@ -270,6 +276,14 @@
       function still(){
         var p=SHOW[cur]; el=wins[cur]; V.k=p.k||1; V.x=x0+w*V.k/2; V.y=V.r=V.sw=0; free=true; el.classList.add('on'); Covers.hold(el.querySelector('.win'),false); say(cur); draw();
         if(man){ man.face(1); man.place(x0+w*V.k+S*.125,H); man.pose('lean',0); hang(); }
+      }
+
+      // ---- the last scene: he walks to the end of the line and sits down on it
+      var last2=null, end2=q('.z-st2'), ended=false;
+      function finale(){
+        var s2=S, y=end2.clientHeight-S*.62, x=end2.clientWidth;
+        ended=true; last2=Man.mount(end2,{x:quiet?x:-s2*.4,y:y,size:s2,dir:1,pose:quiet?'sit':'stand'}); if(quiet) return;
+        last2.walk(x-S*.02,{speed:S*1.5}).then(function(ok){ return ok&&last2.wait(260); }).then(function(ok){ if(ok) last2.play('sitdown'); });
       }
 
       // ---- what you can do
@@ -297,10 +311,11 @@
         var tick=man._tick; man._tick=function(n,odd){ var r=tick(n,odd); hang(); return r; };      // the window moves in the very moment he does
       }
       if(quiet||!man) still();
+      if(quiet&&man) finale();
 
       return {frame:frame,
         size:function(){ measure(); if(man) man.resize(S); if(begun&&now&&now[2]){ V.x=x0+w*V.k/2; B.x=x0+w*V.k+S*.3; if(man) man.place(B.x,H); draw(); } else if(quiet||!man) still(); },
-        kill:function(){ gone=true; timers.forEach(clearTimeout); R.removeEventListener('click',onClick); q('.z-a').removeEventListener('touchstart',onStart); q('.z-a').removeEventListener('touchend',onEnd); document.removeEventListener('keydown',onKey); if(man) man.kill(); }};
+        kill:function(){ gone=true; timers.forEach(clearTimeout); R.removeEventListener('click',onClick); q('.z-a').removeEventListener('touchstart',onStart); q('.z-a').removeEventListener('touchend',onEnd); document.removeEventListener('keydown',onKey); if(man) man.kill(); if(last2) last2.kill(); }};
     }
   };
 })();
