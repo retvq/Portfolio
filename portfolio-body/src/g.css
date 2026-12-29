@@ -199,8 +199,8 @@
   .body-g .g-w{grid-template-columns:minmax(0,1.42fr) minmax(290px,1fr);
     --edge-r:linear-gradient(270deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 6%,rgba(0,0,0,.08) 10%,rgba(0,0,0,.27) 15%,rgba(0,0,0,.53) 20%,rgba(0,0,0,.81) 26%,rgba(0,0,0,.95) 31%,rgba(0,0,0,1) 36%)}
   .body-g .g-w :is(.sky,.g-ni){-webkit-mask-image:var(--edge),var(--edge-r);mask-image:var(--edge),var(--edge-r);-webkit-mask-composite:source-in;mask-composite:intersect}
-  .body-g .g-w .g-a{order:0;width:auto;height:clamp(280px,78vh,760px);margin:-6vh -6vw -6vh calc((var(--page) - 100vw)/2);border-radius:0}
+  .body-g .g-w .g-a{--h:clamp(280px,78vh,760px);order:0;width:auto;height:var(--h);margin:-6vh -6vw -6vh calc((var(--page) - 100vw)/2);border-radius:0}
   .body-g .g-w .g-a .win{left:19%;right:22%;top:24%;bottom:24%}
-  .body-g .g-w .sky>i{right:5%;background-position:0 50%}      /* the tall cloud of the painting stands where it has faded, or it cuts the blue off */
+  .body-g .g-w .sky>i{right:5%;background-size:max(128%,var(--h)*1.78) auto;background-position:0 35%}      /* so large that its tall cloud stands where the picture has faded, or it cuts the blue off */
   .body-g [data-g=utilpulse] .g-a::after{left:24%;right:27%}      /* the last line of light stays inside the window */
 }
