@@ -1,0 +1,15 @@
+/* hello, who, work: one sentence and empty paper */
+.body-ab .ab-hello{padding-top:28px}
+.body-ab .ab-work{padding-top:80px}
+.body-ab .ab-work .ab-room{position:relative}
+/* a bench, only a line: the seat meets the line, his feet stay on the paper */
+.body-ab .ab-bench{position:absolute;right:0;bottom:0;width:150px;height:44px;border-top:2px solid var(--navy,#0B2E63)}
+.body-ab .ab-bench:before,.body-ab .ab-bench:after{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--navy,#0B2E63)}
+.body-ab .ab-bench:before{left:14px}
+.body-ab .ab-bench:after{right:14px}
+@media (min-width:1000px){
+  .body-ab .ab-hello{padding-top:64px;min-height:min(76vh,700px)}
+  .body-ab .ab-work{padding-top:110px}
+  .body-ab .ab-bench{width:190px;height:56px;right:6%}
+}
+.body-ab .ab-one{white-space:nowrap}
