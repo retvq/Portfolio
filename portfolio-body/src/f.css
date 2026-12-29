@@ -160,7 +160,7 @@
 /* a phone on its side */
 @media (max-height:500px) and (orientation:landscape){
   .body-f .f-page{--big:min(11vw,104px)}.body-f .f-big span,.body-f .f-big em.sc{display:inline-block}
-  .body-f .f-o{padding-top:44px}.body-f .f-one{margin-top:14px}.body-f .f-o .f-p{margin-top:4px;min-height:1.3em;max-width:none}
+  .body-f .f-o{padding-top:22px}.body-f .f-one{margin-top:14px}.body-f .f-o .f-p{margin-top:4px;min-height:1.3em;max-width:none}
   .body-f .f-win{height:300px}
 }
 /* a short, wide screen: less height for the words in the window, for the flats to stay as tall as a finger */
