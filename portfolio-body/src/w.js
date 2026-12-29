@@ -33,7 +33,7 @@
 
     html:function(){
       return '<div class="w">'+
-        '<section class="w-open" id="work" data-off="0"><h2 class="w-h">You’re early.</h2><p class="w-p">The skies aren’t painted yet. Keep scrolling and I’ll get on with&nbsp;it.</p></section>'+
+        '<section class="w-open" id="work" data-off="0"><h2 class="w-h">You’re early.</h2><p class="w-p">'+(Covers.quiet?'The paint is still wet. Please don’t lean on&nbsp;anything.':'The skies aren’t painted yet. Keep scrolling and I’ll get on with&nbsp;it.')+'</p></section>'+
         job(JOBS[0],0)+job(JOBS[1],1)+
         '<section class="w-say" id="approach"><div class="w-seat" data-does="tea"></div><h2 class="w-h">I start with the worst&nbsp;wall.</h2><p class="w-p">Whatever is most likely to go wrong goes first, while there is time to fix&nbsp;it.</p></section>'+
         job(JOBS[2],2)+job(JOBS[3],3)+
@@ -108,7 +108,7 @@
         var H=innerHeight, k=0, i, t=way.map(function(p){ return p.e.getBoundingClientRect().top; });
         for(i=1;i<way.length;i++) if(t[i]<H*(way[i].f?.7:.74)) k=i;
         var p=way[k]; if(!p.f) return p.s0;
-        var a=Math.min(H*.47,way[0].e.offsetTop); return p.s0+clamp((a-t[k])/(a-p.t+p.extra),0,1)*p.len;
+        var a=Math.min(H*.47,way[0].e.offsetTop); return p.s0+clamp((a-t[k])/((a-p.t+p.extra)*.88),0,1)*p.len;
       }
 
       // ---------- the paint
