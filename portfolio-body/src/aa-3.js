@@ -33,7 +33,7 @@
       if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
       var e=k.one('.aa-board'), p=k.box('.aa-plank');
       g.look(p.l+p.w*.6,-120); if(!await g.wait(350)) return;
-      await AA.drop(k,e,{ms:600,tilt:-7,end:e.__ok?0:-4}); if(!k.here()||k.g!==g) return;
+      await AA.drop(k,e,{ms:600,tilt:-7,end:e.__ok?0:laptop()?-2.4:-4}); if(!k.here()||k.g!==g) return;
       g.look(p.r-20,p.t); if(!await g.wait(450)) return;
       if(!e.__ok&&!Guy.quiet){
         if(!await g.walk(p.r+g.h*.3,{speed:.9})) return;
