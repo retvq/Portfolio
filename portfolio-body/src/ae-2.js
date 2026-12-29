@@ -39,8 +39,10 @@
   P(28,{name:'devhack',q:'How do you start a hackathon?',a:'Two friends and I '+tap('asked 500+ companies')+'. More than 60 said yes.',after:win('devhack'),say:'Number 501, please.',
     act:async function(g,k){
       if(!await g.face(-35,250)) return false;    // turned a little, so that the knocking hand is clear of the hoodie
-      if(!await g.play('eat',{from:.4,to:.9,fade:.2})) return false;
-      if(!await g.play('eat',{from:.4,to:.9,fade:.15})) return false;
+      function hand(d){ g.reach({r:[g.x-g.h*d,g.y-g.h*.74]},280); }
+      hand(.17); if(!await g.wait(320)) return false;
+      for(var t0=performance.now(),t=0;t<900;t=performance.now()-t0){ hand(.17+.21*(.5-.5*Math.cos(t/300*2*Math.PI))); if(!await g.wait(12)) return false; }   // knock, knock, knock
+      g.reach(null); if(!await g.face('you',220)) return false;
       return g.play('yes',{from:.4,to:1.9,rate:1.2,fade:.25});
     }});
 
@@ -56,7 +58,7 @@
     act:async function(g,k){
       var b=k.one('.ae-tap'), r=at(k); b.classList.add('lit');
       if(!await g.face(-30,250)){ b.classList.remove('lit'); return false; }
-      g.look(g.x-g.h*1.4,g.y-g.h*.45); g.point(r.l+r.w/2,r.t+r.h/2);
+      g.point(r.l+r.w/2,r.t+r.h/2); g.look('you');
       var ok=await g.wait(1400); b.classList.remove('lit'); if(!ok) return false;
       g.reach(null); return g.wait(200);
     }});
