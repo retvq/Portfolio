@@ -37,7 +37,7 @@
       gone=s.overrun(X-18,to,{speed:.85});
       if(!await g.walk(X)) return;
       if(!await g.wait(700)) return;
-      g.look(to,g.y-g.h*.45);                        // only his head goes after it
+      g.look(to,g.y-g.h*.78);                        // only his head goes after it
       if(!await gone) return;
       if(!await s.wait(700)) return;
       if(!await s.face(-40)) return;         // it notices that it is alone
@@ -47,7 +47,7 @@
       if(!await g.wait(800)) return;
       g.look('you');
       if(!await g.wait(600)) return;
-      g.look(null);
+      if(await g.face(25)) g.look(null);
     }});
 
   // the shadow kneels down to work first, then he does
