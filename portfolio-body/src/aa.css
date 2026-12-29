@@ -1,0 +1,42 @@
+/* Body aa, "The calm one". One big thing on each screen, one short column of words, much paper. Phone first, then from 1000px.
+   --m margin   --p how high a part is   --air paper above the big thing   --win height of a window   --wm its margin */
+.body-aa{--v:1vh;--m:26px;--p:calc(96*var(--v));--air:calc(24*var(--v));--win:min(84vw,44*var(--v));--wm:14px;--navy:#0B2E63}
+@supports (height:1svh){.body-aa{--v:1svh}}
+.body-aa .aa-part{min-height:var(--p);padding:var(--air) 0 0}
+.body-aa .aa-col{padding:0 var(--m);max-width:620px}
+.body-aa .aa-h{font:400 clamp(38px,11vw,46px)/1.04 var(--se);letter-spacing:-.015em;color:var(--navy);text-wrap:balance}
+.body-aa .aa-num{font:400 clamp(150px,52vw,230px)/.78 var(--se);letter-spacing:-.04em;color:var(--navy);display:block;width:max-content}
+.body-aa .aa-t{font:400 18px/1.5 var(--sa);color:var(--soft);margin-top:14px;max-width:33em;text-wrap:pretty}
+.body-aa .aa-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;font:500 17px/1.2 var(--sa);color:#17629B}
+.body-aa .aa-b .ic{transition:transform .3s}
+@media (hover:hover){.body-aa .aa-b:hover .ic{transform:translateX(4px)}}
+/* a line he stands on (its top is the floor) */
+.aa-line{height:0;margin:0 var(--m);border-top:1.5px solid rgba(11,46,99,.22)}
+/* room for him between two things: as high as he is, and a little */
+.aa-room{height:168px}
+/* the window with its painted sky, and the monitor in it */
+.aa-win{position:relative;height:var(--win);margin:0 var(--wm);border-radius:22px;overflow:hidden;cursor:pointer}
+.aa-mon{position:absolute;left:var(--l,10%);right:var(--r,10%);top:var(--t,20%);bottom:0}
+.aa-mon .win{position:absolute;inset:0;border-radius:15px 15px 0 0}
+.body-aa .win .bar b{line-height:1.5}
+/* what falls: AA.up hides it, AA.drop / AA.tip lets it land */
+.aa-up{visibility:hidden}
+.aa-puff{position:absolute;height:12px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(120,145,180,.38),transparent);z-index:1}
+/* the window with an open pane (Smart India Hackathon): AA.pane cuts it where he stands */
+.aa-stage{position:relative;perspective:1100px;perspective-origin:50% 40%;z-index:3}
+.aa-stage.down{z-index:1}
+.aa-stage .aa-win{overflow:visible}
+.aa-cut{position:absolute;inset:0;border-radius:22px;overflow:hidden;
+  -webkit-mask:linear-gradient(#000 0 0),linear-gradient(#000 0 0) var(--px,0) var(--py,0)/var(--pw,0) var(--ph,0) no-repeat;-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0),linear-gradient(#000 0 0) var(--px,0) var(--py,0)/var(--pw,0) var(--ph,0) no-repeat;mask-composite:exclude}
+.aa-stage .aa-mon{--l:5%;--r:41%}
+.aa-pane{position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);border:5px solid #fff;border-radius:4px;box-shadow:0 0 0 1px rgba(11,46,99,.12);pointer-events:none}
+@media (min-width:1000px){
+  .body-aa{--m:max(60px,calc(50vw - 460px));--wm:max(60px,calc(50vw - 460px));--win:min(440px,46*var(--v));--air:calc(22*var(--v))}
+  .body-aa .aa-h{font-size:64px}
+  .body-aa .aa-num{font-size:min(340px,46vh)}
+  .body-aa .aa-t{font-size:19px}
+  .aa-room{height:206px}
+  .aa-mon{left:var(--l,24%);right:var(--r,24%);top:var(--t,16%)}
+  .aa-stage .aa-mon{--l:9%;--r:41%}
+}

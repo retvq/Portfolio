@@ -1,0 +1,26 @@
+/* Body ae, a printed interview. --m margin, --q question, --mid the air he stands in, --air under a part */
+.body-ae{--m:26px;--q:clamp(38px,11vw,48px);--mid:178px;--air:17vh;overflow:hidden;padding-top:9vh}
+.ae-part{padding:0 var(--m) var(--air)}
+.body-ae .ae-q{font:italic 400 var(--q)/1.04 var(--se);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.ae-mid{position:relative;height:var(--mid)}
+.body-ae .ae-say{position:absolute;left:0;bottom:44px;width:calc(100% - 128px);font:italic 400 23px/1.2 var(--se);color:var(--blue);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;text-wrap:balance}
+.body-ae .ae-say.on{opacity:1;transform:none}
+.body-ae .ae-a{font:400 18px/1.55 var(--sa);color:var(--soft);margin-top:14px;text-wrap:pretty}
+/* the phrase: a fine line by hand, 44px for a finger */
+.body-ae .ae-tap{position:relative;display:inline;color:var(--ink);font-weight:500;white-space:nowrap;padding-bottom:5px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5C22 2 38 6 60 4S98 3 119 5' fill='none' stroke='%231F7FC0' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100%/100% 7px no-repeat}
+.ae-tap::after{content:'';position:absolute;inset:-9px -6px}
+.ae-tap:active{opacity:.6}
+.body-ae .ae-open{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:500;color:var(--blue)}
+.ae-win{position:relative;height:min(74vw,320px);margin-top:26px;border-radius:20px;overflow:hidden}
+.ae-win>.sky{position:absolute;inset:0}
+.ae-mon{position:absolute;left:12%;right:12%;top:20%;bottom:0}
+.ae-mon .win{position:absolute;inset:0;border-radius:14px 14px 0 0}
+.body-ae .win .bar b{line-height:1.5}
+@media (min-width:1000px){
+  .body-ae{--m:calc((100vw - 820px)/2);--q:64px;--mid:226px;--air:18vh}
+  .body-ae .ae-say{width:calc(100% - 220px);font-size:30px;bottom:62px}
+  .body-ae .ae-a{font-size:20px;max-width:34em}
+  .ae-win{height:400px}.ae-mon{left:22%;right:22%;top:16%}
+}
+@media (prefers-reduced-motion:reduce){.body-ae .ae-say{transition:none}}
