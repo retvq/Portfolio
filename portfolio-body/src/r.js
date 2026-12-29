@@ -85,7 +85,7 @@
         words.forEach(function(w){ if(!w.win){ w.u0=at(w.l,w.x0); w.u1=at(w.l,w.x1); } });
         first=at(lines[0],lines[0].x0+size*.3);
         // the page: longer than the text, so that a finger's way is a walk and not a race
-        long=Math.round((lines[lines.length-1].f-lines[0].f)*1.5);
+        long=Math.round(Math.min((lines[lines.length-1].f-lines[0].f)*1.5,H*7));
         if(quiet){ still(); return; }
         box.style.height=long+H+'px';
         spot.style.top=Math.round(scrollFor(words.filter(function(w){ return w.j==='sit'; })[0].u0+size))+'px';
@@ -221,7 +221,6 @@
       if(document.fonts&&document.fonts.ready) document.fonts.ready.then(again);
       setTimeout(function(){ if(!dead&&!quiet) words.forEach(function(w){ if(w.win&&!w.ink){ var c=w.e.querySelector('.win'); if(c) Covers.hold(c,true); } }); },60);
 
-      window.__rr=function(sel,i,end){ var e=R.querySelectorAll(sel)[i||0], w=words.filter(function(w){ return w.e===e; })[0]; return box.getBoundingClientRect().top+scrollY+scrollFor(end?w.u1:w.u0); }; //TEST
       return {frame:frame,size:again,
         mark:function(){ var r=box.getBoundingClientRect(); return !quiet&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5?{k:clamp(-r.top/long,-.2,1.2)}:null; },
         back:function(o){ window.scrollTo(0,box.getBoundingClientRect().top+scrollY+o.k*long); },
