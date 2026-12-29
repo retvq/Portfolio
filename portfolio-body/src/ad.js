@@ -17,7 +17,7 @@ window.AD=(function(){
     function clear(){ g.reach(null); g.upper(null); g.look(null); }
     async function settle(){      // he stops, then rests the way this part asks for
       var r=++run, e=here(), p=parts[e.dataset.part], n=seen[p.name]=(seen[p.name]||0)+1; mode='rest'; cur=p.name; idle=0;
-      var k={el:e,n:n-1,x:g.x,W:function(){ return innerWidth; },one:function(s){ return e.querySelector(s); },up:function(s){ var a=(e.querySelector(s)||e).getBoundingClientRect(), b=st.getBoundingClientRect(); g.look(a.left+a.width/2-b.left,a.top+a.height/2-b.top); }};
+      var k={el:e,n:n-1,down:function(q){ low=q; mode='sleep'; },x:g.x,W:function(){ return innerWidth; },one:function(s){ return e.querySelector(s); },up:function(s){ var a=(e.querySelector(s)||e).getBoundingClientRect(), b=st.getBoundingClientRect(); g.look(a.left+a.width/2-b.left,a.top+a.height/2-b.top); }};
       g.undrive(); if(p.rest) await p.rest(g,k); else await g.face('you'); return r===run;
     }
     async function late(){      // you were faster than he is: he runs in, bends over, holds up one hand
