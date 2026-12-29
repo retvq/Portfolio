@@ -58,7 +58,7 @@
       sky:'day',win:[226,8,78,104],back:thing('stool',74),front:thing('table',146),man:{x:74,y:187,pose:'listen'},
       play:function(c){ c.then(900,function(){ c.live('y-go'); c.look(262,50); }).then(2600,function(){ c.pose('sit',600); }).then(1800,function(){ c.look(); }); }},
 
-    {d:'Tuesday',id:'utilpulse',n:'UtilPulse',t:'We timed the workday and got it wrong. So I sat down with a clock.',
+    {d:'Tuesday',id:'utilpulse',n:'UtilPulse',t:'At first it counted time wrong. Now only real typing and real clicks count.',
       sky:'white',win:[20,14,78,104],back:thing('stool',146)+thing('clock',252),man:{x:146,y:187,pose:'tea',prop:'tea'},
       play:function(c){
         c.look(252,76);
@@ -74,7 +74,7 @@
         c.then(500,function(){ c.pose('pointup',450); }).then(900,function(){ c.live('y-go'); }).then(1500,function(){ c.pose('stand',600); });
       }},
 
-    {d:'Thursday',id:'utildraw',n:'UtilDraw',t:'Four years of flowcharts, made by hand. Now you describe one and get three.',
+    {d:'Thursday',id:'utildraw',n:'UtilDraw',t:'Drawing a flowchart by hand was slow. Now you describe one and get three.',
       sky:'dusk',win:[18,6,78,104],back:thing('board',232),man:{x:171,y:210,pose:'stand',prop:'pen'},
       play:function(c){ c.draw(function(){ c.live('y-go'); c.look(270,120); }); }},
 
@@ -96,11 +96,11 @@
       keep:[1900,function(c,n){ asleep(c.m,POSE[n%2?'lie':'lie2'],1800); }]}
   ];
 
-  // ---------- the last picture: everybody on one line. [thing, where, how large], for a phone 390 wide and for a laptop 1440 wide.
-  // h: how high the picture is, most: how much larger it may get, full: the screen it needs so that its name fits too
+  // ---------- the last picture: everybody at once. [thing, where, how large, on which floor], for a phone 390 wide (the line goes on over three
+  // floors) and for a laptop 1440 wide (one long line). h: how high the picture is, most: how much larger it may get, full: the screen it needs
   var ALL={
-    phone:{w:390,h:244,most:1.5,full:430,man:[166,64],win:[-10,204,1],set:[['table',35,.42],['clock',77,.46],['tower',114,.47],['board',240,.36],['tent',290,.32],['podium',328,.4],['lamp',357,.4]]},
-    wide:{w:1440,h:440,most:1.3,full:820,man:[652,98],win:[-22,322,1.36],set:[['table',190,1],['clock',342,1],['tower',482,1],['board',870,.92],['tent',1028,.86],['podium',1158,.9],['lamp',1262,.95]]}
+    phone:{w:390,h:430,most:1.45,full:740,man:[200,74,290],win:[82,134,.95],floors:[128,290],set:[['table',80,.86,128],['clock',212,.74,128],['board',306,.8,128],['tower',80,.74,290],['tent',100,.95,430],['podium',222,.9,430],['lamp',312,.9,430]]},
+    wide:{w:1440,h:440,most:1.3,full:820,man:[652,98,440],win:[-22,322,1.36],floors:[],set:[['table',190,1,440],['clock',342,1,440],['tower',482,1,440],['board',870,.92,440],['tent',1028,.86,440],['podium',1158,.9,440],['lamp',1262,.95,440]]}
   };
 
   function win(w,sky){ return '<div class="y-w" style="--wx:'+w[0]+';--wy:'+w[1]+';--ww:'+w[2]+';--wh:'+w[3]+'"><div class="y-p">'+Site.sky(sky,1)+'</div></div>'; }
@@ -115,9 +115,9 @@
     d:'One week, one small scene a day, on one line.',
     html:function(){
       return '<p class="y-t y-o" id="work" data-off="0">'+'Seven projects, told as one week.<br>It took a little longer.'+'</p>'+WEEK.map(day).join('')+
-        '<p class="y-t y-c" id="approach">'+'I stay on a project until<br>its Mondays are boring.'+'</p>'+
+        '<p class="y-t y-c" id="approach">'+'I stay on a project until<br>its Mondays are boring.'+'</p><div class="y-st y-low" data-k="mid" aria-hidden="true"><div class="y-m"></div></div>'+
         '<section class="y-d y-z"><h2 class="y-n">The Monday <span>after.</span></h2><div class="y-st y-all" aria-hidden="true"><div class="y-cam"></div></div><p class="y-t y-e">Nothing to report.</p></section>'+
-        '<dl class="y-cr"><div><dt>These days</dt><dd>On-site at L&amp;T_Finance, for Utilitarian_Labs</dd></div><div><dt>Also won</dt><dd>Smart Agro Hackathon 2023, national as_well</dd></div><div><dt>Spoke at</dt><dd>Microsoft Season of_AI, twice</dd></div><div><dt>Hosted</dt><dd>Three international IEEE conferences, about 900_people</dd></div></dl>'.replace(/_/g,'&nbsp;');
+        '<dl class="y-cr"><div><dt>These days</dt><dd>On-site at L&amp;T_Finance, for Utilitarian_Labs</dd></div><div><dt>Also won</dt><dd>Smart Agro Hackathon 2023, national as_well</dd></div><div><dt>Spoke at</dt><dd>Microsoft Season of_AI, twice</dd></div><div><dt>Hosted</dt><dd>Three international IEEE conferences, about 900_people</dd></div></dl>'.replace(/_/g,'&nbsp;')+'<div class="y-st y-low y-fin" data-k="end" aria-hidden="true"><div class="y-m"></div></div>';
     },
 
     init:function(R){
@@ -139,7 +139,7 @@
         c.turn=function(s,a,ms){ var e=c.q(s); if(e.animate) e.animate(a.map(function(d,i){ return {transform:'rotate('+d+'deg)',offset:[0,.72,1][i],easing:i?'ease-in-out':'cubic-bezier(.3,.1,.3,1)'}; }),{duration:ms}); };
         // he draws the first box: the line goes where his pen goes
         c.draw=function(done){
-          var a=c.q('.y-a'), L=a.getTotalLength(), t0=0, T=2300, big=TALL/100;
+          var a=c.q('.y-a'), L=a.getTotalLength(), t0=0, T=1300, big=TALL/100;
           c.pose({lean:9,head:-4,arm:[60,40],arm2:[-6,20],leg:[-6,3],leg2:[10,5]},420);
           c.then(420,function(){
             (function go(n){
@@ -167,40 +167,50 @@
       unit();
       all('.y-st[data-i]').forEach(function(st){ var c=Scene(st,WEEK[+st.dataset.i]); scenes.push(c); c.build(); });
 
-      // The Monday after. He sits alone, then the view gets wider: he and the wall get smaller, and from both sides
-      // the seven come back in, each one still doing what it did
+      // The Monday after. He sits there, and while the page comes up the seven come back in from both sides,
+      // each one still doing what it did. The scroll moves them, so nobody can pass him before they are there
       function Last(st){
-        var c={m:null,seen:false,dead:false,timers:[]}, W=0, cam=st.querySelector('.y-cam');
+        var c={m:null,seen:false,dead:false,timers:[]}, W=0, cam=st.querySelector('.y-cam'), now=quiet?1:0, to=now, mv=[], small=true, raf=0;
         function after(ms,f){ c.timers.push(setTimeout(function(){ if(!c.dead) f(); },ms)); }
+        function set(){
+          var e=1-now*now*(3-2*now);
+          mv.forEach(function(g){ g.style.transform=e?'translate('+(e*g._d).toFixed(1)+'px,0)':'none'; });
+          cam.style.transform=e&&!small?'scale('+(1+.3*e).toFixed(4)+')':'none';
+          if(now>.05) st.classList.add('y-go');
+          if(now>.96) R.classList.add('y-end');
+        }
+        function step(){ raf=0; if(c.dead) return; now=to-now<.004?to:now+(to-now)*.15; set(); if(now<to) raf=requestAnimationFrame(step); }
+        c.tick=function(){ if(c.dead||quiet) return; var h=innerHeight, k=(h*.94-st.getBoundingClientRect().top)/(h*.42); to=Math.max(to,Math.min(1,k)); if(now<to&&!raf) raf=requestAnimationFrame(step); };
         c.build=function(){
-          if(c.m) c.m.kill(); W=innerWidth; var a=phone()?ALL.phone:ALL.wide, z=Math.min(W/a.w,innerHeight/a.full,a.most), x0=(W-a.w*z)/2, x=x0+a.man[0]*z, big=a.man[1]*z, k=big/TALL, H=Math.round(a.h*z);
+          if(c.m) c.m.kill(); W=innerWidth; small=phone(); var a=small?ALL.phone:ALL.wide, z=Math.min(W/a.w,innerHeight/a.full,a.most), x0=(W-a.w*z)/2, x=x0+a.man[0]*z, y=a.man[2]*z, big=a.man[1]*z, k=big/TALL, H=Math.round(a.h*z);
           st.style.height=H+'px';
           cam.style.transformOrigin=x+'px 100%';
-          function put(n,x,s,cls){ return '<g class="y-mv '+(cls||'')+'" data-x="'+x+'"><g transform="translate('+x.toFixed(1)+' '+H+') scale('+s.toFixed(3)+')">'+THING[n]+'</g></g>'; }
-          cam.innerHTML='<div class="y-w" style="--wx:'+(x+a.win[0]*z)+';--wy:'+(H-a.win[1]*z)+';--ww:'+78*a.win[2]*z+';--wh:'+104*a.win[2]*z+';--u:1"><div class="y-p">'+Site.sky('dawn',1)+'</div></div>'+
-            '<svg class="y-s y-back" viewBox="0 0 '+W+' '+H+'">'+a.set.map(function(t){ return put(t[0],x0+t[1]*z,t[2]*z); }).join('')+'<g transform="translate('+x+' '+H+') scale('+k+')">'+THING.chair+'<g transform="translate(35 0)">'+THING.crate+'</g></g></svg>'+
+          function put(t){ return '<g class="y-mv" data-x="'+(x0+t[1]*z)+'"><g transform="translate('+(x0+t[1]*z).toFixed(1)+' '+(t[3]===a.h?H:t[3]*z).toFixed(1)+') scale('+(t[2]*z).toFixed(3)+')">'+THING[t[0]]+'</g></g>'; }
+          if(a.man[2]===a.h) y=H;
+          cam.innerHTML='<div class="y-w" style="--wx:'+(x+a.win[0]*z)+';--wy:'+(y-a.win[1]*z)+';--ww:'+78*a.win[2]*z+';--wh:'+104*a.win[2]*z+';--u:1"><div class="y-p">'+Site.sky('dawn',1)+'</div></div>'+
+            '<svg class="y-s y-back" viewBox="0 0 '+W+' '+H+'">'+a.floors.map(function(f){ return '<path class="y-ln" d="M'+-W+' '+(f*z).toFixed(1)+'H'+2*W+'"/>'; }).join('')+a.set.map(put).join('')+'<g transform="translate('+x+' '+y+') scale('+k+')">'+THING.chair+'<g transform="translate(35 0)">'+THING.crate+'</g></g></svg>'+
             '<div class="y-m"></div><svg class="y-s y-front" viewBox="0 0 '+W+' '+H+'"><g class="y-tea"><path class="y-1" d="M0 0q-3-4 0-8t0-8"/><path class="y-2" d="M5 1q-3-4 0-8t0-8"/></g></svg>';
-          c.x=x;
+          mv=all('.y-mv',cam); mv.forEach(function(g){ var d=g.dataset.x-x; g._d=small?(g.dataset.x<W/2?-.8:.8)*W:d*2.6; });
           if(window.Man&&Man.mount){
-            c.m=Man.mount(cam.querySelector('.y-m'),{x:x,y:H-23*k,size:big,pose:POSE.rest}); c.m.prop('tea');
+            c.m=Man.mount(cam.querySelector('.y-m'),{x:x,y:y-23*k,size:big,pose:POSE.rest}); c.m.prop('tea');
             var h=c.m.hand(); cam.querySelector('.y-tea').setAttribute('transform','translate('+(h[0]+2.4*k)+' '+(h[1]-6*k)+') scale('+k*.8+')');
           }
-          Site.wire(st);
+          Site.wire(st); set(); c.tick();
         };
-        c.play=function(){
-          if(c.played) return; c.played=true; st.classList.add('y-go');
-          var T=3600, how={duration:T,delay:1500,easing:'cubic-bezier(.5,0,.14,1)',fill:'backwards'};
-          if(cam.animate){
-            cam.animate([{transform:'scale(1.3)'},{transform:'none'}],how);
-            all('.y-mv',cam).forEach(function(g){ g.animate([{transform:'translate('+(g.dataset.x-c.x)*2.6+'px,0)'},{transform:'translate(0,0)'}],how); });
-          }
-          after(5400,function(){ R.classList.add('y-end'); });
-        };
-        c.see=function(is){ c.seen=is; st.classList.toggle('y-off',!is); if(is) c.play(); };
-        c.kill=function(){ c.dead=true; c.timers.forEach(clearTimeout); clearInterval(c.iv); if(c.m) c.m.kill(); };
-        if(!quiet) c.iv=setInterval(function(){ if(!c.seen||!c.m) return; c.m.pose(POSE.rest2,800); after(1700,function(){ c.m.pose(POSE.rest,900); }); },8800);
+        c.see=function(is){ c.seen=is; st.classList.toggle('y-off',!is); };
+        c.kill=function(){ c.dead=true; c.timers.forEach(clearTimeout); clearInterval(c.iv); cancelAnimationFrame(raf); removeEventListener('scroll',c.tick); if(c.m) c.m.kill(); };
+        if(!quiet){ addEventListener('scroll',c.tick,{passive:true}); c.iv=setInterval(function(){ if(!c.seen||!c.m) return; c.m.pose(POSE.rest2,800); after(1700,function(){ c.m.pose(POSE.rest,900); }); },8800); }
         st._c=c; return c;
       }
+      // Where only words are, he is there too: he stretches beside the thought, and at the very end he sits on the line
+      function Alone(st){
+        var c={m:null}, end=st.dataset.k==='end';
+        c.build=function(){ if(c.m) c.m.kill(); if(window.Man&&Man.mount) c.m=Man.mount(st.querySelector('.y-m'),{x:40*U,y:st.clientHeight,size:TALL*U,pose:end?'sit':'stand'}); c.on=false; };
+        c.see=function(is){ st.classList.toggle('y-off',!is); if(is&&c.m&&!c.on&&!quiet){ c.on=true; if(end) c.m.play('swing',{loop:true}); else c.m.play('stretch'); } };
+        c.kill=function(){ if(c.m) c.m.kill(); };
+        st._c=c; return c;
+      }
+      all('.y-low').forEach(function(st){ var c=Alone(st); scenes.push(c); c.build(); });
       var last=Last(R.querySelector('.y-all')); scenes.push(last); last.build();
 
       var io=null;
