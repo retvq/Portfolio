@@ -89,6 +89,10 @@
       var segs, inks, holds, texts, C, Y, S, P, size, dead=false, second=null;
       var LEAD=74;                                                          // the line is this far ahead of him
 
+      // where the header's button ends, from the top of the body. The header only puts it there when the page is scrolled, so frame() keeps an eye on it
+      var under0=0;
+      function under1(){ var b=ledge.getBoundingClientRect().bottom, m=b-R.getBoundingClientRect().top; return m<-innerHeight?b-first.getBoundingClientRect().bottom:m; }
+
       // ---------- laying out the way
       function build(){
         var W=way.clientWidth, H=innerHeight, wide=W>760, k=wide?1.5:Math.max(.8,Math.min(1.1,(W-60)/330)), L=wide?Math.max(70,(W-980)/2):30, E=W-L;
@@ -139,8 +143,9 @@
           var x0=x, y0=y, p=M(), i;
           for(i=0;i<n;i++) p+='h'+d*tread+'v'+riser;
           line(p); x+=d*tread*n; y+=riser*n;
-          // the foot is over the edge before he is lower
-          return seg({t:'steps',d:d,len:tread*n,at:function(u){ var q=u/tread, j=Math.floor(q+.5), f=(q+.5-j-.5)/.5; f=Math.max(-1,Math.min(1,f*1.9)); return [x0+d*u,y0+riser*Math.max(0,Math.min(n,j-.5+(f+1)/2*(j>0?1:1)))-0]; }});
+          // he is lower just after the edge, and he only ever rests in the middle of a step
+          return seg({t:'steps',d:d,len:tread*n,rest:function(u){ return tread*(Math.max(0,Math.min(n-1,Math.floor(u/tread)))+.5); },
+            at:function(u){ var j=Math.floor(u/tread+.5), f=Math.max(0,Math.min(1,(u/tread-j+.14)/.36)); return [x0+d*u,y0+riser*Math.max(0,Math.min(n,j-1+f*f*(3-2*f)))]; }});
         }
         function gap(d){
           var g=wide?66:46*k, x0=x, y0=y;
@@ -179,11 +184,11 @@
         function down(t2,id,extra){ return Math.max(U,under+t2.h+(wide?70:52)+(id?DRAW[id].h*k:size)+(extra||0)); }
 
         // under the button. Without the header (dev.html) it hangs in the air at the top of the page
-        var head=ledge&&first&&!!first.offsetHeight, top=head?ledge.getBoundingClientRect().bottom-first.getBoundingClientRect().bottom:70, bx=W/2, seat=wide?128:92;
+        head=!!(ledge&&first&&first.offsetHeight); var top=under0=head?under1():70, bx=W/2, seat=wide?128:92;
         if(head) bx=ledge.getBoundingClientRect().left+ledge.offsetWidth/2;
         var base=head?0:top+230;
         x=bx; y=top; line(M()+'V'+(y+seat-14)+'q0 14 14 14'); x=bx+14; y=top+seat; C.push([0,P]);
-        flat(wide?bx+150:Math.min(E-26,bx+100)); floor(0,head?-H+F0+14:base-H*.2);
+        flat(wide?bx+150:Math.min(E-26,bx+100)); floor(0,head?y-6:base-H*.2);
         var o=text('open',26,base+(wide?40:30),wide?380:210); if(wide) o.e.style.left=L+MY+'px';
 
         function sliding(id){                                               // down a slide, onto a floor that runs to the other side
@@ -208,7 +213,7 @@
         unit('devhack','pole',down(t,'devhack'));
         unit('sih','slide',down(t,'sih'));
         // the gap
-        D=under+t.h+(wide?150:118); pole(D); from=segs.length; flat(W*.5); gap(1); flat(E-(wide?34:24)); floor(from); t=lie('wins',1);
+        D=under+t.h+(wide?150:118); pole(D); from=segs.length; flat(wide?W*.56:W*.7); gap(1); flat(E-(wide?34:24)); floor(from); t=lie('wins',1);
         unit('rag','slide',down(t,'rag'));
         D=under+t.h+(wide?170:130); pole(D); from=segs.length; flat(L+(wide?120:40)); steps(wide?6:4,1); flat(E-(wide?34:24)); floor(from); t=lie('now',1);
         D=Math.max(wide?420:330,under+t.h+(wide?170:130)); slide(D,W*.62); from=segs.length; flat(L+(wide?34:24)); floor(from); t=lie('stage',-1);
@@ -221,7 +226,7 @@
       }
 
       function lerp(T,v){ var a=0, b=T.length-1, m; if(v<=T[0][0]) return T[0][1]; if(v>=T[b][0]) return T[b][1]; while(b-a>1){ m=(a+b)>>1; if(T[m][0]<=v) a=m; else b=m; } return T[b][0]===T[a][0]?T[b][1]:T[a][1]+(T[b][1]-T[a][1])*(v-T[a][0])/(T[b][0]-T[a][0]); }
-      function find(s){ for(var i=0;i<segs.length;i++) if(s<=segs[i].b) return segs[i]; return segs[segs.length-1]; }
+      function find(s){ for(var i=0;i<segs.length;i++) if(s<=segs[i].b-(segs[i].go?.6:0)) return segs[i]; return segs[segs.length-1]; }      // the end of a slide is already the floor
 
       // ---------- the pen
       function pen(s){
@@ -269,19 +274,20 @@
       function goal(t){
         var g=lerp(Y,F-t), i, s; if(quiet) return g;
         for(i=0;i<segs.length;i++){
-          s=segs[i]; if(!s.go||g<=s.a||g>=s.b) continue;
-          if(cur<=s.a+1) return g>s.a+s.len*.42?s.b:s.a;
-          if(cur>=s.b-1) return g<s.a+s.len*.58?s.a:s.b;
+          s=segs[i]; if(g<=s.a||g>=s.b) continue; if(s.rest) return s.a+s.rest(g-s.a); if(!s.go) continue;
+          if(cur<=s.a+1) return g>s.a+s.len*.56?s.b:s.a;                       // he waits at the edge, and then he goes all the way
+          if(cur>=s.b-1) return g<s.a+s.len*.3?s.a:s.b;
           if(cur>s.a&&cur<s.b) return aim>=s.b?s.b:aim<=s.a?s.a:v>=0?s.b:s.a;
-          return cur<s.a?(g>s.a+s.len*.42?s.b:s.a):(g<s.a+s.len*.58?s.a:s.b);
+          return cur<s.a?(g>s.a+s.len*.56?s.b:s.a):(g<s.a+s.len*.3?s.a:s.b);
         }
         return g;
       }
-      var F=0;
+      var F=0, looked=0, head=false;
       function show(t){ var k, q; for(k in texts){ q=texts[k]; if(!q.on&&t+q.y<innerHeight*.72){ q.on=true; q.e.classList.add('on'); } } }
 
       function frame(n){
         var t=R.getBoundingClientRect().top, dt=last?Math.min(.05,(n-last)/1000):.016, far, w;
+        if(head&&t>innerHeight*.5){ var m=under1(), same=Math.abs(m-looked)<1; looked=m; if(same&&Math.abs(m-under0)>1){ start(); Site.wire(R); } }
         show(t); if(quiet||!man) return false;
         aim=goal(t); far=aim-cur;
         if(Math.abs(far)>innerHeight*2.6){ cur=Math.max(0,Math.min(S,aim-(far>0?1:-1)*150)); state='walk'; v=0; far=aim-cur; }
