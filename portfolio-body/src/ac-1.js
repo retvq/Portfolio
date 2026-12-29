@@ -58,6 +58,7 @@
   AC.part(13,{name:'work',id:'work',hour:[-52,.55],from:'there',x:function(k){ return at(k,.3); },dir:25,floor:line,
     html:function(){ return '<h2 class="ac-big">What I\'ve built.</h2>'+FLOOR+'<div class="ac-low"><p class="ac-p">Seven projects. Open one and I\'ll tell you how it went.</p></div>'; },
     play:async function(g,k,s){
+      if(!k.there){ if(!await g.walk(k.startX,{speed:1.5})) return; if(!await g.face(25)) return; }
       if(!await g.wait(250)) return;
       s.split(); var first=s.play('fix',{back:true});
       if(!await g.wait(700)) return;

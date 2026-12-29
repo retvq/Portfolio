@@ -40,4 +40,4 @@ window.AC=(function(){
   function open(id,words){ return '<button class="ac-open" data-story="'+id+'">'+(words||'Read the story')+'</button>'; }
   return {part:part,extra:flat,lay:lay,win:win,open:open,HOUR:HOUR};
 })();
-Hood.body('ac',{n:'The bold shadow',d:'He is careful. His shadow always dares first.',h:132,H:168,early:.3});
+Hood.body('ac',{n:'The bold shadow',d:'He is careful. His shadow always dares first.',h:132,H:168,early:.37});
