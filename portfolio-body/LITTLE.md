@@ -22,10 +22,11 @@ A page so plain that a stranger would call it empty, set in beautiful type, and 
 ## No hard cut
 The header ends in torn paper, mist and hanging ivy, then "I'm an AI developer in Bengaluru..." and a "See the work" button, all on pale paper (#EAF1F8 with a fine grain). The body stays on that very same paper, from its first pixel to the footer. No section with a background of its own, no full-width sky, no coloured band. Skies live inside windows and frames. Whatever is not paper comes in slowly. Look at index.html#x2 (the real page), scrolled from the header into your body, not only at dev.html.
 
-## The seven
+## The eight
 | Body | Name | The one thing |
 | --- | --- | --- |
 | p | Hold that open | A plain list with thin lines. Tap a line and he holds it open for you |
+| s | Send me | Tap where you want him. He goes there, gets it running, and it keeps running after he has left |
 | t | Out for a walk | One single line runs down the whole page. He walks it as you scroll |
 | v | Down with you | He comes down a rope beside you and stops where you stop |
 | w | Wet paint | Blank windows. He paints the skies in as you scroll |
@@ -49,7 +50,10 @@ He is a new drawing of Ritvik: tousled dark hair, light hoodie, dark trousers, a
     m.look(x,y) / m.look(null) turns his head to a point in host / lets it go
     m.reach({near:[x,y],far:[x,y]}) / m.reach(null)   his hands go to these points (px, host) whatever the rest does / let go
     m.prop('laptop'|'tea'|'roller'|'bag'|'paper'|'pen'|'phone'|null)   something in his near hand
-    m.hand()                  [x,y] of his near hand in host, to hang things on
+    m.hand()                  [x,y] of his near hand in host, to hang things on. m.hand(true) the far one
+    m.tip()                   [x,y] of the paint roller in his hand. m.point('head'|'hip'|'shoulder'|'foot'|'foot2') the same for his body
+    m.wait(ms)                a promise that waits; false when he was killed meanwhile
+    m.size, m.resize(px)
     m.alive(true or false)    small life while he waits (on by default): breath, blink, a glance, swinging legs
     m.at                      {x,y,dir,pose}
     m.kill()                  call it in your kill()
