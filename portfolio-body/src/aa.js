@@ -15,8 +15,8 @@ window.AA=(function(){
   function hurry(k,e){
     if(!window.IntersectionObserver) return; var tm=0, io, p=k.el.getAttribute('data-part');
     function now(){ if(io) io.disconnect(); if(e.__down||!e.isConnected) return; if(k.one('.aa-stage')&&k.one('.aa-stage').contains(e)) tip(k); else if(SIDE[p]) side(k,e,SIDE[p]*k.W(),650); else drop(k,e,{}); }
-    io=new IntersectionObserver(function(l){ var v=l[l.length-1].intersectionRatio>=.4; clearTimeout(tm); if(e.__down||!e.isConnected){ io.disconnect(); return; }
-      if(v) tm=setTimeout(function(){ if(e.__down) return; if(k.here()&&k.g&&!k.g.mv) tm=setTimeout(now,1700); else now(); },900); },{threshold:[0,.4]});
+    io=new IntersectionObserver(function(l){ var v=l[l.length-1].intersectionRatio>=.88; clearTimeout(tm); if(e.__down||!e.isConnected){ io.disconnect(); return; }
+      if(v) tm=setTimeout(function(){ if(e.__down) return; if(k.here()&&k.g&&!k.g.mv) tm=setTimeout(now,1700); else now(); },750); },{threshold:[0,.88]});
     io.observe(e);
   }
   function run(e,frames,ms){
