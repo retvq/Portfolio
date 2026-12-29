@@ -26,7 +26,7 @@ window.AD=(function(){
       if(!await g.face(dir>0?35:-35,260)) return;
       g.play('crouch',{fade:380}); if(!await g.wait(1700)) return;
       g.play('idle',{fade:500}); if(!await g.wait(350)) return;
-      g.reach({r:[g.x-g.h*.3,g.y-g.h*.86]},420); if(!await g.wait(1300)) return;
+      var q=dir>0?-1:1, o={}; o[dir>0?'r':'l']=[g.x+q*g.h*.27,g.at('Head')[1]-g.h*.02]; g.look('you'); g.reach(o,420); if(!await g.wait(1300)) return;
       g.reach(null); if(!await g.wait(500)) return; if(r===run) settle();
     }
     async function sleep(){ ++run; mode='sleep'; clear(); if(!await g.face(35,400)) return; g.play('crouch',{fade:700}); if(!await g.wait(900)) return; g.play('getup',{from:0,to:.05,fade:900}); }
