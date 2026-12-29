@@ -41,10 +41,10 @@ window.AD=(function(){
       else if(!Guy.quiet){
         if(mode==='sleep'){ if(a>20) wake(); }
         else if(mode==='wake'){ }
-        else if(a>60&&(still<.1||mode==='go')){
+        else if(mode==='go'?a>(still>.12?60:14):a>40&&still<.1){
           if(mode!=='go'&&mode!=='in'){ ++run; clear(); mode='go'; peak=0; x=g.x; }
           if(mode==='go'){ peak=Math.max(peak,a); dir=v>0?1:-1;
-            var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, to=peak>2800?(dir>0?-h()*.8:innerWidth+h()*.8):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>2800?.35:1.1)));
+            var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, to=peak>2400?(dir>0?-h()*.8:innerWidth+h()*.8):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>2400?.35:1.1)));
             g.x+=step; g.drive(dir*s,{hold:true}); }
         } else if(mode==='go'){ g.drive(0,{hold:true}); if(still>.22){ if(g.x<0||g.x>innerWidth) late(); else settle(); } }
         else if(mode==='rest'&&idle>AD.nap) sleep();
