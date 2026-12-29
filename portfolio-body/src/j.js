@@ -1,7 +1,7 @@
 // Body j, "Sideways".
 // Everything I've built is one row of photographs that you push sideways, one at a time. After that the page is nearly over:
-// one screen for how I work (a picture that hangs crooked until it is put straight) and one for what I do on the side
-// (a picture that hangs on the side of the page).
+// one screen for how I work (a picture that hangs crooked until it is put straight), one line on where I am now, and one
+// screen for what I do on the side (a picture that hangs on the side of the page).
 //
 //   the row      native sideways scrolling with snap. This file only moves the sky inside each photograph a little slower
 //                than its frame, fades the words of the neighbours, and carries the mark along the dots
@@ -16,18 +16,18 @@
     ['rag','deep','j-low','Answers from the PDF, tables and all.','multi-modal RAG'],
     ['utildraw','dawn','j-free','You describe it, it&nbsp;draws the flowchart.','UtilDraw'],
     ['devhack','dusk','j-cut','We asked 500 companies to back our hackathon.','DevHack'],
-    ['sih','night','j-low','I came to the hackathon as the substitute. We won.','Smart India']
+    ['sih','night','j-low','I came to the hackathon as the substitute. We won.','Smart India Hackathon']
   ];
   // A wide photograph has a painting of its own (site/sc/j-*-w.webp), with its clouds where the window is not.
-  // An upright one has the shared painting. Only the deep blue sky is always this body's own.
+  // An upright one has the shared painting, except where its neighbour would show the same cloud: no two in a row look alike.
   function own(name){ return Site.sky('j-'+name,0).replace('<div ','<div data-wide '); }
-  function sky(name){ return !matchMedia('(max-aspect-ratio:9/10)').matches?own(name):Site.sky(name==='deep'?'j-deep':name,0); }
+  function sky(name){ return !matchMedia('(max-aspect-ratio:9/10)').matches?own(name):Site.sky(/white|gold|deep/.test(name)?'j-'+name:name,0); }
   function shot(s){
-    return '<article class="j-ph '+s[2]+'"><div class="j-fr">'+sky(s[1])+'<div class="j-w" data-cover="'+s[0]+'-calm"></div></div>'+
-      '<div class="j-cap"><h3>'+s[3]+'</h3><button class="j-go" data-story="'+s[0]+'">The '+s[4]+' story</button></div></article>';
+    return '<article class="j-ph '+s[2]+'"><div class="j-fr">'+sky(s[1])+'<div class="j-w" data-cover="'+s[0]+'-calm-b"></div></div>'+
+      '<div class="j-cap"><h3>'+s[3]+'</h3><button class="j-go" data-story="'+s[0]+'">The '+s[4].replace(' Hackathon','<span> Hackathon</span>')+' story</button></div></article>';
   }
 
-  BODIES.j={n:'Sideways',d:'the work is one screen, and you swipe it like photographs',
+  BODIES.j={n:'Sideways',d:'The work is one screen, and you swipe it like photographs.',
     html:function(){
       return '<section class="j-work" id="work" data-off="60">'+
           '<h2 class="j-h j-open rv">This bit goes <em class="sc">sideways.</em></h2>'+
@@ -38,10 +38,11 @@
         '<section class="j-how" id="approach">'+
           '<h2 class="j-h rv">Software goes <em class="sc">sideways</em> too.</h2>'+
           '<div class="j-hang" aria-hidden="true"><div class="j-fr">'+own('sun')+'<div class="j-lv win"><u><s></s><i></i></u></div></div></div>'+
-          '<div class="j-stay rv"><p class="j-m">I stay until it hangs straight.</p><p class="j-now">Right now, on-site at L&amp;T&nbsp;Finance for Utilitarian Labs.</p></div></section>'+
+          '<p class="j-m j-stay rv">I stay until it hangs straight.</p></section>'+
+        '<p class="j-m j-now rv">Right now I’m on-site at L&amp;T&nbsp;Finance, for Utilitarian&nbsp;Labs.</p>'+
         '<section class="j-side"><h2 class="j-h rv">A few things on the <em class="sc">side.</em></h2>'+
           '<div class="j-fr j-edge rv">'+own('late')+'<div class="j-nt win"><div class="bar"><s></s><s></s><s></s></div>'+
-          '<ul><li>Won two national hackathons.</li><li>Spoke at Microsoft Season of AI<span>, twice</span>.</li><li>Hosted three <span>international </span>IEEE conferences.</li></ul><i class="j-type"></i></div></div></section>';
+          '<ul><li>Won two national hackathons.</li><li>Spoke twice at Microsoft Season of&nbsp;AI.</li><li>Hosted three <span>international </span>IEEE conferences.</li></ul></div></div></section>';
     },
     init:function(root){
       var quiet=Covers.quiet, strip=root.querySelector('.j-strip'), row=root.querySelector('.j-row'), how=root.querySelector('.j-how'), hang=root.querySelector('.j-hang');
@@ -69,13 +70,14 @@
       // photograph i is the one you are looking at: only its words can be reached, and only its monitor plays
       function settle(i){
         if(i===now) return;
-        var had=now>=0&&caps[now].contains(document.activeElement);
+        var at=document.activeElement, had=now>=0&&caps[now].contains(at);
         now=i;
         caps.forEach(function(c,n){ c.inert=n!==i; });
         hold();
         prev.classList.toggle('j-no',i===0); next.classList.toggle('j-no',i===last);
         prev.setAttribute('aria-label','Previous project'+(i?', '+SHOTS[i-1][4]:'')); next.setAttribute('aria-label','Next project'+(i<last?', '+SHOTS[i+1][4]:''));
-        if(had) caps[i].querySelector('button').focus({preventScroll:true});
+        if(had) at=caps[i].querySelector('button'); else at=at===next&&i===last?prev:at===prev&&!i?next:null;      // an arrow that goes away hands the keyboard to the other one
+        if(at) at.focus({preventScroll:true});
       }
       function hold(){ shots.forEach(function(s,n){ Covers.hold(s.querySelector('.win'),n!==now); }); }
       function stop(){ if(trip){ cancelAnimationFrame(trip); trip=0; strip.style.scrollSnapType=''; } }
