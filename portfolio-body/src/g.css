@@ -1,6 +1,6 @@
 /* Body g, "Switch it off". Everything under .body-g, class names begin with g-.
    Three sizes of type: --big for a line that has the screen to itself, --name, and 17px text. */
-.body-g{--big:clamp(56px,7.6vw,112px);--name:clamp(32px,3.1vw,46px);--air:clamp(230px,40vh,370px);--dark:#071333;--ni:none;text-align:center}
+.body-g{--big:clamp(56px,7.6vw,112px);--name:clamp(32px,3.1vw,46px);--air:clamp(230px,42vh,390px);--dark:#071333;--ni:none;text-align:center}
 .body-g h2{font:400 var(--big)/1 var(--se);letter-spacing:-.018em;text-wrap:balance}
 .body-g h2 em{display:inline-block;color:var(--blue);margin-right:.1em}
 .body-g h3,.body-g li{font:400 var(--name)/1.1 var(--se);letter-spacing:-.01em}
@@ -39,8 +39,8 @@
 /* every second painting is wider than the page and melts into it: it fades along its edges, so the paper of the page comes through.
    The night picture fades along the same slope */
 .body-g .g-w{--edge:linear-gradient(rgba(0,0,0,0) 0%,rgba(0,0,0,.05) 5%,rgba(0,0,0,.2) 11%,rgba(0,0,0,.48) 18%,rgba(0,0,0,.77) 25%,rgba(0,0,0,.94) 31%,rgba(0,0,0,1) 37%,rgba(0,0,0,1) 63%,rgba(0,0,0,.94) 69%,rgba(0,0,0,.77) 75%,rgba(0,0,0,.48) 82%,rgba(0,0,0,.2) 89%,rgba(0,0,0,.05) 95%,rgba(0,0,0,0) 100%)}
-.body-g .g-w .g-a{width:auto;height:clamp(330px,56vh,640px);margin:-4vh -24px;border-radius:0;overflow:visible}
-.body-g .g-w .g-a .win{left:max(24px,50% - 280px);right:max(24px,50% - 280px);top:25%;bottom:25%}
+.body-g .g-w .g-a{width:auto;height:clamp(320px,53vh,620px);margin:-3vh -24px;border-radius:0;overflow:visible}
+.body-g .g-w .g-a .win{left:max(24px,50% - 280px);right:max(24px,50% - 280px);top:24%;bottom:24%}
 .body-g .g-w :is(.sky,.g-ni){-webkit-mask-image:var(--edge);mask-image:var(--edge)}
 
 /* ---------- the switch. Porcelain, a dial with a grip, a small lamp ---------- */
@@ -146,12 +146,12 @@
 /* ---------- the ones without a switch ---------- */
 .body-g .g-n{padding:0 24px;margin-bottom:var(--air)}
 .body-g .g-n>.g-l{margin-top:clamp(28px,4.6vh,48px)}
-.body-g .g-h{position:relative;padding:clamp(84px,15vh,140px) 20px clamp(56px,9vh,90px);color:var(--cream)}
+.body-g .g-h{position:relative;padding:clamp(76px,13vh,140px) 20px clamp(52px,8vh,90px);color:var(--cream)}
 .body-g .g-h .sky{border-radius:24px}
 .body-g .g-h .sky::after{content:'';position:absolute;inset:0;background:var(--dark);opacity:.42}
 .body-g .g-h>:not(.sky){position:relative}
 .body-g .g-h h2 em{color:var(--sun)}
-.body-g .g-h ul{margin:clamp(40px,8vh,76px) 0 clamp(24px,4vh,40px)}
+.body-g .g-h ul{margin:clamp(36px,7vh,76px) 0 clamp(22px,3.6vh,40px)}
 .body-g .g-h li{min-height:48px;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,3.4vw,50px)}
 .body-g .g-h .ic{color:var(--sun)}
 .body-g .g-h p{font-size:17px;line-height:1.45;max-width:19em;margin:0 auto;text-wrap:balance}
