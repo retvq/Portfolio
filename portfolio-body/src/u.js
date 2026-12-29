@@ -8,13 +8,13 @@
 
   // <i> is the letter that is broken, b how. t: what was wrong, and what is now. w: this one has a window
   var ROWS=[
-    {id:'crm',n:'Real estate CR<i>M</i>',b:'flip',t:'Salesforce got expensive. I rebuilt their sales screen in Frappe, and they took it.',w:1},
-    {id:'utildraw',n:'UtilDra<i>w</i>',b:'sag',t:'Flowcharts took too long by hand. Now you describe one and get three.'},
-    {id:'utilpulse',n:'Util<i>P</i>ulse',b:'tip',t:'It counted the hours wrong. Now about a hundred people use it daily.',w:1},
+    {id:'crm',n:'Real estate CR<i>M</i>',b:'flip',t:'A client’s Salesforce got expensive. I rebuilt the sales screen in Frappe. They took it.',w:1},
+    {id:'utildraw',n:'UtilDra<i>w</i>',b:'sag',t:'Every flowchart was drawn by hand. Now you ask, and pick one of three.'},
+    {id:'utilpulse',n:'Util<i>P</i>ulse',b:'nod',t:'It counted the hours wrong. Now about a hundred people use it daily.',w:1},
     {id:'rag',n:'Multi-modal R<i>A</i>G',b:'flip',t:'Most document chat skips the tables. This one reads them too.'},
     {id:'meetingiq',n:'Meeting<i>I</i>Q',b:'lean',t:'Nobody read the transcripts. Now everybody gets their own minutes.',w:1},
-    {id:'devhack',n:'DevHac<i>k</i>',b:'sag',t:'My college had no real hackathon. Three of us made one.'},
-    {id:'sih',n:'Smart India <i>H</i>ackathon',b:'tip',t:'A teammate fell ill, so they put me in. We won.',w:1}
+    {id:'devhack',n:'DevHac<i>k</i>',b:'sag',t:'My college had half-day events. Three of us built a 36-hour one.'},
+    {id:'sih',n:'Smart India <i>H</i>ackathon',b:'tip',t:'They were one short, so they put me in. We won.',w:1}
   ];
   var ELSE=[['L&amp;T Finance, for Utilitarian Labs','on-site, now'],['Smart Agro Hackathon 2023','national win'],['Microsoft Season of AI','speaker, twice'],['Three IEEE conferences','host, about 900 people']];
 
@@ -62,7 +62,7 @@
       var H=R.querySelector('.uu'), rows=[].slice.call(R.querySelectorAll('.uu-r')), grip=R.querySelector('.uu-h'), quiet=Covers.quiet;
       var lines=[].slice.call(R.querySelectorAll('.uu-s')).map(function(e,i){ return {el:e,path:e.firstChild,row:rows[i]||null,d:0,v:0,load:0,at:0,drawn:-1}; });
       var W=0, S=72, s=.72, m=null, timers=[], order=0, raf=0, prev=0, rest=0;
-      var mode='on', on=0, busy=false, moving=false, touched=false, touchedDown=false, came=false, left=0;                          // on: the line he belongs to. busy: he is at work or on his way
+      var mode='on', on=0, busy=false, moving=false, touched=false, touchedDown=false, came=false, jolt=false, left=0;                          // on: the line he belongs to. busy: he is at work or on his way
       var cur=STAND.slice(), P={x:0,y:0,vx:0,vy:0}, A={a:0,v:0}, B={a:0,v:0}, F={x:0,y:0,ox:0,oy:0,tx:0,ty:0}, from=null, held=0, fuss=0, air=null, glued=0;
 
       function later(f,ms){ var t=setTimeout(function(){ timers.splice(timers.indexOf(t),1); f(); },ms); timers.push(t); return t; }
@@ -84,13 +84,14 @@
           l.y=q.top-r.top; l.x0=q.left-r.left; l.x1=q.right-r.left; l.w=q.width; l.free=n?n.right-r.left:l.x0; l.drawn=-1; draw(l);
         });
       }
+      function dip(l){ var e=clamp(Math.min(l.at-l.x0,l.x1-l.at)/80,0,1); return l.d*e*(2-e); }          // how far it is down under him. Near its ends a string gives less
       function draw(l){
         if(Math.abs(l.d-l.drawn)<.04&&l.drew===l.at) return; l.drawn=l.d; l.drew=l.at;
-        var x=clamp(l.at-l.x0,1,l.w-1), d=l.d, w=l.w-x, f=function(n){ return n.toFixed(1); };
+        var x=clamp(l.at-l.x0,1,l.w-1), d=dip(l), w=l.w-x, f=function(n){ return n.toFixed(1); };
         l.path.setAttribute('d','M0 0C'+f(x*.5)+' 0 '+f(x*.62)+' '+f(d)+' '+f(x)+' '+f(d)+'C'+f(x+w*.38)+' '+f(d)+' '+f(x+w*.5)+' 0 '+f(l.w)+' 0');
         if(l.row){ var c=(l.x0+l.free)/2-l.x0, k=c<x?c/x:(l.w-c)/w; l.row.firstChild.nextSibling.style.transform='translate3d(0,'+(d*k*k*.8).toFixed(2)+'px,0)'; }      // the name hangs from the line
       }
-      function spot(l){ return Math.min(l.free+(l.row?38:80),l.x1-12); }                               // where he can sit without his legs in front of the name
+      function spot(l){ return l.row?Math.min(l.free+38,l.x1-12):l.x0+l.w*.78; }                               // where he can sit without his legs in front of the name
 
       // ---------- the project
       function runs(i){ return rows[i]&&rows[i].classList.contains('on'); }
@@ -118,8 +119,8 @@
         if(mode==='held') reach();
         for(;rest>=1/240;rest-=1/240) step(1/240);
         if(mode==='held') hanging(dt); else if(mode==='air') flying(dt);
-        else if(mode==='on'){ var l=lines[on]; l.at=m.at.x; m.place(l.at,l.y+l.d); }
-        else if(mode==='hang'&&n>glued){ m.place(m.at.x,lines[on].y+lines[on].d); }
+        else if(mode==='on'){ var l=lines[on]; l.at=m.at.x; m.place(l.at,l.y+dip(l)); }
+        else if(mode==='hang'&&n>glued){ m.place(m.at.x,lines[on].y+dip(lines[on])); }
         var stir=false; lines.forEach(function(l){ if(Math.abs(l.v)>.6||Math.abs(l.d-l.load)>.05) stir=true; else { l.d=l.load; l.v=0; } draw(l); });
         hold();
         if(mode==='held'||mode==='air'||moving||stir||(mode==='hang'&&n<=glued+40)) go(); else prev=0;
@@ -150,7 +151,7 @@
       }
       function swing(dt){
         var k=Math.exp(-dt*11); F.ox*=k; F.oy=F.ty+(F.oy-F.ty)*k; held+=dt;
-        var x=clamp(F.x+F.ox,8,W-8), y=clamp(F.y+F.oy,60,lines[lines.length-1].y+60), w=46, ax=(x-P.x)*w*w-P.vx*2*w, ay=(y-P.y)*w*w-P.vy*2*w;
+        var x=clamp(F.x+F.ox,8,W-8), y=clamp(F.y+F.oy,60,lines[lines.length-1].y+12), w=46, ax=(x-P.x)*w*w-P.vx*2*w, ay=(y-P.y)*w*w-P.vy*2*w;
         P.vx+=ax*dt; P.vy+=ay*dt; P.x+=P.vx*dt; P.y+=P.vy*dt;
         A.v+=(-(2600-clamp(ay,-2600,1900))*sin(A.a)-(clamp(ax,-5200,5200)+2*P.vx)*cos(A.a))/(S*.54)*dt-A.v*2*dt; A.a=clamp(A.a+A.v*dt,-2,2);
         B.v+=((A.a-B.a)*150-B.v*9)*dt; B.a+=B.v*dt;                                                   // legs and arms come after
@@ -203,20 +204,20 @@
       }
       function land(i,x,v){
         var l=lines[i]; mode='on'; on=i; touchedDown=true; l.at=x; weigh(i,2.4*s/.72,x); l.v+=clamp(v*.36,60,330);
-        m.pose(pose(cur),0); m.place(x,l.y+l.d); wake(i); if(!came) see(i); go();
+        m.pose(pose(cur),0); m.place(x,l.y+dip(l)); wake(i); go(); if(!came) see(i); else if(l.row&&!runs(i)){ jolt=true; later(function(){ start(i); },240); }
         then([function(){ return m.play('land',{into:90,ms:580}); },function(){ work(i); }]);
       }
       // by his hands from line i, then up and over it
       function cling(i,x,ms){
         var l=lines[i]; mode='hang'; on=i; busy=true; air=null; glued=performance.now()+ms+20; weigh(i,4.6*s/.72,x); l.v+=110; wake(i); see(i);
-        m.look(null); m.place(x,l.y+3,ms); m.pose('hang1',ms+40);
+        m.look(null); m.place(x,l.y+1,ms); m.pose('hang1',ms+40);
         then([function(){ return 420; },function(){ m.play('dangling',{ms:260}); return 760; },
           function(){ go(); return m.play('climbon',{ms:1750}); },function(){ mode='on'; weigh(i,2.4*s/.72,x); work(i,true); }]);
       }
       // over the side of the page. A moment of nothing, two hands, and he climbs back in
       function gone(i,side){
         var l=lines[i], x=side>0?l.x1-5:l.x0+5; mode='gone'; m.pose('hang',0); m.place(side>0?W+40:-40,l.y+3); m.face(-side); wake(-1);
-        then([function(){ return 620; },function(){ mode='hang'; on=i; glued=performance.now()+640; weigh(i,4.6*s/.72,x); m.play('dangling',{ms:0}); m.place(x,l.y+3,620); return 1000; },
+        then([function(){ return 620; },function(){ mode='hang'; on=i; glued=performance.now()+640; weigh(i,4.6*s/.72,x); m.play('dangling',{ms:0}); m.place(x,l.y+1,620); return 1000; },
           function(){ go(); return m.play('climbon',{ms:1750}); },function(){ mode='on'; weigh(i,2.4*s/.72,x); work(i,true); }]);
       }
 
@@ -229,7 +230,7 @@
 
       // ---------- he sees what is wrong, sits down and gets it running
       function work(i,sits){
-        var l=lines[i], r=rows[i], fresh=r&&!runs(i), x=spot(l), list=[];
+        var l=lines[i], r=rows[i], fresh=r&&(jolt||!runs(i)), x=spot(l), list=[]; jolt=false;
         busy=true; on=i; mode='on';
         if(!sits){
           list.push(function(){ if(r) m.look((l.x0+l.free)/2,l.y+34); return m.play('dust',{ms:700,into:120}); });
