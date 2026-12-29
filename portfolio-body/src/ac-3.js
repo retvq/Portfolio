@@ -10,10 +10,10 @@
       '<div class="ac-low"><p class="ac-p">I spoke twice at Microsoft Season of AI, and hosted three international IEEE conferences, about 900 people in all.</p></div>'; },
     play:async function(g,k,s){
       if(!await g.walk(k.W()*.35,{speed:pace(k)})) return; if(!await g.face(20)) return; if(!await g.wait(350)) return;
-      s.split(); s.play('talk',{fade:350}); if(!await g.wait(900)) return;
+      s.split(); s.play('talk',{fade:.35}); if(!await g.wait(900)) return;
       g.look(g.x+g.h*.9,g.y); if(!await g.wait(1700)) return;
-      g.play('talk',{fade:350}); if(!await g.wait(1800)) return;
-      g.look(null); s.play('idle',{fade:400}); g.play('idle',{fade:400}); if(!await g.wait(500)) return; s.join();
+      g.play('talk',{fade:.35}); if(!await g.wait(1800)) return;
+      g.look(null); s.play('idle',{fade:.4}); g.play('idle',{fade:.4}); if(!await g.wait(500)) return; s.join();
     }});
 
   // in step through the four lines
@@ -41,6 +41,6 @@
     play:async function(g,k,s){
       if(!k.there&&!await g.walk(k.W()*.35,{speed:pace(k)})) return; if(!await g.face(25)) return; if(!await g.wait(500)) return;
       s.hour('low',2200); g.look(g.x+g.h,g.y); if(!await g.wait(2500)) return;
-      g.look(null); g.play('crouch',{fade:600});
+      g.look(null); g.play('crouch',{fade:.6});
     }});
 })();
