@@ -14,7 +14,7 @@
     if(!await AB.mood(g,'problem')) return; if(!await g.wait(2500)) return;
     g.play('idle',{fade:.4}); if(!await g.wait(500)) return; g.look(null); g.face(-28,400); });
 
-  part(21,'meetingiq','white','MeetingIQ writes everyone their own minutes. For a while, minutes kept going missing.','Four backups later',async function(g,k){
+  part(21,'meetingiq','white','MeetingIQ writes each person their minutes. For a while, some went missing.','Four backups later',async function(g,k){
     if(!await come(g,k,.35)) return; if(k.n||Guy.quiet){ g.face(20,350); return; }
     if(!await g.wait(700)) return; if(!await g.play('fix',{back:true})) return;
     if(!await g.wait(300)) return; if(!await g.face(20,350)) return;
@@ -69,6 +69,6 @@
 
   part(26,'rag','white','Ask a PDF a question. The answer shows where it came from.','See how it checks',async function(g,k){
     if(!await come(g,k,.45)) return; if(!await g.face(25,350)) return; if(k.n||Guy.quiet) return;
-    if(!await g.wait(700)) return; var b=k.box('.ab-say'); g.point(AB.wide()?b.l+b.w*.6:g.x+g.h*.3,b.b); if(!await g.wait(1500)) return;
+    if(!await g.wait(700)) return; var b=k.box('.ab-say'); g.point(AB.wide()?b.l+b.w*.6:g.x-g.h*1.1,b.b); if(!await g.wait(1500)) return;
     g.reach(null); g.look('you'); },{b:'-b'});
 })();
