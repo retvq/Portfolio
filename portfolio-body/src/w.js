@@ -46,9 +46,9 @@
     init:function(root){
       var quiet=Covers.quiet, box=root.querySelector('.w'), cr=root.querySelector('.w-cr'), deck=root.querySelector('.w-deck'), roll=root.querySelector('.w-roll');
       function all(q,r){ return [].slice.call((r||root).querySelectorAll(q)); }
-      var ropes=all('.w-r'), hooks=all('.w-hook'), arm=roll.querySelector('.w-arm'), nap=roll.querySelector('.w-nap');
+      var ropes=all('.w-r'), hooks=all('.w-hook'), arm=roll.querySelector('.w-arm'), nap=roll.querySelector('.w-nap'), sign=root.querySelector('.w-sign');
       var dpr=Math.min(2,window.devicePixelRatio||1), size=72, OM=40, RIDE=460, SPEED=560, dead=false, timers=[];
-      var way=[], s=0, to=0, v=0, prev=0, host=null, hung=null, mood='', since=0, naps=0, wake=0;
+      var met=0, way=[], s=0, to=0, v=0, prev=0, host=null, hung=null, mood='', since=0, naps=0, wake=0;
       function clamp(k,a,b){ return k<a?a:k>b?b:k; }
       function soft(k){ k=clamp(k,0,1); return k*k*(3-2*k); }
       function later(f,ms){ var t=setTimeout(function(){ if(!dead) f(); },ms); timers.push(t); return t; }
@@ -59,7 +59,7 @@
         way.push(f?{e:e,f:f,c:f.querySelector('canvas'),job:JOBS[way.filter(function(p){ return p.f; }).length],lanes:null,d:-1,drips:[]}:{e:e,f:null});
       });
       function measure(){
-        var small=innerWidth<761, p, i; size=small?72:96; OM=Math.round(size*.54); RIDE=size*6; SPEED=size*7.6;
+        var small=innerWidth<761, p, i; size=small?72:96; OM=Math.round(size*.54); RIDE=size*6.4; SPEED=size*9;
         var side=1, at=0;                                    // the side he starts from: where he ended before
         for(i=0;i<way.length;i++){
           p=way[i]; p.s0=at; p.side=side;
@@ -138,9 +138,10 @@
         var a1=noise(5,5), a2=noise(34,3.6), b1=noise(5,5), b2=noise(34,3.6), t1=noise(9,1.8), t2=noise(60,1), u1=noise(9,1.8), u2=noise(60,1);
         g.fillStyle='#000';
         // the body: row by row, each with ends of its own
-        for(y=OVER-5;y<h-OVER+5;y+=1.3){
+        g.fillRect(PAD+p.r0+12,OVER-5,p.run-24,h-2*OVER+10);
+        for(y=OVER-5;y<h-OVER+5;y+=1){
           var t=y/h, l=PAD+p.r0-4+a1(t)+a2(t)-(r()>.9?r()*13:0), e=PAD+p.r1+4+b1(t)+b2(t)+(r()>.9?r()*13:0);
-          g.fillRect(l,y,e-l,1.5);
+          g.fillRect(l,y,PAD+p.r0+13-l,1.6); g.fillRect(PAD+p.r1-13,y,e-PAD-p.r1+13,1.6);
         }
         // its long edges are not ruled: thin pieces above and below
         for(i=0;i<w;i+=3){
@@ -190,9 +191,17 @@
       }
 
       // ---------- the man
-      var m=null, pose='';
+      var m=null, pose='', fast=false, grip=null;
       function strike(n,ms){ if(pose!==n){ pose=n; m.pose(n,ms); } }
-      function hold(o){ var f=clamp((o.R-o.M)/OM,-1,1); m.reach({near:[o.M+f*size*.17,hy],far:[o.M+f*size*.25,hy]}); arm.style.transform='scaleX('+(Math.abs(f)<.04?.04:f).toFixed(3)+')'; }
+      function turnArm(o){ var f=clamp((o.R-o.M)/OM,-1,1); arm.style.transform='scaleX('+(Math.abs(f)<.04?.04:f).toFixed(3)+')'; return f; }
+      function hold(o,dt){
+        var f=turnArm(o), a=[f*size*.17,hy], b=[f*size*.25,hy];
+        if(!grip){ var p=m.hand(), q=m.hand(true); grip={k:0,a:[p[0]-o.M,p[1]],b:[q[0]-o.M,q[1]]}; }
+        grip.k=Math.min(1,grip.k+dt*5.5); var k=soft(grip.k);
+        m.reach({near:[o.M+grip.a[0]+(a[0]-grip.a[0])*k,grip.a[1]+(a[1]-grip.a[1])*k],far:[o.M+grip.b[0]+(b[0]-grip.b[0])*k,grip.b[1]+(b[1]-grip.b[1])*k]});
+        return grip.k<1;
+      }
+      function drop(){ grip=null; m.reach(null); }
       // when nothing moves: first a look at the work, then tea or a seat
       var idle=0;
       function quietly(o){
@@ -200,8 +209,8 @@
         var p=o.p, end=!p.f||s>=p.s1-1; m.face(end?o.side:o.face);
         if(end&&p.f) m.look(p.w/2,-p.h*.4); else m.look(o.M-o.face*60,-size*1.7);
         idle=later(function(){
-          if(end||naps%2){ mood='sit'; pose='sit'; m.reach(null); m.play('sitdown'); if(!p.f) later(function(){ if(mood==='sit') m.look(null); },1200); }
-          else { mood='tea'; m.reach(null); m.look(null); m.prop('tea'); strike('sip',420); idle=later(function sip(){ if(mood!=='tea') return; strike(pose==='sip'?'stand':'sip',420); idle=later(sip,pose==='sip'?1500:2300); },1700); }
+          if(end||naps%2){ mood='sit'; pose='sit'; drop(); m.play('sitdown'); if(!p.f) later(function(){ if(mood==='sit') m.look(null); },1200); }
+          else { mood='tea'; drop(); m.look(null); m.prop('tea'); strike('sip',420); idle=later(function sip(){ if(mood!=='tea') return; strike(pose==='sip'?'stand':'sip',420); idle=later(sip,pose==='sip'?1500:2300); },1700); }
           naps++;
         },end?1100:1900);
       }
@@ -220,22 +229,25 @@
           if(o.ride>.86){ h=q.f||q.e; y-=off; a=-off*(1-soft((o.ride-.86)/.14)); }      // he has arrived: the ropes are taken after him
         }
         if(h!==host){ host=h; h.appendChild(cr); }
-        if(!p.f&&!o.q) a=-seatRope(p); else if(h!==p.f&&o.q&&!o.q.f) a=Math.min(a,0)-seatRope(o.q)*soft((o.ride-.86)/.14); else if(!p.f&&h===p.e) a=-seatRope(p);
         deck.style.transform='translate3d(0,'+y.toFixed(2)+'px,0)';
         ropes.forEach(function(r){ r.style.transform='translate3d(0,'+a.toFixed(1)+'px,0) scaleY('+((y-a)/1000).toFixed(4)+')'; });
         hooks.forEach(function(k){ k.style.transform='translate3d(0,'+a.toFixed(1)+'px,0)'; });
         cr.classList.toggle('w-free',!!(!p.f||(o.q&&!o.q.f&&o.ride>.86)));      // no edge up there to hang a hook on
+        sign.classList.toggle('w-in',quiet||(o.q||p)===way[way.length-1]&&(!o.q||o.ride>.94));
         roll.style.transform='translate3d('+o.R.toFixed(2)+'px,0,0)';
-        var col=(o.q&&o.ride>.5?o.q:p).job||(way[o.i-1]||way[0]).job; if(col!==hung){ hung=col; nap.style.fill=WET[col.sky]; }
+        var c=o.q&&o.ride>.5?o.i+1:o.i; while(c&&!way[c].job) c--; var col=way[c].job; if(col!==hung){ hung=col; nap.style.fill=WET[col.sky]; }
       }
-      function seatRope(p){ return p.e===way[way.length-1].e?170:230; }      // how much rope is seen above a seat
 
-      function act(o,dir){
+      function act(o,dir,dt){
         var f=o.face*(o.walk||o.r<way[0].run?dir:1);
         m.place(o.M,0);
-        if(o.walk&&!o.q){ if(pose!=='walk'){ pose='walk'; m._d=null; m.face(f); } m.stride(o.M); }
+        if(o.walk&&!o.q){
+          fast=Math.abs(v)>size*(fast?4.4:5.8);
+          if(fast){ pose='run'; m.face(f); m.scrub('run',o.M*f/(1.18*size)+8); }
+          else { if(pose!=='walk'){ pose='walk'; m._d=null; m.face(f); } m.stride(o.M); }
+        }
         else { strike('stand',160); m.face(o.q||!o.p.f?o.side:f); }
-        hold(o);
+        return hold(o,dt);
       }
 
       // the monitor comes on with the last stroke, and goes off with it
@@ -245,32 +257,35 @@
       }
 
       measure();
-      m=Man.mount(root.querySelector('.w-man'),{x:way[0].r0+OM,y:0,size:size,dir:1,pose:'stand'});
-      s=to=aim(); if(quiet) s=to=way[0].s1;
+      s=to=quiet?way[0].s1:aim();
+      var first=where(s); show(first,0);
+      m=Man.mount(root.querySelector('.w-man'),{x:first.M,y:0,size:size,dir:1,pose:'sit'}); pose='sit'; mood='sit'; turnArm(first);
       later(function(){ way.forEach(function(p){ if(p.f){ p.on=null; lamp(p); } }); },0);
 
       function frame(n,film){
         var dt=film!=null?.016:prev?Math.min(.05,(n-prev)/1000):.016, more=false; prev=n;
         if(quiet){ still(); return false; }
         to=aim();
+        if(!met&&way[0].e.getBoundingClientRect().top<innerHeight*.64){ met=1; later(function(){ met=2; Site.kick(); },420); }
+        if(met===2){ met=3; if(mood==='sit'&&s<1) up(); }
         var lag=to-s, far=Math.abs(lag), go=far>1.2, d0=s;
         if(go&&(mood==='sit'||mood==='tea'||mood==='look')) up();
         if(n<wake){ v*=.8; more=true; }
         else {
-          var want=Math.min(far*5.5,SPEED+Math.max(0,far-SPEED*1.5)*4.5)*(lag<0?-1:1); v+=(want-v)*Math.min(1,dt*11);
+          var want=Math.min(far*5.5,SPEED+Math.max(0,far-SPEED*1.1)*5)*(lag<0?-1:1); v+=(want-v)*Math.min(1,dt*11);
           if(!go&&Math.abs(v)<SPEED*.05){ s=to; v=0; } else { s+=v*dt; if((to-s)*lag<0){ s=to; v=0; } }
         }
         var o=where(s); show(o,dt);
         way.forEach(function(p){ if(!p.f||!p.lanes) return; var d=clamp(s-p.s0,0,p.len); if(draw(p,d,dt)) more=true; lamp(p); });
-        if(Math.abs(s-d0)>.02){ act(o,s>=d0?1:-1); since=0; more=true; }
-        else if(n>=wake&&!mood){ since+=dt; if(since>.22) quietly(o); else more=true; }
+        if(Math.abs(s-d0)>.02){ act(o,s>=d0?1:-1,dt); since=0; more=true; }
+        else if(n>=wake&&!mood){ if(act(o,1,dt)) since=0; since+=dt; if(since>.22) quietly(o); else more=true; }
         return more||go;
       }
       // no motion: every sky is painted, and he sits at the foot of the window you look at
       function still(){
         way.forEach(function(p){ if(p.f&&p.lanes){ draw(p,p.len,.016); lamp(p); } });
         var k=0; way.forEach(function(p,i){ if(p.e.getBoundingClientRect().top<innerHeight*.6) k=i; });
-        var o=where(way[k].s1); show(o); m.place(o.M,0); m.face(o.side); m.reach(null); strike('sit',0); arm.style.transform='scaleX('+(o.side>0?-1:1)+')';
+        var o=where(way[k].s1); show(o); m.place(o.M,0); m.face(o.side); strike('sit',0); turnArm(o);
       }
 
       // the window itself opens the story too
