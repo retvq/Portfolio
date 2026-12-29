@@ -102,7 +102,7 @@ window.Site=(function(){
   function setBody(id,jump){
     if(!BODIES[id]) id='a';
     if(body){ unwire(bd); if(body.kill) body.kill(); } clear(false);
-    S.b=id; bd.className='bd body-'+id; bd.innerHTML=BODIES[id].html();
+    S.b=id; rest.classList.toggle('hoody',id.length>1); bd.className='bd body-'+id; bd.innerHTML=BODIES[id].html();
     body=BODIES[id].init?BODIES[id].init(bd)||{}:{};
     wire(bd); fonts(id==='c'); switcher.label(); kick();
     if(jump){                                                 // the first thing seen of it is what "See the work" shows
