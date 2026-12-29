@@ -9,12 +9,13 @@
 // The finger moves the picture through the window, and one move of the thumb is one picture, short or brisk. When the page
 // stands still the picture always comes to rest at a stop, so there is no half finished state to stop at.
 (function(){
+  var tall=matchMedia('(max-aspect-ratio:9/10)');
   var STEP=.8;                        // screens of scrolling from one stop to the next, a little less than the space bar goes
   // id: a project, l: its line (the name in <b>). A stop without a project has big words, h, and a small line, s.
   // light: light letters, for the night
   var STOPS=[
     {at:'far',h:'Just the one <em class="sc">window</em>',s:'My work passes through it.'},
-    {id:'utildraw',l:'Ramble all you like. <b>UtilDraw</b> makes it a&nbsp;flowchart.'},
+    {id:'utildraw',l:'Ramble all you like. <b>UtilDraw</b>&nbsp;makes it a&nbsp;flowchart.'},
     {id:'meetingiq',l:'<b>MeetingIQ</b> sends your tasks about two minutes after the call.'},
     {id:'crm',l:'My <b>real estate CRM</b> matched Salesforce, minus the licence fees.'},
     {id:'utilpulse',l:'<b>UtilPulse</b> shows how a workday really went, breaks included.'},
@@ -26,8 +27,10 @@
     {at:'low',h:'Not done <em class="sc">yet</em>',s:'I’m helping to build it on-site at L&amp;T Finance, for Utilitarian Labs.'}
   ];
   // The skies: the painting and the stops it stands behind. The same clouds come back in another light: day turns into dusk and night
-  // into morning without anything else changing (i.css puts them on one height). The first two are mirrored and so another place
+  // into morning without anything else changing (i.css puts them on one height). The first two are mirrored and so another place.
+  // A wide screen has paintings of its own, sc/i-*: the same skies with one bank of cloud in them, on a phone one is all you see anyway
   var SKIES=[['white',0],['day',1],['white',2],['gold',3],['dawn',4,5],['day',6],['dusk',7],['night',8,9],['b-dawn',10]];
+  function sky(n){ return tall.matches?Site.sky(n,0):Site.sky('i-'+n.replace('b-dawn','late'),0).replace('<div','<div data-wide'); }
   var SET='-calm-b';                  // which of the two sets of quiet pictures (covers-calm.js)
   var TAIL=.16, LAST=STOPS.length-1, END=LAST+TAIL/STEP;      // the last stop stays a little longer before the footer comes (.16 of a screen, also in i.css)
   var NEAR=5, DARK=8, STAGE=9;     // where the window comes close, where the letters turn light, where the lights go down
@@ -45,7 +48,7 @@
     function sample(p,k){ return p.id&&Covers.D[p.id+SET].smp?'<small data-k="'+k+'">sample data</small>':''; }
     return '<section class="i-track" id="work" data-off="0" style="--step:'+STEP*100+';--steps:'+LAST+'">'+
       '<div class="i-stage">'+
-        '<div class="i-skies">'+SKIES.map(function(s,k){ return '<div class="i-sky'+(k<2?' i-turn':'')+'" data-n="'+s[0]+'">'+Site.sky(s[0],0)+'</div>'; }).join('')+'</div>'+
+        '<div class="i-skies">'+SKIES.map(function(s,k){ return '<div class="i-sky'+(k<2?' i-turn':'')+'" data-n="'+s[0]+'">'+sky(s[0])+'</div>'; }).join('')+'</div>'+
         '<i class="i-mist i-top"></i><i class="i-mist i-end"></i>'+
         '<div class="i-room">'+
           '<div class="i-hold i-box">'+
@@ -221,8 +224,8 @@
       else if(Math.abs(page-tip)>.06&&walk(true)!==home){ off=tip; begin(walk(true)); from=tip=off; }
       still=n-moved>170; to=still?rest(film!==undefined):walk(quiet);
       if(least!==null) to=page<from?Math.min(to,least):Math.max(to,least);
-      off=page>END+.14/STEP?1:0;                                                          // the footer's headline comes in: one of the two is enough
-      if(quiet){ v=w=to; bye=off; put(); return !still; }
+      off=page>END+.18/STEP?1:0;                                                          // the footer's headline comes in: one of the two is enough
+      if(quiet){ v=w=to; put(); return !still; }
       v=toward(v,to,dt,still?120:80,.004);                                                        // less than a pixel or two: arrived, or the edge of a dark picture stays in sight as a line
       w=toward(w,v,dt,250,.002);
       lead=v+Math.max(-.3,Math.min(.3,(page-v)*.5)); far=toward(far,lead,dt,300,.002);             // the sky gives a little under the finger
