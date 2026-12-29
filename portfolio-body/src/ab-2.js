@@ -2,11 +2,12 @@
 (function(){
   function part(n,id,sky,big,label,play,o){ o=o||{};
     Hood.part('ab',n,{name:id,html:function(){ return AB.say(big,o.small||'',AB.more(id,label))+AB.win(id,sky,o.b); },
-      floor:AB.floor,from:'there',exit:'right',dir:20,x:function(k){ return AB.x(k,o.x); },play:play,init:o.init,out:o.out}); }
+      floor:AB.floor,from:'there',exit:'right',dir:20,x:function(k){ return at(k,o.x); },play:play,init:o.init,out:o.out}); }
+  function at(k,f){ return AB.x(k,AB.wide()?.78+f*.2:f); }      // near the free side: the way in is short
   // a point in the picture below him, in front of his feet
   function low(k,g){ var b=k.box('.ab-win'); return [g.x-g.h*.25,b.t+b.h*.25]; }
   // mostly he already stands there. If his ground was in sight too early he comes in from the free side, a short way
-  async function come(g,k,f,o){ var x=AB.x(k,f); if(Guy.quiet){ g.place(x,g.y,20); return true; }
+  async function come(g,k,f,o){ var x=at(k,f); if(Guy.quiet){ g.place(x,g.y,20); return true; }
     if(Math.abs(g.x-x)>4&&!await g.walk(x,o||{speed:1.5})) return false;
     while(k.el.getBoundingClientRect().top+g.y>innerHeight*.97){ if(!await g.wait(90)) return false; }      // his work begins when he is seen
     return true; }
@@ -23,7 +24,7 @@
 
   part(22,'crm','gold','A client asked if Frappe could replace Salesforce. I rebuilt their screen to find out.','What they chose',async function(g,k){
     if(!await come(g,k,.8)) return; if(Guy.quiet){ g.scrub('yes',.45); return; } if(k.n){ g.face(20,350); return; }
-    if(!await g.face(-30,300)) return; var p=low(k,g); g.look(p[0],p[1]); g.point(g.x-g.h*.5,p[1]); if(!await g.wait(1200)) return;
+    if(!await g.face(-50,300)) return; var p=low(k,g); g.look(p[0],p[1]); g.point(g.x-g.h*1.5,g.y+g.h*.3); if(!await g.wait(1200)) return;
     g.reach(null); g.look('you'); if(!await g.face(20,300)) return; await g.play('yes',{back:true,rate:1.1}); g.look(null); },{x:.8});
 
   part(23,'utildraw','dawn','UtilDraw turns a description into a flowchart. Big ones made it crawl.','Why it is quick again',async function(g,k){
@@ -49,7 +50,7 @@
     if(!await g.wait(900)) return; g.play('idle',{fade:.6}); if(!await g.wait(600)) return; g.look(null);
     if(!await AB.hide(g,800)) return; if(!await g.face(28,400)) return; k.ph=2; hold(k,false); }
   part(25,'sih','night','I joined as a substitute. We won the Grand Finale.','How that happened',async function(g,k){
-    k.ph=0; if(!await come(g,k,.55)) return;
+    k.ph=0; if(!await come(g,k,.75)) return;
     if(Guy.quiet){ if(!await g.wait(500)) return; var a=g.at('Head'); g.reach({r:[a[0]+g.h*.015,a[1]+g.h*.2]},0); return; }
     if(k.n){ k.ph=2; return; }
     var b=k.box('.ab-say'); g.look(b.l+b.w*.4,b.t+b.h*.5); if(!await g.wait(500)) return; g.look(null);
@@ -59,7 +60,7 @@
     if(!await g.face('you',550)) return; k.ph=1; g.look('you'); if(!await g.wait(120)) return;
     if(!await AB.me(g,1200)) return; g.look(null);
     if(!await g.face(28,450)) return; k.ph=2;
-  },{small:'Smart India Hackathon 2024. I led the AI work.',x:.55,
+  },{small:'Smart India Hackathon 2024. I led the AI work.',x:.75,
     out:function(k){ k.ph=0; k.wait=0; },
     init:function(el,k){ return {frame:function(g){ if(!g||Guy.quiet) return;
       if(k.ph===3||k.ph===4){ if(k.ph===3&&AB.dir<0) caught(g,k); else if(k.el.getBoundingClientRect().top+g.y<30) hold(k,false); return; }
