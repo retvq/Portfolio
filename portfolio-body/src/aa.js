@@ -1,6 +1,6 @@
 // Body aa, "The calm one". Big pieces of the page land beside him and he answers each with one small move.
 // The parts are in aa-1.js, aa-2.js and aa-3.js. window.AA is what they share.
-Hood.body('aa',{n:'The calm one',d:'Big things land next to him. He takes one small step.',h:132,H:168});
+Hood.body('aa',{n:'The calm one',d:'Big things land next to him. He takes one small step.',h:132,H:168,early:.3});
 window.AA=(function(){
   function el(e,k){ return typeof e==='string'?k.one(e):e; }
   // the picture of a project: sky and monitor. more: extra html inside
@@ -9,7 +9,16 @@ window.AA=(function(){
   function tall(id,sky,set){ return '<div class="aa-stage"><div class="aa-win" data-story="'+id+'"><div class="aa-cut">'+Site.sky(sky,1)+'<div class="aa-mon" data-cover="'+id+'-calm'+(set?'-'+set:'')+'"></div></div><i class="aa-pane"></i></div></div>'; }
   function more(id,words){ return '<button class="aa-b" data-story="'+id+'">'+words+Site.ico.arr+'</button>'; }
   // hides what will fall. Call it in init. Without movement everything simply stands there
-  function up(k,s){ if(!Guy.quiet) k.all(s).forEach(function(e){ if(!e.__down) e.classList.add('aa-up'); }); }
+  function up(k,s){ if(!Guy.quiet) k.all(s).forEach(function(e){ if(!e.__down){ e.classList.add('aa-up'); hurry(k,e); } }); }
+  // nobody waits for a picture: what has been in sight for a second and has not landed yet lands by itself, unless he stands there and is about to answer it
+  var SIDE={crm:-1,utildraw:1,devhack:1};
+  function hurry(k,e){
+    if(!window.IntersectionObserver) return; var tm=0, io, p=k.el.getAttribute('data-part');
+    function now(){ if(io) io.disconnect(); if(e.__down||!e.isConnected) return; if(k.one('.aa-stage')&&k.one('.aa-stage').contains(e)) tip(k); else if(SIDE[p]) side(k,e,SIDE[p]*k.W(),650); else drop(k,e,{}); }
+    io=new IntersectionObserver(function(l){ var v=l[l.length-1].intersectionRatio>=.4; clearTimeout(tm); if(e.__down||!e.isConnected){ io.disconnect(); return; }
+      if(v) tm=setTimeout(function(){ if(e.__down) return; if(k.here()&&k.g&&!k.g.mv) tm=setTimeout(now,1700); else now(); },900); },{threshold:[0,.4]});
+    io.observe(e);
+  }
   function run(e,frames,ms){
     e.__down=1; e.classList.remove('aa-up'); if(Guy.quiet) return Promise.resolve(true);
     var a=e.animate(frames,{duration:ms,fill:'both'}), t0=null; a.pause(); a.currentTime=0;      // the page's own clock moves it, so that it can be filmed
