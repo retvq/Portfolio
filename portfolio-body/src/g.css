@@ -38,10 +38,14 @@
 
 /* every second painting is wider than the page and melts into it: it fades along its edges, so the paper of the page comes through.
    The night picture fades along the same slope */
-.body-g .g-w{--edge:linear-gradient(rgba(0,0,0,0) 0%,rgba(0,0,0,.05) 5%,rgba(0,0,0,.2) 11%,rgba(0,0,0,.48) 18%,rgba(0,0,0,.77) 25%,rgba(0,0,0,.94) 31%,rgba(0,0,0,1) 37%,rgba(0,0,0,1) 63%,rgba(0,0,0,.94) 69%,rgba(0,0,0,.77) 75%,rgba(0,0,0,.48) 82%,rgba(0,0,0,.2) 89%,rgba(0,0,0,.05) 95%,rgba(0,0,0,0) 100%)}
+.body-g .g-w{--edge:linear-gradient(rgba(0,0,0,0) 0%,rgba(0,0,0,0) 6%,rgba(0,0,0,.08) 10%,rgba(0,0,0,.27) 15%,rgba(0,0,0,.53) 20%,rgba(0,0,0,.81) 26%,rgba(0,0,0,.95) 31%,rgba(0,0,0,1) 36%,rgba(0,0,0,1) 64%,rgba(0,0,0,.95) 69%,rgba(0,0,0,.81) 74%,rgba(0,0,0,.53) 80%,rgba(0,0,0,.27) 85%,rgba(0,0,0,.08) 90%,rgba(0,0,0,0) 94%,rgba(0,0,0,0) 100%)}
 .body-g .g-w .g-a{width:auto;height:clamp(320px,53vh,620px);margin:-3vh -24px;border-radius:0;overflow:visible}
 .body-g .g-w .g-a .win{left:max(24px,50% - 280px);right:max(24px,50% - 280px);top:24%;bottom:24%}
 .body-g .g-w :is(.sky,.g-ni){-webkit-mask-image:var(--edge);mask-image:var(--edge)}
+/* while a picture arrives, WebKit leaves the outermost row without its mask, and it stands there as a hairline. So nothing is painted that far out */
+.body-g .g-w .sky{background:none}
+.body-g .g-w .sky>i{inset:5% -4%}
+.body-g .g-w .g-ni{padding:4px;background-clip:content-box}
 
 /* ---------- the switch. Porcelain, a dial with a grip, a small lamp ---------- */
 .body-g .g-s{position:relative;display:block;width:clamp(88px,8.8vw,128px);aspect-ratio:1;margin:0 auto;border-radius:50%;transition:opacity .8s ease,transform .4s cubic-bezier(.2,.8,.2,1);
@@ -193,10 +197,10 @@
   .body-g .g-h .g-t .ic{left:auto;right:0}
   /* the wide ones run over the left edge of the screen, and melt on the side of the switch too */
   .body-g .g-w{grid-template-columns:minmax(0,1.42fr) minmax(290px,1fr);
-    --edge-r:linear-gradient(270deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.05) 5%,rgba(0,0,0,.2) 11%,rgba(0,0,0,.48) 18%,rgba(0,0,0,.77) 25%,rgba(0,0,0,.94) 31%,rgba(0,0,0,1) 37%)}
+    --edge-r:linear-gradient(270deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 6%,rgba(0,0,0,.08) 10%,rgba(0,0,0,.27) 15%,rgba(0,0,0,.53) 20%,rgba(0,0,0,.81) 26%,rgba(0,0,0,.95) 31%,rgba(0,0,0,1) 36%)}
   .body-g .g-w :is(.sky,.g-ni){-webkit-mask-image:var(--edge),var(--edge-r);mask-image:var(--edge),var(--edge-r);-webkit-mask-composite:source-in;mask-composite:intersect}
   .body-g .g-w .g-a{order:0;width:auto;height:clamp(280px,78vh,760px);margin:-6vh -6vw -6vh calc((var(--page) - 100vw)/2);border-radius:0}
   .body-g .g-w .g-a .win{left:19%;right:22%;top:24%;bottom:24%}
-  .body-g .g-w .sky>i{background-position:0 50%}      /* the tall cloud of the painting stands where it has faded, or it cuts the blue off */
+  .body-g .g-w .sky>i{right:5%;background-position:0 50%}      /* the tall cloud of the painting stands where it has faded, or it cuts the blue off */
   .body-g [data-g=utilpulse] .g-a::after{left:24%;right:27%}      /* the last line of light stays inside the window */
 }
