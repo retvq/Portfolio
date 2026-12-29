@@ -194,4 +194,5 @@
   .body-g .g-w .g-ni{-webkit-mask-image:var(--edge),var(--edge-r);mask-image:var(--edge),var(--edge-r);-webkit-mask-composite:source-in;mask-composite:intersect}
   .body-g .g-w .g-a{order:0;width:auto;height:clamp(250px,66vh,680px);margin:0 0 0 calc((var(--page) - 100vw)/2);border-radius:0}
   .body-g .g-w .g-a .win{left:20%;right:14%;top:18%;bottom:18%}
+  .body-g [data-g=utilpulse] .g-a::after{left:25%;right:19%}      /* the last line of light stays inside the window */
 }
