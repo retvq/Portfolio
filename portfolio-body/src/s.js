@@ -121,9 +121,9 @@
         var k=s(), y0=A.y+16*k, y1=B.y-72*k;
         if(hidden){ throwRope(x,A.y,B.y,true); m.face(d); y0=Math.max(y0,v.t-S); m.pose('climb',0); m.place(x,y0); }
         else {
-          m.face(-d); m.look(x-d*20,B.y); await wait(420);
-          m.pose('crouch',260); await wait(200);
-          throwRope(x,A.y,B.y,true,420); await wait(430);
+          m.face(-d); m.look(x-d*20,B.y); await wait(360);
+          m.pose('crouch',240); await wait(170);
+          throwRope(x,A.y,B.y,true,400); await wait(360);
           m.look(null); m.face(d); await wait(170);
           m.reach({near:[x,A.y+2],far:[x,A.y+2]}); m.pose('climb',430); m.place(x,y0,430); await wait(440);
         }
@@ -192,7 +192,7 @@
         }
       }
       function light(i){
-        var e=L[i], v=e.querySelector('.ss-m'); e.classList.add('on','in'); e.querySelector('.ss-n').setAttribute('aria-pressed','true');
+        var e=L[i], v=e.querySelector('.ss-m'); e.classList.add('on','in'); e.classList.remove('ask'); e.querySelector('.ss-n').setAttribute('aria-pressed','true');
         if(v){ v.setAttribute('data-cover',PLACES[i].id+'-calm'); Site.wire(e); }
         tell();
       }
@@ -219,7 +219,7 @@
       }
       function send(i){
         if(quiet){ light(i); here=i; settle(); return; }
-        met=true; goal=i; if(!busy) m.look((G[i].x0+G[i].x1)/2,G[i].y); setTimeout(function(){ if(!dead) m.look(null); },260); run();
+        met=true; goal=i; L.forEach(function(e,j){ e.classList.toggle('ask',j===i&&!lit(i)); }); if(!busy) m.look((G[i].x0+G[i].x1)/2,G[i].y); setTimeout(function(){ if(!dead) m.look(null); },260); run();
       }
 
       // ---------- nobody has tapped

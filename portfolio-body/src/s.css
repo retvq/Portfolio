@@ -12,6 +12,7 @@
 .ss-l{position:relative;margin-left:var(--x);width:var(--w);margin-top:var(--gap)}
 .ss-on{position:relative;display:flex;align-items:flex-end;min-height:44px}
 .body-s .ss-n{display:block;min-height:44px;padding:8px 6px 3px 0;font:400 clamp(29px,7.9vw,34px)/.98 var(--se);letter-spacing:-.006em;color:var(--off);text-align:left;white-space:nowrap;transition:color .9s ease .25s}
+.ask .ss-n{color:var(--soft);transition:color .2s ease}                       /* the tap was heard, he is on his way */
 .on .ss-n{color:var(--ink)}
 .ss-line{position:relative;display:block;height:2px;border-radius:2px;background:var(--thin)}
 .ss-line b{position:absolute;inset:0;border-radius:2px;background:var(--ink);transform:scaleX(0);transition:transform .9s var(--pen)}
