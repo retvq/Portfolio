@@ -1,12 +1,12 @@
 // Body j, "Sideways".
 // Everything I've built is one row of photographs that you push sideways, one at a time. After that the page is nearly over:
-// one screen for how I work (a picture that hangs crooked until it is put straight), one line on where I am now, and one
-// screen for what I do on the side (a picture that hangs on the side of the page).
+// one screen for how I work and where (a picture that hangs crooked until it is put straight), and one screen for what I do
+// on the side (a picture that hangs on the side of the page).
 //
 //   the row      native sideways scrolling with snap. This file only moves the sky inside each photograph a little slower
 //                than its frame, fades the words of the neighbours, and carries the mark along the dots
 //   to(i)        an unhurried trip to photograph i, for the arrows, the keys, a press on the edge of a neighbour,
-//                and for a mouse that has pushed the row and let go
+//                and for a mouse or a trackpad that has pushed the row and let go
 (function(){
   // id, its sky, where its window stands (.j-low, .j-cut or .j-free in j.css), what it is in one breath, what the link says
   var SHOTS=[
@@ -22,9 +22,11 @@
   // An upright one has the shared painting, except where its neighbour would show the same cloud: no two in a row look alike.
   function own(name){ return Site.sky('j-'+name,0).replace('<div ','<div data-wide '); }
   function sky(name){ return !matchMedia('(max-aspect-ratio:9/10)').matches?own(name):Site.sky(/white|gold|deep/.test(name)?'j-'+name:name,0); }
+  // a phone has no room for the longest name and all the words around it beside the dots, so there the name stands alone
+  function link(n){ return n.length>16?'<span>The </span>'+n+'<span> story</span>':'The '+n+' story'; }
   function shot(s){
     return '<article class="j-ph '+s[2]+'"><div class="j-fr">'+sky(s[1])+'<div class="j-w" data-cover="'+s[0]+'-calm-b"></div></div>'+
-      '<div class="j-cap"><h3>'+s[3]+'</h3><button class="j-go" data-story="'+s[0]+'">The '+s[4].replace(' Hackathon','<span> Hackathon</span>')+' story</button></div></article>';
+      '<div class="j-cap"><h3>'+s[3]+'</h3><button class="j-go" data-story="'+s[0]+'">'+link(s[4])+'</button></div></article>';
   }
 
   BODIES.j={n:'Sideways',d:'The work is one screen, and you swipe it like photographs.',
@@ -38,16 +40,15 @@
         '<section class="j-how" id="approach">'+
           '<h2 class="j-h rv">Software goes <em class="sc">sideways</em> too.</h2>'+
           '<div class="j-hang" aria-hidden="true"><div class="j-fr">'+own('sun')+'<div class="j-lv win"><u><s></s><i></i></u></div></div></div>'+
-          '<p class="j-m j-stay rv">I stay until it hangs straight.</p></section>'+
-        '<p class="j-m j-now rv">You’ll find me at L&amp;T&nbsp;Finance, <span>on-site for Utilitarian&nbsp;Labs.</span></p>'+
+          '<p class="j-m j-room rv">So I’d rather be in the&nbsp;room. <span>Right now that’s at L&amp;T&nbsp;Finance, <span>for Utilitarian&nbsp;Labs.</span></span></p></section>'+
         '<section class="j-side"><h2 class="j-h rv">A few things on the <em class="sc">side.</em></h2>'+
           '<div class="j-fr j-edge rv">'+own('late')+'<div class="j-nt win"><div class="bar"><s></s><s></s><s></s></div>'+
           '<ul><li>Won two national hackathons.</li><li>Spoke twice at Microsoft Season of&nbsp;AI.</li><li>Hosted three <span>international </span>IEEE conferences.</li></ul></div></div></section>';
     },
     init:function(root){
-      var quiet=Covers.quiet, strip=root.querySelector('.j-strip'), row=root.querySelector('.j-row'), how=root.querySelector('.j-how'), hang=root.querySelector('.j-hang');
+      var quiet=Covers.quiet, strip=root.querySelector('.j-strip'), row=root.querySelector('.j-row'), how=root.querySelector('.j-how'), hang=root.querySelector('.j-hang'), edge=root.querySelector('.j-edge');
       function all(q){ return [].slice.call(root.querySelectorAll(q)); }
-      var shots=all('.j-ph'), skies=all('.j-ph .sky'), caps=all('.j-cap'), mark=root.querySelector('.j-dots b'), prev=root.querySelector('.j-prev'), next=root.querySelector('.j-next');
+      var shots=all('.j-ph'), skies=all('.j-ph .sky'), frames=all('.j-ph .j-fr'), caps=all('.j-cap'), links=all('.j-go'), mark=root.querySelector('.j-dots b'), prev=root.querySelector('.j-prev'), next=root.querySelector('.j-next');
       var last=shots.length-1, now=-1, aim=0, step=1, slack=0, dot=1, wide=0, trip=0;
 
       // ---- the row
@@ -59,24 +60,24 @@
       function draw(){
         if(strip.clientWidth!==wide) return;                                            // the window is being turned or pulled: size() puts the row back
         var k=strip.scrollLeft/step, i, d;
-        for(i=0;!quiet&&i<=last;i++){
-          d=i-k; if(d<-1.3||d>1.3) continue;
-          skies[i].style.transform='translate3d('+(-d*slack).toFixed(1)+'px,0,0)';
+        for(i=0;i<=last;i++){
+          d=i-k; if(now>=0&&(d<-1.3||d>1.3)) continue;                                  // the first time, all of them
+          if(!quiet) skies[i].style.transform='translate3d('+(-d*slack).toFixed(1)+'px,0,0)';
           caps[i].style.opacity=Math.max(0,1-Math.abs(d)*2.6).toFixed(2);
         }
         mark.style.transform='translate3d('+(Math.max(0,Math.min(last,k))*dot).toFixed(1)+'px,0,0)';
         settle(Math.max(0,Math.min(last,Math.round(k))));
       }
-      // photograph i is the one you are looking at: only its words can be reached, and only its monitor plays
+      // photograph i is the one you are looking at: only its link can be pressed, and only its monitor plays
       function settle(i){
         if(i===now) return;
-        var at=document.activeElement, had=now>=0&&caps[now].contains(at);
+        var at=document.activeElement, had=now>=0&&links[now]===at;
         now=i;
-        caps.forEach(function(c,n){ c.inert=n!==i; });
+        links.forEach(function(b,n){ b.inert=n!==i; });
         hold();
         prev.classList.toggle('j-no',i===0); next.classList.toggle('j-no',i===last);
         prev.setAttribute('aria-label','Previous project'+(i?', '+SHOTS[i-1][4]:'')); next.setAttribute('aria-label','Next project'+(i<last?', '+SHOTS[i+1][4]:''));
-        if(had) at=caps[i].querySelector('button'); else at=at===next&&i===last?prev:at===prev&&!i?next:null;      // an arrow that goes away hands the keyboard to the other one
+        if(had) at=links[i]; else at=at===next&&i===last?prev:at===prev&&!i?next:null;      // an arrow that goes away hands the keyboard to the other one
         if(at) at.focus({preventScroll:true});
       }
       function hold(){ shots.forEach(function(s,n){ Covers.hold(s.querySelector('.win'),n!==now); }); }
@@ -101,7 +102,6 @@
         if(e.target.closest('.j-next')) return by(1);
         var s=e.target.closest('.j-ph'), i=shots.indexOf(s);
         if(s&&i!==now){ e.stopPropagation(); to(i); }                                  // the edge of a neighbour brings the neighbour
-        if(e.target.closest('.j-hang')) knock();
       }
       function keys(e){
         var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0, r;
@@ -132,25 +132,54 @@
       }
       function swallow(e){ if(pushed){ e.stopPropagation(); e.preventDefault(); } }
 
-      // ---- the crooked picture: put straight once it is well in sight. Knock on it and it does it again
+      // ---- so can a trackpad: one push, one photograph, however gentle. The row follows at once, and what a push still sends
+      // after that (a trackpad rolls on for a second) is left alone, unless it grows again: then it is the next push
+      var gone=0, sent=0, low=0, still=0;
+      function wheel(e){
+        var d=e.deltaX*(e.deltaMode===1?16:e.deltaMode===2?wide:1), a=Math.abs(d);
+        if(e.ctrlKey||a<=Math.abs(e.deltaY)) return;                                     // up and down belongs to the page
+        e.preventDefault(); clearTimeout(still); still=setTimeout(calm,150);
+        if(sent){
+          if(e.timeStamp-sent<300||a<low*2+12){ low=Math.min(low,a); return; }
+          sent=gone=0;
+        }
+        gone+=d;
+        if(Math.abs(gone)>40){ sent=e.timeStamp; low=a; to((trip?aim:now)+(gone>0?1:-1),thrown); }
+        else if(!trip){ strip.style.scrollSnapType='none'; strip.scrollLeft+=d; }
+      }
+      function calm(){ if(!sent&&!trip) to(now,thrown); gone=sent=0; }
+
+      // ---- the crooked picture: put straight once it is well in sight
       var kt=0, eye=null;
       function straight(){ hang.classList.add('j-ok'); }
-      function knock(){ if(quiet) return; clearTimeout(kt); hang.classList.remove('j-ok'); kt=setTimeout(straight,900); }
       if(quiet||!window.IntersectionObserver) straight();
       else { eye=new IntersectionObserver(function(l){ if(l[l.length-1].isIntersecting){ eye.disconnect(); kt=setTimeout(straight,500); } },{rootMargin:'-42% 0px -42%'}); eye.observe(hang); }
 
+      // ---- while a picture is behind the bar, the header's pale mist would lie on it like dust
+      var bare=false;
+      function behind(e,y){ var r=e.getBoundingClientRect(); return r.top<y&&r.bottom>70; }
+      function frame(){
+        var b=behind(frames[0],96)||behind(edge,64);                                    // the second one has its headline just above it
+        if(b!==bare) Site.clear(bare=b);
+        return false;
+      }
+
       measure(); draw();
       strip.addEventListener('scroll',draw,{passive:true});
-      ['pointerdown','touchstart','wheel'].forEach(function(n){ strip.addEventListener(n,stop,{passive:true}); });
+      ['pointerdown','touchstart'].forEach(function(n){ strip.addEventListener(n,stop,{passive:true}); });
+      strip.addEventListener('wheel',wheel,{passive:false});
       strip.addEventListener('pointerdown',grab); strip.addEventListener('dragstart',function(e){ e.preventDefault(); });
       root.addEventListener('click',swallow,true); root.addEventListener('click',press); document.addEventListener('keydown',keys);
       window.addEventListener('pointermove',drag,{passive:true}); window.addEventListener('pointerup',drop);
       var first=requestAnimationFrame(hold);                                            // the monitors are hung just after this
       return {
-        frame:function(){ return false; },
+        frame:frame,
+        // the photograph you look at is still there, and whole, when the phone has been turned
+        mark:function(){ var r=row.getBoundingClientRect(), m=innerHeight/2; return r.top<m&&r.bottom>m; },
+        back:function(){ window.scrollTo(0,scrollY+row.getBoundingClientRect().top); },
         size:function(){ var i=now; stop(); measure(); strip.scrollLeft=i*step; draw(); },
         kill:function(){
-          stop(); cancelAnimationFrame(first); clearTimeout(kt); if(eye) eye.disconnect();
+          stop(); Site.clear(false); cancelAnimationFrame(first); clearTimeout(kt); clearTimeout(still); if(eye) eye.disconnect();
           root.removeEventListener('click',swallow,true); root.removeEventListener('click',press); document.removeEventListener('keydown',keys);
           window.removeEventListener('pointermove',drag); window.removeEventListener('pointerup',drop);
         }
