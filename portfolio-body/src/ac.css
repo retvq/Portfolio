@@ -1,13 +1,13 @@
 /* Body ac, "The bold shadow". A part: the sky or bare paper on top, an empty floor (.ac-floor, his feet are on its line .ac-line), small words below */
 .body-ac{--m:26px;overflow:hidden}
-.ac-part{padding:0 var(--m);min-height:92vh;min-height:92svh;box-sizing:border-box}
+.ac-part{padding:0 var(--m);min-height:80vh;min-height:80svh;box-sizing:border-box}
 .body-ac .ac-big{font:400 clamp(38px,11vw,46px)/1.06 var(--se);letter-spacing:-.012em;color:var(--navy,#0B2E63);text-wrap:balance;margin:0}
 .body-ac .ac-name{font:400 34px/1.1 var(--se);color:var(--navy,#0B2E63);margin:0 0 8px}
 .body-ac .ac-p{font-size:17px;line-height:1.5;color:var(--soft);margin:0;max-width:30em;text-wrap:pretty}
 .ac-low{margin-left:16%}
-.ac-floor{position:relative;height:250px}
+.ac-floor{position:relative;height:215px}
 .ac-line{position:absolute;left:0;right:0;bottom:44px;height:0}
-.ac-win{position:relative;height:270px;border-radius:14px;overflow:hidden}
+.ac-win{position:relative;height:240px;border-radius:14px;overflow:hidden}
 .ac-win .sky{position:absolute;inset:0}
 .ac-mon{position:absolute;left:12%;right:12%;top:22%;bottom:0}
 .ac-mon .win{position:absolute;inset:0;border-radius:15px 15px 0 0}

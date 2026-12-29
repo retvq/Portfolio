@@ -11,7 +11,9 @@ window.AC=(function(){
   function shade(g,k,hour){
     var s=flat(k,{h:g.h,x:g.x,y:g.y,hour:hour}), own=s.step, mode='with', go=null, d=null; g.ground=false; g.dirty=true;
     function gy(){ return g.fl?g.fl.y0+g.fl.dy*g.fl.k:g.y; }      // in a jump the shadow stays on the floor
-    function copy(){ s.L=clone(g.L); s.U=g.U?{c:g.U.c,t:g.U.t,w:g.U.w,g:g.U.g,r:0,f:1}:null; s.x=g.x; s.y=gy(); s.yaw=g.yaw; s.tn=g.tn?{k:g.tn.k,d:g.tn.d}:null; s.v=g.v; s.gs=g.gs; s.la=g.la; s.lb=g.lb; s.R=g.R; s.rw=g.rw; s.Rt=g.Rt; s.t=g.t; s.lk=null; }
+    function copy(){ s.L=clone(g.L); s.U=g.U?{c:g.U.c,t:g.U.t,w:g.U.w,g:g.U.g,r:0,f:1}:null; s.x=g.x; s.y=gy(); s.yaw=g.yaw; s.tn=g.tn?{k:g.tn.k,d:g.tn.d}:null; s.v=g.v; s.gs=g.gs; s.la=g.la; s.lb=g.lb; s.R=g.R; s.rw=g.rw; s.Rt=g.Rt; s.t=g.t; s.lk=null; edge(); }
+    // while he is still outside the page there is no shadow without a man: it comes in with his feet
+    var op=-1; function edge(){ var W=k.W(), a=Math.max(0,Math.min(1,(Math.min(g.x,W-g.x)+6)/40)); a=Math.round(a*50)/50; if(a!==op){ op=a; s.c.style.opacity=a; } }
     s.split=function(){ if(mode!=='own'){ if(mode==='with') copy(); mode='own'; s.tn=null; s.mv=null; s.v=Math.abs(s.v||0); s.Rt=0; s.base='idle'; } return s; };
     // he stops at his place, the shadow leaves him at x=at while he still walks and goes on to x=to. Order it BEFORE g.walk
     s.overrun=function(at,to,o){ return new Promise(function(r){ if(Guy.quiet) return r(true); go={at:at,to:to,o:o,r:r,s:at>=g.x?1:-1}; }); };
@@ -38,4 +40,4 @@ window.AC=(function(){
   function open(id,words){ return '<button class="ac-open" data-story="'+id+'">'+(words||'Read the story')+'</button>'; }
   return {part:part,extra:flat,lay:lay,win:win,open:open,HOUR:HOUR};
 })();
-Hood.body('ac',{n:'The bold shadow',d:'He is careful. His shadow always dares first.',h:132,H:168});
+Hood.body('ac',{n:'The bold shadow',d:'He is careful. His shadow always dares first.',h:132,H:168,early:.3});
