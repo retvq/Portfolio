@@ -318,8 +318,8 @@ window.Man=(function(){
       put(D.hood,off(S,v.lean<0?-4.8*sin(v.lean):0,0),v.lean);
       var ch=off([S[0]*.62,S[1]*.62],4.8,0), n0=off(S,-2.6,-1); D.band.setAttribute('d','M'+f1(n0[0])+' '+f1(n0[1])+'L'+f1(ch[0])+' '+f1(ch[1])); put(D.card,ch,sw+Math.min(0,v.lean));
       put(D.head,hd,ha*.9+gy*13);
-      var sg=gx<0?-1:1, k=soft(Math.max(0,Math.min(1,(Math.abs(gx)-.14)/.5))), y=k*sg,          // three drawings, front, right and left: he stays near one of them and passes quickly between
-           dn=gy*1.6, shut=!quiet&&n>=blink||name==='sleep'||name==='snoring';
+      // three drawings, front, right and left: he stays near one of them and passes quickly between. When he turns round he looks at you on the way
+      var fx=gx*Math.min(1,Math.abs(turn)*1.6), sg=fx<0?-1:1, k=soft(Math.max(0,Math.min(1,(Math.abs(fx)-.14)/.5))), y=k*sg, dn=gy*1.6, shut=!quiet&&n>=blink||name==='sleep'||name==='snoring';
       lay(D.face,turned(FACE,y));
       var top=turned(TOP,y), low=turned(FRINGE,y);
       for(i=9;i<top.length-4;i+=8){ var r=Math.hypot(top[i-1],top[i]); if(top[i]<-5&&r<13){ top[i-1]*=13/r; top[i]*=13/r; } }      // half way round it stays as thick as it is
