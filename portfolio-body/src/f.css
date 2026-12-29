@@ -13,10 +13,9 @@
 .body-f .f-flat .f-h em.sc{margin-top:.21em}            /* the y of "Buy" hangs right over the loop of the h */
 .body-f .f-p{color:#17406F;text-wrap:balance}
 .body-f .f-t .f-p{margin-top:calc(var(--h)*.29)}
-/* the line that opens a story: ink, a thread of yellow under it and an arrow */
+/* the line that opens a story: ink, and a thread of yellow under it */
 .body-f .f-p button{min-height:44px;white-space:nowrap;text-align:left;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color .3s}
 .body-f .f-p button:hover{text-decoration-color:var(--blue)}
-.body-f .f-p svg.ic{width:.72em;height:.72em;margin-left:.36em;vertical-align:-.04em;stroke-width:1.7}
 
 /* ---- the wire: over the skies, under the windows and the words ---- */
 .body-f .f-w{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:1;pointer-events:none}
@@ -25,6 +24,7 @@
 .body-f .f-w .f-co{stroke:var(--cab);stroke-width:3;transition:stroke .6s}
 .body-f .f-w .f-dead{stroke:#A9BED3}
 .body-f .f-w .f-pale{stroke:#F4F9FE;stroke-width:3}.body-f .f-w .f-dead+.f-pale{stroke:#A9BED3;transition:stroke .6s}
+.body-f .f-w .f-by-night{opacity:0;transition:opacity 1.2s}.body-f .f-dark .f-w .f-by-night{opacity:1}
 .body-f .f-dot,.body-f .f-li{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(233,206,76,.3);pointer-events:none;will-change:transform}
 .body-f .f-dot{z-index:3}
 .body-f .f-v{position:absolute;width:0;height:0}
@@ -43,7 +43,7 @@
 .body-f .f-o.f-out .f-pb .f-cord,.body-f .f-off .f-tp .f-cord,.body-f .f-off .f-hang .f-cord{stroke:#A9BED3}.body-f .f-off .f-hang .f-pa .f-case{fill:#8FA9C4}
 
 /* ---- the opening ---- */
-.body-f .f-o{min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px var(--in) 0}
+.body-f .f-o{min-height:calc(92svh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--in)}      /* the 90px above it are the header's last ones */
 .body-f .f-big span,.body-f .f-big em.sc{display:block}
 .body-f .f-big em.sc{color:var(--blue);font-size:1.28em;line-height:.9;padding:0 .12em .1em;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),color .4s}
 .body-f .f-big span{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),color .4s}
@@ -53,9 +53,9 @@
 
 /* ---- a model ----
    The air: much of it after a sentence, because a sentence is soon gone, and less after a model, which takes its time to leave.
-   So there is never more than one headline or one window in sight. */
-.body-f .f-s{--air:70svh;padding-top:var(--air)}.body-f .f-wires{--air:43svh}.body-f .f-flat{--air:52svh}      /* the taped plug has air of its own */
-.body-f .f-q,.body-f .f-e{--air:34svh;padding-top:var(--air)}
+   So there is never more than one whole headline or one whole window in sight. */
+.body-f .f-s{--air:64svh;padding-top:var(--air)}.body-f .f-wires{--air:43svh}.body-f .f-flat{--air:52svh}      /* the taped plug has air of its own */
+.body-f .f-q,.body-f .f-e{--air:42svh;padding-top:var(--air)}
 /* the sky leaves the page on one side and then on the other, and the window keeps to the margin of the words. Above the window it is open */
 .body-f .f-m{--pad:clamp(76px,11svh,124px);position:relative;margin:26px 0 0 var(--in);padding:var(--pad) var(--in) 40px 22px}
 .body-f .f-m .sky{border-radius:26px 0 0 26px}
@@ -77,9 +77,10 @@
 
 /* 1. pull */
 .body-f .f-wi{position:absolute;inset:0;width:100%;height:100%}
-.body-f .f-wi path{fill:none;stroke:#C5DAEC;stroke-width:3;stroke-linecap:round;transition:stroke .5s}.body-f .f-wi .f-on{stroke:var(--cab)}
+.body-f .f-wi path{fill:none;stroke:#C5DAEC;stroke-width:3;stroke-linecap:round;transition:stroke .5s}.body-f .f-page:not(.f-off) .f-wi .f-on{stroke:var(--cab)}
 .body-f .f-pg{position:absolute;top:0;bottom:0;width:25%;transform:translateX(-50%);display:grid;place-items:center}
-.body-f .f-pg .f-pl{height:84px}.body-f .f-pg:not(.f-on) .f-cord{stroke:#C5DAEC}.body-f .f-pg:not(.f-on) .f-pa .f-case{fill:#A9CBE6}.body-f .f-pg:not(.f-on) .f-pb .f-case{fill:#7C97B8}
+.body-f .f-pg .f-pl{height:84px}
+.body-f .f-pg:not(.f-on) .f-cord,.body-f .f-off .f-pg .f-cord{stroke:#C5DAEC}.body-f .f-pg:not(.f-on) .f-pa .f-case,.body-f .f-off .f-pg .f-pa .f-case{fill:#A9CBE6}.body-f .f-pg:not(.f-on) .f-pb .f-case,.body-f .f-off .f-pg .f-pb .f-case{fill:#7C97B8}
 .body-f .f-li{opacity:0;z-index:1}
 
 /* 2. rub */
@@ -120,15 +121,16 @@
 .body-f .f-q .f-v3{left:90%;top:100%}.body-f .f-n .f-v3{left:9%;top:calc(100% + 58px)}
 
 /* ---- the end: the wire stops, and the plug hangs there ---- */
-.body-f .f-e{padding:var(--air) var(--in) 26svh;text-align:center}
+.body-f .f-e{padding:var(--air) var(--in) 34svh;text-align:center}
+.body-f:has(+#ft .f1) .f-e{padding-bottom:56svh}      /* footer 1 begins with a large question of its own */
 .body-f .f-hang{display:block;width:40px;margin:0 auto}.body-f .f-hang .f-pb{display:none}
-.body-f .f-e .f-h{margin-top:26px}.body-f .f-e .f-p{margin-top:calc(var(--h)*.62)}
+.body-f .f-e .f-h{margin-top:26px}
 
 /* ---- wide screens: words beside the windows, and the wire crosses from one side to the other ---- */
 @media (min-width:600px){.body-f .f-page{--in:48px}.body-f .f-win{height:400px}}
-@media (max-width:350px){.body-f .f-l li:last-child br{display:none}}
+@media (max-width:350px){.body-f .f-l li:last-child br{display:none}.body-f .f-a .f-p button{white-space:normal}}
 /* a short phone: its windows can't shrink as much as its screen */
-@media (max-width:599px) and (max-height:740px){.body-f .f-s{--air:65svh}.body-f .f-wires{--air:43svh}.body-f .f-flat{--air:50svh}.body-f .f-q,.body-f .f-e{--air:32svh}}
+@media (max-width:599px) and (max-height:740px){.body-f .f-s{--air:62svh}.body-f .f-wires{--air:43svh}.body-f .f-flat{--air:50svh}.body-f .f-q,.body-f .f-e{--air:38svh}}
 @media (min-width:901px),(min-width:800px) and (max-height:500px){
   .body-f .f-page{--big:clamp(104px,13vw,240px);--h:clamp(54px,6.8vw,124px);--t:clamp(23px,1.85vw,32px);--in:8vw}
   .body-f .f-s{--air:54svh}.body-f .f-q{--air:57svh}.body-f .f-wires{--air:28svh}.body-f .f-e{--air:42svh}
@@ -158,10 +160,11 @@
 /* a phone on its side */
 @media (max-height:500px) and (orientation:landscape){
   .body-f .f-page{--big:min(11vw,104px)}.body-f .f-big span,.body-f .f-big em.sc{display:inline-block}
-  .body-f .f-o{padding-top:72px}.body-f .f-one{margin-top:14px}.body-f .f-o .f-p{margin-top:4px;min-height:1.3em;max-width:none}
+  .body-f .f-o{padding-top:44px}.body-f .f-one{margin-top:14px}.body-f .f-o .f-p{margin-top:4px;min-height:1.3em;max-width:none}
   .body-f .f-win{height:300px}
 }
 /* a short, wide screen: less height for the words in the window, for the flats to stay as tall as a finger */
+@media (min-width:800px) and (min-height:501px) and (max-height:720px){.body-f .f-o{padding-top:72px}}
 @media (min-width:800px) and (max-height:720px){.body-f .f-st{bottom:62px}.body-f .f-say{height:62px}.body-f .f-fl{inset:8px 40px 18px}}
 /* nothing travels for those who asked for less movement */
 @media (prefers-reduced-motion:reduce){.body-f .f-dot,.body-f .f-li{display:none}}

@@ -10,7 +10,7 @@
   var SAY={
     open:{start:'Start with the plug. Pull it.',off:'There goes the headline. It had no backup.',mend:'I put it back.',back:'Thank you.'},
     // who takes over when the ones before are cut
-    wires:{start:'Pull one.',next:['','The second one took over.','The third one took over.','Down to the last one.'],idle:'It didn’t even notice.',dark:'All four? Fair enough.',mend:'I put one back.',back:'And we’re back.'},
+    wires:{start:'Which one first?',next:['','Your laptop takes the notes now.','The third one took over.','Down to the last one.'],idle:'It didn’t even notice.',dark:'All four? Fair enough.',mend:'I put one back.',back:'And we’re back.'},
     busy:{start:TOUCH?'Rub it side to side.':'Wiggle your mouse in here.',no:'Nice try. This manager doesn’t count '+(TOUCH?'rubbing.':'wiggling.')},
     flat:{start:'Knock on a blue door.',sold:'Sorry, that one’s sold.',free:'Free. Too easy.'},
     rag:{start:'Flip it.',off:'Shorter. Same answer.',on:'Chatty again.',long:'Q3 did, with\n78 leads.',short:'Q3. 78.'},
@@ -29,20 +29,20 @@
   // points the wire goes through on its way into a section, by number. Where they lie is decided in f.css
   function via(){ return [].map.call(arguments,function(i){ return '<i class="f-v f-v'+i+'" data-w="via" aria-hidden="true"></i>'; }).join(''); }
   function head(a,b){ return a+' <em class="sc">'+b+'</em>'; }
-  function story(id,line){ return '<button data-story="'+id+'">'+line+Site.ico.arr+'</button>'; }
+  function story(id,line){ return '<button data-story="'+id+'">'+line+'</button>'; }
 
   // one model: a headline, one line that opens the story, and a window in its sky. The wire swings through the air above it
-  function model(k,id,h,line,sky,title,stage,note,foot){
+  function model(k,id,h,line,sky,stage,note,foot){
     return '<section class="f-s f-'+k+'">'+via(1,2)+
       '<div class="f-t"><h3 class="f-h rv">'+h+'</h3><p class="f-p rv" style="--d:.1s">'+story(id,line)+'</p></div>'+
-      '<div class="f-m">'+sky+'<div class="win f-win" data-w="win"><div class="bar"><s></s><s></s><s></s>'+(title?'<b>'+title+'</b>':'')+(note?'<small>'+note+'</small>':'')+'</div>'+
+      '<div class="f-m">'+sky+'<div class="win f-win" data-w="win"><div class="bar"><s></s><s></s><s></s>'+(note?'<small>'+note+'</small>':'')+'</div>'+
       '<div class="scr"><div class="f-st">'+stage+'</div><div class="f-say"><p aria-live="polite">'+SAY[k].start+'</p>'+(foot||'')+'</div></div></div></div></section>';
   }
 
   // ---------------------------------------------------------------- the four stages
   function stWires(){
     return '<svg class="f-wi" aria-hidden="true">'+[0,1,2,3].map(function(){ return '<path/><path/>'; }).join('')+'</svg><u class="f-li"></u>'+
-      [0,1,2,3].map(function(i){ return '<button class="f-pg" style="left:'+(12.5+25*i)+'%" aria-label="Cut wire '+(i+1)+' of 4">'+plug(1)+'</button>'; }).join('');
+      [0,1,2,3].map(function(i){ return '<button class="f-pg" style="left:'+(12.5+25*i)+'%" aria-label="Pull plug '+(i+1)+' of 4">'+plug(1)+'</button>'; }).join('');
   }
   function stBusy(){ return '<button class="f-gl"><canvas></canvas><b>0</b><span>seconds of work</span></button>'; }
   function stFlat(){
@@ -55,28 +55,28 @@
   function html(){
     return '<div class="f-page"><svg class="f-w" aria-hidden="true"></svg><u class="f-dot"></u>'+
 
-    '<section class="f-o" id="work" data-off="0"><h2 class="f-big"><span class="rv">Go on,</span> <em class="sc rv" style="--d:.1s">break it</em></h2>'+
+    '<section class="f-o" id="work"><h2 class="f-big"><span class="rv">Go on,</span> <em class="sc rv" style="--d:.1s">break it</em></h2>'+
       '<button class="f-one" data-w="plug" aria-label="Pull the plug">'+plug()+'</button><p class="f-p" aria-live="polite">'+SAY.open.start+'</p></section>'+
 
-    model('wires','meetingiq','Cut a wire.<br>Cut three.','MeetingIQ still takes notes',Site.sky('day',0),'',stWires())+
+    model('wires','meetingiq','Pull a plug.<br>Pull three.','MeetingIQ still takes notes',Site.sky('day',0),stWires())+
 
-    '<section class="f-q f-a" id="approach" data-off="0">'+via(1)+'<div class="f-t"><h2 class="f-h rv">Hardest part first.</h2>'+
-      '<p class="f-p rv" style="--d:.1s">'+story('utildraw','UtilDraw’s flowcharts taught me')+'</p></div>'+via(3)+'</section>'+
+    '<section class="f-q f-a" id="approach" data-off="0">'+via(1)+'<div class="f-t"><h2 class="f-h rv">I do the hardest part first.</h2>'+
+      '<p class="f-p rv" style="--d:.1s">'+story('utildraw','UtilDraw’s flowcharts taught me that')+'</p></div>'+via(3)+'</section>'+
 
-    model('busy','utilpulse',head('Try to','look busy'),'UtilPulse only counts work',Site.sky('dusk',0),'',stBusy())+
+    model('busy','utilpulse',head('Try to','look busy'),'UtilPulse only counts work',Site.sky('dusk',0),stBusy())+
 
-    '<section class="f-q f-n">'+via(1)+'<div class="f-t"><h2 class="f-h rv">Please don’t break this one.</h2><p class="f-p rv" style="--d:.1s">I’m on-site at L&amp;T Finance for Utilitarian Labs. It’s early days.</p></div>'+
+    '<section class="f-q f-n">'+via(1)+'<div class="f-t"><h2 class="f-h rv">Please don’t break this one.</h2><p class="f-p rv" style="--d:.1s">I’m on-site at L&amp;T Finance for Utilitarian Labs.</p></div>'+
       '<button class="f-tp" data-w="tape">'+plug()+'<span>'+SAY.tape[0]+'</span></button>'+via(3)+'</section>'+
 
-    model('flat','crm',head('Buy a flat','that’s been sold'),'The CRM I built won’t let you',Site.sky('gold',0),'Real estate CRM',stFlat(),'sample data')+
+    model('flat','crm',head('Buy a flat','that’s been sold'),'The CRM I built would know',Site.sky('gold',0),stFlat(),'sample data')+
 
     '<section class="f-q f-l">'+via(1)+'<div class="f-t"><h2 class="f-h rv">These you can’t break.</h2>'+
-      '<ul class="f-p rv" style="--d:.1s"><li>'+story('sih','Smart India Hackathon,<br> my second national win')+'</li><li>'+story('devhack','DevHack, co-founded')+'</li>'+
-      '<li>Two Microsoft Season of AI talks,<br> three IEEE conferences</li></ul></div>'+via(3)+'</section>'+
+      '<ul class="f-p rv" style="--d:.1s"><li>'+story('sih','Winning Smart India Hackathon<br> and Smart Agro, both national')+'</li><li>'+story('devhack','DevHack, which I co-founded')+'</li>'+
+      '<li>Two talks at Microsoft Season of AI,<br> and three IEEE conferences I hosted</li></ul></div>'+via(3)+'</section>'+
 
-    model('rag','rag','Take away<br>its AI.','The document still answers',Site.sky('dawn',0)+Site.sky('night',0,'f-nt'),'Multi-modal RAG',stRag(),'sample data','<button class="f-sw" role="switch" aria-checked="true" aria-label="AI"><i></i></button>')+
+    model('rag','rag','Take away<br>its AI.','The document still answers',Site.sky('dawn',0)+Site.sky('night',0,'f-nt'),stRag(),'sample data','<button class="f-sw" role="switch" aria-checked="true" aria-label="AI"><i></i></button>')+
 
-    '<section class="f-e"><span class="f-hang" data-w="end">'+plug(1)+'</span><h2 class="f-h rv">'+head('What keeps breaking','at your place?')+'</h2><p class="f-p rv" style="--d:.1s">Everything up there still works. I checked.</p></section></div>';
+    '<section class="f-e"><span class="f-hang" data-w="end">'+plug(1)+'</span><h2 class="f-h rv">'+head('What keeps breaking','at your place?')+'</h2></section></div>';
   }
 
   // ---------------------------------------------------------------- everything that moves
@@ -94,7 +94,7 @@
 
     // ======================================================== the wire, and the light that goes down it with the reader
     var wire=(function(){
-      var svg=$('.f-w'), dot=$('.f-dot'), li=$('.f-li'), runs=[], at=null, from=0, since=0, N=110;
+      var svg=$('.f-w'), dot=$('.f-dot'), li=$('.f-li'), runs=[], last=null, at=null, from=0, since=0, N=110;      // last: the run that ends at a plug that is out
       // the wire leaves p in the direction dp and reaches q in the direction dq
       function bend(p,dp,q,dq){
         var x=Math.abs(q[0]-p[0]), y=Math.abs(q[1]-p[1]), k=dp[0]||dq[0]?.72:.5, a=dp[0]?x*k:y*k, b=dq[0]?x*k:y*k;
@@ -114,9 +114,10 @@
           else if(k==='end'){ to([c,t+2],D); stop(r.height*.68); }      // the light goes through the plug and waits below its pins
           else if(getComputedStyle(e).display!=='none') to([c,m],D);
         });
-        // the shadow, the wire, and the wire once more in white where it crosses the two deep skies, above their windows
-        var deep=A('.f-wires .f-m,.f-busy .f-m').map(function(e){ var r=e.getBoundingClientRect(), w=$('.f-win',e).getBoundingClientRect(); return '<rect x="'+(r.left-B.left)+'" y="'+(r.top-B.top)+'" width="'+r.width+'" height="'+(w.top-r.top+20)+'"/>'; }).join('');
-        svg.innerHTML='<clipPath id="f-deep">'+deep+'</clipPath>'+runs.map(function(r){ return '<path class="f-sh" d="'+r.d+'"/><path class="f-co" d="'+r.d+'"/><path class="f-pale" clip-path="url(#f-deep)" d="'+r.d+'"/>'; }).join('');
+        // the shadow, the wire, and the wire once more in white where it crosses a deep sky: above two of the windows, and all through the night
+        function clip(id,q,h){ return '<clipPath id="'+id+'">'+A(q).map(function(e){ var r=e.getBoundingClientRect(); return '<rect x="'+(r.left-B.left)+'" y="'+(r.top-B.top)+'" width="'+r.width+'" height="'+(h?r.height:$('.f-win',e).getBoundingClientRect().top-r.top+20)+'"/>'; }).join('')+'</clipPath>'; }
+        svg.innerHTML=clip('f-deep','.f-wires .f-m,.f-busy .f-m')+clip('f-dark','.f-rag .f-m',1)+runs.map(function(r,i){
+          return '<path class="f-sh" d="'+r.d+'"/><path class="f-co" d="'+r.d+'"/><path class="f-pale" clip-path="url(#f-deep)" d="'+r.d+'"/>'+(i>runs.length-3?'<path class="f-pale f-by-night" clip-path="url(#f-dark)" d="'+r.d+'"/>':''); }).join('');
         A('.f-co',svg).forEach(function(e,i){
           var r=runs[i], L, j, q; r.e=e; r.p=[]; if(quiet) return;
           e.setAttribute('d',r.way); L=e.getTotalLength(); for(j=0;j<=N;j++){ q=e.getPointAtLength(L*j/N); r.p.push([q.x,q.y]); } e.setAttribute('d',r.d);
@@ -124,7 +125,10 @@
         power(); frame();
       }
       // the wire is dead after a plug that is out, and the light waits in front of it
-      function power(){ var end=off?1:dark()?2:99; runs.forEach(function(r,i){ r.e.classList.toggle('f-dead',i>=end); }); wire.end=end<99&&runs[end]?runs[end-1].y1-(dark()&&!off?76:0):1e9; box.classList.toggle('f-off',end<99); Site.kick(); }
+      function power(){
+        var n=off?1:dark()?2:99; runs.forEach(function(r,i){ r.e.classList.toggle('f-dead',i>=n); });
+        last=n<99&&runs[n-1]||null; if(last) last.wait=last.y1-(off?26:76); box.classList.toggle('f-off',!!last); Site.kick();
+      }
       // after a cut the light comes once more from above the window, to show the way that is left
       function again(){ if(!quiet&&runs[1]&&at>runs[1].y1){ since=performance.now(); from=runs[1].y1; Site.kick(); } }
       function put(e,P,k){ var j=Math.min(N-1,Math.floor(k*N)), a=P[j], b=P[j+1], m=k*N-j, x=a[0]+(b[0]-a[0])*m, y=a[1]+(b[1]-a[1])*m; e.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'; return y; }
@@ -132,7 +136,10 @@
       // still whole, inside the others it is out of sight, and it fades before a window's edge could cut it in half
       function frame(now){
         if(quiet||!runs.length) return false;
-        var y=Math.min(wire.end,innerHeight*.6-box.getBoundingClientRect().top), i, r, h, o=1, k=since?(now-since)/2600:1, into;
+        var y=Math.min(last?last.wait:1e9,innerHeight*.6-box.getBoundingClientRect().top), i, r, h, o=1, k, into;
+        // it was on the piece that is dead now: it goes out there and comes on again in front of the plug
+        if(last&&at>last.y1){ at=Math.min(y,last.wait-30); since=0; if(dot.animate) dot.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],{duration:900,easing:'ease-out'}); }
+        k=since?(now-since)/2600:1;
         if(k<1){ k=Math.max(0,k); at=from+(y-from)*k*k*(3-2*k); } else { since=0; at=at===null||Math.abs(y-at)>innerHeight*1.5?y:at+(y-at)*.09; }
         for(i=0;i<runs.length-1&&at>runs[i].y1;i++);
         r=runs[i]; into=i===2&&at<r.y0&&wire.way;          // run 1 ends in the first window and run 2 begins there
@@ -142,7 +149,7 @@
         dot.style.opacity=Math.max(0,o).toFixed(2); li.style.opacity=into?1:0;
         return since>0||Math.abs(y-at)>.6;
       }
-      return {size:size,power:power,frame:frame,again:again,end:1e9,way:null};
+      return {size:size,power:power,frame:frame,again:again,way:null};
     })();
 
     // ======================================================== the plug under the headline
@@ -175,7 +182,7 @@
       function show(){ var k=live(); B.forEach(function(b,i){ b.classList.toggle('f-out',!!cut[i]); b.classList.toggle('f-on',i===k); P[2*i].classList.toggle('f-on',i===k); P[2*i+1].classList.toggle('f-on',i===k); if(i===k) $('.f-wi').append(P[2*i],P[2*i+1]); }); wire.way=ways[k]||null; }
       function turn(i,self){
         var was=live(), n, b=B[i]; cut[i]=cut[i]?0:1; n=live(); show(); wire.power();
-        b.setAttribute('aria-label',b.getAttribute('aria-label').replace(cut[i]?'Cut':'Mend',cut[i]?'Mend':'Cut'));
+        b.setAttribute('aria-label',b.getAttribute('aria-label').replace(cut[i]?'Pull':'Put back',cut[i]?'Put back':'Pull'));
         say('wires',was<0?(self?M.mend:M.back):n<0?M.dark:cut[i]&&n!==was?M.next[n]:M.idle);
         clearTimeout(mend); if(n<0) mend=later(function(){ turn(0,true); },MEND);
         if(n>=0&&n!==was) wire.again();
@@ -222,7 +229,7 @@
     (function(){
       var s=$('.f-rag'), sw=$('.f-sw'), a=$('.f-qa b'), on=true;
       a.textContent=SAY.rag.long;
-      sw.onclick=function(){ on=!on; sw.setAttribute('aria-checked',on); s.classList.toggle('f-lit',!on); write(a,on?SAY.rag.long:SAY.rag.short); say('rag',on?SAY.rag.on:SAY.rag.off); };
+      sw.onclick=function(){ on=!on; sw.setAttribute('aria-checked',on); s.classList.toggle('f-lit',!on); box.classList.toggle('f-dark',!on); write(a,on?SAY.rag.long:SAY.rag.short); say('rag',on?SAY.rag.on:SAY.rag.off); };
     })();
 
     // the one that is taped down gives way a little, and no more
