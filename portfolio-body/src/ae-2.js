@@ -5,15 +5,16 @@
   // looks to one side at head height, then waits
   function glance(g,s,ms){ g.look(g.x+s*g.h*1.2,g.y-g.h*.72); return g.wait(ms); }
 
-  P(20,{name:'utilpulse',q:'Does UtilPulse ever stop?',a:'Hardly. It has '+tap('99.95% uptime')+' and about 100 people use it every day.',after:win('utilpulse'),say:'That was the other 0.05%.',auto:1,
+  P(20,{name:'utilpulse',q:'Does UtilPulse ever stop?',a:'Hardly. Two of us built it. It has '+tap('99.95% uptime')+' and about 100 people use it every day.',after:win('utilpulse'),say:'That was the other 0.05%.',auto:1,
     act:async function(g,k){
       if(!await g.face('you',200)) return false;
-      if(!await g.wait(350)) return false;        // the head has to be at rest before he turns to stone
-      if(!await AE.freeze(g,2600)) return false;
-      return g.wait(450);
+      g.play('wave',{fade:.25}); if(!await g.wait(950)) return false;
+      k.el.classList.add('stone');                 // in the middle of a wave everything stops, the monitor too
+      var ok=await AE.freeze(g,2200); k.el.classList.remove('stone'); if(!ok) return false;
+      return g.wait(900);                          // and the wave goes on as if nothing had been
     }});
 
-  P(22,{name:'meetingiq',q:'What if a transcript goes missing?',a:'Then the next one takes over. MeetingIQ has '+tap('four layers')+', because things kept breaking.',after:win('meetingiq'),say:'Still standing.',
+  P(22,{name:'meetingiq',q:'What if a transcript goes missing?',a:'Then the next one takes over. I built MeetingIQ with '+tap('four layers')+', because things kept breaking.',after:win('meetingiq'),say:'Still standing.',
     act:async function(g,k){
       if(!await g.play('land',{rate:1.2})) return false;
       if(!await g.wait(200)) return false;
@@ -28,7 +29,7 @@
       g.reach(null); return g.wait(200);
     }});
 
-  P(26,{name:'utildraw',q:'Why three flowcharts?',a:'Because the first idea is rarely the one. UtilDraw draws '+tap('three versions')+' and you pick.',after:win('utildraw'),say:'Your pick.',
+  P(26,{name:'utildraw',q:'Why three flowcharts?',a:'Because the first idea is rarely the one. My UtilDraw draws '+tap('three versions')+' and you pick.',after:win('utildraw'),say:'Your pick.',
     act:async function(g,k){
       g.play('talk',{fade:.25}); if(!await g.wait(900)) return false;
       g.play('fold',{fade:.3}); if(!await g.wait(900)) return false;
@@ -37,24 +38,25 @@
 
   P(28,{name:'devhack',q:'How do you start a hackathon?',a:'Two friends and I '+tap('asked 500+ companies')+'. More than 60 said yes.',after:win('devhack'),say:'Number 501, please.',
     act:async function(g,k){
-      if(!await g.play('interact')) return false;
-      g.play('no',{fade:.3}); if(!await g.wait(900)) return false;
-      if(!await g.play('interact',{rate:1.2})) return false;
-      return g.play('yes');
+      if(!await g.face(-35,250)) return false;    // turned a little, so that the knocking hand is clear of the hoodie
+      if(!await g.play('eat',{from:.4,to:.9,fade:.2})) return false;
+      if(!await g.play('eat',{from:.4,to:.9,fade:.15})) return false;
+      return g.play('yes',{from:.4,to:1.9,rate:1.2,fade:.25});
     }});
 
   P(30,{name:'sih',q:'Were you meant to be there?',a:'No. I joined Smart India Hackathon as a '+tap('late substitute')+' and we won the finale.',after:win('sih'),say:'Me?',
     act:async function(g,k){
       if(!await glance(g,-1,600)) return false;
       g.look('you'); if(!await g.wait(200)) return false;
-      var p=g.at('Head'); g.reach({r:[p[0],p[1]+g.h*.19]},300); if(!await g.wait(900)) return false;
+      var p=g.at('Head'); g.reach({r:[p[0],p[1]+g.h*.19]},300); if(!await g.wait(1300)) return false;
       g.reach(null); return g.wait(200);
     }});
 
   P(32,{name:'rag',q:'How do I know it is true?',a:'You check. Every answer shows '+tap('where it came from')+', from text, tables and figures.',after:win('rag'),say:'Right there.',
     act:async function(g,k){
       var b=k.one('.ae-tap'), r=at(k); b.classList.add('lit');
-      g.look(r.l+r.w/2,r.t+r.h/2); g.point(r.l+r.w/2,r.t+r.h/2);
+      if(!await g.face(-30,250)){ b.classList.remove('lit'); return false; }
+      g.look(g.x-g.h*1.4,g.y-g.h*.45); g.point(r.l+r.w/2,r.t+r.h/2);
       var ok=await g.wait(1400); b.classList.remove('lit'); if(!ok) return false;
       g.reach(null); return g.wait(200);
     }});
