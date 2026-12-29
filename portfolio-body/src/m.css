@@ -115,7 +115,7 @@
 /* a phone on its side: the screen is lower than one part, so the sky is a little shorter and the headline comes first */
 @media (max-height:500px) and (min-aspect-ratio:1/1){
   .body-m{--u:480px}
-  .body-m .m-open{--at:.37}
+  .body-m .m-open{--at:.41}
   .body-m .m-cl{top:calc(var(--u)*.06)}
 }
 @media (max-height:500px) and (min-aspect-ratio:1/1) and (max-width:899px){

@@ -107,9 +107,9 @@
         part('approach','app','<h2 class="m-big">The bumpy part <em class="sc">first</em></h2><p class="m-small">Before I promise anything, I test the one thing that could bring it down.</p>'+trail(),' id="approach"')+
         part('utildraw','mid m-ud',hang('utildraw',14,'Talk <b>UtilDraw</b> through a process and a flowchart comes out.'))+
         part('sih','near m-dark',hang('sih',-26,'Two national hackathon wins:<br><b>Smart India</b> in&nbsp;2024 and Smart&nbsp;Agro&nbsp;in&nbsp;2023.'))+
-        part('devhack','far m-dev m-dark',hang('devhack',20,'We asked 500+ companies to back <b>DevHack</b>, our hackathon. 60+&nbsp;said&nbsp;yes.'))+
+        part('devhack','far m-dev m-dark',hang('devhack',20,'One sponsor’s yes got us the next. Our hackathon, <b>DevHack</b>, collected 60+&nbsp;of&nbsp;them.'))+
         part('rag','rag m-dark','<button class="m-go m-say" data-story="rag" aria-haspopup="dialog"><span>Ask <b>Multi-modal RAG</b> about a PDF and it shows you where it looked.</span></button>')+
-        part('stage','stage m-dark','<p class="m-say">Someone keeps handing me a microphone.</p><p class="m-small">Two talks at Microsoft Season of AI, and three international IEEE conferences as a host.</p>')+
+        part('stage','stage m-dark','<p class="m-say">I can also do this out loud.</p><p class="m-small">At Microsoft Season of AI, twice, and as the host of three international IEEE conferences.</p>')+
         part('ground','ground m-dark','<h2 class="m-big">Meanwhile,<br><em class="sc">on the ground</em></h2><p class="m-small">My desk is at L&amp;T&nbsp;Finance, for Utilitarian Labs. We’re building AI that helps check loan documents.</p>');
     },
     init:function(root){
