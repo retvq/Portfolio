@@ -8,12 +8,12 @@
 (function(){
 
   // [project|words] is a name that opens its story, (project) a window, =sag= =sit= =toe= a word with something of its own
-  var TEXT='You scroll, I_walk. Two of_us built [utilpulse|UtilPulse]. It counts the (utilpulse) working day of about a_hundred people. '+
+  var TEXT='You scroll, I_walk. Two of_us built [utilpulse|UtilPulse]. It counts the (utilpulse) workday of about a_hundred people. '+
     'The first version counted wrong, and they told_us. [meetingiq|MeetingIQ] was just_me. It_takes the minutes and knows who promised what. '+
     'Ask [utildraw|UtilDraw] for a_flowchart and get three. [rag|Multi-modal RAG] reads PDFs, tables and_all. '+
     'One client was paying =sag=heavy fees for Salesforce. I_put a_[crm|real estate CRM] next to_it. (crm) They went with mine. '+
-    'I_=sit=sit with people first. The code can wait. Three of_us started [devhack|DevHack] at college. '+
-    'I_won two national hackathons, Smart Agro and the [sih|Smart India Hackathon]. That (sih) one I_joined as a_last-minute substitute, for two months of late =toe=nights. '+
+    'I_=sit=sit with people first. The code can wait. Three of_us started [devhack|DevHack]. '+
+    'I_won Smart Agro and then the [sih|Smart India Hackathon], both national. (sih) I_joined the second as a_last-minute substitute, for two months of late =toe=nights. '+
     'Now I_work at L&amp;T_Finance, on-site, for Utilitarian_Labs. I_like to finish things';
 
   function project(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
