@@ -47,7 +47,7 @@
     act:async function(g,k){
       if(!await glance(g,-1,600)) return false;
       g.look('you'); if(!await g.wait(200)) return false;
-      var p=g.at('Head'); g.reach({r:[p[0],p[1]+g.h*.3]},300); if(!await g.wait(900)) return false;
+      var p=g.at('Head'); g.reach({r:[p[0],p[1]+g.h*.19]},300); if(!await g.wait(900)) return false;
       g.reach(null); return g.wait(200);
     }});
 
