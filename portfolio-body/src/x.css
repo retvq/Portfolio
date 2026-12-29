@@ -9,6 +9,9 @@
 
 .x-w,.body-x .x-f{margin-bottom:var(--air)}
 .x-w{position:relative}
+/* a sentence of its own stays near the word above it, so that he is always in sight */
+.x-w:has(+.x-f){margin-bottom:calc(11*var(--v))}
+.body-x .x-page>.x-f{margin-bottom:calc(19*var(--v))}
 .body-x .x-n{font:400 16px/1 var(--se)}
 .body-x .x-b{display:block;position:relative;z-index:1;width:100%;font:inherit;color:var(--ink);text-align:left;letter-spacing:0;font-kerning:normal;font-feature-settings:"kern";user-select:none;-webkit-user-select:none}
 .x-l{display:block;white-space:nowrap;line-height:.72;font-size:calc(var(--w)/var(--k));margin-left:calc(-1em*var(--b))}
