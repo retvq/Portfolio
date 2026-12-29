@@ -113,16 +113,21 @@
       }
       // a posture given by his hip and by hands that hang in the air, in his own hundredths
       function loose(x,y,p){ return [x,y,p.lean,p.head||0,p.yaw==null?.82:p.yaw].concat(p.l,p.r,[x+dir*p.n[0]*s,y+p.n[1]*s,x+dir*p.f[0]*s,y+p.f[1]*s,p.flip||0]); }
-      var SIT={lean:4,l:[80,76,-18],r:[72,66,-16],n:[13,-6],f:[17,-7]}, FLY={lean:10,head:-10,l:[34,52,-30],r:[-12,44,-40],n:[16,-40],f:[-14,-38]}, FALL={lean:4,head:14,l:[18,26,-14],r:[-10,34,-26],n:[20,-44],f:[-18,-42]};
+      var SIT={lean:4,l:[80,76,-18],r:[72,66,-16],n:[13,-6],f:[17,-7]}, FLY={lean:10,head:-12,l:[30,46,-30],r:[-10,40,-40],n:[17,-51],f:[24,-45]}, FALL={lean:4,head:14,l:[12,18,-8],r:[-8,16,-12],n:[23,-43],f:[-20,-42]};
+      // from landing to down at the line: his feet stay on it while his knees give
+      function land(x,y,k){
+        var a=[0,42,4,10,23,-20], b=LIFT[0], h=mix(a[0],b[1],k), hip=mix(a[1],b[2],k), up=(1-k)*85*s, n=leg(6-h,hip), f=leg(-6-h,hip);
+        return [x+dir*h*s,y-hip*s,mix(a[2],b[3],k),mix(a[3],b[4],k),.82].concat(n,f,[x+dir*mix(a[4],b[5],k)*s,y-up,x+dir*mix(a[5],b[6],k)*s,y-up,0]);
+      }
       function sat(x,y){ return loose(x,y-4.8*s,SIT); }
       // he takes over himself: sits on the line and swings his legs
       function rest(x,y){ m.reach(null); m.place(x,y); m.pose('sit',0); m.play('swing',{ms:500}); P=null; }
 
       // ---------- getting there. A leap from where he is to a line: up over whatever is in the way, and down onto it, knees bent, hands at the line
       function leap(x1,y1,still,ms){
-        var a=P||sat(m.at.x,m.at.y), G=4300, x0=a[0], y0=a[1], end, y9, peak, t1, t2, T;
+        var a=P||sat(m.at.x,m.at.y), G=4300, x0=a[0], y0=a[1], y9, peak, t1, t2, T;
         if(Math.abs(x1-x0)>8) turnTo(x1>x0?1:-1); else turnTo(-1);
-        end=lift(x1,y1,0); y9=end[1]-14*s;                                       // the hip when his feet touch
+        y9=y1-43*s;                                                             // his hip when his feet touch
         peak=Math.min(y0-10,y9-12); t1=Math.sqrt(2*(y0-peak)/G); t2=Math.sqrt(2*(y9-peak)/G); T=(t1+t2)*1000; if(ms) T=ms;
         var kick=t1/(t1+t2);
         return run(T,function(k){
@@ -132,8 +137,8 @@
           var p=k<.2?between(shift(a,x,y),air,soft(k/.2)):air;
           show(p);
         },still).then(function(ok){                                              // lands, and is already down at the line
-          if(!ok) return false; var from=P; turnTo(-1); end=lift(x1,y1,0);
-          return run(130,function(k){ show(between(from,end,1-(1-k)*(1-k))); },still);
+          if(!ok) return false; turnTo(-1);
+          return run(170,function(k){ show(land(x1,y1,1-(1-k)*(1-k))); },still);
         });
       }
       function shift(p,x,y){ var q=p.slice(), dx=x-p[0], dy=y-p[1]; [0,11,13].forEach(function(i){ q[i]+=dx; }); [1,12,14].forEach(function(i){ q[i]+=dy; }); return q; }
@@ -204,25 +209,43 @@
         if(!await heave(i,still)) return;
         hold(i,still);
       }
-      // from down at the line to sitting on it
-      async function settle(y,still){
-        var x=lane(), a=P, b=lift(x,y,60*s), c=sat(x,y);
-        b=shift(b,b[0],y-30*s); b[12]=b[14]=y;                                    // he comes up a little, hands still on the line
-        if(!await run(260,function(k){ show(between(a,b,soft(k))); },still)) return;
-        a=P; if(!await run(300,function(k){ show(between(a,c,soft(k))); },still)) return;
+      // from down at the line to sitting on it: his hands stay where they are, his legs go over
+      async function settle(y,still,x){
+        x=x==null?lane():x; var a=P, c=sat(x,y), d=c.slice(); d[11]=a[11]; d[12]=a[12]; d[13]=a[13]; d[14]=a[14]; d[2]=22;
+        if(!await run(300,function(k){ show(between(a,d,soft(k))); },still)) return;
+        if(!await run(260,function(k){ show(between(d,c,soft(k))); },still)) return;
         rest(x,y);
+      }
+
+      // ---------- company. He sits where you can see him: when you have scrolled away and stand still, he comes after you.
+      // From above he drops in, from below he climbs up. If he is holding something open for you, he stays there and holds it
+      function follow(){
+        if(!m||quiet||!here||open>=0||dead||P) return;
+        var top=W.getBoundingClientRect().top, y=m.at.y+top, l;
+        if(y>90&&y<innerHeight-40) return;
+        l=lines().filter(function(e){ var v=e.y+top; return v>150&&v<innerHeight-120; }); if(!l.length) return;
+        l=l.filter(function(e){ return e.top; })[0]||l[0];
+        if(y>=innerHeight-40) climb(l); else drop(l,-top);
+      }
+      function lines(){
+        return tops.map(function(e){ return {y:up(e),top:1,e:e}; }).concat(rows.map(function(r,i){ return {y:line(i),i:i}; }));
+      }
+      async function drop(l,screen){
+        var me=++job, still=function(){ return me===job&&!dead; }, x=l.top?seat(l.e):lane();
+        P=loose(x,screen-60,FALL); hush(l.top?rows.findIndex(function(r){ return l.e.contains(r.li); }):l.i+1);
+        if(await leap(x,l.y,still)) await settle(l.y,still,x);
       }
 
       W.addEventListener('click',function(e){ var b=e.target.closest('.p-b'); if(b) pick(rows.findIndex(function(r){ return r.b===b; })); });
       W.addEventListener('pointerdown',function(e){ var b=e.target.closest('.p-b'); if(b) build(rows.findIndex(function(r){ return r.b===b; })); },{passive:true});
 
       // ---------- arriving. Two hands on the line, then hair and eyes, a look round, and up. Until his legs come over he is behind the paper
-      function seat(l){ return l===tops[0]?W.clientWidth*(innerWidth<760?.555:.6):lane(); }
+      function seat(e){ return e===tops[0]?W.clientWidth*(innerWidth<760?.555:.6):e===tops[1]?W.clientWidth*.62:W.clientWidth*.5; }
       async function climb(l){
-        var me=++job, still=function(){ return me===job&&!dead; }, y=up(l), x=seat(l), e=m.el, cut=null;
+        var me=++job, still=function(){ return me===job&&!dead; }, y=l.y, x=l.top?seat(l.e):lane(), e=m.el, cut=null;
         function hide(k){ cut=k; e.style.clipPath=k>=1?'':'inset(-50% -50% '+((1-k)*40).toFixed(1)+'% -50%)'; }
         P=null; m.reach(null); m.look(null); turnTo(1); m.place(x,y); m.pose('hang',0); hide(0); e.style.opacity='1';
-        hush(rows.findIndex(function(r){ return l.contains(r.li); }));
+        hush(l.top?rows.findIndex(function(r){ return l.e.contains(r.li); }):l.i+1);
         var W1=[[0,0],[.1,.02],[.3,.46],[.62,.47],[.86,.8],[1,1]];                // when he is how far in the clip
         await run(2500,function(k){
           var i=1; while(k>W1[i][0]) i++; var c=mix(W1[i-1][1],W1[i][1],soft((k-W1[i-1][0])/(W1[i][0]-W1[i-1][0])));
@@ -232,9 +255,10 @@
         hide(1); m.look(null); if(still()){ m.play('swing',{ms:400}); }
       }
 
-      var here=false, away=0;
-      function arrive(){ if(here||!m) return; var t=tops[0].getBoundingClientRect().top; if(t<innerHeight*.86&&t>40){ here=true; climb(tops[0]); } }
+      var here=false, later=0;
+      function arrive(){ if(here||!m) return; var t=tops[0].getBoundingClientRect().top; if(t<innerHeight*.86&&t>40){ here=true; climb(lines()[0]); } }
 
+      function frame(){}
       function measure(){
         size=innerWidth<760?84:104; s=size/100; full=Math.round(REACH*s); W.style.setProperty('--r',full+'px');
       }
@@ -246,9 +270,9 @@
       if(quiet){ rows.forEach(function(r,i){ build(i); tell(i,true); set(i,full,under(i)); }); if(m) hold(0); }
 
       return {
-        frame:function(){ arrive(); return false; },
+        frame:function(){ arrive(); if(scrollY!==frame.y){ frame.y=scrollY; clearTimeout(later); later=setTimeout(follow,420); } return false; },
         size:function(){ measure(); if(open>=0){ job++; pickAgain(); } },
-        kill:function(){ dead=true; job++; if(m) m.kill(); }
+        kill:function(){ dead=true; job++; clearTimeout(later); if(m) m.kill(); }
       };
       function pickAgain(){ var i=open, me=job, still=function(){ return me===job&&!dead; }; if(m) m.resize(size); set(i,full,under(i)); if(m) hold(i,still); }
     }
