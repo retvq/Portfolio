@@ -7,8 +7,8 @@
   part(20,'utilpulse','day','UtilPulse','It shows how a workday goes. About 100 people use it every day. Two of us built it.',
     async function(g,k){ k.up('.ad-win'); if(!await g.face(28,300)) return; g.play('fold'); if(!await g.wait(1500)) return; g.look('you'); });
   part(21,'meetingiq','white','MeetingIQ','After a long call, everyone gets their own summary and tasks in about two minutes. I built it alone.',
-    async function(g,k){ k.up('.ad-win'); if(!await g.face(35,300)) return; g.play('phone'); if(!await g.wait(2600)) return;
-      g.play('idle',{fade:.45}); });      // a hand at his ear: he listens
+    async function(g,k){ k.up('.ad-win'); if(!await g.face(35,300)) return; g.play('idle');
+      g.reach({r:[g.x-g.h*.185,g.y-g.h*.88]},450); if(!await g.wait(2400)) return; g.reach(null); });      // a hand at his ear: he listens
   part(22,'crm','gold','Real estate CRM','Could Frappe do what Salesforce did? I rebuilt one screen to find out. The client chose Frappe.',
     async function(g,k){ k.up('.ad-win'); if(!await g.face(40,300)) return; g.play('idle');
       g.point(g.x+g.h*.3,g.y-g.h*1.15); if(!await g.wait(1500)) return; g.reach(null); });
