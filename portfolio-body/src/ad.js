@@ -24,13 +24,22 @@ window.AD=(function(){
       var r=++run; mode='late'; clear(); g.undrive(); x=home();
       if(!await g.walk(x,{style:'sprint',speed:.75})) return;
       if(!await g.face(dir>0?35:-35,260)) return;
-      g.play('crouch',{fade:380}); if(!await g.wait(1700)) return;
-      g.play('idle',{fade:500}); if(!await g.wait(350)) return;
-      g.reach({r:[g.x-g.h*.3,g.y-g.h*.86]},420); if(!await g.wait(1300)) return;
-      g.reach(null); if(!await g.wait(500)) return; if(r===run) settle();
+      g.look(null); g.play('rail',{fade:.38}); if(!await g.wait(1700)) return;
+      g.look('you'); g.play('idle',{fade:.5}); if(!await g.wait(300)) return;
+      g.upper('wave',{from:.6,rate:.02,fade:.36}); if(!await g.wait(1350)) return;
+      g.upper(null); if(!await g.wait(500)) return; if(r===run) settle();
     }
-    async function sleep(){ ++run; mode='sleep'; clear(); if(!await g.face(35,400)) return; g.play('crouch',{fade:700}); if(!await g.wait(900)) return; g.play('getup',{from:0,to:.05,fade:900}); }
-    async function wake(){ var r=++run; mode='wake'; idle=0; if(!await g.play('getup',{rate:1.5,fade:80})) return; if(!await g.face('you',250)) return; g.play('idle'); if(!await g.wait(500)) return; if(r===run) settle(); }
+    var low=1;      // how far up he is: 1 standing, 0 flat on his back
+    async function sleep(){      // half a minute without you: he lets himself down onto the ground, which is getting up, backwards and slowly
+      var r=++run, me=g; mode='sleep'; low=1; clear(); if(!await g.face(35,400)) return;
+      g.play('getup',{from:1.45,fade:.35}); if(!await g.wait(500)||r!==run) return;
+      var t0=performance.now(); (function down(){ if(dead||me!==g||r!==run) return; var q=Math.min(1,(performance.now()-t0)/2300); low=1-q*q*(3-2*q); g.scrub('getup',Math.max(.01,low*.96)); if(q<1) requestAnimationFrame(down); })();
+    }
+    async function wake(){      // up at once, straight as a post, as if he had been reading all along
+      var r=++run; mode='wake'; idle=0; if(!await g.play('getup',{from:Math.max(.01,low*.96)*1.533,rate:1.5,fade:.08})||r!==run) return;
+      if(still<.3){ mode='go'; peak=0; return; }
+      g.play('idle',{fade:.25}); if(!await g.face('you',250)) return; if(!await g.wait(500)) return; if(r===run) settle();
+    }
     function come(){ if(g) g.kill(); dir=1; mode='in'; ++run; st.classList.add('on'); g=new Guy(st,{h:h(),x:Guy.quiet?home():-h()*.7,y:fy(),dir:'right',z:2}); if(Guy.quiet){ settle(); return; } var me=g, r=run; g.walk(home(),{speed:1.5}).then(function(ok){ if(ok&&me===g&&r===run){ if(still<.3){ mode='go'; peak=0; } else settle(); } }); }
     function go(){ mode='leave'; ++run; st.classList.remove('on'); clear(); g.undrive(); var me=g, r=run; if(Guy.quiet){ g.kill(); g=null; mode='out'; return; } g.walk(g.x<innerWidth/2?-h():innerWidth+h(),{style:'jog',speed:.6,through:1}).then(function(){ if(me===g&&r===run){ g.kill(); g=null; mode='out'; } }); }
     function tick(t){
@@ -41,10 +50,10 @@ window.AD=(function(){
       else if(!Guy.quiet){
         if(mode==='sleep'){ if(a>20) wake(); }
         else if(mode==='wake'){ }
-        else if(a>60&&(still<.1||mode==='go')){
+        else if(mode==='go'?a>(still>.12?60:14):a>40&&still<.1){
           if(mode!=='go'&&mode!=='in'){ ++run; clear(); mode='go'; peak=0; x=g.x; }
           if(mode==='go'){ peak=Math.max(peak,a); dir=v>0?1:-1;
-            var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, to=peak>2800?(dir>0?-h()*.8:innerWidth+h()*.8):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>2800?.35:1.1)));
+            var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, to=peak>2400?(dir>0?-h()*.8:innerWidth+h()*.8):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>2400?.35:1.1)));
             g.x+=step; g.drive(dir*s,{hold:true}); }
         } else if(mode==='go'){ g.drive(0,{hold:true}); if(still>.22){ if(g.x<0||g.x>innerWidth) late(); else settle(); } }
         else if(mode==='rest'&&idle>AD.nap) sleep();

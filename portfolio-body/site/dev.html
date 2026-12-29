@@ -1302,7 +1302,293 @@ font:400 24px/1.25 'Instrument Serif','Serif Fit',Georgia,serif;color:#0B2E63;ba
 }
 @media (max-height:340px) and (min-width:560px){.st-n h3{font-size:36px}.st-w .st-k{font-size:13px}.st-w .st-o{line-height:1.36}}
 @media (prefers-reduced-motion:reduce){.st-sh,.st-top,.st-ov,.st-x,.st-nx>svg.ic{transition:none!important}}
-
+.body-aa{--v:1vh;--m:26px;--p:calc(96*var(--v));--air:calc(24*var(--v));--win:min(84vw,44*var(--v));--wm:14px;--navy:#0B2E63}
+@supports (height:1svh){.body-aa{--v:1svh}}
+.body-aa .aa-part{min-height:var(--p);padding:var(--air) 0 0}
+.body-aa .aa-col{padding:0 var(--m);max-width:620px}
+.body-aa .aa-h{font:400 clamp(38px,11vw,46px)/1.04 var(--se);letter-spacing:-.015em;color:var(--navy);text-wrap:balance}
+.body-aa .aa-num{font:400 clamp(150px,52vw,230px)/.78 var(--se);letter-spacing:-.04em;color:var(--navy);display:block;width:max-content}
+.body-aa .aa-t{font:400 18px/1.5 var(--sa);color:var(--soft);margin-top:14px;max-width:33em;text-wrap:pretty}
+.body-aa .aa-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;font:500 17px/1.2 var(--sa);color:#17629B}
+.body-aa .aa-b .ic{transition:transform .3s}
+@media (hover:hover){.body-aa .aa-b:hover .ic{transform:translateX(4px)}}
+.aa-line{height:0;margin:0 var(--m);border-top:1.5px solid rgba(11,46,99,.22)}
+.aa-room{height:168px}
+.aa-win{position:relative;height:var(--win);margin:0 var(--wm);border-radius:22px;overflow:hidden;cursor:pointer}
+.aa-mon{position:absolute;left:var(--l,10%);right:var(--r,10%);top:var(--t,20%);bottom:0}
+.aa-mon .win{position:absolute;inset:0;border-radius:15px 15px 0 0}
+.body-aa .win .bar b{line-height:1.5}
+.aa-up{visibility:hidden}
+.aa-puff{position:absolute;height:12px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(120,145,180,.38),transparent);z-index:1}
+.aa-stage{position:relative;perspective:1100px;perspective-origin:50% 40%;z-index:3}
+.aa-stage.down{z-index:1}
+.aa-stage .aa-win{overflow:visible}
+.aa-cut{position:absolute;inset:0;border-radius:22px;overflow:hidden;
+-webkit-mask:linear-gradient(#000 0 0),linear-gradient(#000 0 0) var(--px,0) var(--py,0)/var(--pw,0) var(--ph,0) no-repeat;-webkit-mask-composite:xor;
+mask:linear-gradient(#000 0 0),linear-gradient(#000 0 0) var(--px,0) var(--py,0)/var(--pw,0) var(--ph,0) no-repeat;mask-composite:exclude}
+.aa-stage .aa-mon{--l:5%;--r:41%}
+.aa-pane{position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);border:5px solid #fff;border-radius:4px;box-shadow:0 0 0 1px rgba(11,46,99,.12);pointer-events:none}
+@media (min-width:1000px){
+.body-aa{--m:max(60px,calc(50vw - 460px));--wm:max(60px,calc(50vw - 460px));--win:min(440px,46*var(--v));--air:calc(22*var(--v))}
+.body-aa .aa-h{font-size:64px}
+.body-aa .aa-num{font-size:min(340px,46vh)}
+.body-aa .aa-t{font-size:19px}
+.aa-room{height:206px}
+.aa-mon{left:var(--l,24%);right:var(--r,24%);top:var(--t,16%)}
+.aa-stage .aa-mon{--l:9%;--r:41%}
+}
+.body-aa .aa-who,.body-aa .aa-now{padding-top:0}
+.body-aa .aa-who .aa-top{height:calc(22*var(--v))}
+.body-aa .aa-now .aa-top{height:calc(18*var(--v))}
+.body-aa .aa-name{font-size:64px;line-height:.86;width:max-content;margin:0 0 -.09em}
+.body-aa .aa-foot{display:flow-root;width:max-content}
+.body-aa .aa-who .aa-foot{margin-left:var(--m)}
+.body-aa .aa-nb{white-space:nowrap}
+.body-aa .aa-who .aa-col{padding-top:14px}
+.body-aa .aa-now .aa-col{padding-top:26px}
+.body-aa .aa-five{display:flex;align-items:flex-end;gap:12px;padding-left:var(--m)}
+.body-aa .aa-five .aa-num{margin-bottom:-.05em}
+.body-aa .aa-five .aa-t{margin:0 0 10px;line-height:1}
+@media (min-width:1000px){
+.body-aa .aa-name{font-size:120px}
+.body-aa .aa-who .aa-col,.body-aa .aa-now .aa-col{max-width:calc(620px + 2*var(--m))}
+}
+.body-aa .aa-utilpulse,.body-aa .aa-meetingiq,.body-aa .aa-crm,.body-aa .aa-utildraw,.body-aa .aa-devhack,.body-aa .aa-rag{min-height:calc(86*var(--v));padding-top:calc(16*var(--v))}
+.body-aa .aa-under{padding-top:22px}
+.body-aa .aa-under .aa-t{margin-top:10px}
+.aa-out{margin:0 var(--wm)}
+.aa-out .aa-win{margin:0}
+.aa-out .aa-wl{margin-right:32%;--l:8%;--r:8%}
+.aa-out .aa-wr{margin-left:32%;--l:8%;--r:8%}
+.body-aa .aa-utildraw{padding-top:calc(8*var(--v));--win:min(70vw,34*var(--v))}
+.body-aa .aa-utildraw .aa-win{border-radius:0 0 22px 22px}
+@media (min-width:1000px){
+.aa-out .aa-wl{margin-right:calc(100% - 560px)}
+.aa-out .aa-wr{margin-left:calc(100% - 560px)}
+.body-aa .aa-utildraw{--win:min(400px,40*var(--v))}
+}
+@media (min-width:1000px){.body-aa .aa-under{max-width:none}.body-aa .aa-under .aa-t{max-width:31em}}
+@media (max-width:999.9px){.aa-crm .bar small,.aa-sih .bar small{position:absolute;right:12px;top:calc(100% + 7px);margin:0}
+.body-aa .aa-sih .aa-mon .bar b{font-size:11.5px;margin-left:4px}.aa-crm .bar b{margin-left:4px}}
+.aa-rag .aa-win{transform-origin:0 100%}
+.aa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.body-aa .aa-wins{min-height:calc(92*var(--v));padding-top:calc(20*var(--v))}
+.aa-wins .aa-num{margin-bottom:-11px}
+.aa-wins .aa-foot{display:flex;justify-content:flex-end;padding:0 calc(var(--m) + 6px)}
+.aa-wins .aa-h{margin-top:30px}
+.aa-rows{margin-top:18px;border-top:1px solid rgba(11,46,99,.14)}
+.body-aa .aa-rows>*{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;text-align:left;font:500 17px/1.3 var(--sa);color:var(--navy);border-bottom:1px solid rgba(11,46,99,.14)}
+.body-aa .aa-rows button{color:#17629B}
+.body-aa .aa-how{padding-top:calc(13*var(--v))}
+.aa-ways{list-style:none;margin-top:26px}
+.aa-ways li{position:relative;padding:20px 0;border-top:1px solid rgba(11,46,99,.14)}
+.body-aa .aa-ways span{position:relative;z-index:1;display:block;font:400 28px/1.12 var(--se);letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+.aa-ways li:nth-child(3){padding-right:30%}
+.aa-ways .aa-plank{width:62%;height:92px;margin-top:66px;padding:0 14px 0 18px;border:0;display:flex;align-items:center}
+.aa-board{position:absolute;inset:0;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(11,46,99,.08),0 10px 24px -14px rgba(11,46,99,.35);transform-origin:0 100%}
+.body-aa .aa-contact{padding:calc(44*var(--v)) 0 calc(12*var(--v))}
+.aa-contact .aa-col{padding-top:92px}
+.body-aa .aa-mail{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;white-space:nowrap;font:400 clamp(26px,8.4vw,36px)/1.2 var(--se);letter-spacing:-.01em;color:#17629B;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.body-aa .aa-open{font-size:16px}
+@media (min-width:1000px){
+.body-aa :is(.aa-wins,.aa-how,.aa-contact) .aa-col{max-width:none}
+.aa-rows,.aa-wins .aa-t,.aa-contact .aa-t{max-width:560px}
+.aa-wins .aa-num{margin-bottom:-.05em}
+.aa-wins .aa-foot{padding-right:calc(var(--m) + 40px)}
+.body-aa .aa-ways span{font-size:42px}
+.aa-ways li{padding:22px 0}
+.aa-ways .aa-plank{width:max-content;height:108px;margin-top:80px;padding:0 34px 0 28px}
+.body-aa .aa-mail{font-size:56px;min-height:72px}
+.body-aa .aa-open{font-size:17px}
+.aa-contact .aa-col{padding-top:112px}
+}
+.body-ab{--m:24px;--guy:150px}
+.ab-part{padding:56px 0 44px}
+.ab-t{padding:0 var(--m);max-width:760px}
+.body-ab .ab-say{font:400 clamp(36px,10.2vw,46px)/1.06 var(--se);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.body-ab .ab-p{margin-top:14px;font:400 17px/1.5 var(--sa);color:var(--soft);max-width:34em;text-wrap:pretty}
+.body-ab .ab-go{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:600 16px/1.2 var(--sa);color:var(--blue);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.ab-room{height:calc(var(--guy) + 60px);margin:0 var(--m) 40px}
+.ab-win{position:relative;height:270px;margin-top:calc(var(--guy) + 24px);overflow:hidden}
+.ab-mon{position:absolute;left:50%;top:34px;width:min(80%,330px);height:calc(100% - 34px);transform:translateX(-50%)}
+.ab-mon .win{position:absolute;inset:0;border-radius:14px 14px 0 0}
+@media (min-width:1000px){
+.body-ab{--m:max(7vw,64px);--guy:200px}
+.ab-part{min-height:min(88vh,800px);padding:96px 0 64px}
+.body-ab .ab-say{font-size:clamp(54px,5vw,76px);line-height:1.02}
+.body-ab .ab-p{font-size:19px;margin-top:20px}
+.ab-room{margin-bottom:30px}
+.ab-part:has(.ab-win){display:grid;grid-template-columns:45% 55%;align-items:center}
+.ab-part:has(.ab-win) .ab-t{padding-right:32px}
+.ab-win{height:min(50vh,430px);border-radius:18px 0 0 18px}
+.ab-mon{width:min(66%,520px);top:48px;height:calc(100% - 48px)}
+}
+@media (prefers-reduced-motion:reduce){.ab-win .sky *{animation:none!important}}
+.body-ab .ab-hello{padding-top:28px}
+.body-ab .ab-work{padding-top:80px}
+.body-ab .ab-work .ab-room{position:relative}
+.body-ab .ab-bench{position:absolute;right:0;bottom:0;width:150px;height:44px;border-top:2px solid var(--navy,#0B2E63)}
+.body-ab .ab-bench:before,.body-ab .ab-bench:after{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--navy,#0B2E63)}
+.body-ab .ab-bench:before{left:14px}
+.body-ab .ab-bench:after{right:14px}
+@media (min-width:1000px){
+.body-ab .ab-hello{padding-top:64px;min-height:min(76vh,700px)}
+.body-ab .ab-work{padding-top:110px}
+.body-ab .ab-bench{width:190px;height:56px;right:6%}
+}
+.body-ab .ab-one{white-space:nowrap}
+@media (max-width:999px){.body-ab .ab-sih{padding-bottom:calc(44px + 16vh)}}
+.body-ab .ab-mail{display:flex;align-items:center;min-height:44px;width:max-content;max-width:100%;margin-top:18px;font:400 clamp(24px,7.7vw,30px)/1.2 var(--se);color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.body-ab :is(.ab-wins,.ab-people,.ab-how,.ab-contact,.ab-bye){display:flex;flex-direction:column;min-height:85svh}
+:is(.ab-wins,.ab-people,.ab-how,.ab-contact,.ab-bye) .ab-room{margin-top:auto}
+.body-ab .ab-how{min-height:100svh}
+.body-ab .ab-bye{min-height:65svh}
+.ab-people .ab-room{height:calc(var(--guy) + 40px)}
+.body-ab .ab-how,.body-ab .ab-contact{padding-top:90px}
+.body-ab .ab-bye{padding-bottom:24px}
+@media (min-width:1000px){
+:is(.ab-wins,.ab-people,.ab-how,.ab-contact,.ab-bye) .ab-room{margin-left:45%}
+.body-ab .ab-how{min-height:min(100vh,900px)}
+.body-ab :is(.ab-wins,.ab-people,.ab-contact){min-height:min(88vh,800px)}
+.body-ab .ab-bye{min-height:min(75vh,680px)}
+.body-ab .ab-mail{font-size:44px;margin-top:24px}
+.body-ab .ab-how,.body-ab .ab-contact{padding-top:120px}
+}
+.body-ac{--m:26px;overflow:hidden}
+.ac-part{padding:0 var(--m);min-height:92vh;min-height:92svh;box-sizing:border-box}
+.body-ac .ac-big{font:400 clamp(38px,11vw,46px)/1.06 var(--se);letter-spacing:-.012em;color:var(--navy,#0B2E63);text-wrap:balance;margin:0}
+.body-ac .ac-name{font:400 34px/1.1 var(--se);color:var(--navy,#0B2E63);margin:0 0 8px}
+.body-ac .ac-p{font-size:17px;line-height:1.5;color:var(--soft);margin:0;max-width:30em;text-wrap:pretty}
+.ac-low{margin-left:16%}
+.ac-floor{position:relative;height:250px}
+.ac-line{position:absolute;left:0;right:0;bottom:44px;height:0}
+.ac-win{position:relative;height:270px;border-radius:14px;overflow:hidden}
+.ac-win .sky{position:absolute;inset:0}
+.ac-mon{position:absolute;left:12%;right:12%;top:22%;bottom:0}
+.ac-mon .win{position:absolute;inset:0;border-radius:15px 15px 0 0}
+.body-ac .ac-open{display:inline-flex;align-items:center;min-height:44px;padding:0;margin-top:6px;border:0;background:none;color:var(--blue,#1F7FC0);font:500 17px/1.2 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;cursor:pointer}
+.ac-shade{-webkit-mask:linear-gradient(to top,#000 20%,rgba(0,0,0,.45) 95%);mask:linear-gradient(to top,#000 20%,rgba(0,0,0,.45) 95%)}
+@media (min-width:1000px){
+.body-ac{--m:max(64px,calc(50vw - 540px))}
+.body-ac .ac-big{font-size:72px}
+.body-ac .ac-name{font-size:48px}
+.body-ac .ac-p,.body-ac .ac-open{font-size:18px}
+.ac-low{margin-left:52%}
+.ac-floor{height:320px}
+.ac-win{height:400px}
+.ac-mon{left:26%;right:26%}
+}
+.ac-out{min-height:75vh;min-height:75svh}
+.ac-out .ac-line{bottom:auto;top:60%}
+.ac-out .ac-low{position:absolute;left:var(--m);right:var(--m);top:calc(60% + 52px)}
+.ac-who,.ac-work{display:flex;flex-direction:column;justify-content:center}
+.ac-who .ac-low,.ac-work .ac-low{margin-top:8px}
+.ac-alone{min-height:90vh;min-height:90svh}
+.ac-alone .ac-line{bottom:auto;top:62%}
+@media (min-width:1000px){.ac-who .ac-big{max-width:11em}}
+.body-ac .ac-proj{display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:40px}
+.ac-proj .ac-floor{flex:none}
+.ac-wins>.ac-p{margin-top:18px}
+.ac-wins .ac-low{margin-top:14px}
+.ac-steps{margin-top:26px}
+.ac-steps .ac-p{margin-top:14px;transition:color .5s ease}
+.ac-steps .ac-p.on{color:var(--navy,#0B2E63)}
+.ac-contact>.ac-p{margin-top:18px}
+.ac-contact .ac-floor{margin-top:34px}
+.body-ac .ac-mail{position:absolute;z-index:4;right:0;top:0;display:inline-flex;align-items:center;min-height:44px;color:var(--blue,#1F7FC0);font-size:17px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.body-ac .ac-last{min-height:70vh;min-height:70svh}
+@media (min-width:1000px){
+.ac-steps .ac-p{font-size:20px}
+.body-ac .ac-mail{right:auto;left:56%;font-size:22px}
+}
+.ac-wins,.ac-how,.ac-contact{padding-top:88px}
+@media (min-width:1000px){.ac-wins,.ac-how,.ac-contact{padding-top:120px}}
+.body-ad{--m:24px;padding:0 0 60px}
+.body-ad .ad-part{box-sizing:border-box;max-width:760px;margin:0 auto;padding:0 var(--m) 150px}
+.body-ad .ad-h{font:400 42px/1.08 'Instrument Serif','Serif Fit',serif;letter-spacing:-.01em;color:var(--navy,#0B2E63);margin:0 0 18px;text-wrap:balance}
+.body-ad .ad-big{font:400 29px/1.28 'Instrument Serif','Serif Fit',serif;color:var(--navy,#0B2E63);margin:0 0 18px;text-wrap:pretty}
+.body-ad .ad-p{font:400 17px/1.55 'Inter Tight','Sans Fit',sans-serif;color:var(--soft,#4A648C);margin:0 0 14px;max-width:34em}
+.body-ad .ad-open,.body-ad .ad-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font:500 17px/1.3 'Inter Tight','Sans Fit',sans-serif;color:#1F7FC0;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.body-ad .ad-win{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:1/.92;margin:0 0 24px}
+.body-ad .ad-win .sky,.body-ad .ad-win>:first-child{position:absolute;inset:0;width:100%;height:100%}
+.body-ad .ad-mon{position:absolute;left:11%;right:11%;top:50%;transform:translateY(-50%)}
+.body-ad .ad-strip{position:fixed;left:0;right:0;bottom:0;height:190px;pointer-events:none;z-index:5}
+.body-ad .ad-strip:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(234,241,248,0),#EAF1F8 34%);opacity:0;transition:opacity .5s}
+.body-ad .ad-strip.on:before{opacity:1}
+@media (min-width:1000px){
+.body-ad .ad-part{padding-bottom:210px}
+.body-ad .ad-h{font-size:64px}.body-ad .ad-big{font-size:38px}.body-ad .ad-p{font-size:18px}
+.body-ad .ad-win{aspect-ratio:16/10}.body-ad .ad-mon{left:17%;right:17%}
+.body-ad .ad-strip{height:220px}
+}
+.body-ad .ad-hello{min-height:70svh;padding-top:90px}
+.body-ad .ad-who{min-height:85svh;padding-top:40px}
+.body-ad .ad-who .ad-big{margin-bottom:26px}
+.body-ad .ad-work{min-height:100svh;padding-top:60px}
+.body-ad .ad-work .ad-p:last-child{margin-top:26px}
+.body-ad .ad-before{min-height:65svh;padding-top:60px}
+.body-ad .ad-strip:before{top:-52px;background:linear-gradient(rgba(234,241,248,0),#EAF1F8 58px)}
+.body-ad .ad-pj{min-height:calc(95svh - 150px);padding-top:76px;box-sizing:border-box}
+.body-ad .ad-pj .ad-h{margin-bottom:12px}
+.body-ad .ad-pj .ad-big{margin-bottom:10px}
+.body-ad .ad-pj .ad-mon{left:9%;right:9%;top:30px;bottom:0;transform:none}
+.body-ad .ad-pj .ad-mon .win{position:absolute;inset:0;border-radius:14px 14px 0 0}
+@media (max-width:999px){.body-ad .ad-pj .ad-win{aspect-ratio:auto;height:clamp(200px,33svh,420px);margin-bottom:22px}}
+@media (min-width:1000px){
+.body-ad .ad-part:has(.ad-pj){max-width:1168px}
+.body-ad .ad-pj{min-height:calc(100svh - 210px);padding-top:96px;display:grid;grid-template-columns:5fr 7fr;gap:0 56px;align-items:center}
+.body-ad .ad-pj .ad-win{order:2;margin:0;max-height:calc(100svh - 330px);width:100%}
+.body-ad .ad-pj .ad-mon{left:15%;right:15%;top:48px}
+.body-ad .ad-pt{order:1}
+}
+.body-ad .ad-wins{min-height:95vh;min-height:95svh}
+.body-ad .ad-how{min-height:110vh;min-height:110svh}
+.body-ad .ad-contact,.body-ad .ad-end{min-height:80vh;min-height:80svh}
+.body-ad .ad-also{margin-top:36px}
+.body-ad .ad-steps{padding-top:14px}
+.body-ad .ad-how .ad-big{margin:0 0 34px}
+.body-ad .ad-contact .ad-link{font-size:20px;margin:6px 0 18px;overflow-wrap:anywhere}
+@media (min-width:1000px){.body-ad .ad-contact .ad-link{font-size:24px}}
+.body-ad .ad-wins,.body-ad .ad-how,.body-ad .ad-contact,.body-ad .ad-end{padding-top:18vh;padding-top:18svh}
+.body-ad .ad-wins .ad-big span{display:inline-block}
+.body-ad .ad-how .ad-big{text-wrap:balance}
+.body-ad .ad-strip:before{top:-34px;background:linear-gradient(rgba(234,241,248,0),#EAF1F8 62px)}
+.body-ae{--m:26px;--q:clamp(38px,11vw,48px);--mid:178px;--air:17vh;overflow:hidden;padding-top:9vh}
+.ae-part{padding:0 var(--m) var(--air)}
+.body-ae .ae-q{font:italic 400 var(--q)/1.04 var(--se);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.ae-mid{position:relative;height:var(--mid)}
+.body-ae .ae-say{position:absolute;left:0;bottom:44px;width:calc(100% - 128px);font:italic 400 23px/1.2 var(--se);color:var(--blue);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;text-wrap:balance}
+.body-ae .ae-say.on{opacity:1;transform:none}
+.body-ae .ae-a{font:400 18px/1.55 var(--sa);color:var(--soft);margin-top:14px;text-wrap:pretty}
+.body-ae .ae-tap{position:relative;display:inline;color:var(--ink);font-weight:500;white-space:nowrap;padding-bottom:5px;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5C22 2 38 6 60 4S98 3 119 5' fill='none' stroke='%231F7FC0' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100%/100% 7px no-repeat}
+.ae-tap::after{content:'';position:absolute;inset:-9px -6px}
+.ae-tap:active{opacity:.6}
+.body-ae .ae-open{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:500;color:var(--blue)}
+.ae-win{position:relative;height:min(74vw,320px);margin-top:26px;border-radius:20px;overflow:hidden}
+.ae-win>.sky{position:absolute;inset:0}
+.ae-mon{position:absolute;left:12%;right:12%;top:20%;bottom:0}
+.ae-mon .win{position:absolute;inset:0;border-radius:14px 14px 0 0}
+.body-ae .win .bar b{line-height:1.5}
+@media (min-width:1000px){
+.body-ae{--m:calc((100vw - 820px)/2);--q:64px;--mid:226px;--air:18vh}
+.body-ae .ae-say{width:calc(100% - 220px);font-size:30px;bottom:62px}
+.body-ae .ae-a{font-size:20px;max-width:34em}
+.ae-win{height:400px}.ae-mon{left:22%;right:22%;top:16%}
+}
+@media (prefers-reduced-motion:reduce){.body-ae .ae-say{transition:none}}
+.body-ae .ae-hello{padding-top:3vh;padding-bottom:36vh}
+.body-ae .ae-who{padding-bottom:28vh}
+.body-ae .ae-now{padding-top:96px;padding-bottom:30vh}
+@media (min-width:1000px){.body-ae .ae-hello{padding-top:5vh;padding-bottom:36vh}.body-ae .ae-who{padding-bottom:34vh}.body-ae .ae-now{padding-top:120px}}
+.body-ae .ae-rag .ae-tap{transition:background-color .3s;border-radius:4px}
+.body-ae .ae-rag .ae-tap.lit{background-color:#F2E77E}
+.body-ae .ae-utilpulse,.body-ae .ae-meetingiq,.body-ae .ae-crm,.body-ae .ae-utildraw,.body-ae .ae-devhack,.body-ae .ae-sih{padding-bottom:12vh}
+.body-ae .ae-mail{display:inline-flex;align-items:center;min-height:52px;margin-top:10px;font:400 clamp(29px,8.6vw,38px)/1.1 var(--se);letter-spacing:-.01em;padding-bottom:7px}
+.ae-mail::after{inset:-4px -6px}
+.ae-wins,.ae-stage,.ae-approach,.ae-contact{--air:32vh}
+.ae-bye{--air:16vh}
+@media (min-width:1000px){.body-ae .ae-mail{font-size:52px;min-height:72px;margin-top:14px}}
 .body-a{--st:84px;--ph:max(530px,calc(100svh - 104px));--gap:18svh}
 .sky[data-sky=a-utilpulse]{background:#1f6fb2}.sky[data-sky=a-meetingiq]{background:#cbe3f5}.sky[data-sky=a-crm]{background:#fbe6b6}
 .sky[data-sky=a-utildraw]{background:#efe0e6}.sky[data-sky=a-rag]{background:#5aa7de}.sky[data-sky=a-devhack]{background:#9a70b6}
@@ -6764,7 +7050,7 @@ window.Guy=(function(){
   function seen(g){ var r=g.host.getBoundingClientRect(), y=r.top+g.y; return y>-60&&y-g.h*1.35<innerHeight+40&&g.alpha>0&&r.width>0; }
   function tick(n){
     raf=0; var dt=Math.min(.05,(n-(last||n))/1000); last=n; var any=false;
-    for(var i=0;i<all.length;i++){ var g=all[i], v=g.step(dt), s=seen(g); any=any||v; if(s&&(v||g.dirty||g.lk||g.rw||g.bl)){ g.el.style.transform='translate3d('+g.x.toFixed(2)+'px,'+g.y.toFixed(2)+'px,0)'; g.draw(); g.dirty=false; } else if(!s) g.dirty=true; }
+    for(var i=0;i<all.length;i++){ var g=all[i], v=g.step(dt), s=seen(g); any=any||v; if(s&&(v||g.dirty||g.lk||g.rw||g.bl)){ g.el.style.transform='translate3d('+g.x.toFixed(2)+'px,'+g.y.toFixed(2)+'px,0)'; if(G.film) g.solve(); else g.draw(); g.dirty=false; } else if(!s) g.dirty=true; }
     if(all.length&&!quiet) raf=requestAnimationFrame(tick); else last=0;
   }
   function wake(){ if(!raf) raf=requestAnimationFrame(tick); }
@@ -6792,7 +7078,7 @@ window.Hood=(function(){
     });
     function floor(q){ var f=q.p.floor; f=typeof f==='function'?f(q.k):f; return f==null?q.el.clientHeight*.7:f; }
     function sy(q){ return q.el.getBoundingClientRect().top+(q.g?q.g.y-(q.g.sat||0):floor(q)); }      // where his ground is on the screen
-    function gone(q){ var y=sy(q); return !q.g||y<20||y-q.g.h*1.2>innerHeight||q.g.x<-q.g.h*.6||q.g.x>q.el.clientWidth+q.g.h*.6; }
+    function gone(q){ var y=sy(q); return !q.g||y<(innerWidth<760?58:74)||y-q.g.h*1.05>innerHeight||q.g.x<-q.g.h*.6||q.g.x>q.el.clientWidth+q.g.h*.6; }
     function off(q){ if(q.g){ q.run++; q.g.kill(); q.g=q.k.g=null; } if(q.p.out) q.p.out(q.k); }
     function leave(q){      // he walks out at the nearer side
       if(!q.g||q.going) return; if(gone(q)||Guy.quiet){ off(q); return; } q.going=true; q.run++; var g=q.g, W=q.el.clientWidth, x=q.p.exit==='left'?-g.h:q.p.exit==='right'?W+g.h:g.x<W/2?-g.h:W+g.h;
@@ -6806,10 +7092,11 @@ window.Hood=(function(){
     }
     function check(){
       if(dead||!list.length) return; var H=innerHeight, best=null, bs=1e9;
-      if(now&&now.g&&!now.going){ var y=sy(now); if(y>H*.2&&y<H*1.12) return; }
-      list.forEach(function(q){ var y=q.el.getBoundingClientRect().top+floor(q); if(y>H*.24&&y<H*1.3){ var s=Math.abs(y-H*.66); if(s<bs){ bs=s; best=q; } } });
+      var e=H*(o.early||.2);      // early: from this height of his ground on he may go on to the next part, which lies still below the screen
+      if(now&&now.g&&!now.going){ var y=sy(now); if(y>e&&y<H*1.12) return; }
+      list.forEach(function(q){ var y=q.el.getBoundingClientRect().top+floor(q); if(q===now&&q.g&&y<=e) return; if(y>Math.max(e,H*.24)&&y<H*1.3){ var s=Math.abs(y-H*.66); if(s<bs){ bs=s; best=q; } } });
       if(!best||best===now&&best.g) return;
-      if(now&&now.g&&now!==best){ var was=now; if(gone(was)) off(was); else { leave(was); if(was.g) return; } }
+      if(now&&now.g&&now!==best){ var was=now; if(gone(was)) off(was); else { leave(was); if(was.g&&!(o.early&&best.el.getBoundingClientRect().top+floor(best)-size()*1.02>H)) return; } }
       if(!best.g) enter(best);
     }
     list.forEach(function(q){ q.el.__q=q; }); var tm=setInterval(check,260); setTimeout(check,30);
@@ -7834,7 +8121,846 @@ window.Story=(function(){
   });
   return {open:open,close:close,isOpen:function(){ return isOpen; }};
 })();
-Hood.body('aa',{n:'The calm one',d:'Being built',h:132,H:168});
+Hood.body('aa',{n:'The calm one',d:'Big things land next to him. He takes one small step.',h:132,H:168,early:.3});
+window.AA=(function(){
+  function el(e,k){ return typeof e==='string'?k.one(e):e; }
+  function win(id,sky,set,cls){ return '<div class="aa-win '+(cls||'')+'" data-story="'+id+'">'+Site.sky(sky,1)+'<div class="aa-mon" data-cover="'+id+'-calm'+(set?'-'+set:'')+'"></div></div>'; }
+  function tall(id,sky,set){ return '<div class="aa-stage"><div class="aa-win" data-story="'+id+'"><div class="aa-cut">'+Site.sky(sky,1)+'<div class="aa-mon" data-cover="'+id+'-calm'+(set?'-'+set:'')+'"></div></div><i class="aa-pane"></i></div></div>'; }
+  function more(id,words){ return '<button class="aa-b" data-story="'+id+'">'+words+Site.ico.arr+'</button>'; }
+  function up(k,s){ if(!Guy.quiet) k.all(s).forEach(function(e){ if(!e.__down){ e.classList.add('aa-up'); hurry(k,e); } }); }
+  var SIDE={crm:-1,utildraw:1,devhack:1};
+  function hurry(k,e){
+    if(!window.IntersectionObserver) return; var tm=0, io, p=k.el.getAttribute('data-part');
+    function now(){ if(io) io.disconnect(); if(e.__down||!e.isConnected) return; if(k.one('.aa-stage')&&k.one('.aa-stage').contains(e)) tip(k); else if(SIDE[p]) side(k,e,SIDE[p]*k.W(),650); else drop(k,e,{}); }
+    io=new IntersectionObserver(function(l){ var v=l[l.length-1].intersectionRatio>=.88; clearTimeout(tm); if(e.__down||!e.isConnected){ io.disconnect(); return; }
+      if(v) tm=setTimeout(function(){ if(e.__down) return; if(k.here()&&k.g&&!k.g.mv) tm=setTimeout(now,1700); else now(); },750); },{threshold:[0,.88]});
+    io.observe(e);
+  }
+  function run(e,frames,ms){
+    e.__down=1; e.classList.remove('aa-up'); if(Guy.quiet) return Promise.resolve(true);
+    var a=e.animate(frames,{duration:ms,fill:'both'}), t0=null; a.pause(); a.currentTime=0;      // the page's own clock moves it, so that it can be filmed
+    return new Promise(function(r){ requestAnimationFrame(function go(){ var t=performance.now(); if(t0===null) t0=t; if(t-t0>=ms||!e.isConnected){ a.cancel(); r(e.isConnected); return; } a.currentTime=t-t0; requestAnimationFrame(go); }); });
+  }
+  function drop(k,s,o){
+    var e=el(s,k); o=o||{}; if(!e||e.__down) return Promise.resolve(true); var h=o.from||innerHeight*.75, ms=o.ms||620, t=o.tilt||0, z=o.end||0, f=ms*.78;
+    if(z) e.style.transform='rotate('+z+'deg)';
+    if(o.dust!==false&&!Guy.quiet) setTimeout(function(){ puff(k,e); },f);
+    return run(e,[{transform:'translate3d(0,'+-h+'px,0) rotate('+t+'deg)',easing:'cubic-bezier(.55,.06,.9,.5)'},{transform:'translate3d(0,0,0) rotate('+z+'deg)',offset:.78,easing:'ease-out'},{transform:'translate3d(0,-5px,0) rotate('+z+'deg)',offset:.88,easing:'ease-in'},{transform:'translate3d(0,0,0) rotate('+z+'deg)'}],ms);
+  }
+  function side(k,s,dx,ms){ var e=el(s,k); if(!e||e.__down) return Promise.resolve(true); return run(e,[{transform:'translate3d('+dx+'px,0,0)',easing:'cubic-bezier(.3,0,.15,1)'},{transform:'none'}],ms||650); }
+  function puff(k,e){
+    var b=k.box(e); [[b.l,-1],[b.r,1]].forEach(function(p){ var d=document.createElement('i'); d.className='aa-puff'; d.style.cssText='left:'+(p[0]-35)+'px;top:'+(b.b-7)+'px;width:70px'; k.el.appendChild(d);
+      d.animate([{transform:'scale(.5)',opacity:.9},{transform:'translate('+p[1]*16+'px,-3px) scale(1.35,1.1)',opacity:0}],{duration:520,easing:'ease-out',fill:'forwards'}).onfinish=function(){ d.remove(); }; });
+  }
+  function pane(k,x,y,h){
+    var w=k.one('.aa-stage .aa-win'), b=k.box(w), H=h||(innerWidth<760?132:168), pw=H*.72, ph=H*1.2, s=w.style;
+    s.setProperty('--px',(x-b.l-pw/2)+'px'); s.setProperty('--py',(y-b.t-ph+H*.09)+'px'); s.setProperty('--pw',pw+'px'); s.setProperty('--ph',ph+'px');
+  }
+  function tip(k,ms){
+    var g=k.one('.aa-stage'), w=g.firstChild; if(w.__down) return Promise.resolve(true); ms=ms||690; w.style.transformOrigin='50% 100%';
+    if(!Guy.quiet) setTimeout(function(){ puff(k,w); },ms*.84);
+    return run(w,[{transform:'rotateX(-88deg)',easing:'cubic-bezier(.6,.02,.92,.55)'},{transform:'rotateX(0deg)',offset:.84,easing:'ease-out'},{transform:'rotateX(-1.6deg)',offset:.92,easing:'ease-in'},{transform:'rotateX(0deg)'}],ms).then(function(r){ g.classList.add('down'); return r; });
+  }
+  async function come(g,k,dir,speed){ if(Math.abs(g.x-k.startX)>3){ if(!await g.walk(k.startX,{speed:speed||1.6})) return false; if(!await g.face(dir==null?'you':dir,320)) return false; } return true; }
+  return {come:come,win:win,tall:tall,more:more,up:up,drop:drop,side:side,puff:puff,pane:pane,tip:tip};
+})();
+(function(){
+async function near(g,k){ while(!Guy.quiet&&k.el.getBoundingClientRect().top+g.y>innerHeight*.84){ if(!await g.wait(110)) return false; } return true; }
+function fall(k,s,foot,from,ms){ var e=k.one(s); if(!e.__down&&!Guy.quiet) setTimeout(function(){ AA.puff(k,k.one(foot)); },ms*.78); return AA.drop(k,s,{from:from,ms:ms,dust:false}); }
+Hood.part('aa',10,{name:'who',
+  html:function(){ return '<div class="aa-top"></div><div class="aa-foot"><h2 class="aa-h aa-name">Ritvik<br>Vasundh</h2></div><div class="aa-line"></div><div class="aa-col"><p class="aa-t">I\'m an AI developer in Bengaluru. I like starting where the problem is messy, with the people who have it.</p><p class="aa-t">Then I build the thing that fixes it, and stay for the complaints.</p></div>'; },
+  floor:function(k){ return k.box('.aa-line').t; }, from:'there', dir:'you',
+  x:function(k){ return innerWidth<1000?k.W()*.84:Math.max(k.box('.aa-name').r+130,k.W()*.53); },
+  init:function(el,k){ AA.up(k,'.aa-name'); return {}; },
+  play:async function(g,k){
+    if(!await AA.come(g,k,'you',innerWidth<1000?1.6:2.1)) return;
+    if(!await near(g,k)||!await g.wait(350)) return;
+    var b=k.box('.aa-name'), f=k.box('.aa-line').t; g.look(b.l+b.w*.6,f-420); if(!await g.wait(500)) return;
+    await fall(k,'.aa-name','.aa-foot',Math.max(innerHeight*.8,b.b+40),640); if(!k.here()||k.g!==g) return;
+    g.look(b.l+b.w*.6,b.t+b.h*.5);
+    if(!await g.walk(k.startX+16,{moon:1,speed:.9})) return;
+    if(!await g.wait(600)) return;
+    g.look('you'); g.play('fold');
+  }});
+Hood.part('aa',14,{name:'now',id:'work',
+  html:function(){ return '<div class="aa-top"></div><div class="aa-five"><span class="aa-t">about</span><div class="aa-foot"><span class="aa-num">5</span></div></div><div class="aa-line"></div><div class="aa-col"><h2 class="aa-h">documents, one loan application.</h2><p class="aa-t">Do they agree with each other? I work <span class="aa-nb">on-site</span> at L&amp;T Finance for Utilitarian Labs, on a team of five. My part compares every field across the documents and says how sure it is.</p><p class="aa-t">It\'s early. The rest of my work is below, one thing at a time.</p></div>'; },
+  floor:function(k){ return k.box('.aa-line').t; }, from:'there', dir:'you',
+  x:function(k){ return innerWidth<1000?k.W()*.74:Math.max(k.box('.aa-num').r+150,k.W()*.53); },
+  init:function(el,k){ AA.up(k,'.aa-num'); return {}; },
+  play:async function(g,k){
+    if(!await AA.come(g,k,'you',innerWidth<1000?1.6:2.1)) return;
+    if(!await near(g,k)||!await g.wait(400)) return;
+    var b=k.box('.aa-num'), f=k.box('.aa-line').t; g.look(b.l+b.w*.5,f-460); if(!await g.wait(550)) return;
+    await fall(k,'.aa-num','.aa-foot',innerHeight*.9,660); if(!k.here()||k.g!==g) return;
+    if(!await g.walk(k.startX+24,{moon:1,speed:1})) return;
+    if(!await g.wait(350)) return;
+    g.look(b.l+b.w*.5,b.t+b.h*.6); if(!await g.wait(700)) return;
+    g.look('you'); g.play('fold');
+  }});
+})();
+(function(){
+  function beside(o){ // the window stands on a line, he on the same line in the free third. side 1: he is right, -1: left
+    var r=o.side>0;
+    return {name:o.name,
+      html:function(){ return '<div class="aa-out"><div class="aa-slot '+(r?'aa-wl':'aa-wr')+'">'+AA.win(o.id,o.sky,o.set)+'</div></div><div class="aa-line"></div><div class="aa-col aa-under"><h2 class="aa-h">'+o.h+'</h2><p class="aa-t">'+o.t+'</p>'+AA.more(o.id,o.b)+'</div>'; },
+      floor:function(k){ return k.box('.aa-line').t; }, from:'there', dir:'you',
+      x:o.x||function(k){ return spot(k,o.side); },
+      init:function(el,k){ AA.up(k,'.aa-win'); return {}; }, play:o.play};
+  }
+  function spot(k,s){ if(k.W()<1000) return k.W()*(s>0?.84:.16); var b=k.box('.aa-out'); return s>0?b.l+560+130:b.r-560-130; }
+  function on(g,k){ return k.here()&&k.g===g; }
+  function up(g){ g.look(g.x,-120); }
+  function drop(k,o){ if(!Guy.quiet&&!k.one('.aa-win').__down) k.later(500,function(){ AA.puff(k,k.one('.aa-slot')); }); o.dust=false; return AA.drop(k,'.aa-win',o); }      // the dust lies at the foot of its place
+  function mid(k){ var b=k.box('.aa-line'), w=k.W(); return [w*.5,b.t-70]; }
+  Hood.part('aa',20,beside({name:'utilpulse',id:'utilpulse',sky:'day',side:1,h:'UtilPulse',
+    t:'Two of us built it from zero. It shows how a workday really goes, and about 100 people use it every day.',b:'How we counted the hours',
+    play:async function(g,k){ if(!await AA.come(g,k)) return; up(g); if(!await g.wait(300)) return;
+      await drop(k,{}); if(!on(g,k)) return;
+      if(!await g.wait(400)) return; g.look.apply(g,mid(k)); if(!await g.wait(800)) return; g.look('you'); }}));
+  Hood.part('aa',22,beside({name:'meetingiq',id:'meetingiq',sky:'white',side:-1,h:'MeetingIQ',
+    t:'It writes the minutes and sends each person their own tasks, about two minutes after an hour-long call. I built it by myself.',b:'Why it has four backups',
+    play:async function(g,k){ if(!await AA.come(g,k)) return; up(g); if(!await g.wait(300)) return;
+      await drop(k,{}); if(!on(g,k)) return; g.look('you');
+      if(!await g.wait(300)) return; await g.play('yes',{back:true}); }}));
+  Hood.part('aa',24,beside({name:'crm',id:'crm',sky:'gold',side:1,h:'Real estate CRM',
+    t:'A client paid a lot for Salesforce. I rebuilt their sales screen in Frappe next to it. They picked Frappe.',b:'The side by side test',
+    play:async function(g,k){ if(!await AA.come(g,k,0)) return; if(!await g.wait(250)) return; g.look.apply(g,mid(k)); if(!await g.wait(250)) return;
+      await AA.side(k,'.aa-win',-k.W(),650); if(!on(g,k)) return;
+      if(!await g.walk(k.startX+(k.W()<1000?12:18),{moon:1,speed:.8})) return;
+      if(!await g.wait(400)) return; g.look('you'); g.play('fold'); }}));
+  Hood.part('aa',26,{name:'utildraw',
+    html:function(){ return '<div class="aa-room"></div><div class="aa-line"></div><div class="aa-out">'+AA.win('utildraw','dawn')+'</div><div class="aa-col aa-under"><h2 class="aa-h">UtilDraw</h2><p class="aa-t">Say what you need and get three flowcharts to choose from. Each one tells you how sure it is.</p>'+AA.more('utildraw','What made it slow, and the fix')+'</div>'; },
+    floor:function(k){ return k.box('.aa-line').t; }, from:'there', dir:'you', x:function(k){ return k.W()*.5; },
+    init:function(el,k){ AA.up(k,'.aa-win'); return {}; },
+    play:async function(g,k){ if(!await AA.come(g,k)) return; up(g); if(!await g.wait(250)) return;
+      g.look(g.x+60,k.box('.aa-line').t+60); g.play('crouch'); if(!await g.wait(300)) return;
+      await AA.side(k,'.aa-win',k.W(),650); if(!on(g,k)) return;
+      if(!await g.wait(500)) return; g.play('idle'); if(!await g.wait(900)) return; g.look('you'); }});
+  Hood.part('aa',28,beside({name:'devhack',id:'devhack',sky:'dusk',side:-1,h:'DevHack',
+    t:'Our college had no real hackathon, so three of us started one. In 2025, over 3,500 people signed up.',b:'60 partners, one email at a time',
+    x:function(k){ return k.W()<1000?k.W()*.3:spot(k,-1)+70; },
+    play:async function(g,k){ if(!await AA.come(g,k)) return; var to=spot(k,-1);
+      if(k.one('.aa-win').__down){ if(Math.abs(g.x-to)>3&&!await g.walk(to,{moon:1,speed:1.1})) return; g.play('fold'); return; }
+      g.play('fold'); if(!await g.wait(600)) return; g.look.apply(g,mid(k)); if(!await g.wait(200)) return;
+      var w=g.walk(to,{moon:1,speed:1.1}); k.later(100,function(){ AA.side(k,'.aa-win',k.W(),650); });
+      if(!await w) return; g.play('fold'); if(!await g.wait(500)) return; g.look('you'); }}));
+  function sx(k){ return k.W()<1000?k.W()*.76:k.W()*.5+270; }
+  function sy(k){ var b=k.box('.aa-stage'); return b.b-b.h*.14; }
+  Hood.part('aa',30,{name:'sih',
+    html:function(){ return AA.tall('sih','night')+'<div class="aa-col aa-under"><h2 class="aa-h">Smart India Hackathon</h2><p class="aa-t">I joined as a last-minute substitute and led the AI work. Over 500 proposals went in. We won the Grand Finale.</p>'+AA.more('sih','How we won')+'</div>'; },
+    floor:sy, from:'there', dir:'you', x:sx,
+    init:function(el,k){ var f=function(){ AA.pane(k,sx(k),sy(k)); }; f(); AA.up(k,'.aa-stage .aa-win'); return {size:f}; },
+    play:async function(g,k){ if(!await AA.come(g,k)) return;
+      if(k.one('.aa-stage').classList.contains('down')){ g.look('you'); g.play('fold'); return; }
+      if(!await g.wait(500)) return; g.look(k.W()*.6,-140); if(!await g.wait(450)) return;
+      g.look('you'); if(!await g.wait(350)) return;
+      await AA.tip(k); if(!on(g,k)) return;
+      if(!await g.wait(900)) return; g.look(k.W()*.3,sy(k)-60); if(!await g.wait(700)) return;
+      g.look('you'); if(!await g.wait(500)) return; g.play('fold'); }});
+  Hood.part('aa',32,beside({name:'rag',id:'rag',sky:'white',set:'b',side:1,h:'Multi-modal RAG',
+    t:'Ask a PDF a question. It reads the tables and figures too, and shows you where the answer came from.',b:'How it finds the answer',
+    play:async function(g,k){ if(!await AA.come(g,k)) return; var e=k.one('.aa-win');
+      if(e.__down){ e.style.transform='none'; g.look('you'); return; }
+      up(g); if(!await g.wait(300)) return;
+      await drop(k,{end:-3}); if(!on(g,k)){ e.style.transform='none'; return; }
+      k.later(1700,function(){ e.style.transition='transform .5s ease'; e.style.transform='none'; });
+      if(!await g.wait(400)) return; g.look.apply(g,mid(k)); g.face(-50); g.play('crouch'); if(!await g.wait(2100)) return;
+      g.play('idle'); g.look(null); if(!await g.wait(350)) return; if(!await g.face('you')) return; g.look('you'); }}));
+})();
+(function(){
+  var laptop=function(){ return innerWidth>=1000; };
+  Hood.part('aa',40,{name:'wins',
+    html:function(){ return '<div class="aa-foot"><span class="aa-num" aria-hidden="true">2</span></div><div class="aa-line"></div>'+
+      '<div class="aa-col"><h2 class="aa-h"><span class="aa-sr">Two </span>national hackathons won.</h2>'+
+      '<div class="aa-rows"><button data-story="sih"><span>Smart India Hackathon, 2024</span>'+Site.ico.arr+'</button><p>Smart Agro Hackathon, 2023</p></div>'+
+      '<p class="aa-t">I’ve spoken at Microsoft Season of AI, twice. I was also organising host of three international IEEE conferences, about 900 people in all.</p></div>'; },
+    floor:function(k){ return k.box('.aa-line').t; }, from:'there',
+    x:function(k){ return laptop()?k.box('.aa-num').l-150:k.W()*.26; },
+    init:function(el,k){ AA.up(k,'.aa-num'); return {}; },
+    play:async function(g,k){
+      if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
+      var b=k.box('.aa-num'), mx=b.l+b.w/2;
+      g.look(mx,-160); if(!await g.wait(350)) return;
+      await AA.drop(k,'.aa-num',{ms:640}); if(!k.here()||k.g!==g) return;
+      if(!await g.walk(g.x-22,{moon:1,speed:1})) return;
+      if(!await g.wait(500)) return;
+      g.look(mx,b.t+b.h*.45); if(!await g.wait(900)) return;
+      g.look('you'); if(!await g.play('yes',{back:true})) return;
+      g.look('you');
+    }});
+  var L=['Talk to the people who will use it.','Test the scariest part first.','Give it a backup.','Show something working in days.'];
+  Hood.part('aa',42,{name:'how',id:'approach',
+    html:function(){ return '<div class="aa-col"><h2 class="aa-h">How I work</h2><ol class="aa-ways">'+L.map(function(t,i){ return '<li'+(i===3?' class="aa-plank"><i class="aa-board"></i':'')+'><span>'+t+'</span></li>'; }).join('')+'</ol></div><div class="aa-line"></div>'; },
+    floor:function(k){ return k.box('.aa-line').t; }, from:'there',
+    x:function(k){ return laptop()?k.box('.aa-plank').r+150:k.W()*.86; },
+    init:function(el,k){ AA.up(k,'.aa-board'); return {}; },
+    play:async function(g,k){
+      if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
+      var e=k.one('.aa-board'), p=k.box('.aa-plank');
+      g.look(p.l+p.w*.6,-120); if(!await g.wait(350)) return;
+      await AA.drop(k,e,{ms:600,tilt:-7,end:e.__ok?0:laptop()?-2.4:-4}); if(!k.here()||k.g!==g) return;
+      g.look(p.r-20,p.t); if(!await g.wait(450)) return;
+      if(!e.__ok&&!Guy.quiet){
+        if(!await g.walk(p.r+g.h*.3,{speed:.9})) return;
+        var c=k.box(e), x=p.r-10, y=c.t;
+        g.reach({r:[x,y]},380); if(!await g.wait(520)) return;
+        e.__ok=1; e.style.transition='transform .42s cubic-bezier(.5,0,.3,1)'; e.style.transform='none'; g.reach({r:[x,p.t]},420);
+        if(!await g.wait(700)) return;
+        g.reach(null); if(!await g.wait(350)) return;
+      }
+      g.look('you'); if(!await g.face('you')) return;
+    }});
+  Hood.part('aa',44,{name:'contact',id:'contact',
+    html:function(){ return '<div class="aa-line"></div><div class="aa-col"><h2 class="aa-h">Nothing falls here.</h2>'+
+      '<p class="aa-t">If something heavy is coming your way at work, write to me.</p>'+
+      '<a class="aa-mail" href="mailto:'+ME.mail+'">'+ME.mail+'</a>'+
+      '<p class="aa-t aa-open">Open to forward deployed and applied AI roles, and to freelance work.</p></div>'; },
+    floor:function(k){ return k.box('.aa-line').t; }, from:'there', x:function(k){ return k.W()*.5; },
+    init:function(el,k){
+      var a=k.one('.aa-mail'), on=function(){ if(!k.g) return; var b=k.box(a); k.g.look(b.l+b.w/2,b.t+b.h/2); }, no=function(){ if(k.g) k.g.look('you'); };
+      a.addEventListener('pointerenter',on); a.addEventListener('focus',on); a.addEventListener('pointerleave',no); a.addEventListener('blur',no); return {}; },
+    play:async function(g,k){
+      if(Guy.quiet){ g.play('fold'); return; }
+      if(!await AA.come(g,k,null,laptop()?2:1.6)) return;
+      if(!await g.wait(400)) return;
+      g.look(g.x,-160); if(!await g.wait(1100)) return;
+      g.look('you'); if(!await g.wait(600)) return;
+      if(!await g.sit({dir:20})) return;
+      g.look('you');
+    }});
+})();
+Hood.body('ab',{n:'The modest one',d:'He hears his own page read out, and it shows',h:132,H:172,
+  init:function(){ var y=scrollY; AB.dir=0; return {frame:function(){ var d=scrollY-y; if(d){ AB.dir=d>0?1:-1; y=scrollY; } }}; }});
+window.AB={dir:0,                                        // 1: the page was last scrolled down, -1: up
+  wide:function(){ return innerWidth>=1000; },
+  say:function(big,small,extra){ return '<div class="ab-t"><h2 class="ab-say">'+big+'</h2>'+(small?'<p class="ab-p">'+small+'</p>':'')+(extra||'')+'</div>'; },
+  more:function(id,t){ return '<button class="ab-go" data-story="'+id+'">'+t+'</button>'; },
+  room:'<div class="ab-room" aria-hidden="true"></div>',
+  win:function(id,sky,b){ return '<div class="ab-win">'+Site.sky(sky,1)+'<div class="ab-mon" data-cover="'+id+'-calm'+(b||'')+'"></div></div>'; },
+  floor:function(k){ return k.one('.ab-win')?k.box('.ab-win').t:k.box('.ab-room').b; },
+  x:function(k,f){ var b=k.box(k.one('.ab-win')?'.ab-win':'.ab-room'), m=AB.wide()?90:60; return b.l+m+(b.w-2*m)*f; },
+  hide:async function(g,ms){ var a=g.at('Head'), h=g.h; g.reach({l:[a[0]+h*.05,a[1]-h*.03],r:[a[0]-h*.05,a[1]-h*.03]},450); if(!await g.wait(ms||1100)) return false; g.reach(null); return g.wait(500); },
+  me:async function(g,ms){ var a=g.at('Head'), h=g.h; g.reach({r:[a[0]+h*.015,a[1]+h*.2]},420); if(!await g.wait(ms||1200)) return false; g.reach(null); return g.wait(450); },
+  mood:async function(g,kind){
+    if(!await g.wait(700)) return false;
+    if(kind==='praise'){ if(!await g.face('you',350)) return false; if(!await AB.hide(g)) return false; return g.face(28,450); }
+    if(kind==='problem'){ if(!await g.play('crouch',{fade:.35})) return false; }
+    if(kind==='mean'){ if(!await g.face('you',350)) return false; g.play('fold',{fade:.35}); }
+    return true; }
+};
+Hood.part('ab',10,{name:'hello',
+  html:function(){ return AB.say('This page is about me. I would have picked someone else.','Ritvik Vasundh, AI developer in Bengaluru.')+AB.room; },
+  floor:AB.floor, from:'left', exit:'left',
+  play:async function(g,k){
+    if(!await g.walk(AB.x(k,AB.wide()?.2:.55),{speed:AB.wide()?1.35:1.2})) return;
+    if(k.n>0){ if(!await g.face('you',400)) return; g.look('you'); return; }
+    var b=k.box('.ab-say'); g.look((b.l+b.r)/2,(b.t+b.b)/2);
+    if(!await g.wait(900)) return;
+    g.look('you'); if(!await g.face('you',400)) return;
+    if(!await g.wave(1200)) return;
+    if(!await g.wait(500)) return;
+    g.look(null);
+  }});
+Hood.part('ab',11,{name:'who',
+  html:function(){ return AB.say('I like problems that are still messy, and the people who are stuck in them.','First I sit with them. Then I build the thing.')+AB.room; },
+  floor:AB.floor, from:'right', exit:'left',
+  play:async function(g,k){
+    g.look(null);
+    if(!await g.walk(AB.x(k,AB.wide()?.86:.7),{speed:AB.wide()?1.35:1.2})) return;
+    if(k.n>0){ await g.face(30,400); return; }
+    if(!await g.wait(600)) return;                       // the reader first
+    if(!await g.face('back',600)) return;                // praise: he turns his back
+    if(!await g.wait(900)) return;
+    g.look('you'); if(!await g.face(118,450)) return;     // over his shoulder: are you still there?
+    if(!await g.wait(1000)) return;
+    g.look(null); await g.face(30,600);
+  }});
+Hood.part('ab',12,{name:'work',id:'work',
+  html:function(){ return AB.say('Right now I work <span class="ab-one">on-site</span> at L&amp;T Finance, for Utilitarian Labs.','Seven things I have made come next. Some of them broke first.')+AB.room.replace('></div>','><i class="ab-bench"></i></div>'); },
+  floor:AB.floor, from:'right', exit:'right',
+  play:async function(g,k){
+    var b=k.box('.ab-bench'); g.look(null);
+    if(!await g.walk((b.l+b.r)/2,{speed:1.2})) return;
+    if(!await g.face(20,400)) return;
+    if(k.n>0){ if(!await g.sit({floor:true,dir:20})) return; g.look('you'); return; }
+    if(!await g.sit({floor:true,dir:20,talk:true})) return;
+    if(!await g.wait(3000)) return;                      // about the work he talks easily
+    g.play('sit',{fade:.5}); g.look('you');
+  }});
+(function(){
+  function part(n,id,sky,big,label,play,o){ o=o||{};
+    Hood.part('ab',n,{name:id,html:function(){ return AB.say(big,o.small||'',AB.more(id,label))+AB.win(id,sky,o.b); },
+      floor:AB.floor,from:'right',exit:'right',play:play,init:o.init,out:o.out}); }
+  function low(k,g){ var b=k.box('.ab-win'); return [g.x-g.h*.25,b.t+b.h*.25]; }
+  async function come(g,k,f,o){ if(Guy.quiet){ g.place(AB.x(k,f),g.y,20); return true; } return g.walk(AB.x(k,f),o||{speed:1.2}); }
+  part(20,'utilpulse','day','UtilPulse has held 99.95% uptime. At first it counted people’s time wrong.','How we fixed the clock',async function(g,k){
+    if(!await come(g,k,.6)) return; var p=low(k,g); g.look(p[0],p[1]);
+    if(k.n){ g.play('crouch',{fade:.4}); return; }
+    if(!await AB.mood(g,'problem')) return; if(!await g.wait(2500)) return;
+    g.play('idle',{fade:.4}); if(!await g.wait(500)) return; g.look(null); g.face(-28,400); });
+  part(21,'meetingiq','white','MeetingIQ writes each person their minutes. For a while, some went missing.','Four backups later',async function(g,k){
+    if(!await come(g,k,.35)) return; if(k.n||Guy.quiet){ g.face(20,350); return; }
+    if(!await g.wait(700)) return; if(!await g.play('fix',{back:true})) return;
+    if(!await g.wait(300)) return; if(!await g.face(20,350)) return;
+    await g.play('yes',{back:true,rate:1.1}); });
+  part(22,'crm','gold','A client asked if Frappe could replace Salesforce. I rebuilt their screen to find out.','What they chose',async function(g,k){
+    if(!await come(g,k,.5)) return; if(k.n||Guy.quiet){ g.face(25,350); return; }
+    if(!await g.face('you',350)) return; if(!await g.wait(500)) return;
+    if(!await g.face(-60,450)) return; if(!await g.wait(700)) return;
+    if(!await g.face(60,600)) return; if(!await g.wait(700)) return;
+    if(!await g.face(25,400)) return; await g.play('yes',{back:true}); });
+  part(23,'utildraw','dawn','UtilDraw turns a description into a flowchart. Big ones made it crawl.','Why it is quick again',async function(g,k){
+    if(!await come(g,k,.65,{style:'stroll',speed:1.2})) return; if(!await g.face(k.n?20:-30,350)) return;
+    g.play('fold',{fade:.4}); if(k.n||Guy.quiet){ g.look('you'); return; }
+    var p=low(k,g); g.look(p[0],p[1]); if(!await g.wait(2500)) return; g.look('you'); });
+  part(24,'devhack','dusk','Three of us started a hackathon. We asked 500+ companies, and 60+ said yes.','The first DevHack',async function(g,k){
+    if(!await come(g,k,.4)) return; if(!await g.face('you',350)) return; if(k.n||Guy.quiet) return;
+    if(!await g.wait(500)) return; g.play('no',{fade:.3}); if(!await g.wait(1600)) return;
+    g.play('idle',{fade:.35}); if(!await g.wait(500)) return;
+    var a=g.at('Head'); g.reach({r:[a[0]-g.h*.16,a[1]-g.h*.28]},300); if(!await g.wait(900)) return; g.reach(null); });
+  function high(g,k){ var y=k.el.getBoundingClientRect().top+g.y; return y<innerHeight*.5&&y>40; }
+  function hold(k,v){ var q=k.el.__q; if(q) q.going=v; }      // while he dances the director does not call him to the next part
+  async function dance(g,k){
+    k.ph=3; hold(k,true); g.reach(null); g.look(null); g.stop();
+    g.play('dance',{fade:.3}); g.face('you',350);
+    if(!await g.wait(2000)||k.ph!==3) return;
+    g.play('idle',{fade:.4}); hold(k,false); k.ph=5; }       // once is enough, until he is caught or comes back
+  async function caught(g,k){      // he stops in the middle of the movement, exactly as he was
+    var t=0; g.L.forEach(function(a){ if(a.c==='dance') t=a.t; }); k.ph=4; hold(k,false); g.scrub(t?'dance':'idle',0); if(t) g.L[0].t=t; g.look('you');
+    if(!await g.wait(900)) return; g.play('idle',{fade:.6}); if(!await g.wait(600)) return; g.look(null);
+    if(!await AB.hide(g,800)) return; if(!await g.face(28,400)) return; k.ph=2; }
+  part(25,'sih','night','I joined as a substitute. We won the Grand Finale.','How that happened',async function(g,k){
+    k.ph=0; if(!await come(g,k,.55)) return; if(!await g.face(20,350)) return;
+    if(Guy.quiet){ var a=g.at('Head'); g.reach({r:[a[0]+g.h*.015,a[1]+g.h*.2]},0); return; }
+    if(k.n){ k.ph=2; return; }
+    var b=k.box('.ab-say'); g.look(b.l+b.w*.4,b.t+b.h*.5); if(!await g.wait(1100)) return; g.look(null);
+    if(!await g.face('back',800)) return; if(!await g.wait(700)) return;
+    if(!await g.face(150,400)) return; if(!await g.wait(550)) return;
+    if(!await g.face(-150,600)) return; if(!await g.wait(550)) return;
+    if(!await g.face('you',900)) return; k.ph=1; g.look('you'); if(!await g.wait(350)) return;
+    if(!await AB.me(g,1500)) return; if(!await AB.hide(g,900)) return; g.look(null);
+    if(!await g.face(28,450)) return; k.ph=2;
+  },{small:'Smart India Hackathon 2024. I led the AI work.',
+    out:function(k){ k.ph=0; k.wait=0; },
+    init:function(el,k){ return {frame:function(g){ if(!g||Guy.quiet) return;
+      if(k.ph===3){ if(AB.dir<0) caught(g,k); else if(k.el.getBoundingClientRect().top+g.y<30) hold(k,false); return; }
+      if((k.ph===1||k.ph===2)&&AB.dir>0&&high(g,k)&&!k.wait){ k.wait=1; k.later(120,function(g){ k.wait=0; if((k.ph===1||k.ph===2)&&AB.dir>0&&high(g,k)) dance(g,k); }); } }}; }});
+  part(26,'rag','white','Ask a PDF a question. The answer shows where it came from.','See how it checks',async function(g,k){
+    if(!await come(g,k,.45)) return; if(!await g.face(25,350)) return; if(k.n||Guy.quiet) return;
+    if(!await g.wait(700)) return; var b=k.box('.ab-say'); g.point(AB.wide()?b.l+b.w*.6:g.x-g.h*1.1,b.b); if(!await g.wait(1500)) return;
+    g.reach(null); g.look('you'); },{b:'-b'});
+})();
+Hood.part('ab',40,{name:'wins',from:'right',exit:'right',floor:AB.floor,
+  html:function(){ return AB.say('That was the second national win. The first was Smart Agro Hackathon 2023.')+AB.room; },
+  play:async function(g,k){
+    if(k.n>0){ if(!await g.walk(AB.x(k,AB.wide()?.8:.55),{speed:1.2})) return; if(!await g.face(-28,400)) return; g.play('idle'); return; }
+    if(!await g.walk(AB.x(k,AB.wide()?.8:.55),{style:'sneak',speed:1.2})) return;
+    if(!await g.wait(700)) return;
+    g.look('you'); if(!await g.wait(900)) return;
+    if(!await g.face('you',500)) return;
+    if(!await AB.hide(g,900)) return;
+    if(!await g.face(28,450)) return;
+    g.play('idle'); }});
+Hood.part('ab',41,{name:'people',get from(){ return AB.wide()?'right':'left'; },get exit(){ return AB.wide()?'right':'left'; },floor:AB.floor,
+  html:function(){ return AB.say('I have spoken at Microsoft Season of AI twice, and hosted three IEEE conferences.','International ones, as organising host. About 900 people in all.')+AB.room; },
+  play:async function(g,k){
+    if(!await g.walk(AB.x(k,AB.wide()?.65:.45),{speed:1.2})) return;
+    if(!await g.face(15,350)) return;
+    if(k.n>0){ g.play('idle'); g.look('you'); return; }
+    g.play('talk',{fade:.35}); if(!await g.wait(2500)) return;
+    g.play('idle',{fade:.4}); g.look('you'); }});
+Hood.part('ab',42,{name:'how',id:'approach',from:'right',exit:'right',floor:AB.floor,
+  html:function(){ return AB.say('An hour of asking first saves a week of building the wrong thing.','Then I show something small that runs. When it breaks, I find the cause and keep a spare.')+AB.room; },
+  play:async function(g,k){
+    if(!await g.walk(AB.x(k,AB.wide()?.6:.5),{speed:1})) return;
+    if(!await g.wait(k.n>0?0:300)) return;
+    if(!await AB.mood(g,'mean')) return;
+    g.look('you'); }});
+Hood.part('ab',43,{name:'contact',id:'contact',get from(){ return AB.wide()?'right':'left'; },get exit(){ return AB.wide()?'right':'left'; },floor:AB.floor,
+  html:function(){ return AB.say('What is slow or broken where you work?','A few lines are enough. I read them myself.','<a class="ab-mail" href="mailto:'+ME.mail+'">'+ME.mail+'</a>')+AB.room; },
+  play:async function(g,k){ var b=k.box('.ab-mail'); k.done=false;
+    if(k.n===0){ if(!await g.walk(AB.x(k,AB.wide()?.35:.3),{speed:1.2})) return; if(!await g.wait(350)) return; }
+    if(!await g.walk(AB.x(k,AB.wide()?.8:.75),{speed:1.1})) return;
+    if(!await g.face(-30,400)) return;
+    g.play('idle');
+    if(k.n===0){ g.look(b.l+b.w/2,b.t+b.h/2); if(!await g.wait(1200)) return; }
+    g.look('you'); k.done=true; },
+  init:function(el,k){ var a=el.querySelector('.ab-mail');
+    function yes(){ if(!k.g||!k.here()||!k.done||Guy.quiet) return; k.done=false; k.g.play('yes',{back:true}).then(function(ok){ if(ok) k.done=true; }); }
+    a.addEventListener('pointerenter',yes); a.addEventListener('focus',yes);
+    return {kill:function(){ a.removeEventListener('pointerenter',yes); a.removeEventListener('focus',yes); }}; }});
+Hood.part('ab',44,{name:'bye',get from(){ return AB.wide()?'right':'left'; },get exit(){ return AB.wide()?'right':'left'; },floor:AB.floor,
+  html:function(){ return AB.say('You read all of it. Thank you.')+AB.room; },
+  play:async function(g,k){
+    if(!await g.walk(AB.x(k,AB.wide()?.6:.35),{speed:1.2})) return;
+    if(k.n>0){ if(!await g.face('back',600)) return; g.look('you'); if(!await g.wait(1000)) return; g.look(null); return; }
+    if(!await g.face('you',400)) return;
+    if(!await g.play('yes',{back:true})) return;
+    if(!await g.wait(500)) return;
+    if(!await g.face('back',700)) return;
+    if(!await g.wait(250)) return;
+    if(!await g.wave(1600)) return;
+    g.play('idle'); }});
+window.AC=(function(){
+  var HOUR={dawn:[-62,.62],day:[-40,.42],white:[-46,.46],gold:[-58,.6],dusk:[-64,.66],night:[-66,.74],low:[-70,.8]};
+  function lay(s,h,ms){ var v=HOUR[h]||h; s.c.style.transition=ms?'transform '+ms+'ms ease-in-out':''; s.c.style.transform='skewX('+v[0]+'deg) scaleY('+v[1]+')'; return s; }
+  function flat(k,o){
+    var s=new Guy(k.el,{h:o.h,x:o.x,y:o.y,dir:o.dir,pose:o.pose,flat:[178,193,214],shadow:false,z:1}); s.ground=false; s.c.classList.add('ac-shade'); lay(s,o.hour||'day'); (k.ss=k.ss||[]).push(s); return s;
+  }
+  function clone(L){ return L.map(function(a){ return {c:a.c,t:a.t,k:a.k,f:a.f,r:a.r,loop:a.loop,end:a.end,gait:a.gait}; }); }
+  function shade(g,k,hour){
+    var s=flat(k,{h:g.h,x:g.x,y:g.y,hour:hour}), own=s.step, mode='with', go=null, d=null; g.ground=false; g.dirty=true;
+    function gy(){ return g.fl?g.fl.y0+g.fl.dy*g.fl.k:g.y; }      // in a jump the shadow stays on the floor
+    function copy(){ s.L=clone(g.L); s.U=g.U?{c:g.U.c,t:g.U.t,w:g.U.w,g:g.U.g,r:0,f:1}:null; s.x=g.x; s.y=gy(); s.yaw=g.yaw; s.tn=g.tn?{k:g.tn.k,d:g.tn.d}:null; s.v=g.v; s.gs=g.gs; s.la=g.la; s.lb=g.lb; s.R=g.R; s.rw=g.rw; s.Rt=g.Rt; s.t=g.t; s.lk=null; }
+    s.split=function(){ if(mode!=='own'){ if(mode==='with') copy(); mode='own'; s.tn=null; s.mv=null; s.v=Math.abs(s.v||0); s.Rt=0; s.base='idle'; } return s; };
+    s.overrun=function(at,to,o){ return new Promise(function(r){ if(Guy.quiet) return r(true); go={at:at,to:to,o:o,r:r,s:at>=g.x?1:-1}; }); };
+    s.join=function(ms){ if(mode==='with') return Promise.resolve(true); s.halt(); if(Guy.quiet){ mode='with'; s.dirty=true; return Promise.resolve(true); }
+      var t=g.top(); s.L.push({c:t.c,t:t.t,k:0,f:1000/(ms||420),r:t.r,loop:t.loop,end:t.end}); d={x:s.x-g.x,y:s.y-gy(),a:s.yaw-g.yaw,k:0,ms:ms||420}; mode='join'; return new Promise(function(r){ d.r=r; }); };
+    s.home=function(o){ return s.walk(g.x,o).then(function(v){ return v&&s.face(g.yaw).then(function(w){ return w&&s.join(); }); }); };
+    s.step=function(dt){
+      if(k.el.__q&&k.el.__q.going&&mode==='own') s.join(500);      // he is leaving the part: it goes with him
+      if(mode==='with'){ copy(); if(go&&g.mv&&(g.x-go.at)*go.s>=0){ var q=go; go=null; s.split(); s.walk(q.to,q.o).then(q.r); } return true; }
+      if(mode==='join'){ own.call(s,dt); d.k=Math.min(1,d.k+dt*1000/d.ms); var e=1-d.k*d.k*(3-2*d.k); s.x=g.x+d.x*e; s.y=gy()+d.y*e; s.yaw=g.yaw+d.a*e; if(d.k>=1){ mode='with'; copy(); d.r(true); } return true; }
+      return own.call(s,dt);
+    };
+    s.hour=function(h,ms){ return lay(s,h,ms); }; return s;
+  }
+  function part(n,p){
+    var play=p.play, out=p.out;
+    p.play=function(g,k){ k.s=shade(g,k,p.hour||'day'); if(play) return play(g,k,k.s); };
+    p.out=function(k){ (k.ss||[]).forEach(function(s){ s.kill(); }); k.ss=[]; k.s=null; if(out) out(k); };
+    Hood.part('ac',n,p);
+  }
+  function win(id,sky,b){ return '<div class="ac-win">'+Site.sky(sky,1)+'<div class="ac-mon" data-cover="'+id+'-calm'+(b?'-b':'')+'"></div></div>'; }
+  function open(id,words){ return '<button class="ac-open" data-story="'+id+'">'+(words||'Read the story')+'</button>'; }
+  return {part:part,extra:flat,lay:lay,win:win,open:open,HOUR:HOUR};
+})();
+Hood.body('ac',{n:'The bold shadow',d:'He is careful. His shadow always dares first.',h:132,H:168});
+(function(){
+  var FLOOR='<div class="ac-floor"><i class="ac-line"></i></div>';
+  function big(k){ return k.W()>=760; }
+  function at(k,p){ return k.W()*(big(k)?.21:p); }
+  function pace(k){ return {speed:big(k)?1.4:1.05}; }
+  function line(k){ return k.box('.ac-line').t; }
+  AC.part(10,{name:'out',hour:'dawn',from:'left',floor:line,
+    html:function(){ return '<i class="ac-line"></i><div class="ac-low"><p class="ac-p">Morning.</p></div>'; },
+    play:async function(g,k){
+      if(!await g.walk(at(k,.35),pace(k))) return;
+      if(!await g.face(25)) return;
+      g.look('you');
+    }});
+  AC.part(11,{name:'who',hour:'dawn',from:'left',floor:line,
+    html:function(){ return '<h2 class="ac-big">I\'m Ritvik. I build AI tools people use at work.</h2>'+FLOOR+'<div class="ac-low"><p class="ac-p">AI developer in Bengaluru. I work on&#8209;site at L&amp;T Finance for Utilitarian Labs.</p></div>'; },
+    play:async function(g,k,s){
+      var X=at(k,.3), gone=s.overrun(X-18,X+34);
+      if(!await g.walk(X,pace(k))) return;
+      if(!await gone) return;
+      if(!await g.wait(500)) return;
+      g.look(s.x+g.h*.5,g.y-g.h*.2);
+      if(!await s.wait(900)) return;
+      if(!await s.home()) return;
+      if(!await g.wait(300)) return;
+      if(!await g.face(25)) return;
+      g.look('you');
+    }});
+  AC.part(12,{name:'alone',hour:[-55,.6],from:'left',floor:line,
+    html:function(){ return '<i class="ac-line"></i>'; },
+    play:async function(g,k,s){
+      var W=k.W(), X=at(k,.25), to=big(k)?X+W*.3:W-g.h*1.02, gone;
+      if(k.told){ if(!await g.walk(X,pace(k))) return; if(await g.face(25)) g.look('you'); return; }
+      gone=s.overrun(X-18,to,{speed:big(k)?1.1:.85});
+      if(!await g.walk(X,pace(k))) return;
+      if(!await g.wait(700)) return;
+      g.look(to,g.y-g.h*.78);                        // only his head goes after it
+      if(!await gone) return;
+      if(!await s.wait(700)) return;
+      k.told=true; if(!await s.face(-40)) return;         // it notices that it is alone
+      if(!await s.wait(600)) return;
+      if(!await s.home({speed:big(k)?1.5:1.15})) return;
+      g.look(g.x+g.h*.5,g.y-g.h*.2);
+      if(!await g.wait(800)) return;
+      g.look('you');
+      if(!await g.wait(600)) return;
+      if(await g.face(25)) g.look(null);
+    }});
+  AC.part(13,{name:'work',id:'work',hour:[-52,.55],from:'left',floor:line,
+    html:function(){ return '<h2 class="ac-big">What I\'ve built.</h2>'+FLOOR+'<div class="ac-low"><p class="ac-p">Seven projects. Tap one and I\'ll tell you how it went.</p></div>'; },
+    play:async function(g,k,s){
+      if(!await g.walk(at(k,.3),pace(k))) return;
+      if(!await g.face(25)) return;
+      if(!await g.wait(500)) return;
+      s.split(); var first=s.play('fix',{back:true});
+      if(!await g.wait(900)) return;
+      g.look(s.x+g.h*.5,g.y-g.h*.2);
+      if(!await g.wait(500)) return;
+      g.look(null);
+      var second=g.play('fix',{back:true});
+      if(!await first||!await second) return;
+      if(!await s.join()) return;
+      g.look('you');
+    }});
+})();
+(function(){
+  function proj(n,o){
+    AC.part(n,{name:o.id+' ac-proj',hour:o.hour||o.sky,x:o.x,from:'left',
+      html:function(){ return AC.win(o.id,o.sky,o.b)+'<div class="ac-floor"><i class="ac-line"></i></div><div class="ac-low"><h3 class="ac-name">'+o.name+'</h3><p class="ac-p">'+o.p+'</p>'+AC.open(o.id)+'</div>'; },
+      floor:function(k){ return k.box('.ac-line').t; }, play:o.play, out:o.out });
+  }
+  function come(g,k,f){ var W=k.W(); return W<1000?g.walk(W*f):g.walk(W*(f<.3?.2:.24),{speed:1.4}); }
+  function down(g,s){ g.look(s.x+g.h*.5,g.y); }      // his eyes go to the floor where the shadow lies
+  proj(20,{id:'utildraw',sky:'dawn',name:'UtilDraw',p:'Describe a flowchart. Get three versions and pick one.',play:async function(g,k,s){
+    var W=k.W(), a=AC.extra(k,{h:g.h,x:W*(W<600?.44:.5),y:g.y,dir:20,pose:'fold',hour:'dawn'}), b=AC.extra(k,{h:g.h,x:W*(W<600?.62:.72),y:g.y,dir:20,pose:'phone',hour:'dawn'});
+    a.show(0,0); b.show(0,0); a.show(1,700); b.show(1,900);
+    if(!await come(g,k,.25)) return; if(!await g.face(30)) return; if(!await g.wait(400)) return;
+    g.look(b.x,g.y); if(!await g.wait(1100)) return;
+    g.look(a.x,g.y); if(!await g.wait(1000)) return;
+    g.play('fold'); if(!await g.wait(700)) return; a.show(0,700); b.show(0,700); g.look('you');
+  }});
+  proj(22,{id:'utilpulse',sky:'day',hour:[-50,.5],name:'UtilPulse',p:'How the workday actually goes, live. Two of us built it from zero.',play:async function(g,k,s){
+    if(!await come(g,k,.35)) return; if(!await g.wait(400)) return;
+    if(Guy.quiet) return;
+    var X=g.x; s.split(); s.walk(X+62,{through:1}).then(function(v){ if(v) s.drive(66,{hold:true}); });      // a few steps ahead, then on the spot
+    if(!await g.wait(700)) return; g.look(X+110,g.y); if(!await g.wait(2600)) return;
+    s.drive(0); if(!await g.wait(800)) return;
+    s.undrive(); if(!await s.home()) return; if(!await g.face(30)) return; g.look('you');
+  }});
+  proj(24,{id:'meetingiq',sky:'white',name:'MeetingIQ',p:'After a call, everyone gets their own summary and their own tasks.',play:async function(g,k,s){
+    if(!await come(g,k,.35)) return; if(!await g.face(30)) return; if(!await g.wait(400)) return;
+    s.show(.1,350); if(!await g.wait(450)) return; down(g,s); if(!await g.wait(250)) return;
+    s.show(1,350); if(!await g.wait(800)) return;
+    s.show(.1,350); if(!await g.wait(600)) return;
+    s.show(1,350); if(!await g.wait(1100)) return;
+    g.look('you'); if(!await g.play('yes',{back:true})) return;
+  }});
+  proj(26,{id:'rag',sky:'white',b:1,name:'Multi-modal RAG',p:'Ask across text, tables and figures. See where the answer came from.',play:async function(g,k,s){
+    if(!await come(g,k,.35)) return; if(!await g.face(40)) return; if(!await g.wait(400)) return;
+    if(Guy.quiet) return;
+    s.split(); s.play('interact',{to:1}); if(!await g.wait(550)) return;
+    down(g,s); if(!await g.wait(1000)) return;
+    s.join(500); if(!await g.play('interact',{back:true})) return; g.look('you');
+  }});
+  proj(28,{id:'crm',sky:'gold',name:'CRM comparison',p:'Could Frappe replace Salesforce? I built the answer side by side.',play:async function(g,k,s){
+    var W=k.W(), a=AC.extra(k,{h:g.h,x:W*.6,y:g.y,dir:30,pose:'idle',hour:'gold'});
+    a.show(0,0); a.show(1,600);
+    if(!await come(g,k,.25)) return; if(!await g.wait(400)) return;
+    g.look(a.x,g.y); if(!await g.wait(900)) return;
+    if(!await g.walk(W*.6)) return; if(!await g.face(30)) return; a.show(0,300); g.look('you');
+  }});
+  proj(30,{id:'devhack',sky:'dusk',name:'DevHack',p:'Our college had no real hackathon, so three of us built one.',play:async function(g,k,s){
+    var W=k.W(), at=W<600?[.46,.66]:[.5,.62,.74,.86];
+    if(!await come(g,k,.25)) return; if(!await g.face(40)) return; if(!await g.wait(400)) return;
+    var last=null, L=at.map(function(a,i){ var c=AC.extra(k,{h:g.h,x:W+g.h*(.6+i*.45),y:g.y,dir:'left',hour:'dusk'}); last=c.walk(W*a,{speed:1.2+i*.03}).then(function(v){ return v&&c.face([25,-20,35,10][i]); }); return c; });
+    if(!await g.wait(500)) return; g.look(W*.8,g.y);
+    if(!await last) return; if(!await g.wait(300)) return; g.look('you'); if(!await g.wave(1400)) return; g.look('you');
+  }});
+  proj(32,{id:'sih',sky:'night',name:'Smart India Hackathon',p:'I joined as a last-minute substitute. We won the Grand Finale.',play:async function(g,k,s){
+    if(!await come(g,k,.35)) return; if(!await g.face(25)) return; if(!await g.wait(500)) return;
+    if(Guy.quiet) return;
+    s.split(); s.hop(g.x,g.y,{high:44}); if(!await g.wait(650)) return;
+    down(g,s); if(!await g.wait(1500)) return;
+    s.join(400); g.look('you'); if(!await g.wait(450)) return;
+    if(!await g.hop(g.x,g.y,{high:40})) return;
+  }});
+})();
+(function(){
+  var FLOOR='<div class="ac-floor"><i class="ac-line"></i></div>';
+  function line(k){ return k.box('.ac-line').t; }
+  function pace(k){ return k.W()<760?1.25:1.5; }
+  AC.part(40,{name:'wins',hour:'night',from:'left',floor:line,x:function(k){ return k.W()*.35; },dir:20,
+    html:function(){ return '<h2 class="ac-big">Two national hackathon wins.</h2><p class="ac-p">Smart India Hackathon 2024 and Smart Agro Hackathon 2023.</p>'+FLOOR+
+      '<div class="ac-low"><p class="ac-p">I spoke twice at Microsoft Season of AI, and hosted three international IEEE conferences, about 900 people in all.</p></div>'; },
+    play:async function(g,k,s){
+      if(!await g.walk(k.W()*.35,{speed:pace(k)})) return; if(!await g.face(20)) return; if(!await g.wait(350)) return;
+      s.split(); s.play('talk',{fade:350}); if(!await g.wait(900)) return;
+      g.look(g.x+g.h*.9,g.y); if(!await g.wait(1700)) return;
+      g.play('talk',{fade:350}); if(!await g.wait(1800)) return;
+      g.look(null); s.play('idle',{fade:400}); g.play('idle',{fade:400}); if(!await g.wait(500)) return; s.join();
+    }});
+  AC.part(42,{name:'how',id:'approach',hour:'dusk',from:'left',floor:line,x:function(k){ return k.W()*.8; },dir:-25,
+    html:function(){ return '<h2 class="ac-big">How I work.</h2><div class="ac-steps">'+['I sit with the client first.','I prove the hardest part before I promise.','I show you something small within days.','I add a backup when something breaks.'].map(function(t){ return '<p class="ac-p">'+t+'</p>'; }).join('')+'</div>'+FLOOR; },
+    play:async function(g,k){
+      var l=k.all('.ac-steps .ac-p'); if(Guy.quiet) l.forEach(function(e){ e.classList.add('on'); });
+      for(var i=0;i<4;i++){ if(!await g.walk(k.W()*(.2+.2*i),{speed:pace(k)})) return; l[i].classList.add('on'); if(!await g.wait(700)) return; }
+      g.face(-25);
+    }});
+  AC.part(44,{name:'contact',id:'contact',hour:'gold',from:'left',floor:line,x:function(k){ return k.W()*.6; },dir:'you',
+    html:function(){ return '<h2 class="ac-big">Write to me.</h2><p class="ac-p">'+ME.open+'.</p><div class="ac-floor"><a class="ac-mail" href="mailto:'+ME.mail+'">'+ME.mail+'</a><i class="ac-line"></i></div>'; },
+    play:async function(g,k,s){
+      var X=k.W()*.25, go=s.overrun(X-18,k.W()*.6,{speed:pace(k)});
+      if(!await g.walk(X,{speed:pace(k)})) return; g.look(k.W()*.6,g.y);
+      if(!await go) return; if(!await s.wait(250)) return; s.play('interact',{back:true}); g.look(s.x,g.y); if(!await g.wait(1500)) return;
+      if(!await g.walk(s.x,{speed:pace(k)})) return; g.look(null); await s.join(); if(!await g.face('you')) return; g.wave(1300);
+    }});
+  AC.part(46,{name:'last',hour:'night',from:'there',floor:function(k){ return k.el.clientHeight*.6; },x:function(k){ return k.W()*.35; },dir:25,
+    html:function(){ return ''; },
+    play:async function(g,k,s){
+      if(!k.there&&!await g.walk(k.W()*.35,{speed:pace(k)})) return; if(!await g.face(25)) return; if(!await g.wait(500)) return;
+      s.hour('low',2200); g.look(g.x+g.h,g.y); if(!await g.wait(2500)) return;
+      g.look(null); g.play('crouch',{fade:600});
+    }});
+})();
+window.AD=(function(){
+  var parts={};
+  function part(n,p){ parts[p.name]=p; p.floor=function(){ return 1e7; }; Hood.part('ad',n,p); }      // the floor is out of reach, so hood.js never makes a second man
+  function win(id,sky,n,set){ return '<div class="ad-win">'+Site.sky(sky,n||1)+'<div class="ad-mon" data-cover="'+id+(set||'-calm')+'"></div></div>'; }
+  function open(id,t){ return '<button class="ad-open" data-story="'+id+'">'+(t||'Read the story')+'</button>'; }
+  function init(root){
+    var st=root.querySelector('.ad-strip'), g=null, dead=false, raf=0, tm=0, last=0, y0=scrollY, v=0, peak=0, still=0, idle=0, mode='out', x=0, dir=1, cur=null, seen={}, run=0;
+    function h(){ return innerWidth<760?132:168; }
+    function fy(){ return st.clientHeight-20; }
+    function els(){ return [].slice.call(root.querySelectorAll('[data-part]')); }
+    function inside(){ var e=els(); if(!e.length) return false; return e[0].getBoundingClientRect().top<innerHeight*.62&&e[e.length-1].getBoundingClientRect().bottom>innerHeight*.86; }
+    function here(){ var b=null, m=1e9; els().forEach(function(e){ var r=e.getBoundingClientRect(), c=(innerHeight-190)*.5, d=r.top>c?r.top-c:r.bottom<c?c-r.bottom:0; if(d<m){ m=d; b=e; } }); return b; }
+    function home(){ return innerWidth*(dir>0?.68:.32); }
+    function clear(){ g.reach(null); g.upper(null); g.look(null); }
+    async function settle(){      // he stops, then rests the way this part asks for
+      var r=++run, e=here(), p=parts[e.dataset.part], n=seen[p.name]=(seen[p.name]||0)+1; mode='rest'; cur=p.name; idle=0;
+      var k={el:e,n:n-1,x:g.x,W:function(){ return innerWidth; },one:function(s){ return e.querySelector(s); },up:function(s){ var a=(e.querySelector(s)||e).getBoundingClientRect(), b=st.getBoundingClientRect(); g.look(a.left+a.width/2-b.left,a.top+a.height/2-b.top); }};
+      g.undrive(); if(p.rest) await p.rest(g,k); else await g.face('you'); return r===run;
+    }
+    async function late(){      // you were faster than he is: he runs in, bends over, holds up one hand
+      var r=++run; mode='late'; clear(); g.undrive(); x=home();
+      if(!await g.walk(x,{style:'sprint',speed:.75})) return;
+      if(!await g.face(dir>0?35:-35,260)) return;
+      g.look(null); g.play('rail',{fade:.38}); if(!await g.wait(1700)) return;
+      g.look('you'); g.play('idle',{fade:.5}); if(!await g.wait(300)) return;
+      g.upper('wave',{from:.6,rate:.02,fade:.36}); if(!await g.wait(1350)) return;
+      g.upper(null); if(!await g.wait(500)) return; if(r===run) settle();
+    }
+    var low=1;      // how far up he is: 1 standing, 0 flat on his back
+    async function sleep(){      // half a minute without you: he lets himself down onto the ground, which is getting up, backwards and slowly
+      var r=++run, me=g; mode='sleep'; low=1; clear(); if(!await g.face(35,400)) return;
+      g.play('getup',{from:1.45,fade:.35}); if(!await g.wait(500)||r!==run) return;
+      var t0=performance.now(); (function down(){ if(dead||me!==g||r!==run) return; var q=Math.min(1,(performance.now()-t0)/2300); low=1-q*q*(3-2*q); g.scrub('getup',Math.max(.01,low*.96)); if(q<1) requestAnimationFrame(down); })();
+    }
+    async function wake(){      // up at once, straight as a post, as if he had been reading all along
+      var r=++run; mode='wake'; idle=0; if(!await g.play('getup',{from:Math.max(.01,low*.96)*1.533,rate:1.5,fade:.08})||r!==run) return;
+      if(still<.3){ mode='go'; peak=0; return; }
+      g.play('idle',{fade:.25}); if(!await g.face('you',250)) return; if(!await g.wait(500)) return; if(r===run) settle();
+    }
+    function come(){ if(g) g.kill(); dir=1; mode='in'; ++run; st.classList.add('on'); g=new Guy(st,{h:h(),x:Guy.quiet?home():-h()*.7,y:fy(),dir:'right',z:2}); if(Guy.quiet){ settle(); return; } var me=g, r=run; g.walk(home(),{speed:1.5}).then(function(ok){ if(ok&&me===g&&r===run){ if(still<.3){ mode='go'; peak=0; } else settle(); } }); }
+    function go(){ mode='leave'; ++run; st.classList.remove('on'); clear(); g.undrive(); var me=g, r=run; if(Guy.quiet){ g.kill(); g=null; mode='out'; return; } g.walk(g.x<innerWidth/2?-h():innerWidth+h(),{style:'jog',speed:.6,through:1}).then(function(){ if(me===g&&r===run){ g.kill(); g=null; mode='out'; } }); }
+    function tick(t){
+      raf=0; if(dead) return; var dt=Math.min(.05,Math.max(.001,(t-last)/1000)); last=t; var y=scrollY, raw=(y-y0)/dt; y0=y; v+=(raw-v)*(1-Math.exp(-dt/.28)); var a=Math.abs(v), ins=inside();
+      if(Math.abs(raw)>1) still=0; else still+=dt; idle+=dt;
+      if(!ins){ if(g&&mode!=='leave'&&mode!=='out') go(); }
+      else if(!g||mode==='leave') come();
+      else if(!Guy.quiet){
+        if(mode==='sleep'){ if(a>20) wake(); }
+        else if(mode==='wake'){ }
+        else if(mode==='go'?a>(still>.12?60:14):a>40&&still<.1){
+          if(mode!=='go'&&mode!=='in'){ ++run; clear(); mode='go'; peak=0; x=g.x; }
+          if(mode==='go'){ peak=Math.max(peak,a); dir=v>0?1:-1;
+            var s=a<650?55+a*.12:a<1900?250+(a-650)*.13:620, to=peak>2400?(dir>0?-h()*.8:innerWidth+h()*.8):home(), step=(to-g.x)*(1-Math.exp(-dt/(peak>2400?.35:1.1)));
+            g.x+=step; g.drive(dir*s,{hold:true}); }
+        } else if(mode==='go'){ g.drive(0,{hold:true}); if(still>.22){ if(g.x<0||g.x>innerWidth) late(); else settle(); } }
+        else if(mode==='rest'&&idle>AD.nap) sleep();
+      } else if(ins&&g&&still>.2&&here().dataset.part!==cur) settle();
+      if(a>4||still<.6||mode==='go') raf=requestAnimationFrame(tick);
+    }
+    function kick(){ if(!raf&&!dead){ last=performance.now()-16; raf=requestAnimationFrame(tick); } }
+    function touch(){ idle=0; if(mode==='sleep') wake(); }
+    addEventListener('scroll',kick,{passive:true}); addEventListener('pointerdown',touch,{passive:true}); addEventListener('keydown',touch);
+    tm=setInterval(function(){ if(!raf){ last=performance.now()-50; idle+=.45; tick(performance.now()); } },500); kick();
+    return {size:function(){ if(g){ g.kill(); g=null; } mode='out'; ++run; kick(); },
+      kill:function(){ dead=true; ++run; clearInterval(tm); cancelAnimationFrame(raf); removeEventListener('scroll',kick); removeEventListener('pointerdown',touch); removeEventListener('keydown',touch); if(g) g.kill(); }};
+  }
+  Hood.body('ad',{n:'Walks beside you',d:'He goes at your speed, and stops when you stop.',h:132,H:168,after:'<div class="ad-strip" aria-hidden="true"></div>',init:init});
+  return {part:part,win:win,open:open,nap:30};      // nap: seconds without a touch until he lies down
+})();
+AD.part(10,{name:'hello',html:function(){ return '<h2 class="ad-h">Go at your own pace.</h2><p class="ad-p">I\'ll walk along.</p>'; },
+  rest:async function(g,k){
+    if(!await g.face(k.n?25:'you',300)) return;
+    if(!k.n){ if(!await g.wave(1300)) return; }
+    g.play('idle');
+  }});
+AD.part(11,{name:'who',html:function(){ return '<p class="ad-big">I\'m Ritvik Vasundh, an AI developer in Bengaluru.</p><p class="ad-big">I build software that people use at work.</p>'; },
+  rest:async function(g,k){
+    if(!await g.face(30,350)) return;
+    g.play('idle'); k.up('.ad-big'); if(!await g.wait(1800)) return;
+    g.look('you');
+  }});
+AD.part(12,{name:'work',id:'work',html:function(){ return '<p class="ad-p">Right now</p><h2 class="ad-h">Loan documents, at L&amp;T Finance.</h2><p class="ad-big">I\'m on-site there for Utilitarian Labs. Five of us build software that compares loan documents field by field.</p><p class="ad-p">It is still early.</p>'; },
+  rest:async function(g){
+    if(!await g.face(20,350)) return;
+    if(!await g.wait(300)) return;
+    g.look('you'); g.play('fold');
+  }});
+AD.part(13,{name:'before',html:function(){ return '<h2 class="ad-h">Seven things I made.</h2><p class="ad-p">Each one opens.</p>'; },
+  rest:async function(g,k){
+    if(!await g.face(35,300)) return;
+    g.play('idle'); k.up('.ad-h'); if(!await g.wait(1200)) return;
+    g.look(null); if(!await g.face('you',300)) return;
+    g.play('idle');
+  }});
+(function(){
+  function part(n,id,sky,name,text,rest,set){
+    AD.part(n,{name:id,rest:rest,html:function(){
+      return '<div class="ad-pj">'+AD.win(id,sky,1,set||'-calm')+'<div class="ad-pt"><h3 class="ad-h">'+name+'</h3><p class="ad-big">'+text+'</p>'+AD.open(id).replace('<button','<button aria-label="Read the story: '+name+'"')+'</div></div>'; }});
+  }
+  part(20,'utilpulse','day','UtilPulse','It shows how a workday goes. About 100 people use it every day. Two of us built it.',
+    async function(g){ if(!await g.face('you',350)) return; g.play('idle'); });
+  part(21,'meetingiq','white','MeetingIQ','After an hour-long call, everyone gets their own summary and tasks in about two minutes. I built it alone.',
+    async function(g,k){ if(!await g.face(35,350)) return; g.play('idle'); k.up('.ad-win'); if(!await g.wait(1400)) return;
+      if(k.n===0&&!await g.play('yes',{back:true})) return; g.play('idle'); });
+  part(22,'crm','gold','Real estate CRM','Could Frappe do what Salesforce did? I rebuilt one screen to find out. The client chose Frappe.',
+    async function(g,k){ if(!await g.face(150,450)) return; g.play('idle'); k.up('.ad-win'); });
+  part(23,'utildraw','dawn','UtilDraw','Describe a flowchart and pick one of three. My first project at Utilitarian Labs, built alone.',
+    async function(g){ if(!await g.face(30,350)) return; if(!await g.play('interact',{back:true})) return; g.look('you'); });
+  part(24,'devhack','dusk','DevHack','Our college had no real hackathon, so three of us started one. In 2025 it had 3,500+ registrations.',
+    async function(g){ if(!await g.face('you',350)) return; g.play('idle');
+      g.reach({l:[g.x+g.h*.16,g.y-g.h*1.12],r:[g.x-g.h*.16,g.y-g.h*1.12]},700); if(!await g.wait(1600)) return;
+      g.reach(null); if(!await g.wait(500)) return; g.play('idle'); });
+  part(25,'sih','night','Smart India Hackathon','I joined as a last-minute substitute and led the AI work. We won the 2024 Grand Finale.',
+    async function(g,k){ if(!await g.face('you',350)) return; g.play('idle'); if(k.n) return; if(!await g.wait(500)) return;
+      if(!await g.play('jump',{back:true})) return; g.play('idle'); });
+  part(26,'rag','white','Multi-modal RAG','Ask about text, tables and figures. Every answer shows where it came from. It is on GitHub.',
+    async function(g){ if(!await g.face(60,350)) return; g.play('crouch',{fade:500}); },'-calm-b');
+})();
+(function(){
+  AD.part(40,{name:'wins',html:function(){ return '<h2 class="ad-h">Two national wins.</h2>'+
+    '<p class="ad-big"><span>Smart India Hackathon, 2024.</span> <span>Smart Agro Hackathon, 2023.</span></p>'+
+    '<p class="ad-p ad-also">I have also spoken at Microsoft Season of AI, twice, and helped host three international IEEE conferences. About 900 people came.</p>'; },
+    rest:async function(g,k){ if(!await g.face('you',350)) return; if(k.n===0&&!await g.play('yes',{back:true})) return; g.play('idle'); }});
+  AD.part(41,{name:'how',id:'approach',html:function(){ return '<h2 class="ad-h">How I work.</h2><div class="ad-steps">'+
+    '<p class="ad-big">I sit with the people who will use it before I build it.</p>'+
+    '<p class="ad-big">I test the riskiest part first.</p>'+
+    '<p class="ad-big">When something breaks, I find out why and add a backup.</p></div>'; },
+    rest:async function(g,k){ if(!await g.face(30,400)) return; g.play('talk'); if(!await g.wait(2600)) return; g.play('idle',{fade:.5}); g.look('you'); }});
+  AD.part(42,{name:'contact',id:'contact',html:function(){ return '<h2 class="ad-h">Want to build something?</h2>'+
+    '<a class="ad-link" href="mailto:'+ME.mail+'">'+ME.mail+'</a>'+
+    '<p class="ad-p">I\u2019m open to forward deployed and applied AI roles, and freelance work.</p>'; },
+    rest:async function(g,k){ if(!await g.face('you',300)) return; if(k.n===0){ if(!await g.wave(1500)) return; } else k.up('.ad-link'); g.play('idle'); }});
+  AD.part(43,{name:'end',html:function(){ return '<p class="ad-big">Thanks for walking along.</p>'; },
+    rest:async function(g,k){ if(!await g.face('back',700)) return; g.play('idle'); }});
+})();
+window.AE=(function(){
+  function tap(w){ return '<button type="button" class="ae-tap">'+w+'</button>'; }
+  function qa(q,a){ return '<h2 class="ae-q">'+q+'</h2><div class="ae-mid"><p class="ae-say" aria-live="polite"></p></div><p class="ae-a">'+a+'</p>'; }
+  function win(id,sky,set){ var w=WORK.filter(function(p){ return p.id===id; })[0]; return '<div class="ae-win">'+Site.sky(sky||w.sky,1)+'<div class="ae-mon" data-cover="'+id+'-'+(set||'calm')+'"></div></div><button type="button" class="ae-open" data-story="'+id+'">Read about '+w.n+'</button>'; }
+  function part(n,o){
+    var K=null;
+    function say(t){ var e=K&&K.one('.ae-say'); if(!e) return; if(t) e.textContent=t; e.classList.toggle('on',!!t); }
+    function look(g){ var b=K.one('.ae-tap'); if(b&&!Guy.quiet){ var r=K.box(b); g.look(r.l+r.w/2,r.t+r.h/2); } }
+    async function run(){
+      var k=K, g=k&&k.g; if(!g||k.busy||!k.ready) return;       // one answer at a time: a tap during an answer waits for nothing and breaks nothing
+      if(Guy.quiet){ say(o.say); return; }
+      k.busy=true; say(''); g.look('you');
+      var ok=await o.act(g,k); if(k.g!==g) return; k.busy=false; if(ok===false) return;
+      say(o.say); if(o.settle){ o.settle(g,k); return; }
+      g.reach(null); g.upper(null); g.look('you'); g.play('idle',{fade:.4}); g.face(o.rest==null?'you':o.rest,350);
+    }
+    Hood.part('ae',n,{name:o.name,id:o.id,from:o.from||'there',dir:o.rest==null?'you':o.rest,
+      x:o.x||function(k){ return AE.x(k); },
+      html:function(){ return qa(o.q,o.a)+(o.after||''); },
+      floor:function(k){ return k.box('.ae-mid').b-10; },
+      play:async function(g,k){
+        K=k; k.busy=false; k.ready=false; k.say=say; say('');
+        if(Guy.quiet){ k.ready=true; return; }
+        if(!k.there){ if(!await g.walk(k.startX,{speed:1.3})) return; if(!await g.face(o.rest==null?'you':o.rest,350)) return; }
+        k.ready=true; look(g);
+        k.later(1100,function(g){ if(!k.busy) g.look('you'); });
+        if(o.auto&&!k.n) k.later(1700,run);
+        else k.later(6500,function(g){ if(!k.busy){ look(g); k.later(1200,function(g){ if(!k.busy) g.look('you'); }); } });
+      },
+      init:function(el,k){ K=k; k.say=say; k.ask=run; var b=el.querySelector('.ae-tap'); if(b) b.addEventListener('click',run); return o.init?o.init(el,k)||{}:{}; },
+      out:function(k){ k.busy=k.ready=false; say(''); }
+    });
+  }
+  async function freeze(g,ms){
+    var t=0, ok=true; g.rate=0; g.bl=0; g.nb=1e9;
+    while(ok&&t<ms){ ok=await g.wait(80); t+=80; }      // in small steps, so that he can walk again at once when you scroll on
+    g.rate=1; g.nb=0; return ok;
+  }
+  return {tap:tap,qa:qa,win:win,part:part,freeze:freeze,x:function(k){ var m=k.box('.ae-mid'); return m.r-(innerWidth<760?58:90); }};
+})();
+Hood.body('ae',{n:'The one who answers',d:'You ask, he answers with his whole body.',h:132,H:172});
+AE.part(10,{name:'hello',from:'right',auto:1,q:'So, who answers here?',
+  a:'I do. Tap the '+AE.tap('underlined words')+' and I will show you.',say:'Like that.',
+  act:async function(g,k){ if(!await g.play('yes')) return false; return true; }});
+AE.part(12,{name:'who',q:'And who are you?',
+  a:'Ritvik Vasundh, AI developer in Bengaluru. I like to start where the problem is '+AE.tap('messy')+'.',say:'Found the problem.',
+  act:async function(g,k){
+    g.play('no'); if(!await g.wait(1100)) return false;
+    if(!await g.play('fix',{rate:1.3})) return false;
+    return true; }});
+AE.part(14,{name:'now',id:'work',q:'What are you working on?',
+  a:'Loan documents, on-site at L&amp;T Finance for Utilitarian Labs. My part '+AE.tap('compares each field')+' and says how sure it is.',say:'These two agree.',
+  act:async function(g,k){
+    g.look(g.x-g.h*1.1,g.y-g.h*.35); if(!await g.wait(700)) return false;
+    g.look(g.x+g.h*1.1,g.y-g.h*.35); if(!await g.wait(700)) return false;
+    g.look('you'); if(!await g.play('yes',{rate:1.2})) return false;
+    return true; }});
+(function(){
+  var P=AE.part, tap=AE.tap, win=AE.win;
+  function at(k){ return k.box('.ae-tap'); }
+  function glance(g,s,ms){ g.look(g.x+s*g.h*1.2,g.y-g.h*.72); return g.wait(ms); }
+  P(20,{name:'utilpulse',q:'Does UtilPulse ever stop?',a:'Hardly. It has '+tap('99.95% uptime')+' and about 100 people use it every day.',after:win('utilpulse'),say:'That was the other 0.05%.',auto:1,
+    act:async function(g,k){
+      if(!await g.face('you',200)) return false;
+      if(!await g.wait(350)) return false;        // the head has to be at rest before he turns to stone
+      if(!await AE.freeze(g,2600)) return false;
+      return g.wait(450);
+    }});
+  P(22,{name:'meetingiq',q:'What if a transcript goes missing?',a:'Then the next one takes over. MeetingIQ has '+tap('four layers')+', because things kept breaking.',after:win('meetingiq'),say:'Still standing.',
+    act:async function(g,k){
+      if(!await g.play('land',{rate:1.2})) return false;
+      if(!await g.wait(200)) return false;
+      g.play('fold',{fade:.35}); return g.wait(1300);
+    }});
+  P(24,{name:'crm',q:'Frappe or Salesforce?',a:'I rebuilt one real estate screen and put them '+tap('side by side')+'. The client chose Frappe.',after:win('crm'),say:'That one.',
+    act:async function(g,k){
+      if(!await glance(g,-1,600)) return false;
+      if(!await glance(g,1,600)) return false;
+      g.point(g.x+g.h*.6,g.y-g.h*.7); if(!await g.wait(900)) return false;
+      g.reach(null); return g.wait(200);
+    }});
+  P(26,{name:'utildraw',q:'Why three flowcharts?',a:'Because the first idea is rarely the one. UtilDraw draws '+tap('three versions')+' and you pick.',after:win('utildraw'),say:'Your pick.',
+    act:async function(g,k){
+      g.play('talk',{fade:.25}); if(!await g.wait(900)) return false;
+      g.play('fold',{fade:.3}); if(!await g.wait(900)) return false;
+      return g.play('yes',{fade:.3});
+    }});
+  P(28,{name:'devhack',q:'How do you start a hackathon?',a:'Two friends and I '+tap('asked 500+ companies')+'. More than 60 said yes.',after:win('devhack'),say:'Number 501, please.',
+    act:async function(g,k){
+      if(!await g.play('interact')) return false;
+      g.play('no',{fade:.3}); if(!await g.wait(900)) return false;
+      if(!await g.play('interact',{rate:1.2})) return false;
+      return g.play('yes');
+    }});
+  P(30,{name:'sih',q:'Were you meant to be there?',a:'No. I joined Smart India Hackathon as a '+tap('late substitute')+' and we won the finale.',after:win('sih'),say:'Me?',
+    act:async function(g,k){
+      if(!await glance(g,-1,600)) return false;
+      g.look('you'); if(!await g.wait(200)) return false;
+      var p=g.at('Head'); g.reach({r:[p[0],p[1]+g.h*.19]},300); if(!await g.wait(900)) return false;
+      g.reach(null); return g.wait(200);
+    }});
+  P(32,{name:'rag',q:'How do I know it is true?',a:'You check. Every answer shows '+tap('where it came from')+', from text, tables and figures.',after:win('rag'),say:'Right there.',
+    act:async function(g,k){
+      var b=k.one('.ae-tap'), r=at(k); b.classList.add('lit');
+      g.look(r.l+r.w/2,r.t+r.h/2); g.point(r.l+r.w/2,r.t+r.h/2);
+      var ok=await g.wait(1400); b.classList.remove('lit'); if(!ok) return false;
+      g.reach(null); return g.wait(200);
+    }});
+})();
+AE.part(40,{name:'wins',q:'Did you win anything?',
+  a:'Two national hackathons: Smart India Hackathon 2024 and '+AE.tap('Smart Agro Hackathon 2023')+'.',say:'That is all the dancing.',
+  act:async function(g,k){ g.play('dance'); if(!await g.wait(3200)) return false; return true; }});
+AE.part(42,{name:'stage',q:'Do you talk on stage too?',
+  a:'Twice at Microsoft Season of AI. I also hosted '+AE.tap('three IEEE conferences')+', about 900 people in all.',say:'Can you hear me at the back?',
+  act:async function(g,k){ g.play('talk'); if(!await g.wait(1300)) return false; g.play('idle',{fade:.4}); if(!await g.wave(1700)) return false; return true; }});
+AE.part(44,{name:'approach',id:'approach',q:'How do you work?',
+  a:'I talk to the people first and '+AE.tap('test the hardest part')+' before I promise anything. You see something working within days.',say:'It holds.',
+  act:async function(g,k){ if(!await g.hop(g.x,g.y,{high:22})) return false; if(!await g.wait(300)) return false; k.say('It holds.'); g.play('fold'); if(!await g.wait(1500)) return false; return true; }});
+AE.part(46,{name:'contact',id:'contact',q:'How do I reach you?',a:'Write me a line. I answer.',
+  after:'<a class="ae-mail ae-tap" href="mailto:'+ME.mail+'">'+ME.mail+'</a>',say:'Talk soon.',auto:1,
+  act:async function(g,k){ if(!await g.wave(1700)) return false; return true; }});
+AE.part(48,{name:'bye',from:'left',q:'Anything else?',a:AE.tap('No, that is all')+'.',say:'Then I will sit down.',auto:1,
+  act:async function(g,k){
+    if(g.sat!=null){ if(!await g.stand()) return false; if(!await g.face('you',250)) return false; }
+    if(!await g.wave(1300)) return false; k.say('Then I will sit down.');
+    if(!await g.sit({floor:true})) return false; return true; },
+  settle:function(g,k){ g.look('you'); }});
 BODIES.a={
   n:'Painted skies',
   d:'Every project is a full sky with a working window. The next slides over the last.',
