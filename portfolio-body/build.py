@@ -45,11 +45,16 @@ def js(name):
     return '\n'.join(l for l in read(SRC + name).split('\n') if l.strip() and not l.lstrip().startswith('//'))
 
 
-bodies = [b for b in 'abcdefghijklmnopqrstuvwxyz' if os.path.exists(SRC + b + '.js')]
+bodies = [b for b in ['aa', 'ab', 'ac', 'ad', 'ae'] + list('abcdefghijklmnopqrstuvwxyz') if os.path.exists(SRC + b + '.js')]
+# a body of two letters can be made of several files: aa.js, aa-1.js, aa-2.js ... (see src/hood.js)
+def files(b, end):
+    return ([b + end] if os.path.exists(SRC + b + end) else []) + sorted(f for f in os.listdir(SRC) if f.startswith(b + '-') and f.endswith(end) and len(b) > 1)
+
+
 styles = '\n'.join(css(f) for f in ['base.css', 'covers.css', 'covers-1.css', 'covers-2.css', 'covers-calm.css', 'man.css', 'main.css', 'story.css']
-                   + [b + '.css' for b in bodies] + ['foot-1.css', 'foot-2.css'])
-script = 'window.BODIES={};\n' + '\n'.join(js(f) for f in ['data.js', 'covers.js', 'covers-1.js', 'covers-2.js', 'covers-calm.js', 'man.js', 'foot-1.js', 'foot-2.js', 'foot.js', 'main.js', 'story.js']
-                                         + [b + '.js' for b in bodies]) + '\nSite.start();'
+                   + [f for b in bodies for f in files(b, '.css')] + ['foot-1.css', 'foot-2.css'])
+script = 'window.BODIES={};\n' + '\n'.join(js(f) for f in ['data.js', 'covers.js', 'covers-1.js', 'covers-2.js', 'covers-calm.js', 'man.js', 'guydata.js', 'guy.js', 'hood.js', 'foot-1.js', 'foot-2.js', 'foot.js', 'main.js', 'story.js']
+                                         + [f for b in bodies for f in files(b, '.js')]) + '\nSite.start();'
 page = '<style>\n' + styles + '\n</style>\n<section class="rest" id="rest"><div id="bd"></div><div id="ft"></div></section>'
 
 

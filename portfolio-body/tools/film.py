@@ -1,67 +1,46 @@
-# Films a body from top to bottom at a reader's pace, one frame at a time, so the film is smooth on any machine. Needs ffmpeg.
-#   python3 tools/film.py <body and footer, b1> <laptop|phone> <out.mp4> [seconds, 40]
-import sys, os, base64, subprocess, time, math, shutil
+# Films a body frame by frame with a clock that is moved by hand, so that a movement can be judged picture by picture.
+#   python3 tools/film.py aa out.jpg y=900 n=12 every=100            12 pictures, 100 ms apart, after scrolling to 900
+#   python3 tools/film.py aa out.jpg y=900 crop=guy h2=300           only the part of the screen around him, large
+#   python3 tools/film.py aa out.jpg y=900 tap=".x-b" n=16 every=120 taps first
+#   python3 tools/film.py aa out.jpg y=0 scroll=40 n=20 every=80     scrolls 40px between the pictures
+#   python3 tools/film.py aa out.jpg tour=600                        the whole body in steps of 600px, each after wait=1800 ms
+#   more: w=390 h=844 page=dev.html|index.html foot=2 pre=0 (ms before the first picture) dpr=1 cols=8 width=230 quiet=1 (reduced motion)
+import sys
 from shot import *
-
-tag, kind, out = sys.argv[1:4]
-SECONDS = float(sys.argv[4]) if len(sys.argv) > 4 else 40
-FPS = 30
-W, H, d = (1440, 810, 1) if kind == 'laptop' else (360, 682, 2)
-if not shutil.which('ffmpeg'):
-    sys.exit('film.py needs ffmpeg')
-t0, frames, log = time.time(), 0, []
-clock = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clock.js')).read()
-srv, port = serve()
-ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', str(FPS), '-i', '-',
-                       '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-# the reader stops at the parts of the body, wherever they are
-STOPS = """()=>{ var bar=innerWidth<700?64:70, y=[];
-  document.querySelectorAll('#bd section,#bd article,#bd [data-cover],#bd h2').forEach(function(e){ if(e.offsetHeight) y.push(Math.max(0,Math.round(e.getBoundingClientRect().top+scrollY-bar))); });
-  y.sort(function(a,b){ return a-b; });
-  return y.filter(function(v,i){ return !i||v-y[i-1]>1; }).reduce(function(l,v){ if(!l.length||v-l[l.length-1]>innerHeight*.45) l.push(v); return l; },[]); }"""
-
+a = dict(x.split('=', 1) for x in sys.argv[3:]); body, out = sys.argv[1], sys.argv[2]
+g = lambda k, d: type(d)(a.get(k, d))
+srv, port = serve(); log = []
 with sync_playwright() as p:
-    b = launch(p)
-    pg = opened(b, W, H, d, log)
-    pg.add_init_script(clock)
-    pg.goto(f'http://127.0.0.1:{port}/site/dev.html#{tag}')
-    pg.wait_for_load_state('networkidle')
-    pg.add_style_tag(content='#sw{display:none!important}')
-    cdp = pg.context.new_cdp_session(pg)
-
-    def tick():
-        pg.evaluate('(ms)=>{__tick(ms)}', 1000 / FPS)
-
-    def shoot():
-        global frames
-        ff.stdin.write(base64.b64decode(cdp.send('Page.captureScreenshot', {'format': 'jpeg', 'quality': 90, 'optimizeForSpeed': True})['data']))
-        frames += 1
-
-    def go(y0, y1, seconds):
-        steps = max(1, round(seconds * FPS))
-        for i in range(1, steps + 1):
-            pg.evaluate('(y)=>{scrollTo(0,y)}', y0 + (y1 - y0) * (.5 - .5 * math.cos(math.pi * i / steps)))
-            tick()
-            shoot()
-
-    end = pg.evaluate('()=>document.documentElement.scrollHeight-innerHeight')
-    foot = pg.evaluate("()=>document.getElementById('ft').getBoundingClientRect().top+scrollY")
-    stops = [y for y in pg.evaluate(STOPS) if y < foot - H] + [foot - H * .8]
-    way = sum(abs(b_ - a_) for a_, b_ in zip(stops, stops[1:])) or 1
-    rest, moving = .42 * SECONDS / len(stops), .38 * SECONDS
-    y = stops[0]
-    pg.evaluate('(y)=>{scrollTo(0,y)}', y)
-    for i in range(12):
-        tick()
-    for s in stops:
-        if abs(s - y) > 1:
-            go(y, s, moving * abs(s - y) / way)
-        go(s, s, rest)
-        y = s
-    go(y, end, .16 * SECONDS)
-    go(end, end, .04 * SECONDS + 1.2)
-    b.close()
+    b = launch(p); W, H = g('w', 390), g('h', 844); pg = opened(b, W, H, g('dpr', 1), log, **({'reduced_motion': 'reduce'} if a.get('quiet') else {}))
+    page = g('page', 'dev.html'); pg.clock.install(); pg.goto('http://127.0.0.1:%d/site/%s#%s%d' % (port, page, body, g('foot', 2)))
+    def run(ms):
+        while ms > 0: s = min(ms, 400); pg.clock.run_for(s); ms -= s; pg.wait_for_timeout(8)
+    run(600)
+    if page.startswith('index'):
+        for i in range(60):
+            if pg.evaluate('()=>!window.Curtain||Curtain.done'): break
+            run(500)
+    top = 0 if page.startswith('dev') else pg.evaluate("()=>document.getElementById('rest').getBoundingClientRect().top+scrollY-innerHeight*.9")
+    if page.startswith('index'): pg.evaluate('y=>scrollTo(0,y)', top); run(300)
+    def to(y):
+        now = pg.evaluate('()=>scrollY'); d = y - now; k = max(1, int(abs(d) / 140))
+        for i in range(k): pg.evaluate('y=>scrollTo(0,y)', now + d * (i + 1) / k); pg.wait_for_timeout(12); run(48)
+    ims = []
+    def shot():
+        im = picture(pg)
+        if a.get('crop') == 'guy':
+            r = pg.evaluate('''()=>{var l=(window.Guy?Guy.all:[]).filter(g=>!g.flat).map(g=>{var r=g.host.getBoundingClientRect();return [r.left+g.x,r.top+g.y,g.h]}).filter(q=>q[1]>0&&q[1]<innerHeight+q[2]);return l[0]||null}''')
+            if r: s = im.width / W; k = r[2]; im = im.crop((int((r[0] - k * .95) * s), int((r[1] - k * 1.3) * s), int((r[0] + k * .95) * s), int((r[1] + k * .4) * s))); im = im.resize((g('width', 230), int(g('width', 230) * im.height / max(1, im.width))))
+        ims.append(im)
+    if 'tour' in a:
+        full = pg.evaluate("()=>document.getElementById('ft').getBoundingClientRect().top+scrollY"); y = top
+        while y < full - H * .15: to(y); run(g('wait', 1800)); shot(); y += g('tour', 600)
+        print('screens %.1f' % ((full - (0 if page.startswith('dev') else top + H * .9)) / H), 'wider than the screen by', pg.evaluate('()=>document.documentElement.scrollWidth-innerWidth'))
+    else:
+        to(top + g('y', 0)); run(g('pre', 0))
+        if 'tap' in a: e = pg.locator(a['tap']).first; e.scroll_into_view_if_needed(); e.click(force=True, no_wait_after=True)
+        for i in range(g('n', 12)):
+            shot(); run(g('every', 100))
+            if 'scroll' in a: pg.evaluate('d=>scrollBy(0,d)', float(a['scroll'])); pg.wait_for_timeout(10)
+    tile(ims, g('cols', 8), g('width', 230), out); print(out, len(ims), 'pictures | faults', log[:5]); b.close()
 srv.shutdown()
-ff.stdin.close()
-ff.wait()
-print(tag, kind, frames, 'frames,', round(frames / FPS, 1), 's,', os.path.getsize(out) // 1024, 'KB, made in', round(time.time() - t0), 's', sorted(set(log)) or '')

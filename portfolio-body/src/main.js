@@ -183,29 +183,31 @@ window.Site=(function(){
     var el=document.createElement('div'), full=false, timer=0, rested=0, y0=0, up=0, at='br', shown=false, news='';
     el.id='sw';
     el.innerHTML='<button class="sw-c" id="swc" aria-expanded="false"><b></b><span></span></button>'+
-      '<div class="sw-f"><div class="sw-m" id="swm" role="dialog" aria-label="Choose a body and a footer"><h6>With a little me</h6><div id="swp"></div><h6>Ten calmer ones</h6><div id="swb"></div><h6>The first five</h6><div id="swo"></div><h6>Footer</h6><div id="swf"></div></div>'+
+      '<div class="sw-f"><div class="sw-m" id="swm" role="dialog" aria-label="Choose a body and a footer"><h6>The guy in the hoodie</h6><div id="swh"></div><h6>With a little me</h6><div id="swp"></div><h6>Ten calmer ones</h6><div id="swb"></div><h6>The first five</h6><div id="swo"></div><h6>Footer</h6><div id="swf"></div></div>'+
       '<div class="sw-p"><button id="swl" aria-label="Previous body">'+icon('M15 5l-7 7 7 7')+'</button>'+
       '<button id="swn" aria-haspopup="dialog" aria-expanded="false"></button>'+
       '<button id="swr" aria-label="Next body">'+icon('M9 5l7 7-7 7')+'</button>'+
       '<span class="sw-k" role="group" aria-label="Footer"><button data-f="1" aria-label="Footer 1">1</button><button data-f="2" aria-label="Footer 2">2</button></span></div></div>';
     document.body.appendChild(el);
     // the second round (f and on) comes first, the first five follow for reference
-    function fresh(){ return Object.keys(BODIES).filter(function(i){ return i>'e'&&i<'p'; }).sort(); }
-    function little(){ return Object.keys(BODIES).filter(function(i){ return i>'o'; }).sort(); }
-    function olds(){ return Object.keys(BODIES).filter(function(i){ return i<'f'; }).sort(); }
-    function ids(){ return little().concat(fresh(),olds()); }
-    function which(){ var o=S.b<'f', p=S.b>'o', l=o?olds():p?little():fresh(); return (o?'First ':p?'New ':'Calmer ')+(l.indexOf(S.b)+1)+' of '+l.length; }
+    function fresh(){ return Object.keys(BODIES).filter(function(i){ return i.length<2&&i>'e'&&i<'p'; }).sort(); }
+    function hood(){ return Object.keys(BODIES).filter(function(i){ return i.length>1; }).sort(); }
+    function tag(i){ return i.length>1?String(i.charCodeAt(1)-96):i.toUpperCase(); }
+    function little(){ return Object.keys(BODIES).filter(function(i){ return i.length<2&&i>'o'; }).sort(); }
+    function olds(){ return Object.keys(BODIES).filter(function(i){ return i.length<2&&i<'f'; }).sort(); }
+    function ids(){ return hood().concat(little(),fresh(),olds()); }
+    function which(){ if(S.b.length>1) return 'New '+tag(S.b)+' of '+hood().length; var o=S.b<'f', p=S.b>'o', l=o?olds():p?little():fresh(); return (o?'First ':p?'Little ':'Calmer ')+(l.indexOf(S.b)+1)+' of '+l.length; }
     function name(){ return news?'<b>'+news+'</b><small>Tap to see it</small>':'<b>'+BODIES[S.b].n+'</b><small>'+which()+'<span>, footer '+S.f+'</span></small>'; }
     function label(){
       if(!S.b||!S.f) return;
       $('swn').innerHTML=name();
-      $('swc').innerHTML='<b>'+S.b.toUpperCase()+S.f+'</b>';
+      $('swc').innerHTML='<b>'+tag(S.b)+(S.b.length>1?'':S.f)+'</b>';
       $('swc').setAttribute('aria-label','Compare versions. Now: '+BODIES[S.b].n+', footer '+S.f);
-      var row=function(i){ return '<button data-b="'+i+'"'+(i===S.b?' aria-current="true"':'')+'><b>'+i.toUpperCase()+'</b><span>'+BODIES[i].n+'<i>'+BODIES[i].d+'</i></span></button>'; };
-      $('swp').innerHTML=little().map(row).join(''); $('swb').innerHTML=fresh().map(row).join(''); $('swo').innerHTML=olds().map(row).join('');
+      var row=function(i){ return '<button data-b="'+i+'"'+(i===S.b?' aria-current="true"':'')+'><b>'+tag(i)+'</b><span>'+BODIES[i].n+'<i>'+BODIES[i].d+'</i></span></button>'; };
+      $('swh').innerHTML=hood().map(row).join(''); $('swp').innerHTML=little().map(row).join(''); $('swb').innerHTML=fresh().map(row).join(''); $('swo').innerHTML=olds().map(row).join('');
       $('swf').innerHTML=[1,2].filter(function(k){ return Foot.list[k]; }).map(function(k){ return '<button data-f="'+k+'"'+(k===S.f?' aria-current="true"':'')+'><b>'+k+'</b><span>'+Foot.list[k].n+'</span></button>'; }).join('');
       all(el,'.sw-k button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.f==S.f); });
-      if(!/^#[a-z][12]$/.test(location.hash)||location.hash!=='#'+S.b+S.f) try{ history.replaceState(history.state,'','#'+S.b+S.f); }catch(e){}
+      if(!/^#[a-z]{1,2}[12]$/.test(location.hash)||location.hash!=='#'+S.b+S.f) try{ history.replaceState(history.state,'','#'+S.b+S.f); }catch(e){}
     }
     function isOpen(){ return el.classList.contains('open'); }
     function menu(on){
@@ -292,7 +294,7 @@ window.Site=(function(){
   function ahead(){ all(bd,'.sky').slice(0,2).forEach(function(e){ if(!e._p){ var im=new Image(); im.fetchPriority='low'; im.src=source(e); } }); }
 
   // ---------- beginnings
-  function read(){ return (location.hash.match(/^#([a-z])([12])?$/)||[]).slice(1); }      // #b2: body b, footer 2
+  function read(){ return (location.hash.match(/^#([a-z]{1,2})([12])?$/)||[]).slice(1); }      // #b2: body b, footer 2
   window.addEventListener('scroll',function(){ kick(); if(!turning){ clearTimeout(kt); kt=setTimeout(mark,140); } },{passive:true});
   // Turning a phone or pulling a window wider keeps the place: whenever the page stands still it notes which block is in the
   // middle of the screen and how far into it you are. Only the width counts, a phone's address bar changes the height all the time
@@ -330,7 +332,7 @@ window.Site=(function(){
   });
   function start(){
     var h=read(), id=location.hash.slice(1), sw=$('seework'); if(sw) sw.onclick=function(){ go('work'); };
-    setFoot(+h[1]||2); setBody(h[0]||(BODIES.p?'p':BODIES.f?'f':'d')); idle(ahead);
+    setFoot(+h[1]||2); setBody((BODIES[h[0]]&&h[0])||(BODIES.aa?'aa':BODIES.p?'p':BODIES.f?'f':'d')); idle(ahead);
     // a link to #work, #approach or #contact from outside: the page opens as always and then goes there
     if(id==='work'||id==='approach'||id==='contact') (function up(){ if(window.Curtain&&!Curtain.done) setTimeout(up,150); else go(id); })();
   }
