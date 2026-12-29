@@ -83,3 +83,6 @@ All five: strong start, calm, one thing per screen. Keep that. Faults:
 - ac: the shadow is the best thing here. Nobody may miss the first split: after it, 1.5 s in which nothing else moves. The mail link is too small and too far right: large serif like the other versions, left column.
 - ad: UNDER HIM a thin white frame of the monitor shines through the paper of the strip (projects, when a window passes behind him). The strip must hide everything: find out why (z-index of the monitor or its border) and fix it. When he rests he should do something in every part, not only idle.
 - ae: very good. The first answer plays by itself; make sure that the underline is seen as something to tap (a very light yellow ground that breathes once when he looks at it).
+
+## 21:14, from the lead: he is no longer late (shared, already in your folder)
+The director (hood.js) now sends him on earlier. When the next ground is still below the screen he simply stands there, whatever `from` says (k.there is true), and `play` starts when his feet come into sight. When the visitor has jumped and the ground is already in sight he jogs in, in about a second. So: do not fix lateness by yourself, take out waits of more than 300 ms at the start of a play, and film again. A first `g.walk(k.startX)` does nothing when he is already there: turn him with g.face where you need it.
