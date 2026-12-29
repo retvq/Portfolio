@@ -80,7 +80,8 @@
       var STOP={};
       async function step(p){ var g=gen, r=await p; if(dead||g!==gen) throw STOP; return r; }
       function wait(ms){ return step(new Promise(function(r){ setTimeout(r,ms); })); }
-      function look(ms){ return wait(hurry?ms*.35:ms); }                 // a moment to think, shorter when there is a long way to go
+      function unseen(){ var v=view(), y=m.at.y; return y<v.t+S*.15||y-S>v.b; }      // what nobody can see takes no time
+      function look(ms){ return wait(unseen()?0:hurry?ms*.35:ms); }                 // a moment to think, shorter when there is a long way to go
       function tween(ms,f){
         return step(new Promise(function(r){ var t0=0, g=gen; requestAnimationFrame(function go(n){ if(dead||g!==gen) return r(); t0=t0||n; var k=Math.min(1,(n-t0)/ms); f(k); if(k<1) requestAnimationFrame(go); else r(); }); }));
       }
@@ -90,9 +91,9 @@
         var q={}, k, p=Man.poses[name], h=m.point('hip'), d=m.at.dir; for(k in p) q[k]=p[k];
         delete q.on; q.hip=[(h[0]-x)/s()*d,(h[1]-y)/s()]; m.pose(q,0); m.place(x,y);
       }
-      function walk(x){ var d=Math.abs(x-m.at.x); return d<2?Promise.resolve():step(d>120||hurry&&d>50?m.run(x):m.walk(x,{speed:S*(hurry?2:1.25)})); }
+      function walk(x){ if(unseen()){ m.pose('stand',0); m.place(x,m.at.y); return Promise.resolve(); } var d=Math.abs(x-m.at.x); return d<2?Promise.resolve():step(d>120||hurry&&d>50?m.run(x):m.walk(x,{speed:S*(hurry?2:1.25)})); }
       function up(){ return /^(sit|sitdown|swing)$/.test(m.at.pose)?step(m.play('standup',{ms:hurry?340:620})):Promise.resolve(); }
-      function q(ms){ return hurry?ms*.5:ms; }                             // the same for the moves themselves: he has somebody to keep up with
+      function q(ms){ return unseen()?0:hurry?ms*.5:ms; }                             // the same for the moves themselves: he has somebody to keep up with
 
       // the rope is one straight line. It drops or flies up out of his hand, and goes when he has let go
       function throwRope(x,y0,y1,down,ms){
@@ -133,6 +134,7 @@
           m.look(null); m.face(d); await wait(q(170));
           m.reach({near:[x,A.y+2],far:[x,A.y+2]}); m.pose('climb',q(430)); m.place(x,y0,q(430)); await wait(q(440));
         }
+        if(unseen()) y0=Math.max(y0,view().t-S);
         await tween(Math.max(hurry?320:500,(y1-y0)/S*(hurry?92:235)),function(t){
           var e=t<.2?t*t*2.2:t<.88?.088+(t-.2)*1.18:.8904+(1-Math.pow(1-(t-.88)/.12,2))*.1096, y=y0+(y1-y0)*Math.min(1,e);
           m.place(x,y); m.reach({near:[x,y-15*k],far:[x,y-3*k]});
@@ -192,6 +194,7 @@
       // ---------- he has arrived
       var BEND={lean:62,head:-34,arm:[20,10],arm2:[52,30],leg:[98,122,0],leg2:[84,126,-16]};
       async function start(i){
+        if(unseen()){ light(i); return; }
         var g=G[i], e=L[i], y=g.y-5.2*Z, px=g.end+g.in*47*Z;
         await walk(g.spot); m.face(g.in); await wait(q(140));
         if(PLACES[i].win){
