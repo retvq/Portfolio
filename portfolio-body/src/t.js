@@ -242,25 +242,28 @@
       // ---------- him
       var man=null, cur=0, v=0, aim=0, state='sit', free=0, last=0, timer=0, seg=null, face=1, roped=null;
       function rad(a){ return a*Math.PI/180; }
-      // The point he is fixed to is under his feet, under his seat or where his hands hold on. When that changes, the point itself glides
-      // over while his body turns into the next pose
+      // The point he is fixed to is always the place on the line where his feet or his seat are. Between two kinds of way it glides over
       var off=[0,0], at0=[0,0], kind='', t1=0, now=0;
       function put(k,x,y){
-        if(k!==kind){ if(kind) off=[at0[0]-x,at0[1]-y]; t1=now; kind=k; if(Math.abs(off[0])+Math.abs(off[1])>size*2) off=[0,0]; }
+        if(k!==kind){ if(kind) off=[at0[0]-x,at0[1]-y]; t1=now; kind=k; if(Math.abs(off[0])+Math.abs(off[1])>size*2) off=[0,0]; if(k!=='hands') man.reach(null); }
         var q=Math.min(1,(now-t1)/150), e=1-(q<.5?4*q*q*q:1-Math.pow(2-2*q,3)/2); at0=[x+off[0]*e,y+off[1]*e]; man.place(at0[0],at0[1]);
       }
+      // his own poses are blended in once, and after that they follow the line from frame to frame
+      function wear(k,pose){ if(state!==k){ state=k; free=now+150; man.pose(pose,150); } else if(now>=free) man.pose(pose,0); }
+      function sliding(q){ return {on:'seat',lean:-24+q*.3,head:6,arm:[118-q*.2,14],arm2:[-50,-14],leg:[88-q*.9,6],leg2:[80-q*.9,14]}; }
+      function holding(a){ return {hip:[-9,-29-Math.abs(a)*3],lean:4+a*3,head:-16,arm:[136,34],arm2:[136,34],leg:[58+a*14,90+a*18,-10],leg2:[48-a*14,76-a*18,-10]}; }
       function act(){
-        var u, p, f, z=size/100, q, h;
+        var u, p, f, z=size/100, q, a;
         seg=find(cur); u=cur-seg.a; p=seg.at(u); f=v>4?seg.d:v<-4?-seg.d:face;
         if(roped&&roped!==seg){ roped.e.setAttribute('d',roped.rope(0)); roped=null; }
         if(seg.t==='bridge'&&seg.ink.on===1){ roped=seg; seg.e.setAttribute('d',seg.rope(u)); }
         if(seg.t==='slide'&&v>=0){                                          // down: he sits, leans back, and his legs follow the line
           q=p[2]; face=seg.d; man.face(face); put('seat',p[0]+Math.sin(rad(q))*seg.d*6*z,p[1]-Math.cos(rad(q))*1.4*z);
-          man.pose({on:'seat',lean:-24+q*.3,head:6,arm:[118-q*.2,14],arm2:[-50,-14],leg:[88-q*.9,6],leg2:[80-q*.9,14]},state==='slide'?0:150); state='slide'; return;
+          wear('slide',sliding(state==='slide'?q:seg.at(u+size)[2])); return;
         }
-        if(seg.t==='pole'||seg.t==='slide'&&p[2]>34){                       // hand over hand up again, and with folded legs down a pole
-          if(seg.t==='pole'){ h=seg.y1-seg.y0; p=[seg.X,seg.y0+14+(h-14-61*z)*Math.min(1,u/h)]; face=seg.d; } else { p=seg.at(Math.max(0,u-58*z)); face=-seg.d; }
-          man.face(face); put('hands',p[0],p[1]); if(v<0) man.scrub('climbing',-cur/(size*.5)); else man.pose('climb',state==='pole'?0:150); state='pole'; return;
+        if(seg.t==='pole'||seg.t==='slide'&&p[2]>34){                       // down a pole with folded legs, and hand over hand up again. His hands are on the line
+          face=seg.t==='pole'?seg.d:-seg.d; a=v<0?Math.sin(cur/(size*.5)*2*Math.PI):0; man.face(face); put('hands',p[0],p[1]);
+          man.reach({near:seg.at(Math.max(2,u-(76+a*8)*z)),far:seg.at(Math.max(2,u-(66-a*8)*z))}); wear('pole',holding(a)); return;
         }
         put('feet',p[0],p[1]);
         if(seg.t==='gap'){ face=f; man.face(f); man.scrub('jump',(f===seg.d?u:seg.len-u)/seg.len*.62+.2); state='gap'; return; }

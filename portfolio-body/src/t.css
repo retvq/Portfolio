@@ -19,8 +19,8 @@
 @media (hover:hover){.t-more:hover .ic{transform:translateX(4px)}}
 
 /* ---- what a drawing holds: a little sky, one lit window, one marked line. They come when the pen has been round them */
-.t-in{position:absolute;opacity:0;transition:opacity .9s ease}
-.t-in.on{opacity:1}
+.t-in{position:absolute;opacity:0;transition:opacity .12s ease}            /* gone at once when the pen goes back */
+.t-in.on{opacity:1;transition-duration:.9s}
 .t-in .sky{border-radius:1px}
 .t-lit{background:var(--sun)}
 .t-tent{-webkit-clip-path:polygon(50% 0,100% 100%,0 100%);clip-path:polygon(50% 0,100% 100%,0 100%)}
