@@ -12,7 +12,7 @@
       say:'It knows when about 100 people are working. And when I’m not.'},
     {id:'meetingiq',n:'MeetingIQ',p:[['Meeting',2697,14],['IQ',770,19]],l:[['MeetingIQ',3494,14]],
       say:'It hears the whole meeting and writes each person their own minutes.'},
-    {f:'First I sit with the people who’ll use it. Then I build.',id:'approach'},
+    {f:'First I sit with the people who’ll use_it. Then_I_build.',id:'approach'},
     {id:'crm',n:'Real estate CRM',p:[['Real estate',3518,19],['CRM',1604,40]],l:[['Real estate CRM',5357,19]],
       say:'I built it in Frappe, next door to their Salesforce. They chose it.'},
     {id:'utildraw',n:'UtilDraw',p:[['Util',1206,22],['Draw',1860,19]],l:[['UtilDraw',3130,22]],
@@ -23,7 +23,7 @@
     {id:'sih',n:'Smart India Hackathon',p:[['Smart',2032,41],['India',1774,19],['Hackathon',3671,19]],l:[['Smart India',4009,41],['Hackathon',3671,19]],
       say:'Someone fell ill, so I filled in. We won.'},
     {f:'That was 2024. In 2023 I won another national one, Smart Agro Hackathon.'},
-    {id:'rag',n:'RAG',p:[['RAG',1368,19]],l:[['RAG',2300,19]],
+    {id:'rag',n:'RAG',p:[['RAG',1368,19]],l:[['Multi-modal RAG',5966,14]],
       say:'Ask a PDF a question. It answers with a finger on <span class="x-line">the line.</span>'},
     {f:'I’ve also spoken at Microsoft Season of AI, twice, and hosted three international IEEE conferences.',last:1}
   ];
@@ -40,16 +40,16 @@
   }
   function word(w){
     var rows=wide.matches?w.l:w.p;
-    return '<section class="x-w x-'+w.id+'" data-w="'+w.id+'"'+(w.id==='utilpulse'?' id="work" data-off="0"':'')+'><h2 class="x-n"><button class="x-b" data-go="'+w.id+'" aria-label="'+w.n+', the whole story" aria-haspopup="dialog">'+
+    return '<section class="x-w x-'+w.id+'" data-w="'+w.id+'"><h2 class="x-n"><button class="x-b" data-go="'+w.id+'" aria-label="'+w.n+', the whole story" aria-haspopup="dialog">'+
       rows.map(function(r){ return '<span class="x-l" style="--k:'+r[1]/1000+';--b:'+r[2]/1000+'">'+letters(w.id,r[0])+'<i></i></span>'; }).join(' ')+'</button></h2><div class="x-h" aria-hidden="true"></div>'+
       '<p class="x-t">'+w.say+'</p><button class="x-s" data-story="'+w.id+'" aria-label="The whole story of '+w.n+'">The whole story'+Site.ico.arr+'</button></section>';
   }
-  function fact(w){ return '<p class="x-f"'+(w.id?' id="'+w.id+'"':'')+'>'+w.f+'</p>'; }
-  function page(){ return '<div class="x-page">'+WORDS.map(function(w){ return w.f?fact(w):word(w); }).join('')+'<div class="x-end" data-w="end" aria-hidden="true"><i class="x-dot"></i><div class="x-h x-on"></div></div></div>'; }
+  function fact(w){ return '<p class="x-f"'+(w.id?' id="'+w.id+'"':'')+'>'+w.f.replace(/_/g,'&nbsp;')+'</p>'; }
+  function page(){ return '<div class="x-page" id="work" data-off="0">'+WORDS.map(function(w){ return w.f?fact(w):word(w); }).join('')+'<div class="x-end" data-w="end" aria-hidden="true"><i class="x-dot"></i><div class="x-h x-on"></div></div></div>'; }
 
   // ---------- where he lives: the letter (counted without the spaces) and how tall he is there, on a phone and on a laptop.
   // Under 1 it is a share of the letters' size: there he has to fit the letter
-  var HOME={utilpulse:[0,68,96],meetingiq:[8,78,96],crm:[11,100,104],utildraw:[7,84,110],devhack:[3,68,100],sih:[8,.705,.705],rag:[1,.372,.372]};
+  var HOME={utilpulse:[0,68,96],meetingiq:[8,78,96],crm:[11,100,104],utildraw:[7,84,110],devhack:[3,68,100],sih:[8,.705,.705],rag:[1,.372,.372,12]};
   // poses of his own for this page
   var LETTER={on:'feet',lean:0,head:0,yaw:0,arm:[0,0],arm2:[0,0],leg:[0,0,0],leg2:[0,0,0],sm:.7},       // straight up, arms close: an i
       SPENT={on:'feet',lean:44,head:-26,arm:[4,16],arm2:[14,14],leg:[30,42,0],leg2:[20,34,0],sm:0},     // just arrived, hands on his knees
@@ -76,20 +76,25 @@
         S.size=H?H[big?2:1]:big?96:72;
         S.later=function(f,ms){ var t=setTimeout(function(){ if(S.live&&!dead) f(); },ms); S.timers.push(t); return t; };
         // where the letter starts, where it stands, and how large one thousandth of it is
-        S.measure=function(){
+        S.measure=function(c){
           if(!H) return;
-          var n=H[0], b=S.h.getBoundingClientRect(), g=document.createRange(), L=all(el,'.x-l');
+          var n=c==null?big&&H[3]||H[0]:c, b=S.h.getBoundingClientRect(), g=document.createRange(), L=all(el,'.x-l');
           for(var l=0;l<L.length;l++){
             var w=document.createTreeWalker(L[l],4), t;
             while((t=w.nextNode())) for(var i=0;i<t.length;i++) if(t.data[i]!==' '&&n--===0){
               g.setStart(t,i); g.setEnd(t,i+1);
-              S.x=g.getBoundingClientRect().left-b.left; S.y=L[l].lastChild.getBoundingClientRect().bottom-b.top; S.u=parseFloat(getComputedStyle(L[l]).fontSize)/1000;
+              var x=g.getBoundingClientRect().left-b.left, y=L[l].lastChild.getBoundingClientRect().bottom-b.top, u=parseFloat(getComputedStyle(L[l]).fontSize)/1000;
+              if(c!=null) return [x,y,u];                                         // another letter was asked for
+              S.x=x; S.y=y; S.u=u;
               if(H[big?2:1]<1) S.size=H[big?2:1]*S.u*1000;
               return;
             }
           }
         };
         S.at=function(ux,uy){ return [S.x+ux*S.u,S.y-uy*S.u]; };
+        S.cup=function(){                                                       // his tea is still where he left it, in the first U
+          var c=S.measure(0), k=S.size*(big?.0088:.0081); if(c) S.h.insertAdjacentHTML('beforeend','<svg class="x-cup" width="'+12*k+'" height="'+10*k+'" viewBox="-2 -6 12 10" style="left:'+(c[0]+286*c[2])+'px;top:'+(c[1]-31*c[2]-10*k)+'px"><path d="M-1 -4.6H7L6 2.2Q5.6 3.2 4.2 3.2H1.8Q.4 3.2 0 2.2Z" fill="#FDFEFF" stroke="#0B2E63" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 -3C10 -3.4 9.8 .8 6.4 .6" fill="none" stroke="#0B2E63" stroke-width="1.4"/></svg>');
+        };
         S.man=function(ux,uy,pose,o){ var p=S.at(ux,uy); return S.put(p[0],p[1],pose,o); };
         S.put=function(x,y,pose,o){
           o=o||{}; S.m=Man.mount(o.host||S.h,{x:x,y:y,size:o.size||S.size,dir:o.dir||1,pose:pose}); if(quiet) S.m.alive(false); return S.m;
@@ -137,7 +142,7 @@
             S.put(been?w*.42:-S.size*.3,h+S.size*.6,'stand',{host:r.firstChild}); S.sill=[w,h];
             if(been) PLAY.crm.rest(S);
           },
-          rest:function(S){ var w=S.sill[0], h=S.sill[1]; S.m.reach({near:[w*.74,h-S.u*14],far:[w*.52,h-S.u*10]}); S.m.look(w*.5,h+60); },
+          rest:function(S){ var w=S.sill[0], h=S.sill[1]; S.m.reach({near:[w*.68,h-S.u*24],far:[w*.2,h-S.u*22]}); S.m.look(w*.5,h+60); },
           enter:function(S,first){
             if(!first) return;
             S.later(function(){ S.room.classList.add('x-lit'); },350);
@@ -155,11 +160,11 @@
               '<clipPath id="'+id+'"><path d="M-20 30H640V-150H425V-'+S.top+'H640V-540H-20Z"/></clipPath><clipPath id="'+id+'2"><rect x="425" y="-152" width="200" height="0"/></clipPath>'+
               '<g transform="scale(1 -1)"></g><path class="x-all" d="'+flip(W)+'"'+(been?'':' clip-path="url(#'+id+')"')+'/>'+(been?'':'<path d="'+flip(W)+'" clip-path="url(#'+id+'2)"/>')+'</svg></div>');
             S.rect=S.h.querySelector('rect'); S.all=S.h.querySelector('.x-all');
-            S.man(been?655:604,0,been?'stand':LOW,{dir:-1}); S.m.prop('pen'); if(!been) PLAY.utildraw.at(S,0);
+            S.man(been?655:600,0,been?'stand':LOW,{dir:-1}); S.cup(); S.m.prop('pen'); if(!been) PLAY.utildraw.at(S,0);
           },
           // the point of the pen when k of the stroke is done, and the ink up to it
           at:function(S,k){
-            var y=150+(S.top-150)*k, x=y<420?448+(y-150)*.278:523+(y-420)*.09, t=S.at(x,Math.min(y,500)), z=S.size/100, e=S.at(604+44*k,0);
+            var y=150+(S.top-150)*k, x=y<420?448+(y-150)*.278:523+(y-420)*.09, t=S.at(x,Math.min(y,500)), z=S.size/100, e=[t[0]+z*(34-8*k),S.y];
             S.rect.setAttribute('y',-y); S.rect.setAttribute('height',y-150+2);
             S.m.place(e[0],e[1]); S.m.reach({near:[t[0]+8*z,t[1]+8.8*z]});
           },
@@ -218,7 +223,7 @@
       function lay(){
         scenes.forEach(function(S){
           var t=S.el.querySelector('.x-t'); if(!t||!big) return;
-          S.measure(); t.style.maxWidth=''; var w=S.el.offsetWidth, x=Math.max(0,Math.min(S.x+20*S.u,w-t.offsetWidth)); S.el.style.setProperty('--at',Math.round(x)+'px');
+          S.measure(); var w=S.el.offsetWidth, x=Math.max(0,Math.min(S.x+20*S.u,w-t.offsetWidth)); S.el.style.setProperty('--at',Math.round(x)+'px');
         });
       }
       function frame(){
@@ -229,7 +234,7 @@
           if(near) S.on(); else if(S.live) S.off();
           if(S.letter) S.m.look(S.m.at.x,S.m.at.y-S.size*.86+Math.max(-40,Math.min(40,(vh*.5-(r.top+S.y))*.16)));
           if(!near||S.seen) return;
-          var y=r.top+(S.y==null?r.height*.5:S.y); if(y<vh*.93&&y>vh*.1) S.enter();
+          var y=r.top+(S.y==null?r.height*.5:S.y); if(y<vh*(S.id==='sih'?.76:.92)&&y>vh*.08) S.enter();
         });
         return false;
       }
@@ -240,7 +245,7 @@
         if(PLAY[id].tap) PLAY[id].tap(S); else S.m.play('nod');
         clearTimeout(click.t); click.t=setTimeout(function(){ if(!dead) Story.open(id,b); },620);
       }
-      function start(){ if(dead) return; scenes=all(R,'[data-w]').map(Scene); lay(); ready=true; Site.kick(); }
+      function start(){ if(dead) return; R.querySelector('#approach').setAttribute('data-off',Math.round(innerHeight*.4)); scenes=all(R,'[data-w]').map(Scene); lay(); ready=true; Site.kick(); }
       function stop(){ scenes.forEach(function(S){ S.off(); }); scenes=[]; }
       R.addEventListener('click',click);
       (document.fonts&&document.fonts.load?document.fonts.load('400 100px "Instrument Serif"'):Promise.resolve()).then(start,start);
