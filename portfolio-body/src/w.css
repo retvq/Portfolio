@@ -1,0 +1,67 @@
+/* Body w, "Wet paint". Empty windows on paper, a cradle on two ropes, and the skies that are rolled in. Three sizes of type: --h --n and the text.
+   --m the margin    --k how tall a window is    --t where it waits under the bar while it is being painted    --x how much longer than itself it waits there */
+.body-w{--v:1vh;--m:24px;--k:clamp(330px,52*var(--v),470px);--t:92px;--x:calc(24*var(--v));--h:clamp(46px,13.4vw,58px);--n:34px;--p:17px;--gap:calc(20*var(--v))}
+@supports (height:1svh){.body-w{--v:1svh}}
+.w{position:relative;padding:0 var(--m)}
+.body-w .w-h{font:400 var(--h)/1.02 var(--se);letter-spacing:-.012em;text-wrap:balance}
+.body-w .w-p{font:400 var(--p)/1.5 var(--sa);color:var(--soft);text-wrap:pretty;max-width:21em}
+.body-w .w-n{font:400 var(--n)/1.12 var(--se);letter-spacing:-.006em}
+.body-w .w-n button{min-height:44px;text-align:left;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.16em;transition:text-decoration-color .3s ease}
+@media (hover:hover){.body-w .w-n button:hover{text-decoration-color:currentColor}}
+
+.w-open{padding:max(96px,13*var(--v)) 0 44px}
+.w-open .w-p{margin-top:14px}
+.w-job{padding-bottom:var(--gap)}
+.w-t{padding-top:36px}
+.w-t .w-p{margin-top:2px}
+
+/* ---- a window: a thin outline, the paint on it, and a monitor that is only an outline too until the sky is done */
+.w-track{position:relative;height:calc(var(--k) + var(--x))}
+.w-f{position:sticky;top:var(--t);height:var(--k);cursor:pointer}
+.w-f::before{content:'';position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:2px;opacity:.8}
+.w-c{position:absolute;left:-22px;top:-22px;width:calc(100% + 44px);height:calc(100% + 68px);pointer-events:none}
+.w-m{position:absolute;left:11%;right:11%;top:27%;bottom:17%}
+.w-m .win{position:absolute;inset:0;border-radius:12px}
+.body-w .w-m .win{transition:box-shadow 1s ease .1s,background-color .5s ease}
+.w-m .win .bar>*,.w-m .win .scr{transition:opacity .8s ease .35s}
+.w-m .win .bar{transition:background-color .5s ease}
+.body-w .w-f:not(.w-on) .win{background:var(--pale);box-shadow:0 0 0 1.5px rgba(11,46,99,.62)}
+.body-w .w-f:not(.w-on) .win::after{opacity:0}
+.body-w .w-f:not(.w-on) .win .bar{background:none;border-bottom-color:rgba(11,46,99,.3)}
+.body-w .w-f:not(.w-on) .win .bar>*,.body-w .w-f:not(.w-on) .win .scr{opacity:0;transition-duration:.2s;transition-delay:0s}
+
+/* ---- the cradle: two ropes over the edge, a plank, a roller as long as a lane, and him */
+.w-cr{position:absolute;left:0;top:0;width:100%;height:0;z-index:5;pointer-events:none}
+.w-r{position:absolute;left:16px;top:0;width:1.5px;height:1000px;background:var(--ink);opacity:.75;transform-origin:50% 0}
+.w-r2{left:auto;right:16px}
+.w-hook{position:absolute;left:11.75px;top:-6px;width:10px;height:12px;border:1.8px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0;transition:opacity .3s ease}
+.w-hook.w-r2{left:auto;right:11.75px}
+.w-free .w-hook{opacity:0}
+.w-free .w-r{-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+.w-deck{position:absolute;left:0;top:0;width:100%;height:0;will-change:transform}
+.w-plank{position:absolute;left:4px;right:4px;top:0;height:4px;border-radius:2px;background:var(--ink)}
+.w-man{position:absolute;left:0;top:0;width:100%;height:0}
+.w-man svg{position:absolute;left:0;top:0;overflow:visible}
+.w-roll{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;will-change:transform}
+.w-nap{stroke:var(--ink);stroke-width:1.7;transition:fill .6s ease}
+.w-wire,.w-hi,.w-cap,.w-grip{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.w-hi{stroke:#fff;opacity:.55;stroke-width:2}
+.w-cap{stroke-width:3}
+.w-grip{stroke-width:4.4}
+
+/* ---- between the windows */
+.w-seat{position:relative;height:calc(17*var(--v))}
+.w-say{padding:0 0 calc(34*var(--v))}
+.w-say .w-h{margin-top:56px}
+.w-say .w-p{margin-top:14px}
+.w-dry{padding:calc(8*var(--v)) 0 calc(18*var(--v))}
+.w-dry ul{margin-top:18px}
+.w-end .w-p+.w-p{margin-top:14px}
+.w-last{height:calc(26*var(--v))}
+.body-w .w-sign{font:400 30px/1.1 var(--se);text-align:center;width:max-content;margin:34px auto calc(16*var(--v));padding:12px 20px 14px;border:1.5px solid var(--ink);border-radius:3px;background:#FBFDFF}
+
+@media (min-width:761px){
+  .body-w{--w:min(1000px,100vw - 160px);--m:calc((100vw - var(--w))/2);--k:clamp(380px,56*var(--v),560px);--t:118px;--x:calc(52*var(--v));--h:clamp(60px,5.6vw,84px);--n:44px;--p:19px;--gap:calc(24*var(--v))}
+  .w-m{left:27%;right:27%;top:19%;bottom:15%}
+  .w-t{padding-top:44px}
+}
