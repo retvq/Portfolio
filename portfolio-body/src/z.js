@@ -40,13 +40,13 @@
     d:'One line is the stage. He carries the work in.',
 
     html:function(){
-      return '<section class="z-a" id="work" data-off="0">'+
+      return '<section class="z-a" id="work" data-off="60">'+
           '<div class="z-st" aria-hidden="true"><div class="z-fl"><i class="z-line"></i>'+SHOW.map(piece).join('')+
             '<svg class="z-rope" style="display:none"><path/></svg></div></div>'+
           '<div class="z-u"><div class="z-tx" aria-live="polite"><h2><button class="z-n" data-story="'+SHOW[0].id+'">'+short(SHOW[0])+'</button></h2><p class="z-s">'+SHOW[0].t+'</p></div>'+
           '<button class="z-next">Next, please'+Site.ico.arr+'</button></div></section>'+
         '<section class="z-b"><p class="z-s">Or ask for one by name.</p><ul class="z-l">'+
-          SHOW.map(function(p,i){ return '<li><button data-i="'+i+'">'+project(p).n+'</button></li>'; }).join('')+'</ul></section>'+
+          SHOW.map(function(p,i){ return '<li><button data-i="'+i+'"'+(i?'':' aria-current="true"')+'>'+project(p).n+'</button></li>'; }).join('')+'</ul></section>'+
         '<section class="z-c" id="approach" data-off="0"><p class="z-t rv">I ask where it goes before I pick it up.</p>'+
           '<p class="z-s rv">An hour of questions weighs less than a week of the wrong work.</p></section>'+
         '<section class="z-d"><p class="z-s rv">On weekdays I’m at L&amp;T Finance for Utilitarian Labs. Loan papers, mostly.</p>'+
@@ -67,7 +67,7 @@
       function measure(){
         var a=floor.getBoundingClientRect(), b=wins[0];
         W=floor.clientWidth; H=floor.clientHeight; w=b.offsetWidth; h=b.offsetHeight;
-        S=parseFloat(getComputedStyle(floor).fontSize); x0=Math.round(tx.getBoundingClientRect().left-a.left);
+        S=parseFloat(getComputedStyle(floor).fontSize); q('.z-a').setAttribute('data-off',innerWidth<761?60:78); x0=Math.round(tx.getBoundingClientRect().left-a.left);
       }
 
       // ---- his body and the window, as numbers
@@ -285,7 +285,7 @@
       function frame(n){
         if(gone||quiet) return false;
         if(!ended&&man&&end2.getBoundingClientRect().bottom<innerHeight*.94) finale();
-        if(!begun){ var r=floor.getBoundingClientRect(); if(r.bottom>innerHeight*.98||r.bottom<0) return false; begun=true; scene=play(); next(); last=n; }
+        if(!begun){ var r=floor.getBoundingClientRect(); if(r.bottom>innerHeight||r.bottom<0) return false; begun=true; scene=play(); next(); last=n; }
         var dt=Math.min(48,Math.max(0,n-last)); last=n;
         rush+=((hurry?1.8:1.08)-rush)*Math.min(1,dt/200);
         t+=dt*rush;
