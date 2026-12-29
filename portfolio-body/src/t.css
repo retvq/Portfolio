@@ -1,0 +1,35 @@
+/* Body t, "Out for a walk". One thin line, a small man on it, and a few words under every floor.
+   Everything is put in its place by t.js: the line, the words (left, top, width) and the height of the whole way.
+   Three sizes of type: the names, the sentences that stand alone, and the rest. */
+.body-t{--name:38px;--say:28px;--txt:17px}
+.t-way{position:relative;width:100%;overflow:visible}
+.t-ink{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.t-ink path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t-man{position:absolute;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none}
+.t-man svg{position:absolute;left:0;top:0;overflow:visible;will-change:transform}
+
+/* ---- the words under a floor. They come when their place in the page comes up */
+.t-s{position:absolute;left:0;top:0;opacity:0;transform:translate3d(0,14px,0);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.t-s.on,.t-s:focus-within{opacity:1;transform:none}
+.body-t .t-s h3{font:400 var(--name)/1.04 var(--se);letter-spacing:-.012em}
+.body-t .t-s p{font:400 var(--txt)/1.45 var(--sa);margin-top:8px;text-wrap:pretty}
+.body-t .t-s .t-say{font:400 var(--say)/1.18 var(--se);letter-spacing:-.006em;margin:0;text-wrap:balance}
+.body-t .t-more{min-height:44px;display:inline-flex;align-items:center;gap:8px;font:500 16px/1 var(--sa);color:var(--blue);margin-top:4px}
+.t-more .ic{transition:transform .4s cubic-bezier(.3,0,.12,1)}
+@media (hover:hover){.t-more:hover .ic{transform:translateX(4px)}}
+
+/* ---- what a drawing holds: a little sky, one lit window, one marked line. They come when the pen has been round them */
+.t-in{position:absolute;opacity:0;transition:opacity .12s ease}            /* gone at once when the pen goes back */
+.t-in.on{opacity:1;transition-duration:.9s}
+.t-in .sky{border-radius:1px}
+.t-lit{background:var(--sun)}
+.t-tent{-webkit-clip-path:polygon(50% 0,100% 100%,0 100%);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.body-t .t-tap{position:absolute;z-index:2;border-radius:12px}
+
+@media (min-width:761px){
+  .body-t{--name:54px;--say:40px;--txt:19px}
+  .t-ink path{stroke-width:2.4}
+  .body-t .t-s p{margin-top:12px}
+  .body-t .t-more{font-size:17px;margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){.t-s,.t-in{opacity:1;transform:none;transition:none}}
