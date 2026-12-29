@@ -51,7 +51,7 @@ def files(b, end):
     return ([b + end] if os.path.exists(SRC + b + end) else []) + sorted(f for f in os.listdir(SRC) if f.startswith(b + '-') and f.endswith(end) and len(b) > 1)
 
 
-styles = '\n'.join(css(f) for f in ['base.css', 'covers.css', 'covers-1.css', 'covers-2.css', 'covers-calm.css', 'man.css', 'main.css', 'story.css']
+styles = '\n'.join(css(f) for f in ['base.css', 'covers.css', 'covers-1.css', 'covers-2.css', 'covers-calm.css', 'man.css', 'main.css', 'story.css', 'hood.css']
                    + [f for b in bodies for f in files(b, '.css')] + ['foot-1.css', 'foot-2.css'])
 script = 'window.BODIES={};\n' + '\n'.join(js(f) for f in ['data.js', 'covers.js', 'covers-1.js', 'covers-2.js', 'covers-calm.js', 'man.js', 'guydata.js', 'guy.js', 'hood.js', 'foot-1.js', 'foot-2.js', 'foot.js', 'main.js', 'story.js']
                                          + [f for b in bodies for f in files(b, '.js')]) + '\nSite.start();'
