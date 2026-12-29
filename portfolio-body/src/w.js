@@ -257,7 +257,7 @@
         if(o.walk&&!o.q){
           fast=Math.abs(v)>size*(fast?4.4:5.8);
           if(fast){ pose='run'; m.face(f); m.scrub('run',o.M*f/(1.18*size)+8); }
-          else { if(pose!=='walk'){ pose='walk'; m._d=null; m.face(f); } m.stride(o.M); }
+          else { if(pose!=='walk'){ pose='walk'; m.face(f); } m.stride(o.M); }
         }
         else { strike('stand',160); m.face(o.q||!o.p.f?o.side:f); }
         return hold(o,dt);
