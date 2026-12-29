@@ -7,9 +7,9 @@
 
   // One screen each. what: said before anybody touches it.  then: what caught it, one line per press, round and round.
   // bar: the title of the window, one per state. Empty where a press does not change it.  smp: the numbers in it are made up
-  // late: the sentence waits until the headline above it has gone.  wide: the painting runs over the edge of the page.  cover: the window is one of the quiet covers
+  // wide: the painting runs over the edge of the page.  cover: the window is one of the quiet covers
   var LIST=[
-    {id:'meetingiq',sky:'white',late:1,what:'Same meeting, different minutes for each person.',bar:['Teams transcript','The laptop, listening','Third in line','Last resort'],
+    {id:'meetingiq',sky:'white',what:'Writes each person their own minutes.',bar:['Teams transcript','The laptop, listening','Third in line','Last resort'],
      then:['The Teams transcript went. The laptop listened instead.','The laptop went too. The third of four has it.','Only the last one left. Still listening.','That was all four. I’ve put them back for you.'],
      // somebody is talking: nine bars that never stand quite still
      html:function(){ return '<div class="g-vo">'+[34,58,82,52,100,66,88,46,30].map(function(h,i){ return '<i><b style="height:'+h+'%;--t:'+(1.7+(i*37%11)/10)+'s;--d:-'+(i*53%17)/10+'s"></b></i>'; }).join('')+'</div>'; }},
@@ -25,14 +25,15 @@
 
     {id:'rag',sky:'dusk',wide:1,smp:1,what:'Ask a PDF something. It reads the charts too.',bar:['The model','Plain rules'],
      then:['The model ran out of quota. Plain rules answered.','The model is back, manners and all.'],
-     html:function(){ return '<div class="g-as"><p>Which quarter went best?</p><p class="g-an">'+words('The third one. 78 leads, and still climbing.')+'<u></u></p><p class="g-ru">Q3: 78</p></div>'; }},
+     html:function(){ return '<div class="g-as"><p>Which quarter went best?</p><p class="g-an">'+words('The third one. 78 leads.')+'<u></u></p><p class="g-ru">Q3: 78</p></div>'; }},
 
-    {id:'crm',sky:'gold',cover:1,smp:1,what:'One Salesforce screen, rebuilt in Frappe. The client switched.',bar:['']}
+    {id:'crm',sky:'gold',cover:1,smp:1,what:'Salesforce, or the same screen in Frappe? The client chose Frappe.',bar:['']}
   ];
 
   function project(id){ return WORK.filter(function(w){ return w.id===id; })[0]; }
   // short sentences each keep to their own line if two do not fit side by side
-  function lines(t){ return t.split('. ').map(function(s,i,a){ return '<span>'+s+(i<a.length-1?'.':'')+'</span>'; }).join(' '); }
+  function parts(t){ return t.match(/.+?[.?](?= |$)/g); }
+  function lines(t){ return parts(t).map(function(s){ return '<span>'+s.trim()+'</span>'; }).join(' '); }
   function words(t){ return t.split(' ').map(function(w){ return '<span>'+w+'</span>'; }).join(' '); }
 
   // the switch: a round porcelain base with a small lamp in it, and a dial with a grip that turns
@@ -40,13 +41,13 @@
 
   function screen(id){
     var p=LIST.filter(function(l){ return l.id===id; })[0], n=project(id).n;
-    return '<section class="g-p'+(p.wide?' g-w':'')+'" data-g="'+id+'" data-n="0">'+
-      '<div class="g-a rv"'+(p.cover?' data-cover="'+id+'-calm"':'')+'>'+Site.sky(p.sky,1)+(p.wide?'<i class="g-mi"></i>':'')+'<i class="g-ni"></i>'+
+    return '<section class="g-p'+(p.wide?' g-w':'')+(parts(p.what).length<2?' g-1':'')+'" data-g="'+id+'" data-n="0">'+
+      '<div class="g-a rv"'+(p.cover?' data-cover="'+id+'-calm"':'')+'>'+Site.sky(p.sky,1)+'<i class="g-ni"></i>'+
         (p.cover?'':'<div class="win" data-lit="'+p.sky+'"><div class="bar"><s></s><s></s><s></s><b>'+p.bar[0]+'</b>'+(p.smp?'<small>sample data</small>':'')+'</div>'+
           '<div class="scr"><div class="g-v" aria-hidden="true">'+p.html()+'</div></div></div>')+'</div>'+
       '<div class="g-c">'+(p.then?knob('Switch off '+n):'')+
         '<h3><button class="g-t" data-story="'+id+'">'+n+Site.ico.arr+'</button></h3>'+
-        '<p class="g-l'+(p.late?' wait':'')+'" aria-live="off">'+lines(p.what)+'</p></div></section>';
+        '<p class="g-l" aria-live="off">'+lines(p.what)+'</p></div></section>';
   }
 
   BODIES.g={
@@ -56,12 +57,12 @@
     html:function(){
       return '<section class="g-o" id="work" data-off="0"><h2 class="rv">Switch it off. <em class="sc">It gets back up.</em></h2></section>'+
         screen('meetingiq')+screen('utilpulse')+
-        '<section class="g-e"><p class="g-big rv">We’re building the next one <span>on-site</span> at L&amp;T&nbsp;Finance, for Utilitarian&nbsp;Labs.</p><p class="g-l rv">Too early for a switch.</p></section>'+
+        '<section class="g-e"><p class="g-big rv">We’re building the next one <span>on-site</span> at L&amp;T&nbsp;Finance, to check loan&nbsp;papers.</p><p class="g-l rv">'+lines('For Utilitarian Labs. Too early for a switch.')+'</p></section>'+
         screen('utildraw')+screen('rag')+screen('crm')+
-        '<section class="g-h rv">'+Site.sky('night',0)+'<h2>These <em class="sc">stay on</em></h2>'+
+        '<section class="g-n"><div class="g-h rv">'+Site.sky('night',0)+'<h2>These <em class="sc">stay on</em></h2>'+
           '<ul><li><button class="g-t" data-story="sih">Smart India Hackathon'+Site.ico.arr+'</button></li><li>Smart Agro Hackathon</li><li><button class="g-t" data-story="devhack">DevHack'+Site.ico.arr+'</button></li></ul>'+
-          '<p>Two national wins, and a hackathon three of us started.</p></section>'+
-        '<section class="g-e"><p class="g-big rv">The microphone stayed on&nbsp;too.</p><p class="g-l rv">For two talks at Microsoft Season of&nbsp;AI, and three international IEEE conferences I&nbsp;hosted.</p></section>'+
+          '<p>Two national wins, and a hackathon three of us started.</p></div>'+
+          '<p class="g-l rv">'+lines('So does the microphone. Two talks at Microsoft Season of&nbsp;AI, three IEEE conferences as&nbsp;host.')+'</p></section>'+
         '<section class="g-z" id="approach" data-off="60"><h2 class="rv">I build things <em class="sc">with a way back</em></h2><div class="g-c rv">'+knob('Switch off the whole page')+'<p class="g-l" aria-live="polite">This one is for the whole page.</p></div></section>'+
         '<div class="g-dk" aria-hidden="true"></div><div class="g-su" aria-hidden="true"><i></i><p class="sc">Sunday night</p></div>';
     },
@@ -74,15 +75,12 @@
       function data(p){ return LIST.filter(function(l){ return l.id===p.dataset.g; })[0]; }
       function bar(){ return innerWidth<760?60:78; }                      // the height of the top bar
 
-      // ---- which windows are in sight. The others rest, and their sentence is back to what the thing does
+      // ---- which windows are in sight. The others rest, and their line says again what the thing does
       var io=IO?new IO(function(l){ l.forEach(function(e){
         var p=e.target, line=q(p,'.g-l'); p.classList.toggle('see',e.isIntersecting);
-        if(!e.isIntersecting&&line._told){ line._told=false; line.setAttribute('aria-live','off'); line.innerHTML=lines(data(p).what); }
+        if(!e.isIntersecting&&line._told){ clearTimeout(p._b); line._told=false; line.setAttribute('aria-live','off'); line.innerHTML=lines(data(p).what); }
       }); },{threshold:.12}):null;
       all(R,'.g-p').forEach(function(p){ if(io) io.observe(p); else p.classList.add('see'); });
-      // the first screen is the headline, a window and its switch. The sentence joins when the headline makes room
-      var low=IO&&!quiet?new IO(function(l){ l.forEach(function(e){ e.target.classList.toggle('wait',!e.isIntersecting&&!e.target._told); }); },{rootMargin:'100000px 0px -32% 0px',threshold:1}):null;
-      all(R,'.wait').forEach(function(l){ if(low) low.observe(l); else l.classList.remove('wait'); });
       // the quiet covers come with the project's name in the title. Here it already stands below, so it goes
       after(0,function(){ all(R,'[data-cover]').forEach(function(a){
         var d=data(a.parentNode), b=q(a,'.bar'); if(!b) return;
@@ -92,8 +90,8 @@
       var im=new Image(), src='sc/night-'+(matchMedia('(max-aspect-ratio:9/10)').matches?'p':'w')+'.webp';
       after(1200,function(){ im.onload=function(){ all(R,'.g-ni,.g-su i').forEach(function(e){ e.style.setProperty('--ni','url('+im.src+')'); }); }; im.src=src; });
 
-      // one line makes room for the next
-      function say(p,t){ p._told=true; p.setAttribute('aria-live','polite'); p.classList.remove('wait'); p.classList.add('gone'); after(quiet?0:60,function(){ p.innerHTML=lines(t); void p.offsetWidth; p.classList.remove('gone'); }); }
+      // one line makes room for the next. told: it is an answer, and read out loud
+      function say(p,t,told){ p._told=told; p.setAttribute('aria-live',told?'polite':'off'); p.classList.add('gone'); after(quiet?0:60,function(){ p.innerHTML=lines(t); void p.offsetWidth; p.classList.remove('gone'); }); }
 
       // ---- the answer: word by word, and the caret goes with it
       var an=q(R,'.g-an'), w=all(an,'span'), car=q(an,'u'); w[w.length-1].appendChild(car);
@@ -105,7 +103,7 @@
       // what is special about a break. The rest is in g.css: .down is broken, data-n says which way it runs now
       var FAIL={
         utilpulse:function(p){ Covers.hold(q(p,'.win'),true); },
-        rag:function(p){ if(p.dataset.n==='0') write(quiet?0:4,quiet?0:200); }
+        rag:function(p){ if(p.dataset.n==='0') write(quiet?0:2,quiet?0:300); }
       }, HEAL={
         // the day went on meanwhile. If it stood in the tea break, it is over now: coming back to "away" would look like still broken
         utilpulse:function(p){ var w=q(p,'.win'), t=w._C?w._C.pos:0; if(t>3.4&&t<7.2) Covers.at(w,7.2); Covers.hold(w,false); },
@@ -140,7 +138,9 @@
         var s=q(p,'.g-s'), d=data(p), line=q(p,'.g-l'), k=+p.dataset.k||0;
         function down(){ p.classList.add('down'); if(FAIL[d.id]) FAIL[d.id](p); }
         function heal(){ p.dataset.k=k+1; p.dataset.n=(k+1)%d.bar.length; p.classList.remove('down'); q(p,'.bar b').textContent=d.bar[p.dataset.n]; if(HEAL[d.id]) HEAL[d.id](p); }
-        function tell(){ say(line,d.then[k%d.then.length]); }
+        // the answer stands long enough to be read twice, and then the line says again what the thing does
+        function tell(){ say(line,d.then[k%d.then.length],true); p._b=after(9000,function(){ say(line,d.what,false); }); }
+        clearTimeout(p._b);
         // without motion the page stays light, and the window alone goes from one still picture to the next
         if(quiet){ bring(p); play(p,500,[[0,function(){ turn(s); down(); }],[1300,function(){ turn(s); heal(); tell(); }]]); return; }
         var go=bring(p);
@@ -156,12 +156,12 @@
       // the last switch: a Sunday night, and then it is Monday
       function whole(s){
         var line=q(R,'.g-z .g-l');
-        if(quiet){ say(line,'Monday. Still here.'); return; }
+        if(quiet){ say(line,'Monday. Still here.',true); return; }
         play(s,1200,[
           [0,function(){ turn(s); R.classList.add('sunday'); }],
           [1100,function(){ line.classList.add('gone'); }],
           [3000,function(){ turn(s); R.classList.remove('sunday'); }],
-          [4300,function(){ say(line,'Monday. Still here.'); }]]);
+          [4300,function(){ say(line,'Monday. Still here.',true); }]]);
       }
       // the header's pale mist looks like fog on the night of the hackathons, so it goes while that is behind the bar
       var night=q(R,'.g-h'), clear=false;
@@ -174,14 +174,15 @@
         if(was&&(who===was.who||!who)){ if(performance.now()>was.free||e.target.closest('.g-t')) was.end(); return; }
         if(who&&p) press(p); else if(who) whole(s); else if(a) q(p,'.g-t').click();
       }
-      R.addEventListener('click',click);
+      function key(e){ if(e.key==='Escape'&&run) run.end(); }
+      R.addEventListener('click',click); document.addEventListener('keydown',key);
 
       // "Approach" in the menu stops where the last switch stands whole on the screen, just before the footer's mist begins
       var z=q(R,'.g-z');
       function size(){ z.setAttribute('data-off',Math.max(60,innerHeight-z.offsetHeight)); }
       size();
 
-      return {size:size,frame:function(){ leave(); mist(); },kill:function(){ run=null; Site.clear(false); timers.forEach(clearTimeout); timers=[]; if(io) io.disconnect(); if(low) low.disconnect(); im.onload=null; R.removeEventListener('click',click); }};
+      return {size:size,frame:function(){ leave(); mist(); },kill:function(){ run=null; Site.clear(false); timers.forEach(clearTimeout); timers=[]; if(io) io.disconnect(); im.onload=null; R.removeEventListener('click',click); document.removeEventListener('keydown',key); }};
     }
   };
 })();
