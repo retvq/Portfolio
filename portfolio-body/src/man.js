@@ -153,10 +153,8 @@ window.Man=(function(){
   // ---------- the ground under a step. The walk says how the legs swing; here the foot that is down stays on its spot, whatever they say
   function sole(F){ return SOLE*cos(F)+Math.max(3*sin(F),-7.6*sin(F)); }                       // from the ankle down to the ground
   function roll(F){ return SOLE*sin(F)+(F<0?7.6*cos(F)-7.6:3-3*cos(F)); }                      // and how far the ankle is from its flat place, over heel or toe
-  function touch(r){ return THIGH*sin(r[7])+SHIN*sin(r[7]-r[8])+roll(r[9]); }
   function soil(kind){                                         // half: the ground of one step, mid: where the legs pass each other
-    if(kind==='run'){ var L=Math.max(80,(touch(running(-.03))-touch(running(.15)))/.18); return {half:L/2,mid:0,p:function(g){ return g/L; }}; }
-    return {half:STEP/2,mid:STEP/4,p:function(g){ return g/STEP; }};
+    var L=kind==='run'?RUN:STEP; return {half:L/2,mid:kind==='run'?0:L/4,p:function(g){ return g/L; }};
   }
   var EDGE={};
   function gait(p,a){                                          // a: how big the steps are, 1 is a full one
@@ -172,7 +170,7 @@ window.Man=(function(){
     [down,up].forEach(function(l){ var d=Math.min(41.92,Math.hypot(l.x,l.y)), K=2*Math.acos(d/42)/R; r[l.i]=Math.atan2(l.x,l.y)/R+K/2; r[l.i+1]=K; });
     return r;
   }
-  var STAND=row(POSE.stand);
+  var STAND=row(but('stand',{leg:[1,3],leg2:[1,3]}));             // both legs under him: what a small step is a small step from
   // how far two rows are apart, at the joint that moves most: the time to get from one to the other
   function bones(r){
     var S=[TORSO*sin(r[0]),-TORSO*cos(r[0])], o=[S], low=-1e9;
@@ -269,8 +267,8 @@ window.Man=(function(){
       reach:function(r){
         ['near','far'].forEach(function(j){
           var g=grip[j], p=r&&r[j]; g.flip=r&&(j==='near'?r.flip:r.flip2);
-          if(p&&g.p&&g.k>0){ var dx=g.p[0]-p[0], dy=g.p[1]-p[1]; if(Math.hypot(dx,dy)>size*.16&&!quiet){ g.ox+=dx; g.oy+=dy; } }
-          if(p) g.p=[p[0],p[1]]; g.on=!!p; if(quiet) g.k=p?1:0;
+          if(p&&g.q&&g.k>0){ var dx=g.q[0]-p[0]+X, dy=g.q[1]-p[1]+Y; if(Math.hypot(dx,dy)>size*.25&&!quiet){ g.ox+=dx; g.oy+=dy; } }      // seen from him: a thing he carries goes with him
+          if(p){ g.p=[p[0],p[1]]; g.q=[p[0]-X,p[1]-Y]; } g.on=!!p; if(quiet||!last) g.k=p?1:0;
         });
         touched(); return M;
       },
@@ -353,7 +351,7 @@ window.Man=(function(){
       var L=leg(v.t,v.k,v.f), L2=leg(v.t2,v.k2,v.f2), S=[TORSO*sin(v.lean),-TORSO*cos(v.lean)];
       function arm(U,E,off){ var ex=S[0]+off+UP*sin(U), ey=S[1]+UP*cos(U); return {e:[ex,ey],h:[ex+FORE*sin(U+E),ey+FORE*cos(U+E)],a:U+E}; }
       var A=arm(v.u,v.e,0), A2=arm(v.u2,v.e2,0);
-      var hx=v.free*v.hx-v.hands*A.h[0], hy=-v.feet*Math.max(L.low,L2.low)-v.seat*4.8-v.hands*A.h[1]+v.free*v.hy-v.up;
+      var hx=v.free*v.hx-v.hands*A.h[0], hy=-v.feet*Math.max(L.low,L2.low)-v.seat*4.8-v.hands*A.h[1]+v.free*v.hy-Math.max(0,v.up);
       function P(p){ return [(p[0]+hx)*thin,p[1]+hy]; }
       function hold(A,g){                                    // a hand on a point of the page. Solved as it is seen, so it holds in a turn too
         if(!g.p||g.k<=0) return A;
