@@ -1,7 +1,7 @@
 // Body ac, the seven projects as one day. In each the shadow moves first, he looks at it, then he does it too.
 (function(){
   function proj(n,o){
-    AC.part(n,{name:o.id+' ac-proj',hour:o.sky,x:o.x,from:'left',
+    AC.part(n,{name:o.id+' ac-proj',hour:o.hour||o.sky,x:o.x,from:'left',
       html:function(){ return AC.win(o.id,o.sky,o.b)+'<div class="ac-floor"><i class="ac-line"></i></div><div class="ac-low"><h3 class="ac-name">'+o.name+'</h3><p class="ac-p">'+o.p+'</p>'+AC.open(o.id)+'</div>'; },
       floor:function(k){ return k.box('.ac-line').t; }, play:o.play, out:o.out });
   }
@@ -16,13 +16,13 @@
     g.play('fold'); if(!await g.wait(700)) return; a.show(0,700); b.show(0,700); g.look('you');
   }});
 
-  proj(22,{id:'utilpulse',sky:'day',name:'UtilPulse',p:'How the workday actually goes, live. Two of us built it from zero.',play:async function(g,k,s){
+  proj(22,{id:'utilpulse',sky:'day',hour:[-50,.5],name:'UtilPulse',p:'How the workday actually goes, live. Two of us built it from zero.',play:async function(g,k,s){
     if(!await g.walk(k.W()*.35)) return; if(!await g.wait(400)) return;
     if(Guy.quiet) return;
-    s.split(); s.drive(60,{hold:true}); if(!await g.wait(500)) return;
-    down(g,s); if(!await g.wait(1900)) return;
-    s.drive(0); if(!await g.wait(500)) return;
-    s.undrive(); s.join(600); if(!await g.wait(700)) return; if(!await g.face(30)) return; g.look('you');
+    var X=g.x; s.split(); s.walk(X+62,{through:1}).then(function(v){ if(v) s.drive(66,{hold:true}); });      // a few steps ahead, then on the spot
+    if(!await g.wait(700)) return; g.look(X+110,g.y); if(!await g.wait(2600)) return;
+    s.drive(0); if(!await g.wait(800)) return;
+    s.undrive(); if(!await s.home()) return; if(!await g.face(30)) return; g.look('you');
   }});
 
   proj(24,{id:'meetingiq',sky:'white',name:'MeetingIQ',p:'After a call, everyone gets their own summary and their own tasks.',play:async function(g,k,s){
