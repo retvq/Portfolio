@@ -16,8 +16,9 @@
     {id:'sih',sky:'night',cover:'sih-calm-b',n:'Smart India Hackathon',t:'Somebody fell ill, I filled in, and we won the national&nbsp;final.'}
   ];
   // the three that were done before you came
-  var DRY=[['utildraw','UtilDraw'],['devhack','DevHack'],['rag','Multi-modal RAG']];
+  var DRY=[['utildraw','UtilDraw','dawn'],['devhack','DevHack','dusk'],['rag','Multi-modal RAG','white']];
   var WET={day:'#4A9BD8',white:'#9CCBEC',dawn:'#CFC6E6',gold:'#EFCB7C',dusk:'#9A7CC0',night:'#223A78'};      // the paint in the roller
+  var CUP={on:'seat',lean:1,head:-6,arm:[38,112],arm2:[34,12],leg:[80,76],leg2:[72,62]}, HELD={on:'seat',lean:5,arm:[34,64],arm2:[34,12],leg:[80,70],leg2:[72,68]};      // tea, sitting
   var PAD=22, LOW=46, OVER=12;      // the paint may leave the window: at the sides, at the foot (drips), and how far two lanes overlap
 
   function job(j,i){
@@ -36,8 +37,9 @@
         job(JOBS[0],0)+job(JOBS[1],1)+
         '<section class="w-say" id="approach"><div class="w-seat"></div><h2 class="w-h">I start with the worst&nbsp;wall.</h2><p class="w-p">Whatever is most likely to go wrong goes first, while there is time to fix&nbsp;it.</p></section>'+
         job(JOBS[2],2)+job(JOBS[3],3)+
-        '<section class="w-dry"><h2 class="w-h">Already dry.</h2><ul>'+DRY.map(function(d){ return '<li class="w-n"><button data-story="'+d[0]+'">'+d[1]+'</button></li>'; }).join('')+'</ul></section>'+
-        '<section class="w-end"><p class="w-p">My day job is at L&amp;T&nbsp;Finance, on-site, for Utilitarian&nbsp;Labs.</p><p class="w-p">Smart Agro in 2023 was my first national win. I’ve also spoken twice at Microsoft Season of&nbsp;AI and hosted three IEEE&nbsp;conferences.</p>'+
+        '<section class="w-dry"><h2 class="w-h">Already dry.</h2><ul>'+DRY.map(function(d){ return '<li class="w-n"><button data-story="'+d[0]+'"><canvas class="w-s" data-s="'+d[2]+'" aria-hidden="true"></canvas><span>'+d[1]+'</span></button></li>'; }).join('')+'</ul></section>'+
+        '<section class="w-now"><h3 class="w-n">My day job is at L&amp;T&nbsp;Finance</h3><p class="w-p">On-site, for Utilitarian&nbsp;Labs.</p></section>'+
+        '<section class="w-end"><h3 class="w-n">Smart Agro was the first&nbsp;win</h3><p class="w-p">National, in 2023. I’ve also spoken twice at Microsoft Season of&nbsp;AI and hosted three IEEE&nbsp;conferences.</p>'+
           '<div class="w-seat w-last"></div><p class="w-sign">Dry by Monday.</p></section>'+
         '<div class="w-cr" aria-hidden="true"><i class="w-r"></i><i class="w-r w-r2"></i><i class="w-hook"></i><i class="w-hook w-r2"></i><div class="w-deck">'+ROLL+'<i class="w-plank"></i><div class="w-man"></div></div></div>'+
       '</div>';
@@ -76,6 +78,7 @@
         roll.querySelector('.w-hi').setAttribute('d','M-2.6 '+(-l+2)+'V'+(-12)); roll.querySelector('.w-cap').setAttribute('d','M-3 '+(-l-7.4)+'H3');
         hy=-size*.61; arm.firstChild.setAttribute('d','M0 '+(-l-7)+'H-13V'+hy+'H-20'); arm.lastChild.setAttribute('d','M-20 '+hy+'H'+(-(OM-4)));
         way.forEach(function(q){ q.d=-1; });
+        all('.w-s').forEach(swatch);
       }
       var hy=-44;
 
@@ -161,6 +164,15 @@
         if(j){ g.globalCompositeOperation='source-atop'; var lg=g.createLinearGradient(0,OVER-6,0,OVER+7); lg.addColorStop(0,'rgba(11,46,99,.10)'); lg.addColorStop(1,'rgba(11,46,99,0)'); g.fillStyle=lg; g.fillRect(0,OVER-8,w,16); }
         return c;
       }
+      // the small dry ones: one pass each
+      function swatch(c,i){
+        var w=c.clientWidth, h=c.clientHeight, im=new Image(); if(!w) return;
+        im.onload=function(){
+          if(dead) return; var W0=w-2*PAD, H0=h-2*OVER, k=Math.max(W0/im.width,H0/im.height), p={w:W0,h:H0,lane:H0,r0:3,r1:W0-3,run:W0-6,img:im,job:{id:DRY[i][0]}}, L=stroke(p,0,w,k,(W0-im.width*k)/2,(H0-im.height*k)*.34);
+          c.width=L.width; c.height=L.height; c.getContext('2d').drawImage(L,0,0);
+        };
+        im.src='sc/'+c.getAttribute('data-s')+'-w.webp';
+      }
       // what is painted when he is d along in this window. Returns true while a drip still runs
       function draw(p,d,dt){
         var g=p.c.getContext('2d'), w=p.w+2*PAD, h=p.lane+2*OVER, unit=p.run+p.low, j, runs=false, i, u;
@@ -210,14 +222,14 @@
         var p=o.p, end=!p.f||s>=p.s1-1; m.face(end?o.side:o.face);
         if(end&&p.f) m.look(p.w/2,-p.h*.4); else m.look(o.M-o.face*60,-size*1.7);
         idle=later(function(){
-          if(end||naps%2){ mood='sit'; pose='sit'; drop(); if(end) m.face(-o.side); m.play('sitdown'); if(!p.f) later(function(){ if(mood==='sit') m.look(null); },1200); }
+          if(end||naps%2){ mood='sit'; pose='sit'; drop(); if(end) m.face(-o.side); m.play('sitdown'); if(!p.f) idle=later(function cup(){ if(mood!=='sit') return; var drink=pose!=='cup'; if(pose==='sit') m.prop('tea'); pose=drink?'cup':'held'; m.pose(drink?CUP:HELD,520); m.look(null); idle=later(cup,drink?1500:3000); },2300); }
           else { mood='tea'; drop(); m.look(null); m.prop('tea'); strike('sip',420); idle=later(function sip(){ if(mood!=='tea') return; strike(pose==='sip'?'stand':'sip',420); idle=later(sip,pose==='sip'?1500:2300); },1700); }
           naps++;
         },end?1100:1900);
       }
       // he is called back to work: up first, then on
       function up(){
-        clearTimeout(idle); m.look(null); if(mood==='tea') m.prop(null);
+        clearTimeout(idle); m.look(null); m.prop(null);
         if(mood==='sit'){ m.play('standup',{ms:300,into:60}); pose='stand'; wake=performance.now()+240; }
         mood='';
       }
