@@ -41,7 +41,7 @@
       var quiet=Covers.quiet, box=R.querySelector('.rr'), stage=R.querySelector('.rr-st'), mv=R.querySelector('.rr-mv'), ground=R.querySelector('.rr-g'), dot=R.querySelector('.rr-dot'), spot=R.querySelector('.rr-at');
       var words=[].slice.call(R.querySelectorAll('.rr-i:not(.rr-dot),.rr-win')).map(function(e){ return {e:e,win:e.classList.contains('rr-win'),j:e.getAttribute('data-j'),n:e.closest('.rr-n'),ink:null}; });
       var lines=[], path=[], total=1, long=1, cam=[], STEP=16, size=56, W=0, H=0, L=0, E=0, first=0, base=0, rise=0;
-      var u=0, seg=0, hop=0, phase=0, pace=0, running=false, state='out', last=0, timer=0, since=0, here=null, ended=false, ends=[], dead=false, sagged=null;
+      var u=0, seg=0, phase=0, gone=0, pace=0, running=false, state='out', last=0, timer=0, since=0, here=null, ended=false, ends=[], dead=false, sagged=null;
       var man=Man.mount(mv,{x:-200,y:0,size:size,dir:1,pose:'stand'});
       function all(s){ return [].slice.call(R.querySelectorAll(s)); }
       function clamp(v,a,b){ return v<a?a:v>b?b:v; }
@@ -143,19 +143,17 @@
       function go(q,d,dt){
         var p=q.p, w=under(q), y=q.y, v=Math.abs(d)/dt;
         pace+=(v-pace)*Math.min(1,dt*10); running=pace>size*(running?3:4);
-        if(d) man.face(d>0?1:-1);
         if(p.k==='walk'){
           y+=sag(w,q); man.place(q.x,y); man.look(null);
-          var toe=w&&w.j==='toe', step=(toe?.6:running?1.18:.66)*size;
-          phase+=Math.min(Math.abs(d)/step,dt*(running?3:2.5));
-          if(toe) man.scrub(toes(phase)); else man.scrub(running?'run':'walk',phase%1);
+          var toe=w&&w.j==='toe'; gone+=d;
+          if(!toe&&!running) man.stride(gone);                 // at a walk his feet never slip
+          else { if(d) man.face(d>0?1:-1); phase+=Math.min(Math.abs(d)/size/(toe?.6:1.4),dt*3); if(toe) man.scrub(toes(phase)); else man.scrub('run',phase%1); }
         } else {
           sag(null);
           if(p.k==='climb'){ man.face(1); man.place(p.x,q.y+size*(-.62+.5*q.k)); man.scrub('climbing',(q.y*2.2/size)%1); }
           else if(p.k==='drop'){ man.place(q.x,q.y); man.scrub({lean:8,head:4,arm:[112-40*q.k,16],arm2:[126-40*q.k,14],leg:[18,22,-20],leg2:[-6,30,-20]}); }
           else { man.face(1); man.place(q.x,q.y); if(q.k<.3) man.scrub('sitdown',q.k/.3); else if(q.k>.75) man.scrub('standup',(q.k-.75)/.25); else if(man.at.pose!=='swing') man.play('swing'); }
         }
-        if(hop){ hop--; man.el.style.transform='translate3d('+(q.x-size)+'px,'+(y-1.2*size)+'px,0)'; }      // the page jumped: his own clock sleeps while he is out of sight, so his drawing is carried over
         if(W>=1000) man.el.style.opacity=clamp(Math.min(q.x-L,E-q.x)/(size*.6),0,1).toFixed(2);
       }
       function rest(q){                                       // the page stands still: he does too, looks at the word, and after a while sits down on it
@@ -200,9 +198,9 @@
         var dt=last&&n-last<90?Math.max(.004,(n-last)/1000):.016, top=box.getBoundingClientRect().top, s=clamp(-top,0,long); last=n;
         var c=s/STEP, i=Math.min(cam.length-1,c|0), y=cam[i]+((cam[i+1]==null?cam[i]:cam[i+1])-cam[i])*(c-i);
         if(y!==frame.y){ frame.y=y; mv.style.transform='translate3d(0,'+(-y).toFixed(2)+'px,0)'; }
-        if(state==='out'){ if(top+lines[0].f-y>innerHeight*.9) return false; state='go'; hop=4; }      // he comes in when the first line does
+        if(state==='out'){ if(top+lines[0].f-y>innerHeight*.9) return false; state='go'; }      // he comes in when the first line does
         var t=want(s), d=t-u, far=(E-L)*2.4;
-        if(Math.abs(d)>far){ u=t-(d>0?1:-1)*far*.5; d=t-u; hop=4; }                                       // a jump of the page: he is already nearly there
+        if(Math.abs(d)>far){ u=t-(d>0?1:-1)*far*.5; d=t-u; }                                       // a jump of the page: he is already nearly there
         if(state==='sit'&&Math.abs(d)>8){ state='rise'; since=n; man.look(null); man.play('standup',{ms:260}); }
         if(state==='rise'){ if(n-since<250) return true; state='go'; }
         if(Math.abs(d)<(state==='go'?.5:4)){ if(state==='go'){ u=t; var q0=place(u); go(q0,0,dt); ink(q0); floor(q0); rest(q0); } return false; }
