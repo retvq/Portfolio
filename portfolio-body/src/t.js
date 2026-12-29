@@ -304,7 +304,7 @@ line(M()+'h'+d*size*.5+'c'+[d*c*1.6,0,d*c*2.4,-c,d*c*2.4,-c*1.9].join(' ')+'c'+[
           m=up?best.b:best.a; if(Math.abs(cur-m)>3){ aim=m; return false; }
           cur=m; f=up?-best.d:best.d;
           if(f!==face){ turn(n,f); return true; }
-          if(best.t==='slide'&&!up&&!sat&&!hurry){ var p=best.at(0); sat=true; v=0; put('seat',p[0],p[1]); man.pose('sit',300); state='ledge'; still=n+380; return true; }
+          if(best.t==='slide'&&!up&&!sat&&!hurry){ var p=best.at(0); sat=true; v=0; put('seat',p[0],p[1]); man.pose('sit',300); state='ledge'; still=n+340; return true; }
           sat=false; best.up=up; free1=best; return false;
         }
         s=find(up?cur-.7:cur+.7); if(Math.abs(aim-cur)<6||s.t==='slide'||s.t==='gap'||s.t==='pole'||seg&&seg.go&&cur>seg.a+.6&&cur<seg.b-.6||state==='slide') return false;
@@ -318,14 +318,14 @@ line(M()+'h'+d*size*.5+'c'+[d*c*1.6,0,d*c*2.4,-c,d*c*2.4,-c*1.9].join(' ')+'c'+[
         now=n; var t=R.getBoundingClientRect().top, dt=last?Math.min(.05,(n-last)/1000):.016, far, w;
         if(head&&t>innerHeight*.5){ var m=under1(), same=Math.abs(m-looked)<1; looked=m; if(same&&Math.abs(m-under0)>1){ start(); Site.wire(R); } }
         show(t); if(quiet||!man) return false;
-        aim=goal(t); far=aim-cur; hurry=Math.abs(far)>innerHeight*.9;
-        if(Math.abs(far)>innerHeight*1.7){ cur=Math.max(0,Math.min(S,aim-(far>0?1:-1)*150)); state='walk'; v=0; far=aim-cur; still=0; free1=null; sat=false; }
+        aim=goal(t); far=aim-cur; hurry=Math.abs(far)>innerHeight*.75; w=at0[1]+t;
+        if(Math.abs(far)>innerHeight*(w>90&&w<innerHeight+20?1.7:.5)){ cur=Math.max(0,Math.min(S,aim-(far>0?1:-1)*150)); state='walk'; v=0; far=aim-cur; still=0; free1=null; sat=false; }
         if(state==='sit'){ if(Math.abs(far)<8){ last=0; return false; } state='rise'; free=n+330; clearTimeout(timer); man.play('standup',{ms:430}); }
         if(state==='rise'){ last=n; if(n<free) return true; state='walk'; }
         if(still){ if(n<still){ put(kind,at1[0],at1[1]); last=n; return true; } still=0; }
         if(edge(n)){ last=n; pen(cur); return true; } far=aim-cur;
         // he follows: quick when he is far behind, gently at the end. On a slide he never crawls
-        w=far*4.4; if(seg&&seg.go&&Math.abs(far)>2){ var least=seg.t==='gap'?size*2.2:seg.t==='ramp'?size*1.2:v<0&&seg.t!=='gap'?size*3.2:size*4.6; if(Math.abs(w)<least) w=far>0?least:-least; }
+        w=far*5.4; if(seg&&seg.go&&Math.abs(far)>2){ var least=seg.t==='gap'?size*2.2:seg.t==='ramp'?size*1.2:v<0&&seg.t!=='gap'?size*3.2:size*4.6; if(Math.abs(w)<least) w=far>0?least:-least; }
         v+=(w-v)*Math.min(1,dt*(seg&&seg.go?9:11)); if(Math.abs(v*dt)>Math.abs(far)&&v*far>0) v=far/dt*.9;
         cur=Math.max(0,Math.min(S,cur+v*dt)); if(Math.abs(aim-cur)<.4&&Math.abs(v)<20){ cur=aim; v=0; }
         act(); gaze(); pen(cur); last=n;
