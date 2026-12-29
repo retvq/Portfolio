@@ -37,14 +37,14 @@
     html:function(){ return '<i class="ac-line"></i>'; },
     play:async function(g,k,s){
       var W=k.W(), X=at(k,.25), to=big(k)?X+W*.3:W-g.h*1.02, gone;
-      if(k.n>0){ if(!await g.walk(X,pace(k))) return; if(await g.face(25)) g.look('you'); return; }
+      if(k.told){ if(!await g.walk(X,pace(k))) return; if(await g.face(25)) g.look('you'); return; }
       gone=s.overrun(X-18,to,{speed:big(k)?1.1:.85});
       if(!await g.walk(X,pace(k))) return;
       if(!await g.wait(700)) return;
       g.look(to,g.y-g.h*.78);                        // only his head goes after it
       if(!await gone) return;
       if(!await s.wait(700)) return;
-      if(!await s.face(-40)) return;         // it notices that it is alone
+      k.told=true; if(!await s.face(-40)) return;         // it notices that it is alone
       if(!await s.wait(600)) return;
       if(!await s.home({speed:big(k)?1.5:1.15})) return;
       g.look(g.x+g.h*.5,g.y-g.h*.2);
