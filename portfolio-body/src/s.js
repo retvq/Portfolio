@@ -139,7 +139,7 @@
           var e=t<.2?t*t*2.2:t<.88?.088+(t-.2)*1.18:.8904+(1-Math.pow(1-(t-.88)/.12,2))*.1096, y=y0+(y1-y0)*Math.min(1,e);
           m.place(x,y); m.reach({near:[x,y-15*k],far:[x,y-3*k]});
         });
-        m.reach(null); pin('climb',x,B.y); await step(m.play('land',{ms:hurry?300:560,into:hurry?90:150}));
+        m.reach(null); pin('climb',x,B.y); await step(m.play('land',{ms:unseen()?60:hurry?300:560,into:unseen()?0:hurry?90:150}));
         dropRope(true); 
       }
 
@@ -150,13 +150,13 @@
         else {
           m.face(-d); m.look(x-d*16,B.y); await look(420); m.look(null); m.face(d); await wait(q(120));
           await step(m.pose('crouch',q(280)));
-          m.reach({near:[x,A.y],far:[x-d*5,A.y]}); await step(m.pose('hang',hurry?360:560)); m.reach(null); await look(260);
+          m.reach({near:[x,A.y],far:[x-d*5,A.y]}); await step(m.pose('hang',unseen()?0:hurry?360:560)); m.reach(null); await look(260);
         }
         // from now on he is measured at his feet
         f={}; for(var q in P) f[q]=P[q]; f.on='feet';
         y0=m.point('hip')[1]+low(P)*k; m.pose(f,0); m.place(x,y0);
         await tween(Math.sqrt((B.y-y0)/S)*250,function(t){ m.place(x,y0+(B.y-y0)*t*t); });
-        await step(m.play('land',{ms:hurry?330:640,into:70}));
+        await step(m.play('land',{ms:unseen()?60:hurry?330:640,into:unseen()?0:70}));
       }
       function low(p){ return Math.max.apply(0,[p.leg,p.leg2].map(function(l){ var r=Math.PI/180; return 21*Math.cos(l[0]*r)+21*Math.cos((l[0]-l[1])*r)+2.6; })); }
 
