@@ -3,7 +3,7 @@
 .body-aa{--v:1vh;--m:26px;--p:calc(96*var(--v));--air:calc(24*var(--v));--win:min(84vw,44*var(--v));--wm:14px;--navy:#0B2E63}
 @supports (height:1svh){.body-aa{--v:1svh}}
 .body-aa .aa-part{min-height:var(--p);padding:var(--air) 0 0}
-.body-aa .aa-col{padding:0 var(--m);max-width:620px}
+.body-aa .aa-col{padding:0 var(--m);max-width:calc(620px + 2*var(--m))}
 .body-aa .aa-h{font:400 clamp(38px,11vw,46px)/1.04 var(--se);letter-spacing:-.015em;color:var(--navy);text-wrap:balance}
 .body-aa .aa-num{font:400 clamp(150px,52vw,230px)/.78 var(--se);letter-spacing:-.04em;color:var(--navy);display:block;width:max-content}
 .body-aa .aa-t{font:400 18px/1.5 var(--sa);color:var(--soft);margin-top:14px;max-width:33em;text-wrap:pretty}
