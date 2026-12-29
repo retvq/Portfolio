@@ -17,7 +17,7 @@
     {id:'devhack',ic:'flag',phone:'lr',wide:'rl',t:'Our college had no real hackathon, so three of us made one.'},
     {id:'crm',win:1,phone:'rr',wide:'rr',t:'I sat with their team first, then rebuilt the screen they sell with.'},
     {id:'rag',n:'Multi-modal<br>RAG',ic:'page',phone:'rl',wide:'lr',t:'Ask a PDF. It answers and shows you where it read that.'},
-    {id:'sih',n:'Smart India<br>Hackathon',win:1,phone:'ll',wide:'ll',t:'I came as a substitute and we won. Smart Agro Hackathon 2023 was my first.'},
+    {id:'sih',n:'Smart India<br>Hackathon',win:1,phone:'ll',wide:'ll',t:'I came as a substitute and we won. Smart Agro Hackathon 2023 was my first national win.'},
     {id:'',n:'L&amp;T Finance',ic:'check',phone:'ll',wide:'rr',t:'I’m on-site here now, for Utilitarian Labs. I like to sit next to the problem.'}
   ];
   var ON=['Nothing is on yet.','One is on.','Two are on.','Three are on.','Four are on.','Five are on.','Six are on.','Seven are on.','All eight are on.'];
